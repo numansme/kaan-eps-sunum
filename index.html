@@ -3387,9 +3387,16 @@
       user-select: none;
     }
 
+    .cert-float-card .dx-spec-left,
+    .cert-float-card .dx-spec-titles {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
     .cert-float-card .dx-spec-name {
-      font-size: 0.81rem;
-      white-space: nowrap;
+      font-size: 0.74rem;
+      line-height: 1.18;
+      white-space: normal;
     }
 
     .cert-float-head-right {
@@ -11531,10 +11538,10 @@
       const icd3dOverlay = document.getElementById('icd3dOverlay');
       const sideIcdReqEls = Array.from(document.querySelectorAll('#icdFloatCard .dx-req-obj'));
 
-      // Well-separated 3D positions so characters and labels never collide!
-      const ICD_ENG_HANDOFF_POS  = [0.84, Y_GROUND, 0.56];
-      const ICD_SUB_HANDOFF_POS  = [1.46, Y_GROUND, 0.78];
-      const ICD_SUB_WORKSHOP_POS = [2.12, Y_GROUND, 0.30];
+      // Well-separated 3D positions kept comfortably inside the camera frame!
+      const ICD_ENG_HANDOFF_POS  = [0.80, Y_GROUND, 0.56];
+      const ICD_SUB_HANDOFF_POS  = [1.28, Y_GROUND, 0.70];
+      const ICD_SUB_WORKSHOP_POS = [1.68, Y_GROUND, 0.42];
 
       const ICD_STEPS = [
         {
