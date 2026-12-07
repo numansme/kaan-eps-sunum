@@ -3176,8 +3176,11 @@
       transition: padding-left 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .l1-float-stack.ts-active .l2-float-row,
-    .l1-float-stack.ts-active .l3-float-row {
+    .l3-float-row {
+      padding-left: 0;
+    }
+
+    .l1-float-stack.ts-active .l2-float-row {
       padding-left: 0;
     }
 
@@ -3204,7 +3207,7 @@
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56), 0 0 26px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* IBM DOORS Floating Module Theme (Functional Requirements — matches İzlenebilirlik violet theme!) */
+    /* IBM DOORS Floating Module Theme (Functional Requirements & ICD — matches İzlenebilirlik violet theme!) */
     .l1-float-stack .dx-spec-card.doors-spec {
       --spec-accent: #a78bfa;
       --spec-border: rgba(167, 139, 250, 0.58);
@@ -3259,12 +3262,39 @@
       box-shadow: 0 0 14px rgba(139, 92, 246, 0.36);
     }
 
+    .doors-spec .dx-req-obj.icd-revised {
+      border-color: rgba(251, 191, 36, 0.96);
+      background: rgba(68, 38, 12, 0.92);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.44);
+    }
+
     .doors-spec .dx-pseudo {
       font-size: 0.62rem;
       line-height: 1.45;
       padding: 6px 8px;
       border-color: rgba(167, 139, 250, 0.28);
       background: rgba(9, 6, 20, 0.90);
+    }
+
+    .doors-spec .dx-icd-grid {
+      font-size: 0.60rem;
+      padding: 6px 8px;
+      gap: 3px 8px;
+      border-color: rgba(167, 139, 250, 0.28);
+      background: rgba(9, 6, 20, 0.90);
+    }
+
+    .doors-spec .dx-icd-grid .iv-changed {
+      color: #fde047;
+      font-weight: 800;
+      text-shadow: 0 0 8px rgba(250, 204, 21, 0.48);
+    }
+
+    .cert-req-badge.rev-alert {
+      background: rgba(245, 158, 11, 0.28);
+      border-color: rgba(251, 191, 36, 0.92);
+      color: #fde68a;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.40);
     }
 
     /* Technical Requirements (Subcontractor Green Card with TS Badge) */
@@ -3521,7 +3551,8 @@
     #avrd3dOverlay,
     #sys3dOverlay,
     #ts3dOverlay,
-    #frs3dOverlay {
+    #frs3dOverlay,
+    #icd3dOverlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -3534,7 +3565,8 @@
     #avrd3dOverlay.active,
     #sys3dOverlay.active,
     #ts3dOverlay.active,
-    #frs3dOverlay.active {
+    #frs3dOverlay.active,
+    #icd3dOverlay.active {
       display: block;
     }
 
@@ -3804,11 +3836,42 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.48), 0 0 20px rgba(167, 139, 250, 0.54);
     }
 
+    .avrd-3d-bubble.icd-sub {
+      background: rgba(6, 46, 26, 0.96);
+      border: 1.6px solid rgba(34, 197, 94, 0.96);
+      color: #dcfce7;
+      max-width: 268px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.56), 0 0 18px rgba(34, 197, 94, 0.38);
+    }
+
+    .avrd-3d-bubble.icd-sub .avrd-speaker-role {
+      color: #4ade80;
+    }
+
+    .avrd-3d-bubble.icd-sub.rev-alert {
+      background: rgba(68, 30, 8, 0.97);
+      border: 1.8px solid rgba(251, 191, 36, 0.98);
+      color: #fef3c7;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.58), 0 0 24px rgba(245, 158, 11, 0.55);
+    }
+
+    .avrd-3d-bubble.icd-sub.rev-alert .avrd-speaker-role {
+      color: #fde047;
+    }
+
+    .avrd-3d-tag.icd-rev {
+      background: rgba(68, 28, 6, 0.96);
+      border: 1.6px solid rgba(251, 191, 36, 0.98);
+      color: #fef08a;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.52), 0 0 22px rgba(245, 158, 11, 0.58);
+    }
+
     .avrd-3d-bubble.engineer.confirmed,
     .avrd-3d-bubble.eps-eng.confirmed,
     .avrd-3d-bubble.sub-lead.confirmed,
     .avrd-3d-bubble.sub-meas.confirmed,
-    .avrd-3d-bubble.frs-eng.confirmed {
+    .avrd-3d-bubble.frs-eng.confirmed,
+    .avrd-3d-bubble.icd-sub.confirmed {
       background: rgba(6, 52, 42, 0.96);
       border-color: rgba(52, 211, 153, 0.96);
       color: #ecfdf5;
@@ -3819,7 +3882,8 @@
     .avrd-3d-bubble.eps-eng.confirmed .avrd-speaker-role,
     .avrd-3d-bubble.sub-lead.confirmed .avrd-speaker-role,
     .avrd-3d-bubble.sub-meas.confirmed .avrd-speaker-role,
-    .avrd-3d-bubble.frs-eng.confirmed .avrd-speaker-role {
+    .avrd-3d-bubble.frs-eng.confirmed .avrd-speaker-role,
+    .avrd-3d-bubble.icd-sub.confirmed .avrd-speaker-role {
       color: #6ee7b7;
     }
 
@@ -3835,8 +3899,12 @@
       left: 468px;
     }
 
+    .unified-frame.icd-open .hud-bl {
+      left: 392px;
+    }
+
     .unified-frame.frs-open .hud-bl {
-      left: 486px;
+      left: 650px;
     }
 
     @media (max-width: 820px) {
@@ -3860,6 +3928,7 @@
       .l1-float-stack .cert-float-card:not(.collapsed).dx-spec-card { width: min(320px, calc(100vw - 24px)); }
       .unified-frame.cert-open .hud-bl,
       .unified-frame.sys-open .hud-bl,
+      .unified-frame.icd-open .hud-bl,
       .unified-frame.frs-open .hud-bl { left: 16px; }
     }
   </style>
@@ -3953,8 +4022,9 @@
         <div id="sys3dOverlay" aria-hidden="true"></div>
         <div id="ts3dOverlay" aria-hidden="true"></div>
         <div id="frs3dOverlay" aria-hidden="true"></div>
+        <div id="icd3dOverlay" aria-hidden="true"></div>
 
-        <!-- Floating 3DEXPERIENCE + DOORS Traceability Hierarchy (Cert + AVRD -> System + TS -> Functional Requirements) -->
+        <!-- Floating 3DEXPERIENCE + DOORS Traceability Hierarchy (Cert + AVRD -> System + TS -> ICD -> Functional Requirements) -->
         <div class="l1-float-stack" id="l1FloatStack">
           <svg id="l1TraceSvg" aria-hidden="true">
             <defs>
@@ -3981,6 +4051,7 @@
             <path id="floatArrowToAvrd" class="l1-trace-path" marker-end="url(#floatTraceArrow)"/>
             <path id="floatArrowTsToSys" class="l1-trace-path ts-arrow" marker-end="url(#floatTraceArrowTs)"/>
             <path id="floatArrowFrsToSys" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
+            <path id="floatArrowIcdToFrs" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
           </svg>
 
           <!-- Top Row: Level 1 Certification Requirements + Airvehicle Requirements -->
@@ -4475,8 +4546,115 @@
             </article>
           </div>
 
-          <!-- Row 3: IBM DOORS Functional Requirements (FRS — Directly Under System Requirements, Clicking Starts 3D Engineer Signal Routing Walkthrough!) -->
+          <!-- Row 3: IBM DOORS Interface Control Document (ICD, Left) -> Functional Requirements (FRS, Right, Same Row!) -->
           <div class="l3-float-row" id="l3FloatRow">
+            <article class="dx-spec-card sys-spec doors-spec cert-float-card collapsed" id="icdFloatCard" aria-label="Interface Control Document">
+              <div class="dx-spec-head" id="icdFloatHead" role="button" tabindex="0" aria-expanded="false">
+                <div class="dx-spec-left">
+                  <div class="dx-spec-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="11" fill="#0062a8"/>
+                      <path d="M12.6 7.0H16.2V17.4H12.6V16.1H14.9V8.3H12.6Z" fill="#ffffff"/>
+                      <path d="M7.6 7.0L12.9 6.0V18.3L7.6 17.3Z" fill="#ffffff"/>
+                      <path d="M12.0 11.2C12.5 11.2 12.6 11.6 12.6 12.2C12.6 12.8 12.5 13.2 12.0 13.2V11.2Z" fill="#0062a8"/>
+                    </svg>
+                  </div>
+                  <div class="dx-spec-titles">
+                    <div class="dx-meta-row">
+                      <span class="dx-state-pill frs-pill">ICD</span>
+                    </div>
+                    <div class="dx-spec-name">Interface Control Document</div>
+                  </div>
+                </div>
+                <div class="cert-float-head-right">
+                  <div class="cert-head-ctrls">
+                    <span class="cert-prog-pill" id="icdProgPill">0/4 ICD</span>
+                    <button type="button" class="cert-mini-btn" id="btnIcdAnimPlay" title="Duraklat / Devam Et" aria-label="ICD arayüz teslimat animasyonunu duraklat veya devam ettir">❚❚</button>
+                    <button type="button" class="cert-mini-btn" id="btnIcdAnimReset" title="Baştan Başlat" aria-label="ICD arayüz teslimat animasyonunu baştan başlat">↻</button>
+                  </div>
+                  <span class="cert-spec-chevron" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="cert-float-body">
+                <div class="dx-req-obj" data-icd-req="KAAN_ICD_318" data-icd-idx="0">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">KAAN_ICD_318</span></span>
+                      <span class="cert-req-badge" id="sideIcdStatus_KAAN_ICD_318">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">BAT_VOLT_28V — Battery Bus Telemetry</div>
+                    <div class="dx-icd-grid">
+                      <span><b class="ik">TX:</b> <b class="iv">BAT-1/2 (BMS)</b></span>
+                      <span><b class="ik">RX:</b> <b class="iv">DISPATCH</b></span>
+                      <span><b class="ik">Rate:</b> <b class="ir" id="icdRate_KAAN_ICD_318">20 Hz (50 ms)</b></span>
+                      <span><b class="ik">Bus:</b> <b class="iv">MIL-STD-1553B</b></span>
+                      <span><b class="ik">Type:</b> <b class="iv">float (32-bit)</b></span>
+                      <span><b class="ik">Range:</b> <b class="iv" id="icdSpec_KAAN_ICD_318">0.0 – 32.0 V</b></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-icd-req="KAAN_ICD_542" data-icd-idx="1">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">KAAN_ICD_542</span></span>
+                      <span class="cert-req-badge" id="sideIcdStatus_KAAN_ICD_542">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">GEN1_GEN2_STATUS — IDG Mode Frame</div>
+                    <div class="dx-icd-grid">
+                      <span><b class="ik">TX:</b> <b class="iv">GEN-1/2 (IDG)</b></span>
+                      <span><b class="ik">RX:</b> <b class="iv">DISPATCH</b></span>
+                      <span><b class="ik">Rate:</b> <b class="ir" id="icdRate_KAAN_ICD_542">50 Hz (20 ms)</b></span>
+                      <span><b class="ik">Bus:</b> <b class="iv">1553B RT-12</b></span>
+                      <span><b class="ik">Type:</b> <b class="iv">8-bit Frame</b></span>
+                      <span><b class="ik">Mode:</b> <b class="iv" id="icdSpec_KAAN_ICD_542">Cyclic / CRC</b></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-icd-req="KAAN_ICD_196" data-icd-idx="2">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">KAAN_ICD_196</span></span>
+                      <span class="cert-req-badge" id="sideIcdStatus_KAAN_ICD_196">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">TRU_OUT_VOLT — Rectifier DC Bus</div>
+                    <div class="dx-icd-grid">
+                      <span><b class="ik">TX:</b> <b class="iv">TRU-1/2</b></span>
+                      <span><b class="ik">RX:</b> <b class="iv">EPDC / DISPATCH</b></span>
+                      <span><b class="ik">Rate:</b> <b class="ir" id="icdRate_KAAN_ICD_196">25 Hz (40 ms)</b></span>
+                      <span><b class="ik">Bus:</b> <b class="iv">1553B RT-15</b></span>
+                      <span><b class="ik">Type:</b> <b class="iv">float (32-bit)</b></span>
+                      <span><b class="ik">Range:</b> <b class="iv" id="icdSpec_KAAN_ICD_196">22.0 – 32.0 V</b></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-icd-req="KAAN_ICD_784" data-icd-idx="3">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">KAAN_ICD_784</span></span>
+                      <span class="cert-req-badge" id="sideIcdStatus_KAAN_ICD_784">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">SPDU_CH_CURR — SSPC Channel Current</div>
+                    <div class="dx-icd-grid">
+                      <span><b class="ik">TX:</b> <b class="iv">SPDU / SSPC</b></span>
+                      <span><b class="ik">RX:</b> <b class="iv">DISPATCH</b></span>
+                      <span><b class="ik">Rate:</b> <b class="ir" id="icdRate_KAAN_ICD_784">100 Hz (10 ms)</b></span>
+                      <span><b class="ik">Bus:</b> <b class="iv">CAN-Aero</b></span>
+                      <span><b class="ik">Type:</b> <b class="iv">float (32-bit)</b></span>
+                      <span><b class="ik">Range:</b> <b class="iv" id="icdSpec_KAAN_ICD_784">0.0 – 45.0 A</b></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
             <article class="dx-spec-card sys-spec doors-spec cert-float-card collapsed" id="frsFloatCard" aria-label="Functional Requirements">
               <div class="dx-spec-head" id="frsFloatHead" role="button" tabindex="0" aria-expanded="false">
                 <div class="dx-spec-left">
@@ -7503,6 +7681,59 @@
         return { bodyMesh, armRMesh, scanBuf, sigArcBuf, sigPulseBuf };
       })();
 
+      // Articulated 3D Walking Subcontractor with ICD Document Folder (Interface Control Document -> EPS Systems Engineer!)
+      const icdTeam3D = (() => {
+        // Upper torso only (walks with articulated certInspector3D.legMesh + tsTeam3D.sub1HeadMesh!)
+        const b = createMeshBuilder();
+        b.addBox(0, 0.256, 0, 0.146, 0.056, 0.084, '#14532d', 0.35, 0, 0);
+        // Emerald-green subcontractor jacket (matching Technical Requirements subcontractor team!)
+        b.addBox(0, 0.356, 0, 0.162, 0.156, 0.094, '#16a34a', 0.44, 0.08, 0);
+        b.addBox(0, 0.436, 0, 0.158, 0.028, 0.084, '#15803d', 0.42, 0.06, 0);
+        // White contractor lanyard & badge
+        b.addBox(0, 0.414, 0.049, 0.034, 0.054, 0.008, '#bbf7d0', 0.68, 0.20, 0);
+        b.addBox(0, 0.372, 0.051, 0.032, 0.038, 0.009, '#f8fafc', 0.62, 0.14, 0);
+        // Left arm cradling thick 3D ICD Master Dossier / Ring-Binder
+        b.addTube([0.092, 0.415, 0.00], [0.106, 0.346, 0.044], 0.023, 0.021, 10, '#16a34a', 0.40, 0, 0);
+        b.addTube([0.106, 0.346, 0.044], [0.072, 0.338, 0.126], 0.020, 0.018, 10, '#22c55e', 0.40, 0, 0);
+        // Binder cover + crisp white document stack + violet ICD spine strip
+        b.addBox(0.056, 0.352, 0.156, 0.112, 0.092, 0.026, '#4338ca', 0.56, 0.14, 0);
+        b.addBox(0.056, 0.354, 0.168, 0.096, 0.080, 0.012, '#f8fafc', 0.72, 0.22, 0);
+        b.addBox(0.004, 0.352, 0.156, 0.012, 0.092, 0.028, '#c4b5fd', 0.88, 0.65, 0);
+        const subBodyMesh = b.upload();
+
+        // Right arm holding out Rev A Violet ICD Interface Folder (pivots at [-0.092, 0.415, 0])
+        const a = createMeshBuilder();
+        a.addTube([0, 0, 0], [-0.012, -0.154, 0.024], 0.023, 0.020, 10, '#16a34a', 0.40, 0, 0);
+        a.addEllipsoid(-0.014, -0.172, 0.030, 0.025, 0.026, 0.021, 8, 10, '#f3c69f', 0.32, 0.05, 0);
+        // 3D ICD Folder (Indigo-Violet Cover + White Spec Sheet + Mechanical/SW Tab)
+        a.addBox(-0.014, -0.212, 0.056, 0.092, 0.016, 0.116, '#6d28d9', 0.62, 0.24, 0);
+        a.addBox(-0.014, -0.202, 0.062, 0.078, 0.009, 0.100, '#f8fafc', 0.85, 0.35, 0);
+        a.addBox(-0.014, -0.197, 0.088, 0.054, 0.005, 0.026, '#a78bfa', 0.92, 0.78, 0);
+        const subArmRMesh = a.upload();
+
+        // Right arm holding out Rev B AMBER-ORANGE "Arayüzler Değişti!" Revision Folder!
+        const ar = createMeshBuilder();
+        ar.addTube([0, 0, 0], [-0.012, -0.154, 0.024], 0.023, 0.020, 10, '#16a34a', 0.40, 0, 0);
+        ar.addEllipsoid(-0.014, -0.172, 0.030, 0.025, 0.026, 0.021, 8, 10, '#f3c69f', 0.32, 0.05, 0);
+        // 3D Glowing Amber-Orange Revision B Folder + Highlighted Yellow Change Sheet
+        ar.addBox(-0.014, -0.212, 0.056, 0.096, 0.018, 0.120, '#d97706', 0.74, 0.42, 0);
+        ar.addBox(-0.014, -0.201, 0.062, 0.080, 0.010, 0.104, '#fef08a', 0.95, 0.82, 0);
+        ar.addBox(-0.014, -0.196, 0.088, 0.058, 0.006, 0.028, '#f97316', 0.96, 0.88, 0);
+        const subArmRevMesh = ar.upload();
+
+        // Dynamic handoff transfer ray (Subcontractor ICD Folder -> EPS Engineer Tablet)
+        const handoffBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, handoffBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(6), gl.DYNAMIC_DRAW);
+
+        // Dynamic EPS Engineer design ray (EPS Engineer Tablet -> KAAN Equipment Bay)
+        const equipBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, equipBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(6), gl.DYNAMIC_DRAW);
+
+        return { subBodyMesh, subArmRMesh, subArmRevMesh, handoffBuf, equipBuf };
+      })();
+
       // =========================================================================
       // 1B. SELF-CONTAINED WEBGL 3D FLIGHT SIMULATOR (6-DOF + ANIMATED PILOT + DOME)
       // Same textureless aerospace CAD cutaway style as KAAN!
@@ -9428,6 +9659,9 @@
         if (certDrawerOpen && typeof setFrsCardOpen === 'function' && frsOpen) {
           setFrsCardOpen(false);
         }
+        if (certDrawerOpen && typeof setIcdCardOpen === 'function' && icdOpen) {
+          setIcdCardOpen(false);
+        }
         if (certFloatCard) certFloatCard.classList.toggle('collapsed', !certDrawerOpen);
         if (certFloatHead) certFloatHead.setAttribute('aria-expanded', String(certDrawerOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('cert-open', certDrawerOpen);
@@ -9806,6 +10040,9 @@
         if (avrdOpen && typeof setFrsCardOpen === 'function' && frsOpen) {
           setFrsCardOpen(false);
         }
+        if (avrdOpen && typeof setIcdCardOpen === 'function' && icdOpen) {
+          setIcdCardOpen(false);
+        }
         if (avrdFloatCard) avrdFloatCard.classList.toggle('collapsed', !avrdOpen);
         if (avrdFloatHead) avrdFloatHead.setAttribute('aria-expanded', String(avrdOpen));
         if (avrd3dOverlay) avrd3dOverlay.classList.toggle('active', avrdOpen && showAircraft);
@@ -10140,6 +10377,21 @@
           frsArrowEl.classList.toggle('lit', frsLit);
           frsArrowEl.setAttribute('marker-end', frsLit ? 'url(#floatTraceArrowFrsLit)' : 'url(#floatTraceArrowFrs)');
         }
+
+        // Violet horizontal arrow: Interface Control Document (left) -> Functional Requirements (right, same row!)
+        const icdCardEl = document.getElementById('icdFloatCard');
+        const icdArrowEl = document.getElementById('floatArrowIcdToFrs');
+        if (icdCardEl && frsCardEl && icdArrowEl) {
+          const icdR = icdCardEl.getBoundingClientRect();
+          const frsR = frsCardEl.getBoundingClientRect();
+          const icdStartX = icdR.right - sr.left;
+          const frsEndX = (frsR.left - sr.left) - 3;
+          const arrowY = (icdR.top - sr.top) + Math.min(28, icdR.height * 0.5);
+          icdArrowEl.setAttribute('d', `M ${icdStartX.toFixed(1)},${arrowY.toFixed(1)} L ${frsEndX.toFixed(1)},${arrowY.toFixed(1)}`);
+          const icdLit = ((typeof icdOpen !== 'undefined') && icdOpen) || ((typeof frsOpen !== 'undefined') && frsOpen);
+          icdArrowEl.classList.toggle('lit', icdLit);
+          icdArrowEl.setAttribute('marker-end', icdLit ? 'url(#floatTraceArrowFrsLit)' : 'url(#floatTraceArrowFrs)');
+        }
       }
 
       let floatArrowRaf = 0;
@@ -10226,6 +10478,9 @@
         }
         if (sysOpen && typeof setFrsCardOpen === 'function' && frsOpen) {
           setFrsCardOpen(false);
+        }
+        if (sysOpen && typeof setIcdCardOpen === 'function' && icdOpen) {
+          setIcdCardOpen(false);
         }
         if (sysFloatCard) sysFloatCard.classList.toggle('collapsed', !sysOpen);
         if (sysFloatHead) sysFloatHead.setAttribute('aria-expanded', String(sysOpen));
@@ -10577,6 +10832,7 @@
         if (tsOpen && avrdOpen) setAvrdCardOpen(false);
         if (tsOpen && sysOpen) setSysCardOpen(false);
         if (tsOpen && typeof setFrsCardOpen === 'function' && frsOpen) setFrsCardOpen(false);
+        if (tsOpen && typeof setIcdCardOpen === 'function' && icdOpen) setIcdCardOpen(false);
         if (tsFloatCard) tsFloatCard.classList.toggle('collapsed', !tsOpen);
         if (tsFloatHead) tsFloatHead.setAttribute('aria-expanded', String(tsOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('ts-active', tsOpen);
@@ -10970,6 +11226,7 @@
         if (frsOpen && avrdOpen) setAvrdCardOpen(false);
         if (frsOpen && sysOpen) setSysCardOpen(false);
         if (frsOpen && tsOpen) setTsCardOpen(false);
+        if (frsOpen && typeof setIcdCardOpen === 'function' && icdOpen) setIcdCardOpen(false);
         if (frsFloatCard) frsFloatCard.classList.toggle('collapsed', !frsOpen);
         if (frsFloatHead) frsFloatHead.setAttribute('aria-expanded', String(frsOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('frs-open', frsOpen);
@@ -11164,6 +11421,496 @@
       requestAnimationFrame(updateFloatTraceArrows);
 
       // =========================================================================
+      // 5G. INTERFACE CONTROL DOCUMENT (ICD) + 3D SUBCONTRACTOR HANDOFF & REVISION LOOP
+      // =========================================================================
+      const icdFloatCard = document.getElementById('icdFloatCard');
+      const icdFloatHead = document.getElementById('icdFloatHead');
+      const icdProgPill = document.getElementById('icdProgPill');
+      const btnIcdAnimPlay = document.getElementById('btnIcdAnimPlay');
+      const btnIcdAnimReset = document.getElementById('btnIcdAnimReset');
+      const icd3dOverlay = document.getElementById('icd3dOverlay');
+      const sideIcdReqEls = Array.from(document.querySelectorAll('#icdFloatCard .dx-req-obj'));
+
+      // EPS Systems Engineer stands beside KAAN's forward/mid EPS bay while designing;
+      // Subcontractor walks in from workshop with 3D ICD folder, walks back to build, then hurries back with Rev B!
+      const ICD_ENG_POS          = [0.74, Y_GROUND, 0.52];
+      const ICD_SUB_HANDOFF_POS  = [1.18, Y_GROUND, 0.72];
+      const ICD_SUB_WORKSHOP_POS = [1.86, Y_GROUND, 0.30];
+
+      const ICD_STEPS = [
+        {
+          idx: 0, reqId: 'KAAN_ICD_318', group: 6,
+          anchor3d: [0.10, 0.10, 0.54],   // BAT-1/2
+          rateA: '20 Hz (50 ms)',   rateB: '50 Hz · Rev B',
+          specA: '0.0 – 32.0 V',    specB: 'Pinout Rev B',
+          revTag: 'KAAN_ICD_318 · REV B! (50 Hz + Pinout)',
+          deliverSub: 'Bunun içinde ürettiğim bataryanın mekanik ve yazılım arayüzleri var. Ben ekipmanı yaparken sen de bu arayüzlerle tasarımına devam et!',
+          deliverEng: 'Harika! Rev A mekanik bağlantı ve 20 Hz 1553B arayüzünü aldım, buna göre EPS tasarımına devam ediyorum.',
+          workSub: '⚙️ Batarya modülü üretimine devam ediyorum...',
+          workEng: '📐 Rev A ICD’ye göre batarya montajını ve yazılım arayüzünü tasarlıyorum...',
+          revSub: 'Kusura bakma, benim arayüzler değişti (Konektör pini + 20 Hz → 50 Hz oldu), sen bi tekrar bak istersen!',
+          revEng: 'Eyvah, yine mi arayüz değişikliği?! Tamam Rev B’yi hemen güncelleyip tasarıma ve FRS’e yansıtıyorum!'
+        },
+        {
+          idx: 1, reqId: 'KAAN_ICD_542', group: 1,
+          anchor3d: [0.00, 0.10, -1.32],  // GEN-1/2
+          rateA: '50 Hz (20 ms)',   rateB: '100 Hz · Rev B',
+          specA: 'Cyclic / CRC',    specB: '16-bit + CRC-B',
+          revTag: 'KAAN_ICD_542 · REV B! (100 Hz + CRC)',
+          deliverSub: 'İşte IDG jeneratörün mekanik flanş ve 1553B RT-12 yazılım arayüz dosyası. Ben üretirken sen bu ICD ile devam et!',
+          deliverEng: 'Aldım! 50 Hz durum çerçevesi ve flanş ölçülerine göre jeneratör entegrasyonunu sürdürüyorum.',
+          workSub: '⚙️ IDG jeneratör gövdesi üretiliyor...',
+          workEng: '📐 RT-12 veri çerçevesi ve mekanik bağlantıyı KAAN’a işliyorum...',
+          revSub: 'Tekrar geldim, benim IDG arayüzler değişti (50 → 100 Hz & 16-bit CRC), sen bi tekrar bak istersen!',
+          revEng: 'Anlaşıldı, tasarımın ortasındaydık ama Rev B’yi hemen güncelleyip FRS ile eşitliyorum!'
+        },
+        {
+          idx: 2, reqId: 'KAAN_ICD_196', group: 4,
+          anchor3d: [0.00, 0.14, 0.08],   // TRU-1/2
+          rateA: '25 Hz (40 ms)',   rateB: '40 Hz · Rev B',
+          specA: '22.0 – 32.0 V',   specB: 'Braket +4mm',
+          revTag: 'KAAN_ICD_196 · REV B! (40 Hz + Braket)',
+          deliverSub: 'TRU doğrultucunun soğutma/montaj mekanik arayüzü ile RT-15 yazılım arayüzü bu dosyada. Sen tasarımına devam et!',
+          deliverEng: 'Süper, 25 Hz çıkış telemetrisi ve montaj arayüzüne göre EPDC bağlantısını tasarlıyorum.',
+          workSub: '⚙️ TRU-1/2 güç kartı üretimi sürüyor...',
+          workEng: '📐 TRU-EPDC hatlarını ve 22–32V aralığını entegre ediyorum...',
+          revSub: 'Pardon, benim TRU arayüzler değişti (25 → 40 Hz & montaj braketi +4 mm kaydı), sen bi tekrar bak istersen!',
+          revEng: 'Tamamdır, yeni braket ölçüsünü ve 40 Hz güncellemesini hemen tasarıma işliyorum!'
+        },
+        {
+          idx: 3, reqId: 'KAAN_ICD_784', group: 3,
+          anchor3d: [0.84, 0.06, -0.68],  // SPDU/SSPC
+          rateA: '100 Hz (10 ms)',  rateB: '200 Hz · Rev B',
+          specA: '0.0 – 45.0 A',    specB: '0.0 – 60.0 A',
+          revTag: 'KAAN_ICD_784 · REV B! (200 Hz / 60A)',
+          deliverSub: 'Kanat içi SPDU kutusunun mekanik arayüzü ve 100 Hz CAN-Aero yazılım arayüzü burada. Ben üretirken sen devam et!',
+          deliverEng: 'Teşekkürler, Rev A CAN-Aero akım telemetrisi ve kutu arayüzüne göre kanat tasarımına devam ediyorum.',
+          workSub: '⚙️ SPDU/SSPC dağıtım birimi üretiliyor...',
+          workEng: '📐 CAN-Aero 0–45A kanal eşiklerini ve mekanik montajı çiziyorum...',
+          revSub: 'Son bir değişiklik daha! Benim SPDU arayüzler değişti (0–60A & 200 Hz oldu), sen bi tekrar bak istersen!',
+          revEng: 'İyi ki söyledin! Rev B’yi hemen güncelleyip FRS ile tüm arayüzleri kilitliyorum ✓'
+        }
+      ];
+
+      // Floating 3D revision alert stamp on KAAN equipment
+      const icdEquipTagEl = document.createElement('div');
+      icdEquipTagEl.className = 'avrd-3d-tag icd-rev';
+      if (icd3dOverlay) icd3dOverlay.appendChild(icdEquipTagEl);
+
+      // Speech bubbles glued above Subcontractor (with ICD folder) and EPS Systems Engineer
+      const icdSubBubbleEl = document.createElement('div');
+      icdSubBubbleEl.className = 'avrd-3d-bubble icd-sub';
+      icdSubBubbleEl.innerHTML = '<span class="avrd-speaker-role">Alt Yüklenici · ICD Dosyası</span><span class="avrd-speaker-text"></span>';
+      if (icd3dOverlay) icd3dOverlay.appendChild(icdSubBubbleEl);
+      const icdSubTextEl = icdSubBubbleEl.querySelector('.avrd-speaker-text');
+
+      const icdEngBubbleEl = document.createElement('div');
+      icdEngBubbleEl.className = 'avrd-3d-bubble eps-eng';
+      icdEngBubbleEl.innerHTML = '<span class="avrd-speaker-role">EPS Sistem Mühendisi</span><span class="avrd-speaker-text"></span>';
+      if (icd3dOverlay) icd3dOverlay.appendChild(icdEngBubbleEl);
+      const icdEngTextEl = icdEngBubbleEl.querySelector('.avrd-speaker-text');
+
+      let icdOpen = false;
+      let icdAnimPaused = false;
+      let icdStepIdx = 0;
+      let icdPhase = 'arrive'; // 'arrive' | 'deliver' | 'work' | 'rev_walk' | 'revise' | 'complete'
+      let icdPhaseTime = 0;
+      let icdStatus = ICD_STEPS.map(() => 'wait'); // 'wait' | 'revA' | 'revB' | 'done'
+      let icdActiveGroup = 0;
+      let icdPulse = 0;
+
+      // 3D poses for Walking Subcontractor & EPS Systems Engineer
+      let icdSubX = ICD_SUB_WORKSHOP_POS[0], icdSubZ = ICD_SUB_WORKSHOP_POS[2];
+      let icdSubYaw = Math.atan2(ICD_ENG_POS[0] - icdSubX, ICD_ENG_POS[2] - icdSubZ);
+      let icdSubHeadPitch = 0, icdSubLegSwing = 0, icdSubArmAngle = 0, icdSubBobY = 0;
+      let icdUsingRevFolder = false;
+
+      let icdEngYaw = Math.atan2(ICD_SUB_HANDOFF_POS[0] - ICD_ENG_POS[0], ICD_SUB_HANDOFF_POS[2] - ICD_ENG_POS[2]);
+      let icdEngHeadPitch = 0, icdEngArmAngle = 0, icdEngBobY = 0;
+
+      const ICD_ARRIVE_DUR   = 1.15;
+      const ICD_DELIVER_DUR  = 3.45;
+      const ICD_WORK_DUR     = 2.25;
+      const ICD_REV_WALK_DUR = 1.05;
+      const ICD_REVISE_DUR   = 3.55;
+      const ICD_COMPLETE_DUR = 2.80;
+
+      function refreshIcdUI() {
+        const doneCount = icdStatus.filter(s => s === 'done' || s === 'revB').length;
+        if (icdProgPill) {
+          icdProgPill.textContent = `${doneCount}/${ICD_STEPS.length} ICD`;
+        }
+        const cur = ICD_STEPS[Math.min(icdStepIdx, ICD_STEPS.length - 1)];
+        sideIcdReqEls.forEach((el) => {
+          const rId = el.dataset.icdReq;
+          const stepObj = ICD_STEPS.find(s => s.reqId === rId);
+          if (!stepObj) return;
+          const st = icdStatus[stepObj.idx];
+          const isCur = icdOpen && cur && cur.reqId === rId && icdPhase !== 'complete';
+          const isRevNow = isCur && (icdPhase === 'rev_walk' || icdPhase === 'revise');
+          el.classList.toggle('cert-scanning', isCur && !isRevNow);
+          el.classList.toggle('icd-revised', isRevNow);
+          el.classList.toggle('cert-verified', st === 'done' && !isCur);
+
+          const badge = document.getElementById(`sideIcdStatus_${rId}`);
+          if (badge) {
+            badge.classList.toggle('rev-alert', isRevNow);
+            if (isRevNow) {
+              badge.textContent = 'REV B ↻';
+            } else if (st === 'done') {
+              badge.textContent = 'REV B ✓';
+            } else if (st === 'revA') {
+              badge.textContent = 'REV A';
+            } else if (isCur) {
+              badge.textContent = 'TESLİM...';
+            } else {
+              badge.textContent = 'BEKLİYOR';
+            }
+          }
+
+          // Live update of Rate / Spec cells when Rev B arrives!
+          const rateEl = document.getElementById(`icdRate_${rId}`);
+          const specEl = document.getElementById(`icdSpec_${rId}`);
+          const useB = (st === 'revB' || st === 'done' || isRevNow);
+          if (rateEl) {
+            rateEl.textContent = useB ? stepObj.rateB : stepObj.rateA;
+            rateEl.classList.toggle('iv-changed', useB);
+          }
+          if (specEl) {
+            specEl.textContent = useB ? stepObj.specB : stepObj.specA;
+            specEl.classList.toggle('iv-changed', useB);
+          }
+        });
+      }
+
+      function resetIcdScene() {
+        icdStepIdx = 0;
+        icdPhase = 'arrive';
+        icdPhaseTime = 0;
+        icdStatus = ICD_STEPS.map(() => 'wait');
+        icdActiveGroup = ICD_STEPS[0].group;
+        icdPulse = 0.5;
+        icdSubX = ICD_SUB_WORKSHOP_POS[0];
+        icdSubZ = ICD_SUB_WORKSHOP_POS[2];
+        icdSubYaw = Math.atan2(ICD_SUB_HANDOFF_POS[0] - icdSubX, ICD_SUB_HANDOFF_POS[2] - icdSubZ);
+        icdSubLegSwing = 0; icdSubBobY = 0; icdSubArmAngle = 0; icdSubHeadPitch = 0;
+        icdUsingRevFolder = false;
+        icdEngYaw = Math.atan2(ICD_SUB_HANDOFF_POS[0] - ICD_ENG_POS[0], ICD_SUB_HANDOFF_POS[2] - ICD_ENG_POS[2]);
+        icdEngArmAngle = 0; icdEngHeadPitch = 0; icdEngBobY = 0;
+        refreshIcdUI();
+      }
+
+      function jumpToIcdStep(idx) {
+        const nextIdx = Math.max(0, Math.min(ICD_STEPS.length - 1, idx));
+        icdStepIdx = nextIdx;
+        icdPhase = 'arrive';
+        icdPhaseTime = 0;
+        icdStatus[nextIdx] = 'wait';
+        icdActiveGroup = ICD_STEPS[nextIdx].group;
+        icdPulse = 0.7;
+        icdSubX = ICD_SUB_WORKSHOP_POS[0];
+        icdSubZ = ICD_SUB_WORKSHOP_POS[2];
+        icdUsingRevFolder = false;
+        refreshIcdUI();
+      }
+
+      function setIcdCardOpen(open) {
+        icdOpen = !!open;
+        if (icdOpen && certDrawerOpen) setCertCardOpen(false);
+        if (icdOpen && avrdOpen) setAvrdCardOpen(false);
+        if (icdOpen && sysOpen) setSysCardOpen(false);
+        if (icdOpen && tsOpen) setTsCardOpen(false);
+        if (icdOpen && frsOpen) setFrsCardOpen(false);
+        if (icdFloatCard) icdFloatCard.classList.toggle('collapsed', !icdOpen);
+        if (icdFloatHead) icdFloatHead.setAttribute('aria-expanded', String(icdOpen));
+        if (unifiedFrameEl) unifiedFrameEl.classList.toggle('icd-open', icdOpen);
+        if (icd3dOverlay) icd3dOverlay.classList.toggle('active', icdOpen && showAircraft);
+        if (icdOpen) {
+          icdAnimPaused = false;
+          if (btnIcdAnimPlay) btnIcdAnimPlay.textContent = '❚❚';
+          resetIcdScene();
+        } else {
+          icdActiveGroup = 0;
+        }
+        scheduleFloatTraceArrows();
+      }
+
+      if (icdFloatHead) {
+        icdFloatHead.addEventListener('click', (e) => {
+          if (e.target.closest('.cert-mini-btn')) return;
+          setIcdCardOpen(!icdOpen);
+        });
+        icdFloatHead.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setIcdCardOpen(!icdOpen); }
+        });
+      }
+      if (btnIcdAnimPlay) {
+        btnIcdAnimPlay.addEventListener('click', (e) => {
+          e.stopPropagation();
+          icdAnimPaused = !icdAnimPaused;
+          btnIcdAnimPlay.textContent = icdAnimPaused ? '▶' : '❚❚';
+        });
+      }
+      if (btnIcdAnimReset) {
+        btnIcdAnimReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          icdAnimPaused = false;
+          if (btnIcdAnimPlay) btnIcdAnimPlay.textContent = '❚❚';
+          resetIcdScene();
+        });
+      }
+      sideIcdReqEls.forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = Number(el.dataset.icdIdx);
+          if (!Number.isNaN(idx)) {
+            if (!icdOpen) setIcdCardOpen(true);
+            icdAnimPaused = false;
+            if (btnIcdAnimPlay) btnIcdAnimPlay.textContent = '❚❚';
+            jumpToIcdStep(idx);
+          }
+        });
+      });
+
+      function updateIcdScene(dt) {
+        if (!icdOpen || !showAircraft || traceMode || icdAnimPaused) return;
+        icdPhaseTime += dt;
+        const cur = ICD_STEPS[Math.min(icdStepIdx, ICD_STEPS.length - 1)];
+        const yawEngToSub = Math.atan2(icdSubX - ICD_ENG_POS[0], icdSubZ - ICD_ENG_POS[2]);
+        const yawEngToEquip = cur ? Math.atan2(cur.anchor3d[0] - ICD_ENG_POS[0], cur.anchor3d[2] - ICD_ENG_POS[2]) : yawEngToSub;
+        const yawSubToEng = Math.atan2(ICD_ENG_POS[0] - icdSubX, ICD_ENG_POS[2] - icdSubZ);
+
+        if (icdPhase === 'arrive') {
+          const t = Math.min(1, icdPhaseTime / ICD_ARRIVE_DUR);
+          const ease = t * t * (3 - 2 * t);
+          icdSubX = ICD_SUB_WORKSHOP_POS[0] + (ICD_SUB_HANDOFF_POS[0] - ICD_SUB_WORKSHOP_POS[0]) * ease;
+          icdSubZ = ICD_SUB_WORKSHOP_POS[2] + (ICD_SUB_HANDOFF_POS[2] - ICD_SUB_WORKSHOP_POS[2]) * ease;
+          icdSubYaw = lerpAngle(icdSubYaw, Math.atan2(ICD_SUB_HANDOFF_POS[0] - ICD_SUB_WORKSHOP_POS[0], ICD_SUB_HANDOFF_POS[2] - ICD_SUB_WORKSHOP_POS[2]), Math.min(1, dt * 10));
+          icdSubLegSwing = Math.sin(icdPhaseTime * 11.5) * 0.56;
+          icdSubBobY = Math.abs(Math.sin(icdPhaseTime * 11.5)) * 0.015;
+          icdSubArmAngle = -0.78 + Math.sin(icdPhaseTime * 5.2) * 0.08; // carrying ICD folder forward
+          icdSubHeadPitch = -0.05;
+          icdUsingRevFolder = false;
+
+          icdEngYaw = lerpAngle(icdEngYaw, yawEngToSub, Math.min(1, dt * 6));
+          icdEngArmAngle = -0.25;
+          icdEngHeadPitch = 0;
+          icdEngBobY = 0;
+          icdActiveGroup = cur ? cur.group : 0;
+          icdPulse = 0.25 + 0.15 * Math.sin(icdPhaseTime * 4);
+          if (icdPhaseTime >= ICD_ARRIVE_DUR) {
+            icdPhase = 'deliver';
+            icdPhaseTime = 0;
+            if (cur) icdStatus[cur.idx] = 'revA';
+            refreshIcdUI();
+          }
+        } else if (icdPhase === 'deliver') {
+          icdSubX = ICD_SUB_HANDOFF_POS[0];
+          icdSubZ = ICD_SUB_HANDOFF_POS[2];
+          icdSubYaw = lerpAngle(icdSubYaw, yawSubToEng, Math.min(1, dt * 10));
+          icdSubLegSwing *= Math.max(0, 1 - dt * 12);
+          icdSubBobY = Math.sin(icdPhaseTime * 4.5) * 0.005;
+          // Extending ICD folder toward EPS Systems Engineer!
+          icdSubArmAngle = -1.24 + Math.sin(icdPhaseTime * 5.0) * 0.12;
+          icdSubHeadPitch = -0.08 + Math.sin(icdPhaseTime * 4.2) * 0.07;
+          icdUsingRevFolder = false;
+
+          icdEngYaw = lerpAngle(icdEngYaw, yawEngToSub, Math.min(1, dt * 8));
+          icdEngArmAngle = -0.82 + Math.sin(icdPhaseTime * 4.6) * 0.10;
+          icdEngHeadPitch = Math.sin(icdPhaseTime * 5.2) * 0.10; // nodding while receiving ICD
+          icdEngBobY = 0;
+          icdActiveGroup = cur ? cur.group : 0;
+          icdPulse = 0.55 + 0.35 * Math.sin(icdPhaseTime * 6.5);
+          if (icdPhaseTime >= ICD_DELIVER_DUR) {
+            icdPhase = 'work';
+            icdPhaseTime = 0;
+          }
+        } else if (icdPhase === 'work') {
+          // Subcontractor walks back to workshop to manufacture equipment while EPS Engineer designs on KAAN!
+          const walkFrac = Math.min(1, icdPhaseTime / 1.15);
+          const ease = walkFrac * walkFrac * (3 - 2 * walkFrac);
+          icdSubX = ICD_SUB_HANDOFF_POS[0] + (ICD_SUB_WORKSHOP_POS[0] - ICD_SUB_HANDOFF_POS[0]) * ease;
+          icdSubZ = ICD_SUB_HANDOFF_POS[2] + (ICD_SUB_WORKSHOP_POS[2] - ICD_SUB_HANDOFF_POS[2]) * ease;
+          if (walkFrac < 0.98) {
+            const awayYaw = Math.atan2(ICD_SUB_WORKSHOP_POS[0] - ICD_SUB_HANDOFF_POS[0], ICD_SUB_WORKSHOP_POS[2] - ICD_SUB_HANDOFF_POS[2]);
+            icdSubYaw = lerpAngle(icdSubYaw, awayYaw, Math.min(1, dt * 10));
+            icdSubLegSwing = Math.sin(icdPhaseTime * 10.5) * 0.52;
+            icdSubBobY = Math.abs(Math.sin(icdPhaseTime * 10.5)) * 0.013;
+            icdSubArmAngle = -0.35;
+          } else {
+            icdSubLegSwing *= Math.max(0, 1 - dt * 12);
+            icdSubBobY = Math.abs(Math.sin(icdPhaseTime * 6.2)) * 0.006;
+            icdSubArmAngle = -0.65 + Math.sin(icdPhaseTime * 8.0) * 0.22; // tinkering/manufacturing
+          }
+          icdUsingRevFolder = false;
+
+          // EPS Engineer turns toward KAAN aircraft equipment and designs actively!
+          icdEngYaw = lerpAngle(icdEngYaw, yawEngToEquip, Math.min(1, dt * 7));
+          icdEngArmAngle = -1.08 + Math.sin(icdPhaseTime * 5.8) * 0.16;
+          icdEngHeadPitch = -0.10 + Math.sin(icdPhaseTime * 3.8) * 0.07;
+          icdEngBobY = 0;
+          icdActiveGroup = cur ? cur.group : 0;
+          icdPulse = 0.60 + 0.30 * Math.sin(icdPhaseTime * 5.5);
+          if (icdPhaseTime >= ICD_WORK_DUR) {
+            icdPhase = 'rev_walk';
+            icdPhaseTime = 0;
+            icdUsingRevFolder = true;
+            if (cur) icdStatus[cur.idx] = 'revB';
+            refreshIcdUI();
+          }
+        } else if (icdPhase === 'rev_walk') {
+          // Subcontractor hurries back waving glowing AMBER Rev B folder!
+          const t = Math.min(1, icdPhaseTime / ICD_REV_WALK_DUR);
+          const ease = t * t * (3 - 2 * t);
+          icdSubX = ICD_SUB_WORKSHOP_POS[0] + (ICD_SUB_HANDOFF_POS[0] - ICD_SUB_WORKSHOP_POS[0]) * ease;
+          icdSubZ = ICD_SUB_WORKSHOP_POS[2] + (ICD_SUB_HANDOFF_POS[2] - ICD_SUB_WORKSHOP_POS[2]) * ease;
+          icdSubYaw = lerpAngle(icdSubYaw, Math.atan2(ICD_SUB_HANDOFF_POS[0] - ICD_SUB_WORKSHOP_POS[0], ICD_SUB_HANDOFF_POS[2] - ICD_SUB_WORKSHOP_POS[2]), Math.min(1, dt * 12));
+          icdSubLegSwing = Math.sin(icdPhaseTime * 15.0) * 0.64; // faster hurried walk!
+          icdSubBobY = Math.abs(Math.sin(icdPhaseTime * 15.0)) * 0.019;
+          icdSubArmAngle = -1.78 + Math.sin(icdPhaseTime * 12.0) * 0.22; // waving amber Rev B folder high!
+          icdSubHeadPitch = -0.06;
+          icdUsingRevFolder = true;
+
+          icdEngYaw = lerpAngle(icdEngYaw, yawEngToSub, Math.min(1, dt * 9));
+          icdEngArmAngle = -0.60;
+          icdEngHeadPitch = -0.08;
+          icdPulse = 0.85;
+          if (icdPhaseTime >= ICD_REV_WALK_DUR) {
+            icdPhase = 'revise';
+            icdPhaseTime = 0;
+            refreshIcdUI();
+          }
+        } else if (icdPhase === 'revise') {
+          icdSubX = ICD_SUB_HANDOFF_POS[0];
+          icdSubZ = ICD_SUB_HANDOFF_POS[2];
+          icdSubYaw = lerpAngle(icdSubYaw, yawSubToEng, Math.min(1, dt * 10));
+          icdSubLegSwing *= Math.max(0, 1 - dt * 12);
+          icdSubBobY = Math.sin(icdPhaseTime * 6.5) * 0.008;
+          // Presenting the glowing Amber Rev B folder apologetically!
+          icdSubArmAngle = -1.36 + Math.sin(icdPhaseTime * 7.2) * 0.16;
+          icdSubHeadPitch = Math.sin(icdPhaseTime * 5.0) * 0.10;
+          icdUsingRevFolder = true;
+
+          icdEngYaw = lerpAngle(icdEngYaw, yawEngToSub, Math.min(1, dt * 9));
+          // EPS engineer raises hand in "again?!" gesture then nods and updates design!
+          icdEngArmAngle = icdPhaseTime < 1.25
+            ? (-1.62 + Math.sin(icdPhaseTime * 10.0) * 0.18)
+            : (-1.02 + Math.sin(icdPhaseTime * 5.0) * 0.10);
+          icdEngHeadPitch = icdPhaseTime < 1.25 ? -0.14 : Math.sin(icdPhaseTime * 6.0) * 0.12;
+          icdEngBobY = 0;
+          icdActiveGroup = cur ? cur.group : 0;
+          icdPulse = 0.72 + 0.28 * Math.sin(icdPhaseTime * 9.0);
+          if (icdPhaseTime >= ICD_REVISE_DUR) {
+            if (cur) icdStatus[cur.idx] = 'done';
+            if (icdStepIdx + 1 < ICD_STEPS.length) {
+              icdStepIdx += 1;
+              icdPhase = 'arrive';
+              icdPhaseTime = 0;
+              icdSubX = ICD_SUB_WORKSHOP_POS[0];
+              icdSubZ = ICD_SUB_WORKSHOP_POS[2];
+              icdUsingRevFolder = false;
+            } else {
+              icdPhase = 'complete';
+              icdPhaseTime = 0;
+              icdUsingRevFolder = false;
+            }
+            refreshIcdUI();
+          }
+        } else {
+          // complete hold -> smooth loop
+          icdSubX = ICD_SUB_HANDOFF_POS[0];
+          icdSubZ = ICD_SUB_HANDOFF_POS[2];
+          icdSubYaw = lerpAngle(icdSubYaw, yawSubToEng, Math.min(1, dt * 8));
+          icdSubLegSwing *= Math.max(0, 1 - dt * 12);
+          icdSubArmAngle = -1.48 + Math.sin(icdPhaseTime * 6.5) * 0.10;
+          icdEngYaw = lerpAngle(icdEngYaw, yawEngToSub, Math.min(1, dt * 8));
+          icdEngArmAngle = -1.52 + Math.sin(icdPhaseTime * 6.5) * 0.10;
+          icdActiveGroup = 0;
+          icdPulse = 0.22;
+          if (icdPhaseTime >= ICD_COMPLETE_DUR) {
+            resetIcdScene();
+          }
+        }
+      }
+
+      function syncIcd3DOverlay() {
+        if (!icd3dOverlay) return;
+        const active = icdOpen && showAircraft && !traceMode && !!latestMVP;
+        icd3dOverlay.classList.toggle('active', active);
+        if (!active) return;
+
+        const vwO = Math.max(1, viewport.clientWidth);
+        const vhO = Math.max(1, viewport.clientHeight);
+        const cur = ICD_STEPS[Math.min(icdStepIdx, ICD_STEPS.length - 1)];
+
+        // Floating Revision B tag on KAAN equipment during rev_walk / revise
+        const showRevTag = cur && (icdPhase === 'rev_walk' || icdPhase === 'revise');
+        const pEq = showRevTag ? project3D([cur.anchor3d[0], cur.anchor3d[1] + 0.14, cur.anchor3d[2]], latestMVP, vwO, vhO) : null;
+        if (pEq) {
+          icdEquipTagEl.style.left = `${pEq.x.toFixed(1)}px`;
+          icdEquipTagEl.style.top = `${pEq.y.toFixed(1)}px`;
+          icdEquipTagEl.textContent = cur.revTag;
+          icdEquipTagEl.classList.add('visible');
+        } else {
+          icdEquipTagEl.classList.remove('visible');
+        }
+
+        // Subcontractor speech bubble
+        const pSub = project3D([icdSubX, Y_GROUND + 0.67 + icdSubBobY, icdSubZ], latestMVP, vwO, vhO);
+        if (pSub && cur) {
+          icdSubBubbleEl.style.left = `${pSub.x.toFixed(1)}px`;
+          icdSubBubbleEl.style.top = `${pSub.y.toFixed(1)}px`;
+          icdSubBubbleEl.classList.add('visible');
+          const isRevAlert = (icdPhase === 'rev_walk' || icdPhase === 'revise');
+          icdSubBubbleEl.classList.toggle('rev-alert', isRevAlert);
+          icdSubBubbleEl.classList.toggle('confirmed', icdPhase === 'complete');
+          if (icdSubTextEl) {
+            if (icdPhase === 'complete') {
+              icdSubTextEl.textContent = 'Tüm ICD Rev B mekanik & yazılım arayüzleri güncellendi ✓';
+            } else if (icdPhase === 'arrive') {
+              icdSubTextEl.textContent = `📁 ${cur.reqId} (Rev A) arayüz dosyasını getiriyorum...`;
+            } else if (icdPhase === 'deliver') {
+              icdSubTextEl.textContent = cur.deliverSub;
+            } else if (icdPhase === 'work') {
+              icdSubTextEl.textContent = cur.workSub;
+            } else if (icdPhase === 'rev_walk') {
+              icdSubTextEl.textContent = '⚠️ Pardon! Bir saniye, tekrar geldim...';
+            } else {
+              icdSubTextEl.textContent = cur.revSub;
+            }
+          }
+        } else {
+          icdSubBubbleEl.classList.remove('visible');
+        }
+
+        // EPS Systems Engineer speech bubble (positioned above EPS engineer beside KAAN)
+        const pEng = project3D([ICD_ENG_POS[0], Y_GROUND + 0.67 + icdEngBobY, ICD_ENG_POS[2]], latestMVP, vwO, vhO);
+        const showEngBubble = pEng && cur && (icdPhase === 'deliver' || icdPhase === 'work' || icdPhase === 'revise' || icdPhase === 'complete');
+        if (showEngBubble) {
+          icdEngBubbleEl.style.left = `${pEng.x.toFixed(1)}px`;
+          icdEngBubbleEl.style.top = `${pEng.y.toFixed(1)}px`;
+          icdEngBubbleEl.classList.add('visible');
+          icdEngBubbleEl.classList.toggle('confirmed', icdPhase === 'complete');
+          if (icdEngTextEl) {
+            if (icdPhase === 'complete') {
+              icdEngTextEl.textContent = 'Tüm ICD arayüzleri FRS ve EPS tasarımıyla senkronize edildi ✓ (4/4)';
+            } else if (icdPhase === 'deliver') {
+              icdEngTextEl.textContent = cur.deliverEng;
+            } else if (icdPhase === 'work') {
+              icdEngTextEl.textContent = cur.workEng;
+            } else {
+              icdEngTextEl.textContent = cur.revEng;
+            }
+          }
+        } else {
+          icdEngBubbleEl.classList.remove('visible');
+        }
+      }
+
+      refreshIcdUI();
+      requestAnimationFrame(updateFloatTraceArrows);
+
+      // =========================================================================
       // 6. MAIN RENDER & SIMULATION LOOP
       // =========================================================================
       let lastTime = performance.now(), elapsed = 0;
@@ -11187,6 +11934,7 @@
         updateSysDiscussion(simDt);
         updateTsBriefing(simDt);
         updateFrsWalk(simDt);
+        updateIcdScene(simDt);
         if (autoRotate && !isDragging && !globalPaused) targetYaw += simDt * 0.28;
 
         const k = Math.min(1, dt * 8.5);
@@ -11204,7 +11952,7 @@
         let targetOcc = 0;
         let targetLeftOcc = 0;
         let targetExtraDist = 0;
-        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen || tsOpen || frsOpen;
+        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen || tsOpen || frsOpen || icdOpen;
         if (certDrawerOpen && certFloatCard) {
           targetLeftOcc = Math.min(vw * 0.40, (certFloatCard.offsetWidth || 336) + 20);
         } else if (avrdOpen && avrdFloatCard) {
@@ -11216,9 +11964,12 @@
         } else if (tsOpen && tsFloatCard) {
           const tsRightEdge = (tsFloatCard.offsetLeft || 268) + (tsFloatCard.offsetWidth || 336) + 24;
           targetLeftOcc = Math.min(vw * 0.45, tsRightEdge);
+        } else if (icdOpen && icdFloatCard) {
+          const icdRightEdge = (icdFloatCard.offsetLeft || 0) + (icdFloatCard.offsetWidth || 358) + 24;
+          targetLeftOcc = Math.min(vw * 0.44, icdRightEdge);
         } else if (frsOpen && frsFloatCard) {
-          const frsRightEdge = (frsFloatCard.offsetLeft || 96) + (frsFloatCard.offsetWidth || 358) + 24;
-          targetLeftOcc = Math.min(vw * 0.44, frsRightEdge);
+          const frsRightEdge = (frsFloatCard.offsetLeft || 268) + (frsFloatCard.offsetWidth || 358) + 24;
+          targetLeftOcc = Math.min(vw * 0.48, frsRightEdge);
         }
         if (dispatchOpen) {
           const nomDispW = (showAircraft ? dispatchBox.offsetWidth : dispatchRehostedBox.offsetWidth) || 260;
@@ -11406,9 +12157,34 @@
             frsArmRMV   = mat4Multiply(frsArmRMV, mat4RotateX(frsArmAngle));
           }
 
-          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : 0)))));
-          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : 0)))));
-          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : (sysOpen ? sysPulse : (tsOpen ? tsPulse : (frsOpen ? frsPulse : 0)))));
+          // Precompute 3D ICD Subcontractor (Walking with Folder) + EPS Systems Engineer transforms when ICD box is open
+          let icdEngGroundMV = null, icdEngRootMV = null, icdEngHeadMV = null, icdEngArmRMV = null;
+          let icdSubGroundMV = null, icdSubRootMV = null, icdSubHeadMV = null, icdSubLegLMV = null, icdSubLegRMV = null, icdSubArmRMV = null;
+          if (icdOpen) {
+            icdEngGroundMV = mat4Multiply(mv, mat4Translate(ICD_ENG_POS[0], Y_GROUND, ICD_ENG_POS[2]));
+            icdEngRootMV   = mat4Multiply(mv, mat4Translate(ICD_ENG_POS[0], Y_GROUND + icdEngBobY, ICD_ENG_POS[2]));
+            icdEngRootMV   = mat4Multiply(icdEngRootMV, mat4RotateY(icdEngYaw));
+            icdEngHeadMV   = mat4Multiply(icdEngRootMV, mat4Translate(0, 0.450, 0));
+            if (Math.abs(icdEngHeadPitch) > 0.001) icdEngHeadMV = mat4Multiply(icdEngHeadMV, mat4RotateX(icdEngHeadPitch));
+            icdEngArmRMV   = mat4Multiply(icdEngRootMV, mat4Translate(-0.092, 0.415, 0));
+            icdEngArmRMV   = mat4Multiply(icdEngArmRMV, mat4RotateX(icdEngArmAngle));
+
+            icdSubGroundMV = mat4Multiply(mv, mat4Translate(icdSubX, Y_GROUND, icdSubZ));
+            icdSubRootMV   = mat4Multiply(mv, mat4Translate(icdSubX, Y_GROUND + icdSubBobY, icdSubZ));
+            icdSubRootMV   = mat4Multiply(icdSubRootMV, mat4RotateY(icdSubYaw));
+            icdSubHeadMV   = mat4Multiply(icdSubRootMV, mat4Translate(0, 0.450, 0));
+            if (Math.abs(icdSubHeadPitch) > 0.001) icdSubHeadMV = mat4Multiply(icdSubHeadMV, mat4RotateX(icdSubHeadPitch));
+            icdSubLegLMV   = mat4Multiply(icdSubRootMV, mat4Translate( 0.044, 0.24, 0));
+            icdSubLegLMV   = mat4Multiply(icdSubLegLMV, mat4RotateX(icdSubLegSwing));
+            icdSubLegRMV   = mat4Multiply(icdSubRootMV, mat4Translate(-0.044, 0.24, 0));
+            icdSubLegRMV   = mat4Multiply(icdSubLegRMV, mat4RotateX(-icdSubLegSwing));
+            icdSubArmRMV   = mat4Multiply(icdSubRootMV, mat4Translate(-0.092, 0.415, 0));
+            icdSubArmRMV   = mat4Multiply(icdSubArmRMV, mat4RotateX(icdSubArmAngle));
+          }
+
+          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : 0))))));
+          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : 0))))));
+          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : (sysOpen ? sysPulse : (tsOpen ? tsPulse : (frsOpen ? frsPulse : (icdOpen ? icdPulse : 0))))));
           gl.enable(gl.DEPTH_TEST);
 
           // Pass 0: Ground Grid & Contact Rings (+ Inspector / Design Team Ground Rings)
@@ -11463,6 +12239,18 @@
               drawLines(avrdTeam3D.ringMesh, 0.72, 0.54, 0.98, 0.94);
             } else {
               drawLines(avrdTeam3D.ringMesh, 0.98, 0.76, 0.22, 0.88);
+            }
+          }
+          if (icdOpen && icdEngGroundMV && icdSubGroundMV) {
+            gl.uniformMatrix4fv(lLoc.uModelView, false, icdEngGroundMV);
+            drawLines(avrdTeam3D.ringMesh, 0.18, 0.88, 0.76, (icdPhase === 'work' || icdPhase === 'complete') ? 0.94 : 0.62);
+            gl.uniformMatrix4fv(lLoc.uModelView, false, icdSubGroundMV);
+            if (icdUsingRevFolder) {
+              drawLines(avrdTeam3D.ringMesh, 0.98, 0.72, 0.14, 0.96);
+            } else if (icdPhase === 'complete') {
+              drawLines(avrdTeam3D.ringMesh, 0.20, 0.88, 0.62, 0.92);
+            } else {
+              drawLines(avrdTeam3D.ringMesh, 0.18, 0.86, 0.44, 0.88);
             }
           }
           gl.depthMask(true);
@@ -11630,6 +12418,38 @@
             bindSolid(frsEng3D.armRMesh); gl.drawArrays(gl.TRIANGLES, 0, frsEng3D.armRMesh.count);
           }
 
+          if (icdOpen && icdEngRootMV && icdSubRootMV) {
+            gl.uniform1f(sLoc.uRimWeight, 0.22);
+            gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
+
+            // Render EPS Systems Engineer (Emerald-Teal EPS Jacket + Design Tablet)
+            gl.uniformMatrix4fv(sLoc.uModelView, false, icdEngRootMV);
+            bindSolid(sysTeam3D.epsBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsBodyMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, icdEngHeadMV);
+            bindSolid(sysTeam3D.epsHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsHeadMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, icdEngArmRMV);
+            bindSolid(sysTeam3D.epsArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsArmRMesh.count);
+
+            // Render Walking Subcontractor carrying 3D ICD Binder + Rev A (violet) or Rev B (amber) Folder!
+            gl.uniformMatrix4fv(sLoc.uModelView, false, icdSubRootMV);
+            bindSolid(icdTeam3D.subBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, icdTeam3D.subBodyMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, icdSubHeadMV);
+            bindSolid(tsTeam3D.sub1HeadMesh); gl.drawArrays(gl.TRIANGLES, 0, tsTeam3D.sub1HeadMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, icdSubLegLMV);
+            bindSolid(certInspector3D.legMesh); gl.drawArrays(gl.TRIANGLES, 0, certInspector3D.legMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, icdSubLegRMV);
+            bindSolid(certInspector3D.legMesh); gl.drawArrays(gl.TRIANGLES, 0, certInspector3D.legMesh.count);
+
+            const subArmMesh = icdUsingRevFolder ? icdTeam3D.subArmRevMesh : icdTeam3D.subArmRMesh;
+            gl.uniformMatrix4fv(sLoc.uModelView, false, icdSubArmRMV);
+            bindSolid(subArmMesh); gl.drawArrays(gl.TRIANGLES, 0, subArmMesh.count);
+          }
+
           // Pass 2: Translucent CAD Shell (+ Simulator Projection Dome)
           gl.useProgram(solidProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
@@ -11646,7 +12466,7 @@
             bindSolid(simGround.domeMesh); gl.drawArrays(gl.TRIANGLES, 0, simGround.domeMesh.count);
           }
 
-          // Pass 3: Crisp CAD Wireframe Lines (+ Simulator Dome Ribs & Inspector / Design / Measurement / FRS Signal Rays)
+          // Pass 3: Crisp CAD Wireframe Lines (+ Simulator Dome Ribs & Inspector / Design / Measurement / FRS / ICD Rays)
           gl.useProgram(lineProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
           gl.uniformMatrix4fv(lLoc.uProj, false, proj); gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
@@ -11809,6 +12629,45 @@
               }
             }
           }
+          if (icdOpen) {
+            const curIcd = ICD_STEPS[Math.min(icdStepIdx, ICD_STEPS.length - 1)];
+            gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
+            // 1) Handoff / Revision beam between Subcontractor's ICD folder and EPS Systems Engineer's tablet
+            if (icdPhase === 'deliver' || icdPhase === 'revise') {
+              const sx = icdSubX + Math.sin(icdSubYaw) * 0.18;
+              const sy = Y_GROUND + 0.37 + icdSubBobY;
+              const sz = icdSubZ + Math.cos(icdSubYaw) * 0.18;
+              const ex = ICD_ENG_POS[0] + Math.sin(icdEngYaw) * 0.16;
+              const ey = Y_GROUND + 0.36 + icdEngBobY;
+              const ez = ICD_ENG_POS[2] + Math.cos(icdEngYaw) * 0.16;
+              gl.bindBuffer(gl.ARRAY_BUFFER, icdTeam3D.handoffBuf);
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([sx, sy, sz, ex, ey, ez]));
+              gl.enableVertexAttribArray(lLoc.aPos);
+              gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+              if (icdPhase === 'revise') {
+                gl.uniform4f(lLoc.uLineColor, 0.99, 0.72, 0.14, 0.96);
+              } else {
+                gl.uniform4f(lLoc.uLineColor, 0.72, 0.56, 0.99, 0.92);
+              }
+              gl.drawArrays(gl.LINES, 0, 2);
+            }
+            // 2) EPS Systems Engineer's design beam onto KAAN equipment bay during 'work' and 'revise'
+            if (curIcd && (icdPhase === 'work' || icdPhase === 'revise')) {
+              const ex = ICD_ENG_POS[0] + Math.sin(icdEngYaw) * 0.16;
+              const ey = Y_GROUND + 0.36 + icdEngBobY;
+              const ez = ICD_ENG_POS[2] + Math.cos(icdEngYaw) * 0.16;
+              gl.bindBuffer(gl.ARRAY_BUFFER, icdTeam3D.equipBuf);
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([ex, ey, ez, curIcd.anchor3d[0], curIcd.anchor3d[1], curIcd.anchor3d[2]]));
+              gl.enableVertexAttribArray(lLoc.aPos);
+              gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+              if (icdPhase === 'revise') {
+                gl.uniform4f(lLoc.uLineColor, 0.99, 0.78, 0.22, 0.90);
+              } else {
+                gl.uniform4f(lLoc.uLineColor, 0.18, 0.90, 0.76, 0.90);
+              }
+              gl.drawArrays(gl.LINES, 0, 2);
+            }
+          }
           gl.depthMask(true); gl.disable(gl.BLEND);
 
           // Pass 4: Project 3D Anchors (KAAN EPS Units + Ground Simulator Cockpit)
@@ -11824,6 +12683,7 @@
         syncSys3DOverlay();
         syncTs3DOverlay();
         syncFrs3DOverlay();
+        syncIcd3DOverlay();
 
         calloutSvg.style.display = (showAircraft && showLabels) ? 'block' : 'none';
         if (showAircraft && showLabels && latestMVP) {
