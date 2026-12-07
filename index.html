@@ -3084,182 +3084,39 @@
     }
 
     /* =====================================================================
-       LEFT CERTIFICATION REQUIREMENTS MENU & AIRCRAFT COMPLIANCE ANIMATION
+       FLOATING 3DEXPERIENCE CERTIFICATION REQUIREMENTS BOX & INSPECTOR ANIM
        ===================================================================== */
-    .cert-left-toggle-btn {
+    .cert-float-card {
       position: absolute;
-      top: 50%;
-      left: 0;
-      transform: translateY(-50%);
-      z-index: 21;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px 6px 12px 5px;
-      border-radius: 0 11px 11px 0;
-      border: 1px solid rgba(56, 189, 248, 0.44);
-      border-left: none;
-      background: rgba(9, 15, 28, 0.90);
-      color: #7dd3fc;
-      backdrop-filter: blur(12px);
-      cursor: pointer;
-      box-shadow: 4px 0 18px rgba(0, 0, 0, 0.42), 0 0 14px rgba(56, 189, 248, 0.14);
-      transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease, border-color 0.16s ease, color 0.16s ease, padding 0.16s ease;
-    }
-
-    .cert-left-toggle-btn:hover {
-      background: rgba(16, 30, 56, 0.96);
-      border-color: rgba(56, 189, 248, 0.80);
-      color: #e0f2fe;
-      padding-right: 9px;
-    }
-
-    .cert-left-toggle-btn.open {
-      left: 362px;
-      border-color: rgba(16, 185, 129, 0.56);
-      color: #6ee7b7;
-    }
-
-    .cert-left-toggle-btn .cert-tab-lbl {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .cert-left-toggle-btn .cert-tab-arrow {
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .cert-left-toggle-btn.open .cert-tab-arrow {
-      transform: rotate(180deg);
-    }
-
-    .cert-left-drawer {
-      position: absolute;
-      top: 12px;
-      bottom: 12px;
-      left: 12px;
-      width: 350px;
-      max-width: calc(100% - 24px);
+      top: 52px;
+      left: 16px;
+      width: 282px;
+      max-width: calc(100% - 32px);
+      max-height: calc(100% - 68px);
       z-index: 20;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      padding: 10px;
-      border-radius: 14px;
-      background: linear-gradient(168deg, rgba(10, 18, 34, 0.94), rgba(6, 11, 22, 0.97));
-      border: 1px solid rgba(56, 189, 248, 0.36);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58), 0 0 24px rgba(56, 189, 248, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(14px);
-      transform: translateX(calc(-100% - 22px));
-      opacity: 0;
-      pointer-events: none;
-      overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(56, 189, 248, 0.32) transparent;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      border-radius: 13px;
+      transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, transform 0.16s ease;
     }
 
-    .cert-left-drawer.open {
-      transform: translateX(0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .hud-tl,
-    .hud-bl {
-      transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .unified-frame.cert-open .hud-tl,
-    .unified-frame.cert-open .hud-bl {
-      left: 392px;
-    }
-
-    .cert-drawer-topbar {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 2px 4px 6px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-    }
-
-    .cert-drawer-heading {
-      display: flex;
-      align-items: center;
-      gap: 7px;
+    .cert-float-card.dx-spec-card {
+      width: 282px;
       min-width: 0;
     }
 
-    .cert-drawer-shield {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.42);
-      color: #34d399;
-      flex: 0 0 auto;
+    .cert-float-card:not(.collapsed).dx-spec-card {
+      width: 348px;
+      border-color: rgba(56, 189, 248, 0.70);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56), 0 0 26px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .cert-drawer-title {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: #f1f5f9;
-      letter-spacing: 0.02em;
-      line-height: 1.15;
+    .cert-float-card:hover {
+      border-color: rgba(56, 189, 248, 0.78);
     }
 
-    .cert-drawer-sub {
-      font-family: var(--font-mono);
-      font-size: 0.58rem;
-      color: #7dd3fc;
-      letter-spacing: 0.04em;
-    }
-
-    .cert-drawer-close {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      background: rgba(15, 23, 42, 0.72);
-      color: #94a3b8;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 0.9rem;
-      line-height: 1;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .cert-drawer-close:hover {
-      background: rgba(30, 41, 59, 0.95);
-      border-color: rgba(56, 189, 248, 0.55);
-      color: #f8fafc;
-    }
-
-    /* 3DEXPERIENCE Certification Requirements Card inside Left Drawer */
-    .cert-left-drawer .dx-spec-card.cert-drawer-spec {
-      width: 100%;
-      min-width: 0;
-      flex: 0 0 auto;
-      border-radius: 11px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    }
-
-    .cert-drawer-spec .dx-spec-head {
-      padding: 9px 11px;
+    .cert-float-card .dx-spec-head {
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -3268,27 +3125,15 @@
       user-select: none;
     }
 
-    .cert-drawer-spec .dx-spec-name {
-      font-size: 0.80rem;
+    .cert-float-card .dx-spec-name {
+      font-size: 0.84rem;
     }
 
-    .cert-drawer-spec-right {
+    .cert-float-head-right {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       flex: 0 0 auto;
-    }
-
-    .cert-req-count-pill {
-      font-family: var(--font-mono);
-      font-size: 0.58rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.34);
-      color: #7dd3fc;
-      white-space: nowrap;
     }
 
     .cert-spec-chevron {
@@ -3303,115 +3148,120 @@
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s ease;
     }
 
-    .cert-drawer-spec:not(.collapsed) .cert-spec-chevron {
+    .cert-float-card:not(.collapsed) .cert-spec-chevron {
       transform: rotate(180deg);
-      background: rgba(56, 189, 248, 0.24);
+      background: rgba(56, 189, 248, 0.26);
     }
 
-    .cert-drawer-spec.collapsed .dx-spec-body {
+    .cert-float-card.collapsed .cert-float-body {
       display: none;
     }
 
-    .cert-drawer-spec .dx-spec-body {
-      max-height: 232px;
+    .cert-float-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px 10px 10px;
       overflow-y: auto;
-      padding: 8px;
-      gap: 7px;
       scrollbar-width: thin;
-      scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
+      scrollbar-color: rgba(56, 189, 248, 0.34) transparent;
+      background: rgba(7, 13, 25, 0.72);
     }
 
-    .cert-drawer-spec .dx-req-obj {
-      padding: 7px 8px;
+    .cert-req-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding-right: 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(56, 189, 248, 0.34) transparent;
+    }
+
+    .cert-float-card .dx-req-obj {
+      padding: 6px 8px;
       gap: 7px;
       cursor: pointer;
-      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .cert-drawer-spec .dx-req-obj:hover {
+    .cert-float-card .dx-req-obj:hover {
       border-color: rgba(56, 189, 248, 0.65);
       background: rgba(14, 30, 56, 0.86);
     }
 
-    .cert-drawer-spec .dx-req-obj.cert-scanning {
-      border-color: rgba(56, 189, 248, 0.88);
+    .cert-float-card .dx-req-obj.cert-scanning {
+      border-color: rgba(56, 189, 248, 0.90);
       background: rgba(14, 38, 68, 0.92);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.24);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
     }
 
-    .cert-drawer-spec .dx-req-obj.cert-passed {
-      border-color: rgba(16, 185, 129, 0.62);
-      background: rgba(8, 34, 34, 0.72);
+    .cert-float-card .dx-req-obj.cert-passed {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: rgba(8, 34, 34, 0.76);
     }
 
-    .cert-drawer-spec .dx-req-title {
-      font-size: 0.71rem;
-      line-height: 1.25;
+    .cert-float-card .dx-req-title {
+      font-size: 0.69rem;
+      line-height: 1.24;
     }
 
-    .cert-drawer-spec .dx-req-text {
-      font-size: 0.64rem;
-      line-height: 1.32;
+    .cert-float-card .dx-req-text {
+      font-size: 0.62rem;
+      line-height: 1.30;
     }
 
     .cert-req-badge {
       font-family: var(--font-mono);
-      font-size: 0.56rem;
+      font-size: 0.55rem;
       font-weight: 800;
       padding: 1.5px 6px;
       border-radius: 999px;
       letter-spacing: 0.04em;
       border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.78);
       color: #94a3b8;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
     .cert-req-badge.scanning {
-      border-color: rgba(56, 189, 248, 0.75);
-      background: rgba(14, 165, 233, 0.18);
+      border-color: rgba(56, 189, 248, 0.80);
+      background: rgba(14, 165, 233, 0.20);
       color: #7dd3fc;
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.30);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.32);
     }
 
     .cert-req-badge.ok {
-      border-color: rgba(16, 185, 129, 0.85);
-      background: rgba(16, 185, 129, 0.20);
+      border-color: rgba(16, 185, 129, 0.88);
+      background: rgba(16, 185, 129, 0.22);
       color: #6ee7b7;
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.32);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.34);
     }
 
-    /* Bottom Aircraft Certification Inspection Animation Card */
-    .cert-anim-card {
-      flex: 1 1 auto;
-      min-height: 238px;
+    /* Inspector + KAAN Approval Animation Section */
+    .cert-insp-box {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      padding: 9px 10px;
-      border-radius: 11px;
-      background: linear-gradient(175deg, rgba(11, 22, 40, 0.92), rgba(7, 13, 25, 0.96));
+      gap: 6px;
+      padding: 8px;
+      border-radius: 10px;
+      background: linear-gradient(175deg, rgba(10, 21, 38, 0.94), rgba(6, 12, 23, 0.98));
       border: 1px solid rgba(16, 185, 129, 0.34);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 24px rgba(0, 0, 0, 0.36);
-      overflow: hidden;
     }
 
-    .cert-anim-head {
+    .cert-insp-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
     }
 
-    .cert-anim-title-wrap {
-      min-width: 0;
-    }
-
-    .cert-anim-title {
-      font-size: 0.72rem;
+    .cert-insp-title {
+      font-size: 0.69rem;
       font-weight: 800;
       color: #e2e8f0;
-      letter-spacing: 0.02em;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -3426,7 +3276,7 @@
       animation: certDotBlink 1.4s ease-in-out infinite;
     }
 
-    .cert-anim-card.paused .cert-anim-dot,
+    .cert-insp-box.paused .cert-anim-dot,
     body.sim-paused .cert-anim-dot {
       animation: none;
       background: #f59e0b;
@@ -3435,91 +3285,93 @@
 
     @keyframes certDotBlink {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50%      { opacity: 0.45; transform: scale(0.82); }
-    }
-
-    .cert-anim-sub {
-      font-family: var(--font-mono);
-      font-size: 0.56rem;
-      color: #94a3b8;
-      margin-top: 1px;
+      50%      { opacity: 0.42; transform: scale(0.8); }
     }
 
     .cert-anim-ctrls {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      flex: 0 0 auto;
     }
 
     .cert-prog-pill {
       font-family: var(--font-mono);
-      font-size: 0.60rem;
+      font-size: 0.58rem;
       font-weight: 800;
       padding: 2px 6px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.42);
+      border: 1px solid rgba(16, 185, 129, 0.45);
       color: #6ee7b7;
     }
 
     .cert-mini-btn {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       border-radius: 6px;
       border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(15, 23, 42, 0.80);
+      background: rgba(15, 23, 42, 0.82);
       color: #cbd5e1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
 
     .cert-mini-btn:hover {
-      background: rgba(30, 41, 59, 0.95);
-      border-color: rgba(56, 189, 248, 0.65);
+      background: rgba(30, 41, 59, 0.96);
+      border-color: rgba(56, 189, 248, 0.68);
       color: #f8fafc;
     }
 
     .cert-svg-stage {
       position: relative;
-      flex: 1 1 auto;
-      min-height: 145px;
-      border-radius: 9px;
-      background: radial-gradient(circle at 50% 48%, rgba(16, 40, 68, 0.65), rgba(6, 12, 24, 0.92));
+      border-radius: 8px;
+      background: radial-gradient(circle at 50% 42%, rgba(16, 40, 68, 0.68), rgba(5, 11, 22, 0.95));
       border: 1px solid rgba(56, 189, 248, 0.22);
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .cert-kaan-svg {
       width: 100%;
-      height: 100%;
-      max-height: 205px;
+      height: auto;
       display: block;
     }
 
-    .cert-scan-line {
-      stroke: rgba(56, 189, 248, 0.58);
-      stroke-width: 1.4;
-      animation: certScanSweep 3.4s ease-in-out infinite;
+    /* Animated Inspector Character */
+    #certInspectorGroup {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .cert-anim-card.paused .cert-scan-line,
-    body.sim-paused .cert-scan-line {
-      animation-play-state: paused;
+    #certInspArmApprove {
+      transform-origin: 4px -22px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    @keyframes certScanSweep {
-      0%   { transform: translateY(0px); opacity: 0.2; }
-      15%  { opacity: 0.85; }
-      85%  { opacity: 0.85; }
-      100% { transform: translateY(188px); opacity: 0.2; }
+    #certInspectorGroup.approving #certInspArmApprove {
+      transform: rotate(-38deg);
+    }
+
+    #certInspScanCone {
+      transition: opacity 0.22s ease;
+    }
+
+    #certInspectorGroup.approving #certInspScanCone {
+      opacity: 0.12;
+    }
+
+    #certInspCheckPop {
+      transform-origin: 18px -40px;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #certInspectorGroup.approving #certInspCheckPop {
+      opacity: 1;
+      transform: scale(1);
     }
 
     .cert-node-g {
@@ -3529,7 +3381,7 @@
     .cert-node-pulse {
       fill: none;
       stroke: #38bdf8;
-      stroke-width: 1.5;
+      stroke-width: 1.4;
       opacity: 0;
       transform-box: fill-box;
       transform-origin: center;
@@ -3537,46 +3389,41 @@
 
     .cert-node-g.scanning .cert-node-pulse {
       opacity: 0.95;
-      animation: certRingPulse 1.1s ease-out infinite;
+      animation: certRingPulse 1.05s ease-out infinite;
     }
 
     @keyframes certRingPulse {
-      0%   { transform: scale(0.75); opacity: 0.95; }
-      100% { transform: scale(2.15); opacity: 0; }
+      0%   { transform: scale(0.72); opacity: 0.95; }
+      100% { transform: scale(2.2); opacity: 0; }
     }
 
-    .cert-ok-stamp {
+    .cert-std-stamp {
       opacity: 0;
       transform-box: fill-box;
       transform-origin: center;
-      transform: scale(0.55);
+      transform: translateY(4px) scale(0.65);
       transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .cert-node-g.ok .cert-ok-stamp {
+    .cert-node-g.ok .cert-std-stamp {
       opacity: 1;
-      transform: scale(1);
-    }
-
-    .cert-reticle {
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      transform: translateY(0) scale(1);
     }
 
     .cert-live-readout {
-      flex: 0 0 auto;
-      padding: 6px 8px;
-      border-radius: 8px;
+      padding: 5px 8px;
+      border-radius: 7px;
       background: rgba(8, 15, 29, 0.88);
       border: 1px solid rgba(56, 189, 248, 0.24);
       display: flex;
       flex-direction: column;
       gap: 2px;
-      transition: border-color 0.22s ease, background 0.22s ease;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .cert-live-readout.ok-state {
-      border-color: rgba(16, 185, 129, 0.55);
-      background: rgba(6, 32, 30, 0.85);
+      border-color: rgba(16, 185, 129, 0.58);
+      background: rgba(6, 34, 30, 0.86);
     }
 
     .cert-readout-top {
@@ -3585,15 +3432,15 @@
       justify-content: space-between;
       gap: 6px;
       font-family: var(--font-mono);
-      font-size: 0.60rem;
-      font-weight: 700;
+      font-size: 0.59rem;
+      font-weight: 800;
       color: #7dd3fc;
     }
 
     .cert-readout-verdict {
       padding: 1px 6px;
       border-radius: 999px;
-      font-size: 0.56rem;
+      font-size: 0.54rem;
       font-weight: 800;
       background: rgba(56, 189, 248, 0.16);
       border: 1px solid rgba(56, 189, 248, 0.48);
@@ -3602,12 +3449,12 @@
 
     .cert-live-readout.ok-state .cert-readout-verdict {
       background: rgba(16, 185, 129, 0.22);
-      border-color: rgba(16, 185, 129, 0.78);
+      border-color: rgba(16, 185, 129, 0.82);
       color: #6ee7b7;
     }
 
     .cert-readout-detail {
-      font-size: 0.63rem;
+      font-size: 0.61rem;
       color: #cbd5e1;
       line-height: 1.25;
       white-space: nowrap;
@@ -3616,44 +3463,42 @@
     }
 
     .cert-chips-grid {
-      flex: 0 0 auto;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
+      gap: 3px;
     }
 
     .cert-eq-chip {
-      padding: 4px 2px;
-      border-radius: 7px;
+      padding: 3.5px 1px;
+      border-radius: 6px;
       border: 1px solid rgba(148, 163, 184, 0.22);
       background: rgba(11, 20, 36, 0.86);
       color: #94a3b8;
       font-family: var(--font-mono);
-      font-size: 0.53rem;
+      font-size: 0.49rem;
       font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 1.5px;
       cursor: pointer;
       transition: all 0.18s ease;
     }
 
     .cert-eq-chip:hover {
-      border-color: rgba(56, 189, 248, 0.58);
+      border-color: rgba(56, 189, 248, 0.62);
       color: #e2e8f0;
     }
 
     .cert-eq-chip .ce-st {
-      font-size: 0.54rem;
+      font-size: 0.50rem;
       color: #64748b;
     }
 
     .cert-eq-chip.scanning {
-      border-color: rgba(56, 189, 248, 0.85);
+      border-color: rgba(56, 189, 248, 0.88);
       background: rgba(14, 165, 233, 0.18);
       color: #e0f2fe;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.28);
     }
 
     .cert-eq-chip.scanning .ce-st {
@@ -3661,7 +3506,7 @@
     }
 
     .cert-eq-chip.ok {
-      border-color: rgba(16, 185, 129, 0.72);
+      border-color: rgba(16, 185, 129, 0.74);
       background: rgba(16, 185, 129, 0.16);
       color: #d1fae5;
     }
@@ -3671,31 +3516,7 @@
       font-weight: 800;
     }
 
-    .cert-final-banner {
-      flex: 0 0 auto;
-      padding: 5px 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.20);
-      background: rgba(10, 17, 32, 0.82);
-      font-family: var(--font-mono);
-      font-size: 0.58rem;
-      font-weight: 700;
-      color: #94a3b8;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      transition: all 0.26s ease;
-    }
-
-    .cert-final-banner.all-ok {
-      border-color: rgba(16, 185, 129, 0.88);
-      background: linear-gradient(90deg, rgba(6, 78, 59, 0.82), rgba(16, 185, 129, 0.28));
-      color: #ecfdf5;
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.34);
-    }
-
-    /* Live 3D Aircraft Floating Inspection / OK Micro-Badges */
+    /* Live 3D Aircraft Floating MIL-STD OK Badges + Inspector Pointer */
     #cert3dOverlay {
       position: absolute;
       inset: 0;
@@ -3711,20 +3532,20 @@
 
     .cert-3d-tag {
       position: absolute;
-      transform: translate(-50%, -135%);
+      transform: translate(-50%, -140%);
       font-family: var(--font-mono);
-      font-size: 0.62rem;
+      font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.04em;
-      padding: 2.5px 7px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       opacity: 0;
-      transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
-      backdrop-filter: blur(8px);
+      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease;
+      backdrop-filter: blur(10px);
     }
 
     .cert-3d-tag.visible {
@@ -3732,26 +3553,63 @@
     }
 
     .cert-3d-tag.scanning {
-      background: rgba(8, 26, 48, 0.92);
-      border: 1.5px solid rgba(56, 189, 248, 0.88);
-      color: #bae6fd;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.42);
+      background: rgba(8, 28, 52, 0.94);
+      border: 1.6px solid rgba(56, 189, 248, 0.92);
+      color: #e0f2fe;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 18px rgba(56, 189, 248, 0.46);
     }
 
     .cert-3d-tag.ok {
-      background: rgba(6, 46, 36, 0.92);
-      border: 1.5px solid rgba(16, 185, 129, 0.90);
-      color: #6ee7b7;
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.42);
+      background: rgba(6, 52, 40, 0.94);
+      border: 1.6px solid rgba(52, 211, 153, 0.95);
+      color: #a7f3d0;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 18px rgba(16, 185, 129, 0.48);
+    }
+
+    .cert-3d-inspector {
+      position: absolute;
+      transform: translate(-50%, 16px);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px 3px 5px;
+      border-radius: 999px;
+      background: rgba(11, 22, 42, 0.94);
+      border: 1.4px solid rgba(251, 191, 36, 0.78);
+      color: #fef3c7;
+      font-family: var(--font-mono);
+      font-size: 0.60rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52), 0 0 14px rgba(251, 191, 36, 0.28);
+      opacity: 0;
+      transition: left 0.48s cubic-bezier(0.22, 1, 0.36, 1), top 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, border-color 0.2s ease;
+    }
+
+    .cert-3d-inspector.visible {
+      opacity: 1;
+    }
+
+    .cert-3d-inspector.ok {
+      border-color: rgba(52, 211, 153, 0.92);
+      color: #a7f3d0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52), 0 0 16px rgba(16, 185, 129, 0.36);
+    }
+
+    .hud-bl {
+      transition: left 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .unified-frame.cert-open .hud-bl {
+      left: 378px;
     }
 
     @media (max-width: 820px) {
       .hud-bl input[type="range"] { width: 52px; }
       .equip-dock,
       .equip-dock.dual-dock { grid-template-columns: repeat(2, 1fr); }
-      .cert-left-drawer { width: min(330px, calc(100% - 20px)); }
-      .cert-left-toggle-btn.open { left: min(340px, calc(100% - 26px)); }
-      .unified-frame.cert-open .hud-tl,
+      .cert-float-card.dx-spec-card,
+      .cert-float-card:not(.collapsed).dx-spec-card { width: min(320px, calc(100% - 24px)); left: 12px; }
       .unified-frame.cert-open .hud-bl { left: 16px; }
     }
   </style>
@@ -3842,323 +3700,280 @@
         <div id="packetLayer" aria-hidden="true"></div>
         <div id="cert3dOverlay" aria-hidden="true"></div>
 
-        <!-- Left Edge Toggle Handle for Certification Requirements Menu -->
-        <button type="button" class="cert-left-toggle-btn" id="btnCertDrawerToggle" aria-expanded="false" aria-controls="certLeftDrawer" title="Sertifikasyon Gereksinimleri Menüsü">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <polyline points="9 12 11 14 15 10"/>
-          </svg>
-          <span class="cert-tab-lbl">CERT</span>
-          <svg class="cert-tab-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
-
-        <!-- Left Sliding Certification Requirements & Equipment Verification Menu -->
-        <aside class="cert-left-drawer" id="certLeftDrawer" aria-label="Certification Requirements ve Uçak Uygunluk Denetimi">
-          <div class="cert-drawer-topbar">
-            <div class="cert-drawer-heading">
-              <span class="cert-drawer-shield" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  <polyline points="9 12 11 14 15 10"/>
+        <!-- Floating 3DEXPERIENCE Level 1 Certification Requirements Box (Exact Match from Traceability — Click to Inspect!) -->
+        <article class="dx-spec-card cert-spec cert-float-card collapsed" id="certFloatCard" aria-label="Certification Requirements">
+          <div class="dx-spec-head" id="certFloatHead" role="button" tabindex="0" aria-expanded="false">
+            <div class="dx-spec-left">
+              <div class="dx-spec-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M2 6.8V2H6.8M17.2 2H22V6.8M2 17.2V22H6.8M17.2 22H22V17.2" fill="none" stroke="#6fb6cf" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"/>
+                  <circle cx="8.3" cy="8.3" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                  <path d="M8.3 5.9V10.7M5.9 8.3H10.7" stroke="#18222e" stroke-width="0.75"/>
+                  <circle cx="15.7" cy="8.3" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                  <path d="M15.7 5.9V10.7M13.3 8.3H18.1" stroke="#18222e" stroke-width="0.75"/>
+                  <circle cx="8.3" cy="15.7" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                  <path d="M8.3 13.3V18.1M5.9 15.7H10.7" stroke="#18222e" stroke-width="0.75"/>
+                  <circle cx="15.7" cy="15.7" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                  <path d="M15.7 13.3V18.1M13.3 15.7H18.1" stroke="#18222e" stroke-width="0.75"/>
+                </svg>
+              </div>
+              <div class="dx-spec-titles">
+                <div class="dx-meta-row">
+                  <span class="dx-state-pill">Level 1</span>
+                </div>
+                <div class="dx-spec-name">Certification Requirements</div>
+              </div>
+            </div>
+            <div class="cert-float-head-right">
+              <span class="cert-spec-chevron" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </span>
-              <div>
-                <div class="cert-drawer-title">Sertifikasyon &amp; Uygunluk</div>
-                <div class="cert-drawer-sub">MIL-HDBK-516C · MIL-STD-704F · DO-178C</div>
-              </div>
             </div>
-            <button type="button" class="cert-drawer-close" id="btnCertDrawerClose" aria-label="Sertifikasyon menüsünü kapat">&times;</button>
           </div>
 
-          <!-- 1. 3DEXPERIENCE Level 1 Certification Requirements Card (Click to expand!) -->
-          <article class="dx-spec-card cert-spec cert-drawer-spec collapsed" id="sideCertSpecCard">
-            <div class="dx-spec-head" id="sideCertSpecHead" role="button" tabindex="0" aria-expanded="false">
-              <div class="dx-spec-left">
-                <div class="dx-spec-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24">
-                    <path d="M2 6.8V2H6.8M17.2 2H22V6.8M2 17.2V22H6.8M17.2 22H22V17.2" fill="none" stroke="#6fb6cf" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"/>
-                    <circle cx="8.3" cy="8.3" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
-                    <path d="M8.3 5.9V10.7M5.9 8.3H10.7" stroke="#18222e" stroke-width="0.75"/>
-                    <circle cx="15.7" cy="8.3" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
-                    <path d="M15.7 5.9V10.7M13.3 8.3H18.1" stroke="#18222e" stroke-width="0.75"/>
-                    <circle cx="8.3" cy="15.7" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
-                    <path d="M8.3 13.3V18.1M5.9 15.7H10.7" stroke="#18222e" stroke-width="0.75"/>
-                    <circle cx="15.7" cy="15.7" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
-                    <path d="M15.7 13.3V18.1M13.3 15.7H18.1" stroke="#18222e" stroke-width="0.75"/>
+          <div class="cert-float-body">
+            <!-- Requirements Preview from Traceability -->
+            <div class="cert-req-list">
+              <div class="dx-req-obj" data-cert-req="MIL-STD-1797" data-cert-idx="0">
+                <div class="dx-req-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
                   </svg>
                 </div>
-                <div class="dx-spec-titles">
-                  <div class="dx-meta-row">
-                    <span class="dx-state-pill">Level 1</span>
+                <div class="dx-req-content">
+                  <div class="dx-req-top">
+                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0002641 · MIL-STD-1797</span></span>
+                    <span class="cert-req-badge" id="sideCertStatus_MIL-STD-1797">BEKLİYOR</span>
                   </div>
-                  <div class="dx-spec-name">Certification Requirements</div>
+                  <div class="dx-req-title">Flying Qualities &amp; Flight-Critical Control Power</div>
+                  <div class="dx-req-text">Flight-critical control surfaces and cockpit buses shall sustain regulated power across normal &amp; emergency recovery envelopes.</div>
                 </div>
               </div>
-              <div class="cert-drawer-spec-right">
-                <span class="cert-req-count-pill">4 Req</span>
-                <span class="cert-spec-chevron" aria-hidden="true">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
+
+              <div class="dx-req-obj" data-cert-req="MIL-STD-1568" data-cert-idx="1">
+                <div class="dx-req-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
                   </svg>
-                </span>
+                </div>
+                <div class="dx-req-content">
+                  <div class="dx-req-top">
+                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0005168 · MIL-STD-1568</span></span>
+                    <span class="cert-req-badge" id="sideCertStatus_MIL-STD-1568">BEKLİYOR</span>
+                  </div>
+                  <div class="dx-req-title">Airframe Corrosion Control &amp; Harness Bonding</div>
+                  <div class="dx-req-text">Airframe structures, wing harnesses, and electrical grounding paths shall comply with MIL-STD-1568 corrosion &amp; bonding criteria.</div>
+                </div>
+              </div>
+
+              <div class="dx-req-obj" data-cert-req="MIL-STD-704F" data-cert-idx="2">
+                <div class="dx-req-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
+                  </svg>
+                </div>
+                <div class="dx-req-content">
+                  <div class="dx-req-top">
+                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0008924 · MIL-STD-704F</span></span>
+                    <span class="cert-req-badge" id="sideCertStatus_MIL-STD-704F">BEKLİYOR</span>
+                  </div>
+                  <div class="dx-req-title">Power Quality &amp; Transient Compliance</div>
+                  <div class="dx-req-text">115V AC / 270V DC / 28V DC bus voltage, frequency, and switching transients shall remain within MIL-STD-704F envelopes.</div>
+                </div>
+              </div>
+
+              <div class="dx-req-obj" data-cert-req="MIL-HDBK-516C" data-cert-idx="3">
+                <div class="dx-req-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
+                  </svg>
+                </div>
+                <div class="dx-req-content">
+                  <div class="dx-req-top">
+                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0004178 · MIL-HDBK-516C</span></span>
+                    <span class="cert-req-badge" id="sideCertStatus_MIL-HDBK-516C">BEKLİYOR</span>
+                  </div>
+                  <div class="dx-req-title">Primary &amp; Emergency Power Generation (DO-178C)</div>
+                  <div class="dx-req-text">Dual engine-driven generators, APU backup, and DAL-A/B/C protection software shall ensure single-failure airworthiness.</div>
+                </div>
               </div>
             </div>
 
-            <div class="dx-spec-body">
-              <div class="dx-req-obj" data-cert-req="TF-Req-0004178" data-cert-idx="0">
-                <div class="dx-req-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
-                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
-                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
-                  </svg>
-                </div>
-                <div class="dx-req-content">
-                  <div class="dx-req-top">
-                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0004178</span></span>
-                    <span class="cert-req-badge" id="sideCertStatus_TF-Req-0004178">BEKLİYOR</span>
-                  </div>
-                  <div class="dx-req-title">Primary &amp; Emergency Electrical Power Generation</div>
-                  <div class="dx-req-text">The electrical power system shall provide continuous, regulated power to all flight-critical and essential loads across the entire flight envelope, including single-source failure conditions.</div>
-                  <div class="dx-req-foot">
-                    <span>Type: <b>Requirement</b></span>
-                    <span>Rev: <b>B</b> · Released</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="dx-req-obj" data-cert-req="TF-Req-0008924" data-cert-idx="2">
-                <div class="dx-req-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
-                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
-                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
-                  </svg>
-                </div>
-                <div class="dx-req-content">
-                  <div class="dx-req-top">
-                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0008924</span></span>
-                    <span class="cert-req-badge" id="sideCertStatus_TF-Req-0008924">BEKLİYOR</span>
-                  </div>
-                  <div class="dx-req-title">Power Quality &amp; Transient Compliance (MIL-STD-704F)</div>
-                  <div class="dx-req-text">Electrical bus voltage, frequency, and switching transients (115V AC / 270V DC / 28V DC) shall remain within MIL-STD-704F normal, abnormal, and emergency envelopes without equipment upset.</div>
-                  <div class="dx-req-foot">
-                    <span>Type: <b>Requirement</b></span>
-                    <span>Rev: <b>A</b> · Released</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="dx-req-obj" data-cert-req="TF-Req-0002641" data-cert-idx="3">
-                <div class="dx-req-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
-                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
-                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
-                  </svg>
-                </div>
-                <div class="dx-req-content">
-                  <div class="dx-req-top">
-                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0002641</span></span>
-                    <span class="cert-req-badge" id="sideCertStatus_TF-Req-0002641">BEKLİYOR</span>
-                  </div>
-                  <div class="dx-req-title">Energy Storage &amp; Emergency Battery Endurance</div>
-                  <div class="dx-req-text">Main and emergency battery storage shall sustain flight-critical control, communication, and crew alerting buses for minimum safe recovery duration following loss of primary generation.</div>
-                  <div class="dx-req-foot">
-                    <span>Type: <b>Requirement</b></span>
-                    <span>Rev: <b>C</b> · Released</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="dx-req-obj" data-cert-req="TF-Req-0007385" data-cert-idx="4">
-                <div class="dx-req-icon" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
-                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
-                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
-                  </svg>
-                </div>
-                <div class="dx-req-content">
-                  <div class="dx-req-top">
-                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0007385</span></span>
-                    <span class="cert-req-badge" id="sideCertStatus_TF-Req-0007385">BEKLİYOR</span>
-                  </div>
-                  <div class="dx-req-title">Airborne Software Assurance &amp; Traceability (DO-178C)</div>
-                  <div class="dx-req-text">Software performing electrical protection, contactor control, and load shedding shall satisfy bi-directional traceability and verification objectives commensurate with DAL-A / B / C.</div>
-                  <div class="dx-req-foot">
-                    <span>Type: <b>Requirement</b></span>
-                    <span>Rev: <b>A</b> · Released</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 2. Bottom Aircraft Equipment Certification Inspection & "OK" Verification Animation -->
-          <section class="cert-anim-card" id="certAnimCard" aria-label="Uçak Sertifikasyon Uygunluk Denetimi Animasyonu">
-            <div class="cert-anim-head">
-              <div class="cert-anim-title-wrap">
-                <div class="cert-anim-title">
+            <!-- Live Certifying Engineer / Inspector & KAAN Standard Approval Animation -->
+            <div class="cert-insp-box" id="certAnimCard" aria-label="Sertifikasyon Denetçisi ve Uçak Onay Animasyonu">
+              <div class="cert-insp-head">
+                <div class="cert-insp-title">
                   <span class="cert-anim-dot" aria-hidden="true"></span>
-                  <span>Uçak Uygunluk Denetimi</span>
+                  <span>Sertifikasyon Denetçisi · Uçak Onayı</span>
                 </div>
-                <div class="cert-anim-sub">Motor · Jeneratör · Bara · Batarya · Yük Yönetimi</div>
+                <div class="cert-anim-ctrls">
+                  <span class="cert-prog-pill" id="certProgPill">0/5 OK</span>
+                  <button type="button" class="cert-mini-btn" id="btnCertAnimPlay" title="Duraklat / Devam Et" aria-label="Denetim animasyonunu duraklat veya devam ettir">❚❚</button>
+                  <button type="button" class="cert-mini-btn" id="btnCertAnimReset" title="Baştan Başlat" aria-label="Denetimi baştan başlat">↻</button>
+                </div>
               </div>
-              <div class="cert-anim-ctrls">
-                <span class="cert-prog-pill" id="certProgPill">0/5 OK</span>
-                <button type="button" class="cert-mini-btn" id="btnCertAnimPlay" title="Duraklat / Devam Et" aria-label="Denetim animasyonunu duraklat veya devam ettir">❚❚</button>
-                <button type="button" class="cert-mini-btn" id="btnCertAnimReset" title="Denetimi Baştan Başlat" aria-label="Denetimi baştan başlat">↻</button>
+
+              <div class="cert-svg-stage">
+                <svg class="cert-kaan-svg" id="certKaanSvg" viewBox="0 0 320 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KAAN Sertifikasyon Denetçisi Standart Onay Animasyonu">
+                  <defs>
+                    <linearGradient id="certJetGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#334155"/>
+                      <stop offset="55%" stop-color="#475569"/>
+                      <stop offset="100%" stop-color="#64748b"/>
+                    </linearGradient>
+                    <linearGradient id="certScanConeGrad" x1="0" y1="1" x2="0" y2="0">
+                      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+                      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Hangar backdrop & apron line -->
+                  <g stroke="rgba(148,163,184,0.10)" stroke-width="0.7">
+                    <line x1="0" y1="40" x2="320" y2="40"/>
+                    <line x1="0" y1="80" x2="320" y2="80"/>
+                    <line x1="80" y1="0" x2="80" y2="112"/>
+                    <line x1="160" y1="0" x2="160" y2="112"/>
+                    <line x1="240" y1="0" x2="240" y2="112"/>
+                  </g>
+                  <line x1="8" y1="112" x2="312" y2="112" stroke="rgba(56,189,248,0.28)" stroke-width="1"/>
+                  <line x1="8" y1="149" x2="312" y2="149" stroke="rgba(148,163,184,0.26)" stroke-width="1" stroke-dasharray="6 4"/>
+
+                  <!-- KAAN Side Profile Silhouette (Nose Right, on Landing Gear) -->
+                  <g id="certKaanProfile">
+                    <!-- Vertical tail fin -->
+                    <path d="M 62 72 L 42 40 L 62 40 L 88 70 Z" fill="#475569" stroke="#94a3b8" stroke-width="1.1" stroke-linejoin="round"/>
+                    <!-- Main fuselage & nose -->
+                    <path d="M 294 82 L 260 72 L 222 68 L 178 68 L 88 70 L 52 72 L 38 75 L 38 89 L 54 91 L 106 92 L 224 91 L 266 87 Z"
+                          fill="url(#certJetGrad)" stroke="#94a3b8" stroke-width="1.2" stroke-linejoin="round"/>
+                    <!-- Canopy -->
+                    <path d="M 206 68 Q 230 53 256 71 Z" fill="rgba(56,189,248,0.28)" stroke="#7dd3fc" stroke-width="1.1"/>
+                    <!-- Swept wing side profile -->
+                    <path d="M 118 81 L 194 79 L 174 88 L 104 88 Z" fill="#334155" stroke="#7dd3fc" stroke-width="0.85" opacity="0.9"/>
+                    <!-- Engine exhaust nozzle -->
+                    <rect x="28" y="76" width="12" height="12" rx="2" fill="#1e293b" stroke="#a78bfa" stroke-width="1"/>
+                    <!-- Landing gear struts & tires -->
+                    <line x1="234" y1="91" x2="234" y2="108" stroke="#cbd5e1" stroke-width="1.6"/>
+                    <circle cx="234" cy="109" r="3.4" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.1"/>
+                    <line x1="128" y1="92" x2="128" y2="107" stroke="#cbd5e1" stroke-width="1.8"/>
+                    <circle cx="128" cy="108.5" r="4.0" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.2"/>
+                  </g>
+
+                  <!-- 5 Standard Approval Checkpoints on KAAN -->
+                  <!-- 0: MIL-STD-1797 (Cockpit / Flight Controls) -->
+                  <g class="cert-node-g" data-cert-node="0">
+                    <circle class="cert-node-pulse" cx="242" cy="74" r="9"/>
+                    <circle cx="242" cy="74" r="3.8" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+                    <g class="cert-std-stamp" transform="translate(242, 26)">
+                      <rect x="-44" y="-9" width="88" height="17" rx="8.5" fill="rgba(6,78,59,0.95)" stroke="#34d399" stroke-width="1.1"/>
+                      <text x="0" y="2.6" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace,monospace" font-size="7.2" font-weight="800">MIL-STD-1797 OK ✓</text>
+                    </g>
+                  </g>
+
+                  <!-- 1: MIL-STD-1568 (Airframe / Wing Structure & Bonding) -->
+                  <g class="cert-node-g" data-cert-node="1">
+                    <circle class="cert-node-pulse" cx="188" cy="83" r="9"/>
+                    <circle cx="188" cy="83" r="3.8" fill="#14b8a6" stroke="#0f172a" stroke-width="1"/>
+                    <g class="cert-std-stamp" transform="translate(188, 46)">
+                      <rect x="-44" y="-9" width="88" height="17" rx="8.5" fill="rgba(6,78,59,0.95)" stroke="#34d399" stroke-width="1.1"/>
+                      <text x="0" y="2.6" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace,monospace" font-size="7.2" font-weight="800">MIL-STD-1568 OK ✓</text>
+                    </g>
+                  </g>
+
+                  <!-- 2: MIL-STD-704F (EPDC / TRU Power Bus) -->
+                  <g class="cert-node-g" data-cert-node="2">
+                    <circle class="cert-node-pulse" cx="136" cy="78" r="9"/>
+                    <circle cx="136" cy="78" r="3.8" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+                    <g class="cert-std-stamp" transform="translate(136, 26)">
+                      <rect x="-44" y="-9" width="88" height="17" rx="8.5" fill="rgba(6,78,59,0.95)" stroke="#34d399" stroke-width="1.1"/>
+                      <text x="0" y="2.6" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace,monospace" font-size="7.2" font-weight="800">MIL-STD-704F OK ✓</text>
+                    </g>
+                  </g>
+
+                  <!-- 3: MIL-HDBK-516C (Engines / GEN-1/2 & APU) -->
+                  <g class="cert-node-g" data-cert-node="3">
+                    <circle class="cert-node-pulse" cx="62" cy="82" r="9"/>
+                    <circle cx="62" cy="82" r="3.8" fill="#a78bfa" stroke="#0f172a" stroke-width="1"/>
+                    <g class="cert-std-stamp" transform="translate(66, 22)">
+                      <rect x="-48" y="-9" width="96" height="17" rx="8.5" fill="rgba(6,78,59,0.95)" stroke="#34d399" stroke-width="1.1"/>
+                      <text x="0" y="2.6" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace,monospace" font-size="7.0" font-weight="800">MIL-HDBK-516C OK ✓</text>
+                    </g>
+                  </g>
+
+                  <!-- 4: DO-178C (Airborne Software & Battery Controller) -->
+                  <g class="cert-node-g" data-cert-node="4">
+                    <circle class="cert-node-pulse" cx="215" cy="82" r="9"/>
+                    <circle cx="215" cy="82" r="3.8" fill="#f59e0b" stroke="#0f172a" stroke-width="1"/>
+                    <g class="cert-std-stamp" transform="translate(268, 46)">
+                      <rect x="-38" y="-9" width="76" height="17" rx="8.5" fill="rgba(6,78,59,0.95)" stroke="#34d399" stroke-width="1.1"/>
+                      <text x="0" y="2.6" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace,monospace" font-size="7.2" font-weight="800">DO-178C OK ✓</text>
+                    </g>
+                  </g>
+
+                  <!-- Animated Certifying Engineer / Inspector Person Walking Along KAAN -->
+                  <g id="certInspectorGroup" transform="translate(242, 148)">
+                    <!-- Upward tablet scan cone toward aircraft -->
+                    <polygon id="certInspScanCone" points="-10,-26 -24,-66 12,-66 2,-26" fill="url(#certScanConeGrad)"/>
+                    <!-- Floor shadow -->
+                    <ellipse cx="0" cy="0" rx="11" ry="2.6" fill="rgba(0,0,0,0.45)"/>
+                    <!-- Legs -->
+                    <line x1="-3.5" y1="-14" x2="-5" y2="-1" stroke="#334155" stroke-width="3.2" stroke-linecap="round"/>
+                    <line x1="3.5" y1="-14" x2="5" y2="-1" stroke="#334155" stroke-width="3.2" stroke-linecap="round"/>
+                    <!-- Torso with high-vis aerospace certification vest -->
+                    <rect x="-6.5" y="-29" width="13" height="16" rx="3.5" fill="#f59e0b" stroke="#1e293b" stroke-width="1"/>
+                    <line x1="-6" y1="-20" x2="6" y2="-20" stroke="#fef3c7" stroke-width="1.4"/>
+                    <line x1="-3" y1="-28" x2="-3" y2="-14" stroke="#fef3c7" stroke-width="1.1"/>
+                    <line x1="3" y1="-28" x2="3" y2="-14" stroke="#fef3c7" stroke-width="1.1"/>
+                    <!-- Left arm holding glowing inspection tablet/clipboard -->
+                    <line x1="-6" y1="-25" x2="-12" y2="-20" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"/>
+                    <rect x="-17" y="-26" width="8.5" height="10" rx="1.6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.1"/>
+                    <line x1="-15" y1="-23" x2="-10.5" y2="-23" stroke="#34d399" stroke-width="1"/>
+                    <line x1="-15" y1="-20" x2="-10.5" y2="-20" stroke="#7dd3fc" stroke-width="1"/>
+                    <!-- Right approval arm (raises on OK!) -->
+                    <g id="certInspArmApprove">
+                      <line x1="6" y1="-25" x2="14" y2="-21" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"/>
+                      <circle cx="15" cy="-20.5" r="2.1" fill="#fde68a"/>
+                    </g>
+                    <!-- Head + safety helmet & headset -->
+                    <circle cx="0" cy="-35" r="5.3" fill="#fde68a" stroke="#1e293b" stroke-width="0.9"/>
+                    <path d="M -5.8 -36 Q 0 -43.5 5.8 -36 Z" fill="#e2e8f0" stroke="#38bdf8" stroke-width="0.9"/>
+                    <line x1="-6" y1="-36" x2="6.5" y2="-36" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"/>
+                    <!-- Pop-up green OK check bubble next to inspector when approving -->
+                    <g id="certInspCheckPop">
+                      <circle cx="18" cy="-40" r="7.2" fill="#059669" stroke="#6ee7b7" stroke-width="1.2"/>
+                      <polyline points="14.6,-40 17.1,-37.5 21.6,-42.5" fill="none" stroke="#ecfdf5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="cert-live-readout" id="certLiveReadout">
+                <div class="cert-readout-top">
+                  <span id="certReadoutTitle">MIL-STD-1797 · Uçuş Kontrol &amp; Kokpit</span>
+                  <span class="cert-readout-verdict" id="certReadoutVerdict">DENETİM</span>
+                </div>
+                <div class="cert-readout-detail" id="certReadoutDetail">Denetçi uçuş karakteristikleri &amp; kritik kontrol barasını inceliyor...</div>
+              </div>
+
+              <div class="cert-chips-grid" id="certChipsGrid">
+                <button type="button" class="cert-eq-chip" data-cert-chip="0"><span>1797</span><span class="ce-st">···</span></button>
+                <button type="button" class="cert-eq-chip" data-cert-chip="1"><span>1568</span><span class="ce-st">···</span></button>
+                <button type="button" class="cert-eq-chip" data-cert-chip="2"><span>704F</span><span class="ce-st">···</span></button>
+                <button type="button" class="cert-eq-chip" data-cert-chip="3"><span>516C</span><span class="ce-st">···</span></button>
+                <button type="button" class="cert-eq-chip" data-cert-chip="4"><span>178C</span><span class="ce-st">···</span></button>
               </div>
             </div>
-
-            <div class="cert-svg-stage">
-              <svg class="cert-kaan-svg" id="certKaanSvg" viewBox="0 0 320 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KAAN Uçak Ekipmanları Sertifikasyon Kontrol Animasyonu">
-                <defs>
-                  <linearGradient id="certScanGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
-                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.18"/>
-                  </linearGradient>
-                  <linearGradient id="certFuseGrad" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#1e293b" stop-opacity="0.72"/>
-                    <stop offset="55%" stop-color="#334155" stop-opacity="0.62"/>
-                    <stop offset="100%" stop-color="#475569" stop-opacity="0.75"/>
-                  </linearGradient>
-                </defs>
-
-                <!-- Subtle aerospace inspection grid -->
-                <g stroke="rgba(148,163,184,0.10)" stroke-width="0.7">
-                  <line x1="0" y1="50" x2="320" y2="50"/>
-                  <line x1="0" y1="101" x2="320" y2="101" stroke-dasharray="4 4"/>
-                  <line x1="0" y1="152" x2="320" y2="152"/>
-                  <line x1="80" y1="0" x2="80" y2="202"/>
-                  <line x1="160" y1="0" x2="160" y2="202"/>
-                  <line x1="240" y1="0" x2="240" y2="202"/>
-                </g>
-
-                <!-- KAAN Top-Down Airframe Silhouette (Nose Right) -->
-                <g id="certKaanAirframe">
-                  <!-- Main fuselage + swept wings + horizontal stabilizers -->
-                  <path d="M 294 101
-                           L 262 91 L 232 84 L 210 76 L 194 75
-                           L 128 22 L 98 28 L 106 76 L 84 78
-                           L 54 46 L 34 52 L 42 78 L 36 82 L 36 94
-                           L 48 97 L 48 105 L 36 108 L 36 120 L 42 124
-                           L 34 150 L 54 156 L 84 124 L 106 126
-                           L 98 174 L 128 180 L 194 127 L 210 126 L 232 118 L 262 111 Z"
-                        fill="url(#certFuseGrad)" stroke="#64748b" stroke-width="1.35" stroke-linejoin="round"/>
-                  <!-- Canopy outline -->
-                  <ellipse cx="238" cy="101" rx="22" ry="7.2" fill="rgba(56,189,248,0.16)" stroke="#7dd3fc" stroke-width="1.0"/>
-                  <!-- Twin engine nozzles & nacelles -->
-                  <rect x="33" y="83" width="44" height="11" rx="3" fill="rgba(167,139,250,0.14)" stroke="#a78bfa" stroke-width="0.9"/>
-                  <rect x="33" y="108" width="44" height="11" rx="3" fill="rgba(167,139,250,0.14)" stroke="#a78bfa" stroke-width="0.9"/>
-                  <!-- Internal EPS power bus harness -->
-                  <g fill="none" stroke="rgba(56,189,248,0.34)" stroke-width="1.25" stroke-dasharray="3 3">
-                    <path d="M 66 88 L 106 101 L 162 101 L 218 101 L 254 101"/>
-                    <path d="M 66 114 L 106 101"/>
-                    <path d="M 162 101 L 136 58"/>
-                    <path d="M 162 101 L 136 144"/>
-                  </g>
-                </g>
-
-                <!-- Continuous subtle radar scan bar -->
-                <g class="cert-scan-line">
-                  <rect x="0" y="-14" width="320" height="14" fill="url(#certScanGrad)" stroke="none"/>
-                  <line x1="0" y1="0" x2="320" y2="0"/>
-                </g>
-
-                <!-- 5 Certifiable Equipment Checkpoints -->
-                <!-- 0: Twin Engine & GEN-1/2 -->
-                <g class="cert-node-g" data-cert-node="0">
-                  <circle class="cert-node-pulse" cx="66" cy="101" r="14"/>
-                  <circle cx="66" cy="88.5" r="4.6" fill="#a78bfa" stroke="#0f172a" stroke-width="1.2"/>
-                  <circle cx="66" cy="113.5" r="4.6" fill="#a78bfa" stroke="#0f172a" stroke-width="1.2"/>
-                  <g class="cert-ok-stamp" transform="translate(66, 62)">
-                    <rect x="-24" y="-10" width="48" height="19" rx="9.5" fill="rgba(6,78,59,0.95)" stroke="#34d399" stroke-width="1.3"/>
-                    <text x="0" y="3" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="9" font-weight="800">✓ OK</text>
-                  </g>
-                  <text x="66" y="135" text-anchor="middle" fill="#c4b5fd" font-family="ui-monospace,monospace" font-size="7.2" font-weight="700">MOTOR/GEN</text>
-                </g>
-
-                <!-- 1: APU-GEN -->
-                <g class="cert-node-g" data-cert-node="1">
-                  <circle class="cert-node-pulse" cx="108" cy="101" r="12"/>
-                  <circle cx="108" cy="101" r="5.2" fill="#fb7185" stroke="#0f172a" stroke-width="1.2"/>
-                  <g class="cert-ok-stamp" transform="translate(108, 140)">
-                    <rect x="-24" y="-10" width="48" height="19" rx="9.5" fill="rgba(6,78,59,0.95)" stroke="#34d399" stroke-width="1.3"/>
-                    <text x="0" y="3" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="9" font-weight="800">✓ OK</text>
-                  </g>
-                  <text x="108" y="88" text-anchor="middle" fill="#fda4af" font-family="ui-monospace,monospace" font-size="7.2" font-weight="700">APU</text>
-                </g>
-
-                <!-- 2: TRU-1/2 & EPDC -->
-                <g class="cert-node-g" data-cert-node="2">
-                  <circle class="cert-node-pulse" cx="162" cy="101" r="13"/>
-                  <rect x="155.5" y="94.5" width="13" height="13" rx="3" fill="#38bdf8" stroke="#0f172a" stroke-width="1.2"/>
-                  <g class="cert-ok-stamp" transform="translate(162, 62)">
-                    <rect x="-24" y="-10" width="48" height="19" rx="9.5" fill="rgba(6,78,59,0.95)" stroke="#34d399" stroke-width="1.3"/>
-                    <text x="0" y="3" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="9" font-weight="800">✓ OK</text>
-                  </g>
-                  <text x="162" y="121" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace,monospace" font-size="7.2" font-weight="700">TRU/EPDC</text>
-                </g>
-
-                <!-- 3: BAT-1/2 -->
-                <g class="cert-node-g" data-cert-node="3">
-                  <circle class="cert-node-pulse" cx="212" cy="101" r="12"/>
-                  <rect x="206.5" y="95.5" width="11" height="11" rx="2.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
-                  <g class="cert-ok-stamp" transform="translate(212, 140)">
-                    <rect x="-24" y="-10" width="48" height="19" rx="9.5" fill="rgba(6,78,59,0.95)" stroke="#34d399" stroke-width="1.3"/>
-                    <text x="0" y="3" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="9" font-weight="800">✓ OK</text>
-                  </g>
-                  <text x="212" y="88" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace,monospace" font-size="7.2" font-weight="700">BAT-1/2</text>
-                </g>
-
-                <!-- 4: SPDU / SSPC & DO-178C SW -->
-                <g class="cert-node-g" data-cert-node="4">
-                  <circle class="cert-node-pulse" cx="256" cy="101" r="12"/>
-                  <circle cx="256" cy="101" r="5.0" fill="#14b8a6" stroke="#0f172a" stroke-width="1.2"/>
-                  <circle cx="136" cy="58" r="3.2" fill="#14b8a6" opacity="0.85"/>
-                  <circle cx="136" cy="144" r="3.2" fill="#14b8a6" opacity="0.85"/>
-                  <g class="cert-ok-stamp" transform="translate(256, 62)">
-                    <rect x="-24" y="-10" width="48" height="19" rx="9.5" fill="rgba(6,78,59,0.95)" stroke="#34d399" stroke-width="1.3"/>
-                    <text x="0" y="3" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="9" font-weight="800">✓ OK</text>
-                  </g>
-                  <text x="256" y="121" text-anchor="middle" fill="#5eead4" font-family="ui-monospace,monospace" font-size="7.2" font-weight="700">SPDU/SW</text>
-                </g>
-
-                <!-- Moving Inspection Targeting Reticle -->
-                <g class="cert-reticle" id="certScanReticle" transform="translate(66, 101)" opacity="0">
-                  <path d="M -16 -9 L -16 -16 L -9 -16 M 9 -16 L 16 -16 L 16 -9 M -16 9 L -16 16 L -9 16 M 9 16 L 16 16 L 16 9"
-                        fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
-                  <circle cx="0" cy="0" r="19" fill="none" stroke="rgba(56,189,248,0.42)" stroke-width="1" stroke-dasharray="4 3"/>
-                </g>
-              </svg>
-            </div>
-
-            <div class="cert-live-readout" id="certLiveReadout">
-              <div class="cert-readout-top">
-                <span id="certReadoutTitle">TF-Req-0004178 · Motor &amp; GEN-1/2</span>
-                <span class="cert-readout-verdict" id="certReadoutVerdict">DENETİM</span>
-              </div>
-              <div class="cert-readout-detail" id="certReadoutDetail">Tek arıza yedekliliği &amp; 115V AC / 400Hz regülasyon kontrolü...</div>
-            </div>
-
-            <div class="cert-chips-grid" id="certChipsGrid">
-              <button type="button" class="cert-eq-chip" data-cert-chip="0"><span>Motor</span><span class="ce-st">···</span></button>
-              <button type="button" class="cert-eq-chip" data-cert-chip="1"><span>APU</span><span class="ce-st">···</span></button>
-              <button type="button" class="cert-eq-chip" data-cert-chip="2"><span>EPDC</span><span class="ce-st">···</span></button>
-              <button type="button" class="cert-eq-chip" data-cert-chip="3"><span>BAT</span><span class="ce-st">···</span></button>
-              <button type="button" class="cert-eq-chip" data-cert-chip="4"><span>SPDU</span><span class="ce-st">···</span></button>
-            </div>
-
-            <div class="cert-final-banner" id="certFinalBanner">
-              <span id="certFinalText">Sertifikasyon uygunluk denetimi yürütülüyor...</span>
-              <span id="certFinalTag">MIL-HDBK-516C</span>
-            </div>
-          </section>
-        </aside>
+          </div>
+        </article>
 
         <div class="hud-chip hud-tl">
           <div class="spec-line">
@@ -8422,7 +8237,7 @@
       }
 
       viewport.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('.hud-bl') || e.target.closest('.dispatch-box') || e.target.closest('.manager-col') || e.target.closest('.callout-group') || e.target.closest('.cert-left-drawer') || e.target.closest('.cert-left-toggle-btn')) return;
+        if (e.target.closest('.hud-bl') || e.target.closest('.dispatch-box') || e.target.closest('.manager-col') || e.target.closest('.callout-group') || e.target.closest('.cert-float-card')) return;
         isDragging = true; lastX = e.clientX; lastY = e.clientY; dragMoved = 0;
         viewport.setPointerCapture(e.pointerId);
       });
@@ -8433,7 +8248,7 @@
           lastX = e.clientX; lastY = e.clientY; dragMoved += Math.hypot(dx, dy);
           targetYaw += dx * 0.0085;
           targetPitch = Math.max(-1.45, Math.min(1.55, targetPitch + dy * 0.0085));
-        } else if (!e.target.closest('.dispatch-box') && !e.target.closest('.manager-col') && !e.target.closest('.hud-bl') && !e.target.closest('.cert-left-drawer') && !e.target.closest('.cert-left-toggle-btn')) {
+        } else if (!e.target.closest('.dispatch-box') && !e.target.closest('.manager-col') && !e.target.closest('.hud-bl') && !e.target.closest('.cert-float-card')) {
           const hit = pickEquipmentAt(e.clientX, e.clientY);
           hoverGroup = hit;
           viewport.style.cursor = hit ? 'pointer' : 'grab';
@@ -8452,13 +8267,13 @@
       viewport.addEventListener('pointercancel', () => { isDragging = false; });
 
       viewport.addEventListener('wheel', (e) => {
-        if (e.target.closest('.dispatch-box') || e.target.closest('.manager-col') || e.target.closest('.cert-left-drawer') || e.target.closest('.cert-left-toggle-btn')) return;
+        if (e.target.closest('.dispatch-box') || e.target.closest('.manager-col') || e.target.closest('.cert-float-card')) return;
         e.preventDefault();
         targetDist = Math.max(2.1, Math.min(9.5, targetDist + e.deltaY * 0.0035));
       }, { passive: false });
 
       viewport.addEventListener('dblclick', (e) => {
-        if (e.target.closest('.hud-bl') || e.target.closest('.dispatch-box') || e.target.closest('.manager-col') || e.target.closest('.cert-left-drawer') || e.target.closest('.cert-left-toggle-btn')) return;
+        if (e.target.closest('.hud-bl') || e.target.closest('.dispatch-box') || e.target.closest('.manager-col') || e.target.closest('.cert-float-card')) return;
         applyPreset('isoFront');
       });
 
@@ -8525,98 +8340,105 @@
       function easeInOutQuad(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
 
       // =========================================================================
-      // 5B. LEFT CERTIFICATION REQUIREMENTS MENU & COMPLIANCE INSPECTION ANIMATION
+      // 5B. FLOATING CERTIFICATION REQUIREMENTS BOX & INSPECTOR APPROVAL ANIM
       // =========================================================================
       const unifiedFrameEl = document.getElementById('unifiedFrame');
-      const btnCertDrawerToggle = document.getElementById('btnCertDrawerToggle');
-      const btnCertDrawerClose = document.getElementById('btnCertDrawerClose');
-      const certLeftDrawer = document.getElementById('certLeftDrawer');
-      const sideCertSpecCard = document.getElementById('sideCertSpecCard');
-      const sideCertSpecHead = document.getElementById('sideCertSpecHead');
+      const certFloatCard = document.getElementById('certFloatCard');
+      const certFloatHead = document.getElementById('certFloatHead');
       const certAnimCard = document.getElementById('certAnimCard');
       const certProgPill = document.getElementById('certProgPill');
       const btnCertAnimPlay = document.getElementById('btnCertAnimPlay');
       const btnCertAnimReset = document.getElementById('btnCertAnimReset');
-      const certScanReticle = document.getElementById('certScanReticle');
+      const certInspectorGroup = document.getElementById('certInspectorGroup');
       const certLiveReadout = document.getElementById('certLiveReadout');
       const certReadoutTitle = document.getElementById('certReadoutTitle');
       const certReadoutVerdict = document.getElementById('certReadoutVerdict');
       const certReadoutDetail = document.getElementById('certReadoutDetail');
-      const certFinalBanner = document.getElementById('certFinalBanner');
-      const certFinalText = document.getElementById('certFinalText');
-      const certFinalTag = document.getElementById('certFinalTag');
       const cert3dOverlay = document.getElementById('cert3dOverlay');
 
       const CERT_CHECKS = [
         {
           idx: 0,
-          reqId: 'TF-Req-0004178',
-          group: 1,
-          shortLabel: 'MOTOR / GEN-1/2',
-          title: 'TF-Req-0004178 · Motor & GEN-1/2',
-          scanText: 'Çift motor IDG 115V AC / 400Hz & tek arıza yedekliliği denetleniyor...',
-          okText: '115.2V AC / 400Hz · Çift kanal yedekli güç üretimi OK ✓',
-          svgX: 66,
-          svgY: 101
+          std: 'MIL-STD-1797',
+          reqKey: 'MIL-STD-1797',
+          group: 5,
+          anchor3d: [0.00, 0.24, 1.05],
+          title: 'MIL-STD-1797 · Uçuş Kontrol & Kokpit',
+          scanText: 'Denetçi uçuş karakteristikleri & kritik kontrol barasını inceliyor...',
+          okText: 'MIL-STD-1797 OK ✓ · Uçuş kontrol & kokpit barası onaylandı.',
+          inspX: 242
         },
         {
           idx: 1,
-          reqId: 'TF-Req-0004178',
-          group: 2,
-          shortLabel: 'APU-GEN',
-          title: 'TF-Req-0004178 · APU-GEN Yardımcı Güç',
-          scanText: 'Acil/yardımcı güç devreye alma & otonom bara aktarımı denetleniyor...',
-          okText: '27.8V / Yardımcı jeneratör acil güç devralma süresi OK ✓',
-          svgX: 108,
-          svgY: 101
+          std: 'MIL-STD-1568',
+          reqKey: 'MIL-STD-1568',
+          group: 3,
+          anchor3d: [0.82, 0.08, -0.62],
+          title: 'MIL-STD-1568 · Gövde & Kanat Bonding',
+          scanText: 'Denetçi gövde/kanat korozyon önleme & topraklama hattını kontrol ediyor...',
+          okText: 'MIL-STD-1568 OK ✓ · Korozyon koruma & elektriksel bonding onaylandı.',
+          inspX: 188
         },
         {
           idx: 2,
-          reqId: 'TF-Req-0008924',
+          std: 'MIL-STD-704F',
+          reqKey: 'MIL-STD-704F',
           group: 4,
-          shortLabel: 'TRU / EPDC',
-          title: 'TF-Req-0008924 · TRU-1/2 & EPDC Bara',
-          scanText: 'MIL-STD-704F 270V HVDC / 28V DC güç kalitesi & geçici rejim testi...',
-          okText: '270.4V DC / 28.1V DC · MIL-STD-704F geçici rejim zarfı OK ✓',
-          svgX: 162,
-          svgY: 101
+          anchor3d: [0.00, 0.16, 0.12],
+          title: 'MIL-STD-704F · Güç Kalitesi (EPDC/TRU)',
+          scanText: 'Denetçi 115V AC / 270V DC / 28V DC geçici rejim zarfını ölçüyor...',
+          okText: 'MIL-STD-704F OK ✓ · Bara gerilimi & geçici rejim kalitesi onaylandı.',
+          inspX: 136
         },
         {
           idx: 3,
-          reqId: 'TF-Req-0002641',
-          group: 6,
-          shortLabel: 'BAT-1/2',
-          title: 'TF-Req-0002641 · BAT-1/2 Acil Batarya',
-          scanText: 'Çift jeneratör kaybında acil kurtarma süresi & 28V DC dayanım testi...',
-          okText: '28.0V DC · Acil kritik bara dayanımı ≥ 30 dk doğrulandı OK ✓',
-          svgX: 212,
-          svgY: 101
+          std: 'MIL-HDBK-516C',
+          reqKey: 'MIL-HDBK-516C',
+          group: 1,
+          anchor3d: [-0.22, 0.14, -1.18],
+          title: 'MIL-HDBK-516C · Motor & GEN-1/2 / APU',
+          scanText: 'Denetçi çift motor jeneratörü & tek arıza yedekliliğini doğruluyor...',
+          okText: 'MIL-HDBK-516C OK ✓ · Çift kanal güç & uçuşa elverişlilik onaylandı.',
+          inspX: 62
         },
         {
           idx: 4,
-          reqId: 'TF-Req-0007385',
-          group: 5,
-          shortLabel: 'SPDU / SW',
-          title: 'TF-Req-0007385 · SPDU / SSPC & DO-178C',
-          scanText: 'Otomatik yük atma, koruma kontaktörü & DAL-A/B/C izlenebilirlik kontrolü...',
-          okText: 'SSPC yük atma & DO-178C DAL-A/B/C doğrulama hedefleri OK ✓',
-          svgX: 256,
-          svgY: 101
+          std: 'DO-178C',
+          reqKey: 'MIL-HDBK-516C',
+          group: 6,
+          anchor3d: [-0.36, 0.10, 0.56],
+          title: 'DO-178C · Yazılım & Acil Batarya (DAL-A/B/C)',
+          scanText: 'Denetçi acil batarya dayanımı & DAL-A/B/C yazılım izlenebilirliğini onaylıyor...',
+          okText: 'DO-178C OK ✓ · Yazılım güvencesi & acil güç yönetimi onaylandı.',
+          inspX: 215
         }
       ];
 
       const certNodeEls = Array.from(document.querySelectorAll('#certKaanSvg .cert-node-g'));
       const certChipEls = Array.from(document.querySelectorAll('#certChipsGrid .cert-eq-chip'));
-      const sideCertReqEls = Array.from(document.querySelectorAll('#sideCertSpecCard .dx-req-obj'));
+      const sideCertReqEls = Array.from(document.querySelectorAll('#certFloatCard .dx-req-obj'));
 
-      // Create floating 3D OK / Inspection badges for the live 3D KAAN aircraft
+      // Floating MIL-STD-... OK badges projected directly onto the 3D KAAN aircraft
       const cert3dTagEls = CERT_CHECKS.map((c) => {
         const el = document.createElement('div');
         el.className = 'cert-3d-tag';
-        el.textContent = c.shortLabel;
+        el.textContent = c.std;
         if (cert3dOverlay) cert3dOverlay.appendChild(el);
         return el;
       });
+
+      // Floating Certifying Inspector avatar pointer on the live 3D KAAN aircraft
+      const cert3dInspectorEl = document.createElement('div');
+      cert3dInspectorEl.className = 'cert-3d-inspector';
+      cert3dInspectorEl.innerHTML = `
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="7" r="4"/>
+          <path d="M5.5 21a6.5 6.5 0 0 1 13 0"/>
+        </svg>
+        <span class="c3i-txt">Denetçi · Kontrol</span>
+      `;
+      if (cert3dOverlay) cert3dOverlay.appendChild(cert3dInspectorEl);
+      const cert3dInspectorTxt = cert3dInspectorEl.querySelector('.c3i-txt');
 
       let certDrawerOpen = false;
       let certAnimPaused = false;
@@ -8627,13 +8449,12 @@
       let certActiveGroup = 0;
       let certInspectPulse = 0;
 
-      const CERT_SCAN_DUR = 1.25;
-      const CERT_OK_HOLD = 0.85;
-      const CERT_COMPLETE_HOLD = 2.80;
+      const CERT_SCAN_DUR = 1.35;
+      const CERT_OK_HOLD = 0.95;
+      const CERT_COMPLETE_HOLD = 3.00;
 
       function refreshCertUI() {
         const passedCount = certPassed.filter(Boolean).length;
-        const allOk = passedCount === CERT_CHECKS.length;
         if (certProgPill) certProgPill.textContent = `${passedCount}/${CERT_CHECKS.length} OK`;
 
         CERT_CHECKS.forEach((c, idx) => {
@@ -8649,33 +8470,30 @@
             chip.classList.toggle('scanning', isScanning);
             chip.classList.toggle('ok', isOk);
             const st = chip.querySelector('.ce-st');
-            if (st) st.textContent = isOk ? '✓ OK' : (isScanning ? '•••' : '···');
+            if (st) st.textContent = isOk ? 'OK ✓' : (isScanning ? '•••' : '···');
           }
         });
 
-        // Update targeting reticle on KAAN schematic
         const cur = CERT_CHECKS[Math.min(certStepIdx, CERT_CHECKS.length - 1)];
-        if (certScanReticle && cur) {
-          certScanReticle.setAttribute('transform', `translate(${cur.svgX}, ${cur.svgY})`);
-          certScanReticle.setAttribute('opacity', certPhase === 'complete' ? '0' : '1');
-          const rPath = certScanReticle.querySelector('path');
-          const rCirc = certScanReticle.querySelector('circle');
-          const col = certPhase === 'ok' ? '#34d399' : '#38bdf8';
-          if (rPath) rPath.setAttribute('stroke', col);
-          if (rCirc) rCirc.setAttribute('stroke', certPhase === 'ok' ? 'rgba(52,211,153,0.55)' : 'rgba(56,189,248,0.45)');
+
+        // Move the animated Inspector figure along the KAAN aircraft & trigger approval gesture
+        if (certInspectorGroup && cur) {
+          const targetX = certPhase === 'complete' ? 160 : cur.inspX;
+          certInspectorGroup.setAttribute('transform', `translate(${targetX}, 148)`);
+          certInspectorGroup.classList.toggle('approving', certPhase === 'ok' || certPhase === 'complete');
         }
 
         // Update readout panel
         if (certLiveReadout && cur) {
           if (certPhase === 'complete') {
             certLiveReadout.classList.add('ok-state');
-            certReadoutTitle.textContent = 'MIL-HDBK-516C · Tüm Sistemler Doğrulandı';
+            certReadoutTitle.textContent = 'Denetçi Onayı · Tüm Standartlar Uyumlu';
             certReadoutVerdict.textContent = 'ALL OK ✓';
-            certReadoutDetail.textContent = 'Motor, APU, EPDC/TRU, Batarya & SPDU gereksinimleri uyumlu.';
+            certReadoutDetail.textContent = 'MIL-STD-1797, 1568, 704F, 516C ve DO-178C onaylandı.';
           } else if (certPhase === 'ok') {
             certLiveReadout.classList.add('ok-state');
             certReadoutTitle.textContent = cur.title;
-            certReadoutVerdict.textContent = 'OK ✓';
+            certReadoutVerdict.textContent = `${cur.std} OK ✓`;
             certReadoutDetail.textContent = cur.okText;
           } else {
             certLiveReadout.classList.remove('ok-state');
@@ -8685,11 +8503,11 @@
           }
         }
 
-        // Update Certification Requirements list badges & highlights
+        // Update requirement cards inside the Certification Requirements box
         sideCertReqEls.forEach((reqEl) => {
-          const rid = reqEl.dataset.certReq;
-          const badge = document.getElementById(`sideCertStatus_${rid}`);
-          const related = CERT_CHECKS.filter(c => c.reqId === rid);
+          const rKey = reqEl.dataset.certReq;
+          const badge = document.getElementById(`sideCertStatus_${rKey}`);
+          const related = CERT_CHECKS.filter(c => c.reqKey === rKey);
           const anyScan = certPhase === 'scan' && related.some(c => c.idx === certStepIdx);
           const allReqOk = related.length > 0 && related.every(c => certPassed[c.idx]);
           reqEl.classList.toggle('cert-scanning', anyScan);
@@ -8700,18 +8518,6 @@
             badge.textContent = allReqOk ? 'OK ✓' : (anyScan ? 'DENETİM...' : 'BEKLİYOR');
           }
         });
-
-        // Update final compliance banner
-        if (certFinalBanner) {
-          certFinalBanner.classList.toggle('all-ok', allOk);
-          if (allOk) {
-            certFinalText.textContent = 'TÜM EKİPMANLAR UYGUN · CERT OK (5/5) ✓';
-            certFinalTag.textContent = 'UYGUN ✓';
-          } else {
-            certFinalText.textContent = `Uygunluk denetimi sürüyor (${passedCount}/${CERT_CHECKS.length})...`;
-            certFinalTag.textContent = 'MIL-HDBK-516C';
-          }
-        }
 
         // Active 3D highlight group
         if (!certDrawerOpen || certPhase === 'complete') {
@@ -8739,45 +8545,42 @@
         refreshCertUI();
       }
 
-      function setCertDrawerOpen(open) {
+      function setCertCardOpen(open) {
         certDrawerOpen = !!open;
-        if (certLeftDrawer) certLeftDrawer.classList.toggle('open', certDrawerOpen);
-        if (btnCertDrawerToggle) {
-          btnCertDrawerToggle.classList.toggle('open', certDrawerOpen);
-          btnCertDrawerToggle.setAttribute('aria-expanded', String(certDrawerOpen));
-        }
+        if (certFloatCard) certFloatCard.classList.toggle('collapsed', !certDrawerOpen);
+        if (certFloatHead) certFloatHead.setAttribute('aria-expanded', String(certDrawerOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('cert-open', certDrawerOpen);
         if (cert3dOverlay) cert3dOverlay.classList.toggle('active', certDrawerOpen && showAircraft);
         if (certDrawerOpen) {
+          certAnimPaused = false;
+          if (certAnimCard) certAnimCard.classList.remove('paused');
+          if (btnCertAnimPlay) btnCertAnimPlay.textContent = '❚❚';
           resetCertInspection();
         } else {
           certActiveGroup = 0;
         }
       }
 
-      function toggleSideCertSpec() {
-        if (!sideCertSpecCard || !sideCertSpecHead) return;
-        const willExpand = sideCertSpecCard.classList.contains('collapsed');
-        sideCertSpecCard.classList.toggle('collapsed', !willExpand);
-        sideCertSpecHead.setAttribute('aria-expanded', String(willExpand));
-      }
-
-      if (btnCertDrawerToggle) btnCertDrawerToggle.addEventListener('click', () => setCertDrawerOpen(!certDrawerOpen));
-      if (btnCertDrawerClose) btnCertDrawerClose.addEventListener('click', () => setCertDrawerOpen(false));
-      if (sideCertSpecHead) {
-        sideCertSpecHead.addEventListener('click', toggleSideCertSpec);
-        sideCertSpecHead.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSideCertSpec(); }
+      if (certFloatHead) {
+        certFloatHead.addEventListener('click', () => setCertCardOpen(!certDrawerOpen));
+        certFloatHead.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setCertCardOpen(!certDrawerOpen); }
         });
       }
       if (btnCertAnimPlay) {
-        btnCertAnimPlay.addEventListener('click', () => {
+        btnCertAnimPlay.addEventListener('click', (e) => {
+          e.stopPropagation();
           certAnimPaused = !certAnimPaused;
           if (certAnimCard) certAnimCard.classList.toggle('paused', certAnimPaused);
           btnCertAnimPlay.textContent = certAnimPaused ? '▶' : '❚❚';
         });
       }
-      if (btnCertAnimReset) btnCertAnimReset.addEventListener('click', resetCertInspection);
+      if (btnCertAnimReset) {
+        btnCertAnimReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          resetCertInspection();
+        });
+      }
 
       certNodeEls.forEach((node) => {
         node.addEventListener('click', () => jumpCertInspection(parseInt(node.dataset.certNode, 10) || 0));
@@ -8825,16 +8628,21 @@
 
       function syncCert3DOverlay() {
         if (!cert3dOverlay) return;
-        const active = certDrawerOpen && showAircraft && !traceMode;
+        const active = certDrawerOpen && showAircraft && !traceMode && !!latestMVP;
         cert3dOverlay.classList.toggle('active', active);
         if (!active) return;
+
+        const vwO = Math.max(1, viewport.clientWidth);
+        const vhO = Math.max(1, viewport.clientHeight);
+        let activeScreenPt = null;
 
         CERT_CHECKS.forEach((c, idx) => {
           const el = cert3dTagEls[idx];
           if (!el) return;
-          const p = projectedAnchors[c.group];
+          const p = project3D(c.anchor3d, latestMVP, vwO, vhO);
           const isScanning = (certPhase === 'scan' && certStepIdx === idx);
           const isOk = certPassed[idx];
+          if (p && idx === certStepIdx && certPhase !== 'complete') activeScreenPt = p;
           if (!p || (!isScanning && !isOk)) {
             el.classList.remove('visible');
             return;
@@ -8844,8 +8652,20 @@
           el.classList.add('visible');
           el.classList.toggle('scanning', isScanning);
           el.classList.toggle('ok', isOk && !isScanning);
-          el.textContent = isScanning ? `${c.shortLabel} · DENETİM` : `${c.shortLabel} · OK ✓`;
+          el.textContent = isScanning ? `${c.std} · DENETİM...` : `${c.std} OK ✓`;
         });
+
+        // Position floating Inspector indicator near active 3D checkpoint
+        if (activeScreenPt) {
+          cert3dInspectorEl.style.left = `${activeScreenPt.x.toFixed(1)}px`;
+          cert3dInspectorEl.style.top = `${activeScreenPt.y.toFixed(1)}px`;
+          cert3dInspectorEl.classList.add('visible');
+          const curOk = certPhase === 'ok';
+          cert3dInspectorEl.classList.toggle('ok', curOk);
+          if (cert3dInspectorTxt) cert3dInspectorTxt.textContent = curOk ? 'Denetçi · Onayladı ✓' : 'Denetçi · İnceliyor...';
+        } else {
+          cert3dInspectorEl.classList.remove('visible');
+        }
       }
 
       refreshCertUI();
@@ -8887,8 +8707,8 @@
         let targetOcc = 0;
         let targetLeftOcc = 0;
         let targetExtraDist = 0;
-        if (certDrawerOpen && certLeftDrawer) {
-          targetLeftOcc = Math.min(vw * 0.42, (certLeftDrawer.offsetWidth || 350) + 22);
+        if (certDrawerOpen && certFloatCard) {
+          targetLeftOcc = Math.min(vw * 0.40, (certFloatCard.offsetWidth || 348) + 20);
         }
         if (dispatchOpen) {
           const nomDispW = (showAircraft ? dispatchBox.offsetWidth : dispatchRehostedBox.offsetWidth) || 260;
