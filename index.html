@@ -13243,7 +13243,7 @@
 
       const srsLeadBubbleEl = document.createElement('div');
       srsLeadBubbleEl.className = 'avrd-3d-bubble srs-lead';
-      srsLeadBubbleEl.innerHTML = '<span class="avrd-speaker-role">👩‍💻 YAZILIM LİDERİ · SRS KODLAMA</span><span class="avrd-speaker-text" id="srsLeadText"></span>';
+      srsLeadBubbleEl.innerHTML = '<span class="avrd-speaker-role">👩‍💻 YAZILIM LİDERİ · SRS GEREKSİNİMLERİ</span><span class="avrd-speaker-text" id="srsLeadText"></span>';
       if (srs3dOverlay) srs3dOverlay.appendChild(srsLeadBubbleEl);
       const srsLeadTextEl = document.getElementById('srsLeadText');
 
@@ -13285,7 +13285,7 @@
           const badge = document.getElementById(`sideSrsStatus_${rId}`);
           if (badge) {
             if (isCur) {
-              badge.textContent = 'KODLANIYOR...';
+              badge.textContent = 'YAZILIYOR...';
             } else if (isDone) {
               badge.textContent = 'YAZILDI ✓';
             } else {
@@ -13494,9 +13494,9 @@
           srsLeadBubbleEl.classList.add('visible');
           if (srsLeadTextEl) {
             if (srsPhase === 'intro') {
-              srsLeadTextEl.textContent = '💻 Gerçek uçak için artık software’i yazmaya başlıyorum! Ekip olarak 3 SRS gereksinimini koda döküyoruz.';
+              srsLeadTextEl.textContent = '💻 Uçak yazılımı için gerekli olan her şey hazır! Hadi şimdi 3 SRS yazılım gereksinimini yazalım.';
             } else if (srsPhase === 'complete') {
-              srsLeadTextEl.textContent = 'Harika! Gerçek uçak için 3/3 SRS yazılım gereksinimi kodlandı ve hazır ✓';
+              srsLeadTextEl.textContent = 'Harika! Uçak yazılımı için 3/3 SRS yazılım gereksinimi yazıldı ve hazır ✓';
             } else if (cur) {
               srsLeadTextEl.textContent = cur.leadLine;
             }
