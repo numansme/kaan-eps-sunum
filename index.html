@@ -3094,7 +3094,7 @@
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 24px;
+      gap: 20px;
       pointer-events: none;
       max-width: calc(100% - 32px);
       max-height: calc(100% - 62px);
@@ -3160,28 +3160,33 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
+      padding-left: 71px;
       pointer-events: none;
+      transition: padding-left 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .l2-float-row,
-    .l3-float-row {
+    .l3-float-row,
+    .l4-float-row {
       position: relative;
       z-index: 2;
       display: flex;
       justify-content: flex-start;
       align-items: flex-start;
-      gap: 32px;
-      padding-left: 96px;
+      gap: 24px;
+      padding-left: 194px;
       pointer-events: none;
       transition: padding-left 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .l3-float-row {
+    .l3-float-row,
+    .l4-float-row {
       padding-left: 0;
       gap: 24px;
     }
 
-    .l1-float-stack .l3-float-row .cert-float-card.dx-spec-card.collapsed {
+    .l1-float-stack .l3-float-row .cert-float-card.dx-spec-card.collapsed,
+    .l1-float-stack .l4-float-row .cert-float-card.dx-spec-card.collapsed {
       width: 192px;
     }
 
@@ -3194,7 +3199,7 @@
     }
 
     .l1-float-stack.ts-active .l2-float-row {
-      padding-left: 0;
+      padding-left: 48px;
     }
 
     .cert-float-card {
@@ -3388,7 +3393,11 @@
     }
 
     .l3-float-row .cert-float-body {
-      max-height: calc(100vh - 296px);
+      max-height: calc(100vh - 340px);
+    }
+
+    .l4-float-row .cert-float-body {
+      max-height: calc(100vh - 480px);
     }
 
     .cert-float-card:hover {
@@ -3409,6 +3418,7 @@
     .cert-float-card .dx-spec-titles {
       min-width: 0;
       flex: 1 1 auto;
+      overflow: hidden;
     }
 
     .cert-float-card .dx-spec-name {
@@ -3578,7 +3588,8 @@
     #ts3dOverlay,
     #frs3dOverlay,
     #icd3dOverlay,
-    #sil3dOverlay {
+    #sil3dOverlay,
+    #srs3dOverlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -3593,7 +3604,8 @@
     #ts3dOverlay.active,
     #frs3dOverlay.active,
     #icd3dOverlay.active,
-    #sil3dOverlay.active {
+    #sil3dOverlay.active,
+    #srs3dOverlay.active {
       display: block;
     }
 
@@ -3931,13 +3943,26 @@
       color: #fdba74;
     }
 
+    .avrd-3d-bubble.srs-lead {
+      background: rgba(64, 16, 46, 0.96);
+      border: 1.6px solid rgba(244, 114, 182, 0.96);
+      color: #fce7f3;
+      max-width: 274px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.56), 0 0 20px rgba(236, 72, 153, 0.44);
+    }
+
+    .avrd-3d-bubble.srs-lead .avrd-speaker-role {
+      color: #f9a8d4;
+    }
+
     .avrd-3d-bubble.engineer.confirmed,
     .avrd-3d-bubble.eps-eng.confirmed,
     .avrd-3d-bubble.sub-lead.confirmed,
     .avrd-3d-bubble.sub-meas.confirmed,
     .avrd-3d-bubble.frs-eng.confirmed,
     .avrd-3d-bubble.icd-sub.confirmed,
-    .avrd-3d-bubble.sil-sw.confirmed {
+    .avrd-3d-bubble.sil-sw.confirmed,
+    .avrd-3d-bubble.srs-lead.confirmed {
       background: rgba(6, 52, 42, 0.96);
       border-color: rgba(52, 211, 153, 0.96);
       color: #ecfdf5;
@@ -3950,7 +3975,8 @@
     .avrd-3d-bubble.sub-meas.confirmed .avrd-speaker-role,
     .avrd-3d-bubble.frs-eng.confirmed .avrd-speaker-role,
     .avrd-3d-bubble.icd-sub.confirmed .avrd-speaker-role,
-    .avrd-3d-bubble.sil-sw.confirmed .avrd-speaker-role {
+    .avrd-3d-bubble.sil-sw.confirmed .avrd-speaker-role,
+    .avrd-3d-bubble.srs-lead.confirmed .avrd-speaker-role {
       color: #6ee7b7;
     }
 
@@ -3959,14 +3985,15 @@
     }
 
     .unified-frame.cert-open .hud-bl {
-      left: 368px;
+      left: 440px;
     }
 
     .unified-frame.sys-open .hud-bl {
-      left: 468px;
+      left: 556px;
     }
 
-    .unified-frame.icd-open .hud-bl {
+    .unified-frame.icd-open .hud-bl,
+    .unified-frame.srs-open .hud-bl {
       left: 392px;
     }
 
@@ -3975,7 +4002,7 @@
     }
 
     .unified-frame.sil-open .hud-bl {
-      left: 716px;
+      left: 740px;
     }
 
     @media (max-width: 820px) {
@@ -3989,7 +4016,8 @@
       #l1TraceSvg { display: none; }
       .l1-float-row,
       .l2-float-row,
-      .l3-float-row {
+      .l3-float-row,
+      .l4-float-row {
         flex-direction: column;
         justify-content: flex-start;
         padding-left: 0;
@@ -3997,12 +4025,14 @@
       }
       .l1-float-stack .cert-float-card.dx-spec-card,
       .l1-float-stack .l3-float-row .cert-float-card.dx-spec-card.collapsed,
+      .l1-float-stack .l4-float-row .cert-float-card.dx-spec-card.collapsed,
       .l1-float-stack .cert-float-card:not(.collapsed).dx-spec-card { width: min(320px, calc(100vw - 24px)); }
       .unified-frame.cert-open .hud-bl,
       .unified-frame.sys-open .hud-bl,
       .unified-frame.icd-open .hud-bl,
       .unified-frame.frs-open .hud-bl,
-      .unified-frame.sil-open .hud-bl { left: 16px; }
+      .unified-frame.sil-open .hud-bl,
+      .unified-frame.srs-open .hud-bl { left: 16px; }
     }
   </style>
 </head>
@@ -4097,8 +4127,9 @@
         <div id="frs3dOverlay" aria-hidden="true"></div>
         <div id="icd3dOverlay" aria-hidden="true"></div>
         <div id="sil3dOverlay" aria-hidden="true"></div>
+        <div id="srs3dOverlay" aria-hidden="true"></div>
 
-        <!-- Floating 3DEXPERIENCE + DOORS Traceability Hierarchy (Cert + AVRD -> System + TS -> ICD -> FRS <- SIL Tests) -->
+        <!-- Floating 3DEXPERIENCE + DOORS Traceability Hierarchy (Cert + AVRD -> System + TS -> ICD -> FRS <- SIL Tests, SRS -> FRS) -->
         <div class="l1-float-stack" id="l1FloatStack">
           <svg id="l1TraceSvg" aria-hidden="true">
             <defs>
@@ -4127,6 +4158,7 @@
             <path id="floatArrowFrsToSys" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
             <path id="floatArrowIcdToFrs" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
             <path id="floatArrowSilToFrs" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
+            <path id="floatArrowSrsToFrs" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
           </svg>
 
           <!-- Top Row: Level 1 Certification Requirements + Airvehicle Requirements -->
@@ -4882,6 +4914,89 @@
                       <div class="tp-row"><span class="tp-k inj">INJECT</span><span class="tp-v">TRU_OUT_VOLT → 32.4 V (&gt; 31.5 V) sinyali ver</span></div>
                       <div class="tp-row"><span class="tp-k exp">EXPECT</span><span class="tp-v">TRU_CONT_CMD == OPEN &amp; TRU_HEALTH == DEGRADED</span></div>
                     </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Fourth Row: Software Requirements (IBM DOORS SRS — Aligned Directly Under ICD, Arrow to FRS) -->
+          <div class="l4-float-row" id="l4FloatRow">
+            <article class="dx-spec-card sys-spec doors-spec cert-float-card collapsed" id="srsFloatCard" aria-label="Software Requirements">
+              <div class="dx-spec-head" id="srsFloatHead" role="button" tabindex="0" aria-expanded="false">
+                <div class="dx-spec-left">
+                  <div class="dx-spec-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="11" fill="#0062a8"/>
+                      <path d="M12.6 7.0H16.2V17.4H12.6V16.1H14.9V8.3H12.6Z" fill="#ffffff"/>
+                      <path d="M7.6 7.0L12.9 6.0V18.3L7.6 17.3Z" fill="#ffffff"/>
+                      <path d="M12.0 11.2C12.5 11.2 12.6 11.6 12.6 12.2C12.6 12.8 12.5 13.2 12.0 13.2V11.2Z" fill="#0062a8"/>
+                    </svg>
+                  </div>
+                  <div class="dx-spec-titles">
+                    <div class="dx-meta-row">
+                      <span class="dx-state-pill frs-pill">SRS</span>
+                    </div>
+                    <div class="dx-spec-name">Software Requirements</div>
+                  </div>
+                </div>
+                <div class="cert-float-head-right">
+                  <div class="cert-head-ctrls">
+                    <span class="cert-prog-pill" id="srsProgPill">0/3 SRS</span>
+                    <button type="button" class="cert-mini-btn" id="btnSrsAnimPlay" title="Duraklat / Devam Et" aria-label="Software Requirements animasyonunu duraklat veya devam ettir">❚❚</button>
+                    <button type="button" class="cert-mini-btn" id="btnSrsAnimReset" title="Baştan Başlat" aria-label="Software Requirements animasyonunu baştan başlat">↻</button>
+                  </div>
+                  <span class="cert-spec-chevron" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="cert-float-body">
+                <div class="dx-req-obj" data-srs-req="KAAN_SRS_305" data-srs-idx="0">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">KAAN_SRS_305</span></span>
+                      <span class="cert-req-badge" id="sideSrsStatus_KAAN_SRS_305">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">Battery Low-Voltage Caution Output</div>
+                    <div class="dx-pseudo"><span class="pk">IF</span> <span class="ps">BATTERY_INFO</span> <span class="pk">EQUALS</span> <span class="pv">LOW</span>
+  <span class="pk">SET FOLLOWING:</span>
+    <span class="ps">CAS_BAT_LOW_FLAG</span> = <span class="pv">TRUE</span>
+    <span class="ps">BAT_WARN_LED_CMD</span> = <span class="pv">TRUE</span>
+    <span class="ps">NVM_BAT_LOG_REQ</span>  = <span class="pv">TRUE</span></div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-srs-req="KAAN_SRS_618" data-srs-idx="1">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">KAAN_SRS_618</span></span>
+                      <span class="cert-req-badge" id="sideSrsStatus_KAAN_SRS_618">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">Emergency Battery Bus Transfer State</div>
+                    <div class="dx-pseudo"><span class="pk">IF</span> <span class="ps">GEN_DUAL_FAULT</span> <span class="pk">EQUALS</span> <span class="pv">TRUE</span>
+  <span class="pk">SET FOLLOWING:</span>
+    <span class="ps">EMERG_BAT_BUS_CMD</span> = <span class="pv">TRUE</span>
+    <span class="ps">NON_ESS_SHED_REQ</span>  = <span class="pv">TRUE</span>
+    <span class="ps">EPS_EMERG_MODE</span>    = <span class="pv">TRUE</span></div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-srs-req="KAAN_SRS_472" data-srs-idx="2">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">KAAN_SRS_472</span></span>
+                      <span class="cert-req-badge" id="sideSrsStatus_KAAN_SRS_472">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">TRU Contactor Isolation Command</div>
+                    <div class="dx-pseudo"><span class="pk">IF</span> <span class="ps">TRU_HEALTH</span> <span class="pk">EQUALS</span> <span class="pv">DEGRADED</span>
+  <span class="pk">SET FOLLOWING:</span>
+    <span class="ps">TRU_ISOL_RELAY_OPEN</span> = <span class="pv">TRUE</span>
+    <span class="ps">DC_TIE_BUS_CLOSE</span>    = <span class="pv">TRUE</span>
+    <span class="ps">TRU_FAULT_FLAG</span>      = <span class="pv">TRUE</span></div>
                   </div>
                 </div>
               </div>
@@ -7993,6 +8108,82 @@
       })();
 
       // =========================================================================
+      // 1A-VIII. 3D SOFTWARE ENGINEERING TEAM FOR SRS ANIMATION
+      // 3 separate computer workstations (reuses silTeam3D.deskMesh):
+      //   1) Female Software Lead (rose-magenta blazer + long hair & ponytail + glasses, typing SRS requirements)
+      //   2) Software Developer 2 (cobalt-blue jacket, coding at second computer)
+      //   3) Software Developer 3 (amber-orange jacket, coding at third computer)
+      // =========================================================================
+      const srsTeam3D = (() => {
+        function buildSeatedBody(jacketMain, jacketTrim, collarCol) {
+          const b = createMeshBuilder();
+          b.addBox(0, 0.205, -0.02, 0.144, 0.058, 0.110, '#1e293b', 0.34, 0, 0);
+          for (const sx of [-0.044, 0.044]) {
+            b.addTube([sx, 0.198, -0.01], [sx, 0.190, 0.105], 0.029, 0.025, 10, '#1e293b', 0.34, 0, 0);
+            b.addTube([sx, 0.190, 0.105], [sx, 0.026, 0.112], 0.025, 0.021, 10, '#1e293b', 0.34, 0, 0);
+            b.addBox(sx, 0.016, 0.128, 0.044, 0.030, 0.074, '#0f172a', 0.50, 0, 0);
+          }
+          b.addBox(0, 0.308, -0.02, 0.156, 0.154, 0.090, jacketMain, 0.48, 0.12, 0);
+          b.addBox(0, 0.388, -0.02, 0.152, 0.026, 0.082, jacketTrim, 0.44, 0.08, 0);
+          b.addBox(0, 0.366, 0.027, 0.032, 0.052, 0.008, collarCol, 0.72, 0.24, 0);
+          b.addBox(0, 0.326, 0.029, 0.030, 0.036, 0.009, '#f8fafc', 0.62, 0.16, 0);
+          return b.upload();
+        }
+        function buildTypingArms(upperCol, lowerCol) {
+          const al = createMeshBuilder();
+          al.addTube([0, 0, 0], [0.008, -0.082, 0.056], 0.021, 0.019, 10, upperCol, 0.44, 0, 0);
+          al.addTube([0.008, -0.082, 0.056], [-0.038, -0.088, 0.158], 0.018, 0.016, 10, lowerCol, 0.44, 0, 0);
+          al.addEllipsoid(-0.042, -0.089, 0.172, 0.021, 0.017, 0.023, 8, 10, '#f3c69f', 0.32, 0.05, 0);
+          const ar = createMeshBuilder();
+          ar.addTube([0, 0, 0], [-0.008, -0.082, 0.056], 0.021, 0.019, 10, upperCol, 0.44, 0, 0);
+          ar.addTube([-0.008, -0.082, 0.056], [0.038, -0.088, 0.158], 0.018, 0.016, 10, lowerCol, 0.44, 0, 0);
+          ar.addEllipsoid(0.042, -0.089, 0.172, 0.021, 0.017, 0.023, 8, 10, '#f3c69f', 0.32, 0.05, 0);
+          return { l: al.upload(), r: ar.upload() };
+        }
+
+        // 1) Seated Female Software Lead (Rose-Magenta Blazer + White Blouse + Long Chestnut Hair & Ponytail + Glasses)
+        const womanBodyMesh = buildSeatedBody('#db2777', '#9d174d', '#fbcfe8');
+        const womanArms = buildTypingArms('#db2777', '#ec4899');
+        const wh = createMeshBuilder();
+        // Face & warm skin tone
+        wh.addEllipsoid(0, 0.062, 0, 0.055, 0.065, 0.057, 12, 14, '#f5cbb0', 0.30, 0.04, 0);
+        // Full chestnut-brown hair crown + side locks draping past shoulders + ponytail in back
+        wh.addEllipsoid(0, 0.092, -0.008, 0.062, 0.050, 0.063, 12, 14, '#451a03', 0.36, 0.02, 0);
+        wh.addTube([-0.052, 0.082, -0.014], [-0.062, -0.018, -0.018], 0.022, 0.018, 10, '#451a03', 0.36, 0.02, 0);
+        wh.addTube([ 0.052, 0.082, -0.014], [ 0.062, -0.018, -0.018], 0.022, 0.018, 10, '#451a03', 0.36, 0.02, 0);
+        // Back hair volume + sleek ponytail tied with rose scrunchy
+        wh.addEllipsoid(0, 0.052, -0.048, 0.052, 0.052, 0.030, 10, 12, '#451a03', 0.36, 0.02, 0);
+        wh.addEllipsoid(0, 0.086, -0.068, 0.022, 0.022, 0.020, 8, 10, '#f472b6', 0.65, 0.20, 0);
+        wh.addTube([0, 0.082, -0.072], [0, -0.032, -0.095], 0.026, 0.015, 10, '#451a03', 0.36, 0.02, 0);
+        // Sleek glasses
+        wh.addBox(-0.021, 0.066, 0.054, 0.026, 0.016, 0.007, '#0f172a', 0.78, 0.12, 0);
+        wh.addBox( 0.021, 0.066, 0.054, 0.026, 0.016, 0.007, '#0f172a', 0.78, 0.12, 0);
+        wh.addBox(0, 0.068, 0.054, 0.016, 0.004, 0.006, '#475569', 0.78, 0, 0);
+        const womanHeadMesh = wh.upload();
+
+        // 2) Seated Developer 2 (Cobalt-Blue Software Jacket — reuses sysTeam3D.epsHeadMesh)
+        const dev2BodyMesh = buildSeatedBody('#2563eb', '#1d4ed8', '#bfdbfe');
+        const dev2Arms = buildTypingArms('#2563eb', '#3b82f6');
+
+        // 3) Seated Developer 3 (Amber-Orange Software Jacket — reuses silTeam3D.swHeadMesh)
+        const dev3BodyMesh = buildSeatedBody('#ea580c', '#c2410c', '#fed7aa');
+        const dev3Arms = buildTypingArms('#ea580c', '#f97316');
+
+        // Dynamic Lead Monitor -> KAAN Equipment SRS coding link ray (2 verts)
+        const rayBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, rayBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(6), gl.DYNAMIC_DRAW);
+
+        return {
+          womanBodyMesh, womanHeadMesh,
+          womanArmLMesh: womanArms.l, womanArmRMesh: womanArms.r,
+          dev2BodyMesh, dev2ArmLMesh: dev2Arms.l, dev2ArmRMesh: dev2Arms.r,
+          dev3BodyMesh, dev3ArmLMesh: dev3Arms.l, dev3ArmRMesh: dev3Arms.r,
+          rayBuf
+        };
+      })();
+
+      // =========================================================================
       // 1B. SELF-CONTAINED WEBGL 3D FLIGHT SIMULATOR (6-DOF + ANIMATED PILOT + DOME)
       // Same textureless aerospace CAD cutaway style as KAAN!
       // =========================================================================
@@ -9923,6 +10114,9 @@
         if (certDrawerOpen && typeof setSilCardOpen === 'function' && silOpen) {
           setSilCardOpen(false);
         }
+        if (certDrawerOpen && typeof setSrsCardOpen === 'function' && srsOpen) {
+          setSrsCardOpen(false);
+        }
         if (certFloatCard) certFloatCard.classList.toggle('collapsed', !certDrawerOpen);
         if (certFloatHead) certFloatHead.setAttribute('aria-expanded', String(certDrawerOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('cert-open', certDrawerOpen);
@@ -10323,6 +10517,9 @@
         if (avrdOpen && typeof setSilCardOpen === 'function' && silOpen) {
           setSilCardOpen(false);
         }
+        if (avrdOpen && typeof setSrsCardOpen === 'function' && srsOpen) {
+          setSrsCardOpen(false);
+        }
         if (avrdFloatCard) avrdFloatCard.classList.toggle('collapsed', !avrdOpen);
         if (avrdFloatHead) avrdFloatHead.setAttribute('aria-expanded', String(avrdOpen));
         if (avrd3dOverlay) avrd3dOverlay.classList.toggle('active', avrdOpen && showAircraft);
@@ -10702,6 +10899,31 @@
           silArrowEl.classList.toggle('lit', silLit);
           silArrowEl.setAttribute('marker-end', silLit ? 'url(#floatTraceArrowFrsLit)' : 'url(#floatTraceArrowFrs)');
         }
+
+        // Violet traceability arrow: Software Requirements (Row 4, under ICD) -> Functional Requirements (Row 3, center)
+        const srsCardEl = document.getElementById('srsFloatCard');
+        const srsArrowEl = document.getElementById('floatArrowSrsToFrs');
+        if (srsCardEl && frsCardEl && srsArrowEl) {
+          const srsR = srsCardEl.getBoundingClientRect();
+          const frsR = frsCardEl.getBoundingClientRect();
+          const frsMidX = (frsR.left - sr.left) + frsR.width * 0.50;
+          const frsBotY = (frsR.bottom - sr.top) + 3;
+          const srsRightX = srsR.right - sr.left;
+          const srsTopY = srsR.top - sr.top;
+          if (srsRightX + 14 < frsMidX) {
+            // Smooth right-then-up elbow curve from SRS right edge to FRS bottom-center (never touches ICD!)
+            const srsMidY = srsTopY + Math.min(28, srsR.height * 0.5);
+            srsArrowEl.setAttribute('d', `M ${srsRightX.toFixed(1)},${srsMidY.toFixed(1)} C ${frsMidX.toFixed(1)},${srsMidY.toFixed(1)} ${frsMidX.toFixed(1)},${srsMidY.toFixed(1)} ${frsMidX.toFixed(1)},${frsBotY.toFixed(1)}`);
+          } else {
+            // When SRS card is expanded directly beneath FRS, shoot cleanly up from SRS top edge to FRS bottom-center
+            const startX = Math.max((srsR.left - sr.left) + 24, Math.min(srsRightX - 24, frsMidX));
+            const midY = frsBotY + (srsTopY - frsBotY) * 0.50;
+            srsArrowEl.setAttribute('d', `M ${startX.toFixed(1)},${srsTopY.toFixed(1)} C ${startX.toFixed(1)},${midY.toFixed(1)} ${frsMidX.toFixed(1)},${midY.toFixed(1)} ${frsMidX.toFixed(1)},${frsBotY.toFixed(1)}`);
+          }
+          const srsLit = ((typeof srsOpen !== 'undefined') && srsOpen) || ((typeof frsOpen !== 'undefined') && frsOpen);
+          srsArrowEl.classList.toggle('lit', srsLit);
+          srsArrowEl.setAttribute('marker-end', srsLit ? 'url(#floatTraceArrowFrsLit)' : 'url(#floatTraceArrowFrs)');
+        }
       }
 
       let floatArrowRaf = 0;
@@ -10719,6 +10941,7 @@
         floatArrowRaf = requestAnimationFrame(step);
       }
       window.addEventListener('resize', updateFloatTraceArrows);
+      if (l1FloatStack) l1FloatStack.addEventListener('transitionend', updateFloatTraceArrows);
 
       function refreshSysUI() {
         const doneCount = sysDecided.filter(Boolean).length;
@@ -10794,6 +11017,9 @@
         }
         if (sysOpen && typeof setSilCardOpen === 'function' && silOpen) {
           setSilCardOpen(false);
+        }
+        if (sysOpen && typeof setSrsCardOpen === 'function' && srsOpen) {
+          setSrsCardOpen(false);
         }
         if (sysFloatCard) sysFloatCard.classList.toggle('collapsed', !sysOpen);
         if (sysFloatHead) sysFloatHead.setAttribute('aria-expanded', String(sysOpen));
@@ -11162,6 +11388,7 @@
         if (tsOpen && typeof setFrsCardOpen === 'function' && frsOpen) setFrsCardOpen(false);
         if (tsOpen && typeof setIcdCardOpen === 'function' && icdOpen) setIcdCardOpen(false);
         if (tsOpen && typeof setSilCardOpen === 'function' && silOpen) setSilCardOpen(false);
+        if (tsOpen && typeof setSrsCardOpen === 'function' && srsOpen) setSrsCardOpen(false);
         if (tsFloatCard) tsFloatCard.classList.toggle('collapsed', !tsOpen);
         if (tsFloatHead) tsFloatHead.setAttribute('aria-expanded', String(tsOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('ts-active', tsOpen);
@@ -11572,6 +11799,7 @@
         if (frsOpen && tsOpen) setTsCardOpen(false);
         if (frsOpen && typeof setIcdCardOpen === 'function' && icdOpen) setIcdCardOpen(false);
         if (frsOpen && typeof setSilCardOpen === 'function' && silOpen) setSilCardOpen(false);
+        if (frsOpen && typeof setSrsCardOpen === 'function' && srsOpen) setSrsCardOpen(false);
         if (frsFloatCard) frsFloatCard.classList.toggle('collapsed', !frsOpen);
         if (frsFloatHead) frsFloatHead.setAttribute('aria-expanded', String(frsOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('frs-open', frsOpen);
@@ -11996,6 +12224,7 @@
         if (icdOpen && tsOpen) setTsCardOpen(false);
         if (icdOpen && frsOpen) setFrsCardOpen(false);
         if (icdOpen && typeof setSilCardOpen === 'function' && silOpen) setSilCardOpen(false);
+        if (icdOpen && typeof setSrsCardOpen === 'function' && srsOpen) setSrsCardOpen(false);
         if (icdFloatCard) icdFloatCard.classList.toggle('collapsed', !icdOpen);
         if (icdFloatHead) icdFloatHead.setAttribute('aria-expanded', String(icdOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('icd-open', icdOpen);
@@ -12620,9 +12849,9 @@
       let silSwLegSwing = 0, silSwBobY = 0, silSwArmAngle = -0.35, silSwHeadPitch = 0;
 
       const SIL_WRITE_DUR    = 2.65;
-      const SIL_WALK_DUR     = 1.25;
-      const SIL_SYS_TALK_DUR = 2.95;
-      const SIL_SW_TALK_DUR  = 2.95;
+      const SIL_WALK_DUR     = 2.00;
+      const SIL_SYS_TALK_DUR = 4.80;
+      const SIL_SW_TALK_DUR  = 4.80;
 
       function refreshSilUI() {
         const doneCount = silWritten.filter(Boolean).length;
@@ -12691,6 +12920,7 @@
         if (silOpen && tsOpen) setTsCardOpen(false);
         if (silOpen && frsOpen) setFrsCardOpen(false);
         if (silOpen && icdOpen) setIcdCardOpen(false);
+        if (silOpen && typeof setSrsCardOpen === 'function' && srsOpen) setSrsCardOpen(false);
         if (silFloatCard) silFloatCard.classList.toggle('collapsed', !silOpen);
         if (silFloatHead) silFloatHead.setAttribute('aria-expanded', String(silOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('sil-active', silOpen);
@@ -12958,6 +13188,325 @@
       }
 
       refreshSilUI();
+
+      // =========================================================================
+      // 5I. FLOATING IBM DOORS SOFTWARE REQUIREMENTS (SRS) + 3D SOFTWARE TEAM
+      //     (Female Software Lead + 2 Coding Colleagues at 3 Separate Computers!)
+      // =========================================================================
+      const srsFloatCard   = document.getElementById('srsFloatCard');
+      const srsFloatHead   = document.getElementById('srsFloatHead');
+      const srsProgPill    = document.getElementById('srsProgPill');
+      const btnSrsAnimPlay = document.getElementById('btnSrsAnimPlay');
+      const btnSrsAnimReset= document.getElementById('btnSrsAnimReset');
+      const srs3dOverlay   = document.getElementById('srs3dOverlay');
+      const sideSrsReqEls  = Array.from(document.querySelectorAll('#srsFloatCard .dx-req-obj[data-srs-req]'));
+
+      // Three separate 3D computer workstations beside KAAN
+      const SRS_LEAD_POS = [0.92, Y_GROUND, 0.52];
+      const SRS_LEAD_YAW = -1.25;
+      const SRS_DEV2_POS = [1.34, Y_GROUND, 0.14];
+      const SRS_DEV2_YAW = -1.45;
+      const SRS_DEV3_POS = [1.38, Y_GROUND, 0.90];
+      const SRS_DEV3_YAW = -1.10;
+
+      const SRS_STEPS = [
+        {
+          idx: 0,
+          reqId: 'KAAN_SRS_305',
+          group: 6,
+          anchor3d: [0.10, 0.10, 0.54],
+          eqLabel: 'KAAN_SRS_305 · BAT-1/2',
+          leadLine: '1/3 · KAAN_SRS_305 yazıyorum: BATTERY_INFO == LOW olunca CAS_BAT_LOW_FLAG, BAT_WARN_LED_CMD ve NVM_BAT_LOG_REQ = TRUE!'
+        },
+        {
+          idx: 1,
+          reqId: 'KAAN_SRS_618',
+          group: 1,
+          anchor3d: [0.00, 0.10, -1.32],
+          eqLabel: 'KAAN_SRS_618 · GEN-1/2',
+          leadLine: '2/3 · KAAN_SRS_618 yazıyorum: GEN_DUAL_FAULT == TRUE ise EMERG_BAT_BUS_CMD, NON_ESS_SHED_REQ ve EPS_EMERG_MODE = TRUE!'
+        },
+        {
+          idx: 2,
+          reqId: 'KAAN_SRS_472',
+          group: 4,
+          anchor3d: [0.00, 0.14, 0.08],
+          eqLabel: 'KAAN_SRS_472 · TRU-1/2',
+          leadLine: '3/3 · KAAN_SRS_472 yazıyorum: TRU_HEALTH == DEGRADED ise TRU_ISOL_RELAY_OPEN, DC_TIE_BUS_CLOSE ve TRU_FAULT_FLAG = TRUE!'
+        }
+      ];
+
+      // Build 3D-tracked equipment tag & single-speaker Female Software Lead speech bubble
+      const srsEqTagEl = document.createElement('div');
+      srsEqTagEl.className = 'avrd-3d-tag frs-dst';
+      if (srs3dOverlay) srs3dOverlay.appendChild(srsEqTagEl);
+
+      const srsLeadBubbleEl = document.createElement('div');
+      srsLeadBubbleEl.className = 'avrd-3d-bubble srs-lead';
+      srsLeadBubbleEl.innerHTML = '<span class="avrd-speaker-role">👩‍💻 YAZILIM LİDERİ · SRS KODLAMA</span><span class="avrd-speaker-text" id="srsLeadText"></span>';
+      if (srs3dOverlay) srs3dOverlay.appendChild(srsLeadBubbleEl);
+      const srsLeadTextEl = document.getElementById('srsLeadText');
+
+      let srsOpen = false;
+      let srsAnimPaused = false;
+      let srsStepIdx = 0;
+      let srsPhase = 'intro'; // 'intro' -> 'write' (0..2) -> 'complete'
+      let srsPhaseTime = 0;
+      let srsWritten = SRS_STEPS.map(() => false);
+      let srsActiveGroup = 0;
+      let srsPulse = 0;
+
+      // Live typing animation angles for all 3 seated engineers
+      let srsLeadHeadYaw = 0, srsLeadHeadPitch = -0.08;
+      let srsLeadArmLAngle = 0, srsLeadArmRAngle = 0;
+      let srsDev2HeadYaw = 0, srsDev2HeadPitch = -0.10;
+      let srsDev2ArmLAngle = 0, srsDev2ArmRAngle = 0;
+      let srsDev3HeadYaw = 0, srsDev3HeadPitch = -0.10;
+      let srsDev3ArmLAngle = 0, srsDev3ArmRAngle = 0;
+
+      const SRS_INTRO_DUR = 3.60;
+      const SRS_WRITE_DUR = 3.25;
+
+      function refreshSrsUI() {
+        const doneCount = srsWritten.filter(Boolean).length;
+        if (srsProgPill) {
+          srsProgPill.textContent = `${doneCount}/${SRS_STEPS.length} SRS`;
+        }
+        const cur = SRS_STEPS[Math.min(srsStepIdx, SRS_STEPS.length - 1)];
+        sideSrsReqEls.forEach((el) => {
+          const rId = el.dataset.srsReq;
+          const stepObj = SRS_STEPS.find(s => s.reqId === rId);
+          if (!stepObj) return;
+          const isCur = srsOpen && srsPhase === 'write' && cur && cur.reqId === rId;
+          const isDone = srsWritten[stepObj.idx];
+          el.classList.toggle('cert-scanning', isCur);
+          el.classList.toggle('cert-verified', isDone && !isCur);
+
+          const badge = document.getElementById(`sideSrsStatus_${rId}`);
+          if (badge) {
+            if (isCur) {
+              badge.textContent = 'KODLANIYOR...';
+            } else if (isDone) {
+              badge.textContent = 'YAZILDI ✓';
+            } else {
+              badge.textContent = 'BEKLİYOR';
+            }
+          }
+        });
+      }
+
+      function resetSrsScene() {
+        srsStepIdx = 0;
+        srsPhase = 'intro';
+        srsPhaseTime = 0;
+        srsWritten = SRS_STEPS.map(() => false);
+        srsActiveGroup = 0;
+        srsPulse = 0.45;
+        srsLeadHeadYaw = 0; srsLeadHeadPitch = -0.08;
+        srsLeadArmLAngle = 0; srsLeadArmRAngle = 0;
+        srsDev2HeadYaw = 0; srsDev2HeadPitch = -0.10;
+        srsDev2ArmLAngle = 0; srsDev2ArmRAngle = 0;
+        srsDev3HeadYaw = 0; srsDev3HeadPitch = -0.10;
+        srsDev3ArmLAngle = 0; srsDev3ArmRAngle = 0;
+        refreshSrsUI();
+      }
+
+      function jumpToSrsStep(idx) {
+        const nextIdx = Math.max(0, Math.min(SRS_STEPS.length - 1, idx));
+        srsStepIdx = nextIdx;
+        srsPhase = 'write';
+        srsPhaseTime = 0;
+        srsWritten[nextIdx] = false;
+        srsActiveGroup = SRS_STEPS[nextIdx].group;
+        srsPulse = 0.75;
+        refreshSrsUI();
+      }
+
+      function setSrsCardOpen(open) {
+        srsOpen = !!open;
+        if (srsOpen && certDrawerOpen) setCertCardOpen(false);
+        if (srsOpen && avrdOpen) setAvrdCardOpen(false);
+        if (srsOpen && sysOpen) setSysCardOpen(false);
+        if (srsOpen && tsOpen) setTsCardOpen(false);
+        if (srsOpen && frsOpen) setFrsCardOpen(false);
+        if (srsOpen && icdOpen) setIcdCardOpen(false);
+        if (srsOpen && silOpen) setSilCardOpen(false);
+        if (srsFloatCard) srsFloatCard.classList.toggle('collapsed', !srsOpen);
+        if (srsFloatHead) srsFloatHead.setAttribute('aria-expanded', String(srsOpen));
+        if (unifiedFrameEl) unifiedFrameEl.classList.toggle('srs-open', srsOpen);
+        if (srs3dOverlay) srs3dOverlay.classList.toggle('active', srsOpen && showAircraft);
+        if (srsOpen) {
+          srsAnimPaused = false;
+          if (btnSrsAnimPlay) btnSrsAnimPlay.textContent = '❚❚';
+          resetSrsScene();
+        } else {
+          srsActiveGroup = 0;
+        }
+        scheduleFloatTraceArrows();
+      }
+
+      if (srsFloatHead) {
+        srsFloatHead.addEventListener('click', (e) => {
+          if (e.target.closest('.cert-mini-btn')) return;
+          if (srsOpen && srsPhase === 'complete' && !e.target.closest('.cert-spec-chevron')) {
+            srsAnimPaused = false;
+            if (btnSrsAnimPlay) btnSrsAnimPlay.textContent = '❚❚';
+            resetSrsScene();
+            return;
+          }
+          setSrsCardOpen(!srsOpen);
+        });
+        srsFloatHead.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSrsCardOpen(!srsOpen); }
+        });
+      }
+      if (btnSrsAnimPlay) {
+        btnSrsAnimPlay.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (srsPhase === 'complete') {
+            srsAnimPaused = false;
+            btnSrsAnimPlay.textContent = '❚❚';
+            resetSrsScene();
+            return;
+          }
+          srsAnimPaused = !srsAnimPaused;
+          btnSrsAnimPlay.textContent = srsAnimPaused ? '▶' : '❚❚';
+        });
+      }
+      if (btnSrsAnimReset) {
+        btnSrsAnimReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          srsAnimPaused = false;
+          if (btnSrsAnimPlay) btnSrsAnimPlay.textContent = '❚❚';
+          resetSrsScene();
+        });
+      }
+      sideSrsReqEls.forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = parseInt(el.dataset.srsIdx || '0', 10);
+          if (!srsOpen) setSrsCardOpen(true);
+          srsAnimPaused = false;
+          if (btnSrsAnimPlay) btnSrsAnimPlay.textContent = '❚❚';
+          jumpToSrsStep(idx);
+        });
+      });
+
+      function updateSrsScene(simDt) {
+        if (!srsOpen || !showAircraft || traceMode || srsAnimPaused) return;
+        srsPhaseTime += simDt;
+
+        // Colleagues #2 and #3 continuously code on their own separate computers!
+        srsDev2ArmLAngle = Math.sin(elapsed * 12.6 + 0.7) * 0.085;
+        srsDev2ArmRAngle = Math.cos(elapsed * 13.8 + 1.1) * 0.085;
+        srsDev2HeadYaw   = Math.sin(elapsed * 1.45 + 0.5) * 0.14;
+        srsDev2HeadPitch = -0.10 + Math.sin(elapsed * 2.1) * 0.04;
+
+        srsDev3ArmLAngle = Math.sin(elapsed * 11.4 + 2.2) * 0.085;
+        srsDev3ArmRAngle = Math.cos(elapsed * 14.4 + 0.3) * 0.085;
+        srsDev3HeadYaw   = Math.sin(elapsed * 1.25 + 1.8) * 0.15;
+        srsDev3HeadPitch = -0.10 + Math.cos(elapsed * 1.9) * 0.04;
+
+        if (srsPhase === 'intro') {
+          srsActiveGroup = 0;
+          srsPulse = 0.40 + 0.25 * Math.sin(elapsed * 4.5);
+          // Female Lead announces start of real aircraft software while warming up on keyboard
+          srsLeadArmLAngle = Math.sin(elapsed * 8.5) * 0.05;
+          srsLeadArmRAngle = Math.cos(elapsed * 9.0) * 0.05;
+          srsLeadHeadYaw   = Math.sin(elapsed * 2.2) * 0.22;
+          srsLeadHeadPitch = -0.05 + Math.sin(elapsed * 3.1) * 0.05;
+          if (srsPhaseTime >= SRS_INTRO_DUR) {
+            srsPhase = 'write';
+            srsPhaseTime = 0;
+            srsStepIdx = 0;
+            srsActiveGroup = SRS_STEPS[0].group;
+            refreshSrsUI();
+          }
+        } else if (srsPhase === 'write') {
+          const cur = SRS_STEPS[Math.min(srsStepIdx, SRS_STEPS.length - 1)];
+          srsActiveGroup = cur.group;
+          srsPulse = 0.52 + 0.42 * Math.abs(Math.sin(elapsed * 6.4));
+          // Fast active coding on keyboard
+          srsLeadArmLAngle = Math.sin(elapsed * 15.2) * 0.095;
+          srsLeadArmRAngle = Math.cos(elapsed * 16.4 + 0.8) * 0.095;
+          srsLeadHeadYaw   = Math.sin(elapsed * 2.0) * 0.12;
+          srsLeadHeadPitch = -0.11 + Math.sin(elapsed * 4.2) * 0.04;
+          if (srsPhaseTime >= SRS_WRITE_DUR) {
+            srsWritten[srsStepIdx] = true;
+            if (srsStepIdx < SRS_STEPS.length - 1) {
+              srsStepIdx += 1;
+              srsPhaseTime = 0;
+              srsActiveGroup = SRS_STEPS[srsStepIdx].group;
+              refreshSrsUI();
+            } else {
+              srsPhase = 'complete';
+              srsPhaseTime = 0;
+              srsActiveGroup = 0;
+              srsPulse = 0.35;
+              srsAnimPaused = true;
+              if (btnSrsAnimPlay) btnSrsAnimPlay.textContent = '▶';
+              refreshSrsUI();
+            }
+          }
+        } else if (srsPhase === 'complete') {
+          srsActiveGroup = 0;
+          srsPulse = 0.25;
+          srsLeadArmLAngle = Math.sin(elapsed * 5.0) * 0.03;
+          srsLeadArmRAngle = Math.cos(elapsed * 5.4) * 0.03;
+          srsLeadHeadYaw   = Math.sin(elapsed * 1.1) * 0.10;
+          srsLeadHeadPitch = -0.04;
+        }
+      }
+
+      function syncSrs3DOverlay() {
+        if (!srs3dOverlay) return;
+        const active = srsOpen && showAircraft && !traceMode && !!latestMVP;
+        srs3dOverlay.classList.toggle('active', active);
+        if (!active) return;
+
+        const vwO = Math.max(1, viewport.clientWidth);
+        const vhO = Math.max(1, viewport.clientHeight);
+        const cur = SRS_STEPS[Math.min(srsStepIdx, SRS_STEPS.length - 1)];
+
+        // Floating equipment tag above target KAAN equipment while writing each SRS requirement
+        if (srsPhase === 'write' && cur) {
+          const pe = project3D([cur.anchor3d[0], cur.anchor3d[1] + 0.24, cur.anchor3d[2]], latestMVP, vwO, vhO);
+          if (pe) {
+            srsEqTagEl.style.left = `${Math.max(120, Math.min(vwO - 120, pe.x)).toFixed(1)}px`;
+            srsEqTagEl.style.top = `${Math.max(70, Math.min(vhO - 54, pe.y)).toFixed(1)}px`;
+            srsEqTagEl.textContent = cur.eqLabel;
+            srsEqTagEl.classList.add('visible');
+          } else {
+            srsEqTagEl.classList.remove('visible');
+          }
+        } else {
+          srsEqTagEl.classList.remove('visible');
+        }
+
+        // Single-speaker bubble above Female Software Lead (zero overlap!)
+        const pLead = project3D([SRS_LEAD_POS[0], Y_GROUND + 0.68, SRS_LEAD_POS[2]], latestMVP, vwO, vhO);
+        if (pLead) {
+          const cx = Math.max(400, Math.min(vwO - 155, pLead.x));
+          const cy = Math.max(92, Math.min(vhO - 72, pLead.y));
+          srsLeadBubbleEl.style.left = `${cx.toFixed(1)}px`;
+          srsLeadBubbleEl.style.top = `${cy.toFixed(1)}px`;
+          srsLeadBubbleEl.classList.toggle('confirmed', srsPhase === 'complete');
+          srsLeadBubbleEl.classList.add('visible');
+          if (srsLeadTextEl) {
+            if (srsPhase === 'intro') {
+              srsLeadTextEl.textContent = '💻 Gerçek uçak için artık software’i yazmaya başlıyorum! Ekip olarak 3 SRS gereksinimini koda döküyoruz.';
+            } else if (srsPhase === 'complete') {
+              srsLeadTextEl.textContent = 'Harika! Gerçek uçak için 3/3 SRS yazılım gereksinimi kodlandı ve hazır ✓';
+            } else if (cur) {
+              srsLeadTextEl.textContent = cur.leadLine;
+            }
+          }
+        } else {
+          srsLeadBubbleEl.classList.remove('visible');
+        }
+      }
+
+      refreshSrsUI();
       requestAnimationFrame(updateFloatTraceArrows);
 
       // =========================================================================
@@ -12986,6 +13535,7 @@
         updateFrsWalk(simDt);
         updateIcdScene(simDt);
         updateSilScene(simDt);
+        updateSrsScene(simDt);
         if (autoRotate && !isDragging && !globalPaused) targetYaw += simDt * 0.28;
 
         const k = Math.min(1, dt * 8.5);
@@ -13003,7 +13553,7 @@
         let targetOcc = 0;
         let targetLeftOcc = 0;
         let targetExtraDist = 0;
-        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen || tsOpen || frsOpen || icdOpen || silOpen;
+        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen || tsOpen || frsOpen || icdOpen || silOpen || srsOpen;
         if (certDrawerOpen && certFloatCard) {
           targetLeftOcc = Math.min(vw * 0.40, (certFloatCard.offsetWidth || 336) + 20);
         } else if (avrdOpen && avrdFloatCard) {
@@ -13024,6 +13574,9 @@
         } else if (silOpen && silFloatCard) {
           const silRightEdge = (silFloatCard.offsetLeft || 340) + (silFloatCard.offsetWidth || 358) + 24;
           targetLeftOcc = Math.min(vw * 0.50, silRightEdge);
+        } else if (srsOpen && srsFloatCard) {
+          const srsRightEdge = (srsFloatCard.offsetLeft || 0) + (srsFloatCard.offsetWidth || 358) + 24;
+          targetLeftOcc = Math.min(vw * 0.44, srsRightEdge);
         }
         if (dispatchOpen) {
           const nomDispW = (showAircraft ? dispatchBox.offsetWidth : dispatchRehostedBox.offsetWidth) || 260;
@@ -13289,9 +13842,45 @@
             }
           }
 
-          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : (silOpen ? silActiveGroup : 0)))))));
-          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : (silOpen ? silActiveGroup : 0)))))));
-          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : (sysOpen ? sysPulse : (tsOpen ? tsPulse : (frsOpen ? frsPulse : (icdOpen ? icdPulse : (silOpen ? silPulse : 0)))))));
+          // Precompute 3D Software Team (3 Separate Computer Workstations: Female Software Lead + 2 Coding Colleagues)
+          let srsLeadGroundMV = null, srsLeadRootMV = null, srsLeadHeadMV = null, srsLeadArmLMV = null, srsLeadArmRMV = null;
+          let srsDev2GroundMV = null, srsDev2RootMV = null, srsDev2HeadMV = null, srsDev2ArmLMV = null, srsDev2ArmRMV = null;
+          let srsDev3GroundMV = null, srsDev3RootMV = null, srsDev3HeadMV = null, srsDev3ArmLMV = null, srsDev3ArmRMV = null;
+          if (srsOpen) {
+            srsLeadGroundMV = mat4Multiply(mv, mat4Translate(SRS_LEAD_POS[0], Y_GROUND, SRS_LEAD_POS[2]));
+            srsLeadRootMV   = mat4Multiply(srsLeadGroundMV, mat4RotateY(SRS_LEAD_YAW));
+            srsLeadHeadMV   = mat4Multiply(srsLeadRootMV, mat4Translate(0, 0.402, -0.02));
+            if (Math.abs(srsLeadHeadYaw) > 0.001) srsLeadHeadMV = mat4Multiply(srsLeadHeadMV, mat4RotateY(srsLeadHeadYaw));
+            if (Math.abs(srsLeadHeadPitch) > 0.001) srsLeadHeadMV = mat4Multiply(srsLeadHeadMV, mat4RotateX(srsLeadHeadPitch));
+            srsLeadArmLMV   = mat4Multiply(srsLeadRootMV, mat4Translate( 0.086, 0.368, -0.02));
+            srsLeadArmLMV   = mat4Multiply(srsLeadArmLMV, mat4RotateX(srsLeadArmLAngle));
+            srsLeadArmRMV   = mat4Multiply(srsLeadRootMV, mat4Translate(-0.086, 0.368, -0.02));
+            srsLeadArmRMV   = mat4Multiply(srsLeadArmRMV, mat4RotateX(srsLeadArmRAngle));
+
+            srsDev2GroundMV = mat4Multiply(mv, mat4Translate(SRS_DEV2_POS[0], Y_GROUND, SRS_DEV2_POS[2]));
+            srsDev2RootMV   = mat4Multiply(srsDev2GroundMV, mat4RotateY(SRS_DEV2_YAW));
+            srsDev2HeadMV   = mat4Multiply(srsDev2RootMV, mat4Translate(0, 0.402, -0.02));
+            if (Math.abs(srsDev2HeadYaw) > 0.001) srsDev2HeadMV = mat4Multiply(srsDev2HeadMV, mat4RotateY(srsDev2HeadYaw));
+            if (Math.abs(srsDev2HeadPitch) > 0.001) srsDev2HeadMV = mat4Multiply(srsDev2HeadMV, mat4RotateX(srsDev2HeadPitch));
+            srsDev2ArmLMV   = mat4Multiply(srsDev2RootMV, mat4Translate( 0.086, 0.368, -0.02));
+            srsDev2ArmLMV   = mat4Multiply(srsDev2ArmLMV, mat4RotateX(srsDev2ArmLAngle));
+            srsDev2ArmRMV   = mat4Multiply(srsDev2RootMV, mat4Translate(-0.086, 0.368, -0.02));
+            srsDev2ArmRMV   = mat4Multiply(srsDev2ArmRMV, mat4RotateX(srsDev2ArmRAngle));
+
+            srsDev3GroundMV = mat4Multiply(mv, mat4Translate(SRS_DEV3_POS[0], Y_GROUND, SRS_DEV3_POS[2]));
+            srsDev3RootMV   = mat4Multiply(srsDev3GroundMV, mat4RotateY(SRS_DEV3_YAW));
+            srsDev3HeadMV   = mat4Multiply(srsDev3RootMV, mat4Translate(0, 0.402, -0.02));
+            if (Math.abs(srsDev3HeadYaw) > 0.001) srsDev3HeadMV = mat4Multiply(srsDev3HeadMV, mat4RotateY(srsDev3HeadYaw));
+            if (Math.abs(srsDev3HeadPitch) > 0.001) srsDev3HeadMV = mat4Multiply(srsDev3HeadMV, mat4RotateX(srsDev3HeadPitch));
+            srsDev3ArmLMV   = mat4Multiply(srsDev3RootMV, mat4Translate( 0.086, 0.368, -0.02));
+            srsDev3ArmLMV   = mat4Multiply(srsDev3ArmLMV, mat4RotateX(srsDev3ArmLAngle));
+            srsDev3ArmRMV   = mat4Multiply(srsDev3RootMV, mat4Translate(-0.086, 0.368, -0.02));
+            srsDev3ArmRMV   = mat4Multiply(srsDev3ArmRMV, mat4RotateX(srsDev3ArmRAngle));
+          }
+
+          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : (silOpen ? silActiveGroup : (srsOpen ? srsActiveGroup : 0))))))));
+          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : (silOpen ? silActiveGroup : (srsOpen ? srsActiveGroup : 0))))))));
+          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : (sysOpen ? sysPulse : (tsOpen ? tsPulse : (frsOpen ? frsPulse : (icdOpen ? icdPulse : (silOpen ? silPulse : (srsOpen ? srsPulse : 0))))))));
           gl.enable(gl.DEPTH_TEST);
 
           // Pass 0: Ground Grid & Contact Rings (+ Inspector / Design Team Ground Rings)
@@ -13369,6 +13958,18 @@
               gl.uniformMatrix4fv(lLoc.uModelView, false, silSwGroundMV);
               drawLines(avrdTeam3D.ringMesh, 0.98, 0.58, 0.22, silPhase === 'sw_talk' ? 0.95 : 0.62);
             }
+          }
+          if (srsOpen && srsLeadGroundMV && srsDev2GroundMV && srsDev3GroundMV) {
+            gl.uniformMatrix4fv(lLoc.uModelView, false, srsLeadGroundMV);
+            if (srsPhase === 'complete') {
+              drawLines(avrdTeam3D.ringMesh, 0.20, 0.90, 0.62, 0.95);
+            } else {
+              drawLines(avrdTeam3D.ringMesh, 0.96, 0.44, 0.72, 0.95);
+            }
+            gl.uniformMatrix4fv(lLoc.uModelView, false, srsDev2GroundMV);
+            drawLines(avrdTeam3D.ringMesh, 0.28, 0.64, 0.98, 0.76);
+            gl.uniformMatrix4fv(lLoc.uModelView, false, srsDev3GroundMV);
+            drawLines(avrdTeam3D.ringMesh, 0.98, 0.58, 0.22, 0.76);
           }
           gl.depthMask(true);
 
@@ -13625,6 +14226,44 @@
             }
           }
 
+          if (srsOpen && srsLeadRootMV && srsDev2RootMV && srsDev3RootMV) {
+            gl.uniform1f(sLoc.uRimWeight, 0.22);
+            gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
+
+            // 1) Workstation 1: Female Software Lead (Rose-Magenta Blazer + Long Hair & Ponytail + Computer)
+            gl.uniformMatrix4fv(sLoc.uModelView, false, srsLeadRootMV);
+            bindSolid(silTeam3D.deskMesh); gl.drawArrays(gl.TRIANGLES, 0, silTeam3D.deskMesh.count);
+            bindSolid(srsTeam3D.womanBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, srsTeam3D.womanBodyMesh.count);
+            gl.uniformMatrix4fv(sLoc.uModelView, false, srsLeadHeadMV);
+            bindSolid(srsTeam3D.womanHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, srsTeam3D.womanHeadMesh.count);
+            gl.uniformMatrix4fv(sLoc.uModelView, false, srsLeadArmLMV);
+            bindSolid(srsTeam3D.womanArmLMesh); gl.drawArrays(gl.TRIANGLES, 0, srsTeam3D.womanArmLMesh.count);
+            gl.uniformMatrix4fv(sLoc.uModelView, false, srsLeadArmRMV);
+            bindSolid(srsTeam3D.womanArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, srsTeam3D.womanArmRMesh.count);
+
+            // 2) Workstation 2: Coding Colleague #2 (Cobalt-Blue Jacket at Separate Computer)
+            gl.uniformMatrix4fv(sLoc.uModelView, false, srsDev2RootMV);
+            bindSolid(silTeam3D.deskMesh); gl.drawArrays(gl.TRIANGLES, 0, silTeam3D.deskMesh.count);
+            bindSolid(srsTeam3D.dev2BodyMesh); gl.drawArrays(gl.TRIANGLES, 0, srsTeam3D.dev2BodyMesh.count);
+            gl.uniformMatrix4fv(sLoc.uModelView, false, srsDev2HeadMV);
+            bindSolid(sysTeam3D.epsHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsHeadMesh.count);
+            gl.uniformMatrix4fv(sLoc.uModelView, false, srsDev2ArmLMV);
+            bindSolid(srsTeam3D.dev2ArmLMesh); gl.drawArrays(gl.TRIANGLES, 0, srsTeam3D.dev2ArmLMesh.count);
+            gl.uniformMatrix4fv(sLoc.uModelView, false, srsDev2ArmRMV);
+            bindSolid(srsTeam3D.dev2ArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, srsTeam3D.dev2ArmRMesh.count);
+
+            // 3) Workstation 3: Coding Colleague #3 (Amber-Orange Jacket at Separate Computer)
+            gl.uniformMatrix4fv(sLoc.uModelView, false, srsDev3RootMV);
+            bindSolid(silTeam3D.deskMesh); gl.drawArrays(gl.TRIANGLES, 0, silTeam3D.deskMesh.count);
+            bindSolid(srsTeam3D.dev3BodyMesh); gl.drawArrays(gl.TRIANGLES, 0, srsTeam3D.dev3BodyMesh.count);
+            gl.uniformMatrix4fv(sLoc.uModelView, false, srsDev3HeadMV);
+            bindSolid(silTeam3D.swHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, silTeam3D.swHeadMesh.count);
+            gl.uniformMatrix4fv(sLoc.uModelView, false, srsDev3ArmLMV);
+            bindSolid(srsTeam3D.dev3ArmLMesh); gl.drawArrays(gl.TRIANGLES, 0, srsTeam3D.dev3ArmLMesh.count);
+            gl.uniformMatrix4fv(sLoc.uModelView, false, srsDev3ArmRMV);
+            bindSolid(srsTeam3D.dev3ArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, srsTeam3D.dev3ArmRMesh.count);
+          }
+
           // Pass 2: Translucent CAD Shell (+ Simulator Projection Dome)
           gl.useProgram(solidProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
@@ -13869,6 +14508,22 @@
               gl.drawArrays(gl.LINES, 0, 2);
             }
           }
+          if (srsOpen && srsPhase === 'write') {
+            const curSrs = SRS_STEPS[Math.min(srsStepIdx, SRS_STEPS.length - 1)];
+            if (curSrs) {
+              // Glowing rose-magenta link beam from Female Software Lead's Monitor -> KAAN Equipment!
+              const mx = SRS_LEAD_POS[0] + Math.sin(SRS_LEAD_YAW) * 0.25;
+              const my = Y_GROUND + 0.376;
+              const mz = SRS_LEAD_POS[2] + Math.cos(SRS_LEAD_YAW) * 0.25;
+              gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
+              gl.bindBuffer(gl.ARRAY_BUFFER, srsTeam3D.rayBuf);
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([mx, my, mz, curSrs.anchor3d[0], curSrs.anchor3d[1], curSrs.anchor3d[2]]));
+              gl.enableVertexAttribArray(lLoc.aPos);
+              gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+              gl.uniform4f(lLoc.uLineColor, 0.96, 0.44, 0.72, 0.94);
+              gl.drawArrays(gl.LINES, 0, 2);
+            }
+          }
           gl.depthMask(true); gl.disable(gl.BLEND);
 
           // Pass 4: Project 3D Anchors (KAAN EPS Units + Ground Simulator Cockpit)
@@ -13886,6 +14541,7 @@
         syncFrs3DOverlay();
         syncIcd3DOverlay();
         syncSil3DOverlay();
+        syncSrs3DOverlay();
 
         calloutSvg.style.display = (showAircraft && showLabels) ? 'block' : 'none';
         if (showAircraft && showLabels && latestMVP) {
