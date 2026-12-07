@@ -3233,6 +3233,11 @@
       background: rgba(8, 34, 34, 0.78);
     }
 
+    .cert-float-card .dx-req-obj.cert-failed {
+      border-color: rgba(244, 63, 94, 0.76);
+      background: rgba(54, 12, 24, 0.80);
+    }
+
     .cert-float-card .dx-req-title {
       font-size: 0.72rem;
       line-height: 1.26;
@@ -3271,7 +3276,14 @@
       box-shadow: 0 0 10px rgba(16, 185, 129, 0.36);
     }
 
-    /* Live 3D Aircraft Floating MIL-STD OK Stamps + Walking Inspector Speech Bubble */
+    .cert-req-badge.nok {
+      border-color: rgba(244, 63, 94, 0.92);
+      background: rgba(244, 63, 94, 0.24);
+      color: #fda4af;
+      box-shadow: 0 0 10px rgba(244, 63, 94, 0.38);
+    }
+
+    /* Live 3D Aircraft Floating TF-Req Stamps + Walking Inspector Speech Bubble */
     #cert3dOverlay {
       position: absolute;
       inset: 0;
@@ -3321,6 +3333,13 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 20px rgba(16, 185, 129, 0.50);
     }
 
+    .cert-3d-tag.nok {
+      background: rgba(68, 12, 26, 0.95);
+      border: 1.6px solid rgba(251, 113, 133, 0.96);
+      color: #fecdd3;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 20px rgba(244, 63, 94, 0.54);
+    }
+
     .cert-3d-bubble {
       position: absolute;
       transform: translate(-50%, -125%);
@@ -3364,6 +3383,13 @@
       border-color: rgba(52, 211, 153, 0.96);
       color: #ecfdf5;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.52), 0 0 20px rgba(16, 185, 129, 0.48);
+    }
+
+    .cert-3d-bubble.nok {
+      background: rgba(82, 14, 30, 0.96);
+      border-color: rgba(251, 113, 133, 0.96);
+      color: #fff1f2;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.52), 0 0 20px rgba(244, 63, 94, 0.54);
     }
 
     .hud-bl {
@@ -6218,13 +6244,8 @@
         body.addBox(0, 0.342, 0, 0.168, 0.022, 0.098, '#f8fafc', 0.72, 0.22, 0);
         body.addBox(-0.045, 0.364, 0, 0.020, 0.148, 0.098, '#f8fafc', 0.72, 0.22, 0);
         body.addBox( 0.045, 0.364, 0, 0.020, 0.148, 0.098, '#f8fafc', 0.72, 0.22, 0);
-        // Shoulders, neck & head
+        // Shoulders
         body.addBox(0, 0.436, 0, 0.144, 0.026, 0.076, '#334155', 0.35, 0, 0);
-        body.addCylinder(0, 0.456, 0, 0.024, 0.026, 0.036, 10, 'y', '#eab88f', 0.25, 0, 0, true);
-        body.addEllipsoid(0, 0.502, 0.005, 0.056, 0.062, 0.058, 10, 14, '#f3c69f', 0.28, 0, 0);
-        // Aerospace safety helmet + cyan visor brim (facing +Z)
-        body.addEllipsoid(0, 0.530, 0.000, 0.065, 0.048, 0.069, 10, 14, '#e2e8f0', 0.68, 0.08, 0);
-        body.addBox(0, 0.516, 0.054, 0.094, 0.015, 0.040, '#38bdf8', 0.78, 0.32, 0);
         // Left arm holding glowing cyan inspection tablet in front (+Z)
         body.addTube([0.092, 0.415, 0.00], [0.105, 0.346, 0.046], 0.023, 0.021, 10, '#475569', 0.35, 0, 0);
         body.addTube([0.105, 0.346, 0.046], [0.068, 0.340, 0.128], 0.020, 0.018, 10, '#64748b', 0.35, 0, 0);
@@ -6232,16 +6253,24 @@
         body.addBox(0.052, 0.358, 0.164, 0.080, 0.062, 0.006, '#38bdf8', 0.85, 0.68, 0);
         const bodyMesh = body.upload();
 
+        // Articulated head & safety helmet (pivots at neck y = 0.450 for head-shake / nod)
+        const hd = createMeshBuilder();
+        hd.addCylinder(0, 0.008, 0, 0.024, 0.026, 0.036, 10, 'y', '#eab88f', 0.25, 0, 0, true);
+        hd.addEllipsoid(0, 0.052, 0.005, 0.056, 0.062, 0.058, 10, 14, '#f3c69f', 0.28, 0, 0);
+        hd.addEllipsoid(0, 0.080, 0.000, 0.065, 0.048, 0.069, 10, 14, '#e2e8f0', 0.68, 0.08, 0);
+        hd.addBox(0, 0.066, 0.054, 0.094, 0.015, 0.040, '#38bdf8', 0.78, 0.32, 0);
+        const headMesh = hd.upload();
+
         // Articulated leg mesh (pivots at hip y = 0.24)
         const leg = createMeshBuilder();
         leg.addTube([0, 0, 0], [0, -0.212, 0], 0.029, 0.024, 10, '#334155', 0.32, 0, 0);
         leg.addBox(0, -0.222, 0.018, 0.048, 0.036, 0.088, '#1e293b', 0.45, 0, 0);
         const legMesh = leg.upload();
 
-        // Articulated right approval arm (pivots at right shoulder [-0.092, 0.415, 0])
+        // Articulated right approval/rejection arm (pivots at right shoulder [-0.092, 0.415, 0])
         const armR = createMeshBuilder();
-        armR.addTube([0, 0, 0], [-0.012, -0.156, 0.018], 0.023, 0.019, 10, '#475569', 0.35, 0, 0);
-        armR.addEllipsoid(-0.014, -0.174, 0.022, 0.022, 0.024, 0.022, 8, 10, '#f3c69f', 0.28, 0, 0);
+        armR.addTube([0, 0, 0], [-0.012, -0.158, 0.018], 0.024, 0.020, 10, '#475569', 0.35, 0, 0);
+        armR.addEllipsoid(-0.014, -0.178, 0.022, 0.026, 0.028, 0.022, 8, 10, '#f3c69f', 0.32, 0.05, 0);
         const armRMesh = armR.upload();
 
         // Ground ring under inspector's boots
@@ -6261,7 +6290,7 @@
         gl.bindBuffer(gl.ARRAY_BUFFER, scanBuf);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(6), gl.DYNAMIC_DRAW);
 
-        return { bodyMesh, legMesh, armRMesh, ringMesh, scanBuf };
+        return { bodyMesh, headMesh, legMesh, armRMesh, ringMesh, scanBuf };
       })();
 
       // =========================================================================
@@ -8049,16 +8078,16 @@
       ];
 
       const CERT_CHECKS = [
-        { idx: 0, reqId: 'TF-Req-0002641', std: 'MIL-STD-1797',  reqKey: 'MIL-STD-1797',  group: 5, trackIdx: 0, anchor3d: [ 0.00, 0.24,  1.08] },
-        { idx: 1, reqId: 'TF-Req-0005168', std: 'MIL-STD-1568',  reqKey: 'MIL-STD-1568',  group: 6, trackIdx: 2, anchor3d: [ 0.18, 0.12,  0.56] },
-        { idx: 2, reqId: 'TF-Req-0008924', std: 'MIL-STD-704F',  reqKey: 'MIL-STD-704F',  group: 4, trackIdx: 3, anchor3d: [ 0.00, 0.15,  0.08] },
-        { idx: 3, reqId: 'TF-Req-0007385', std: 'DO-178C',       reqKey: 'DO-178C',       group: 3, trackIdx: 4, anchor3d: [ 0.88, 0.06, -0.74] },
-        { idx: 4, reqId: 'TF-Req-0004178', std: 'MIL-HDBK-516C', reqKey: 'MIL-HDBK-516C', group: 1, trackIdx: 6, anchor3d: [ 0.00, 0.10, -1.32] }
+        { idx: 0, reqId: 'TF-Req-0002641', std: 'MIL-STD-1797',  reqKey: 'MIL-STD-1797',  pass: true,  group: 5, trackIdx: 0, anchor3d: [ 0.00, 0.24,  1.08] },
+        { idx: 1, reqId: 'TF-Req-0005168', std: 'MIL-STD-1568',  reqKey: 'MIL-STD-1568',  pass: false, group: 6, trackIdx: 2, anchor3d: [ 0.18, 0.12,  0.56] },
+        { idx: 2, reqId: 'TF-Req-0008924', std: 'MIL-STD-704F',  reqKey: 'MIL-STD-704F',  pass: true,  group: 4, trackIdx: 3, anchor3d: [ 0.00, 0.15,  0.08] },
+        { idx: 3, reqId: 'TF-Req-0007385', std: 'DO-178C',       reqKey: 'DO-178C',       pass: false, group: 3, trackIdx: 4, anchor3d: [ 0.88, 0.06, -0.74] },
+        { idx: 4, reqId: 'TF-Req-0004178', std: 'MIL-HDBK-516C', reqKey: 'MIL-HDBK-516C', pass: true,  group: 1, trackIdx: 6, anchor3d: [ 0.00, 0.10, -1.32] }
       ];
 
       const sideCertReqEls = Array.from(document.querySelectorAll('#certFloatCard .dx-req-obj'));
 
-      // Floating TF-Req-... OK badges projected directly onto the 3D KAAN aircraft
+      // Floating TF-Req-... OK / NOK badges projected directly onto the 3D KAAN aircraft
       const cert3dTagEls = CERT_CHECKS.map((c) => {
         const el = document.createElement('div');
         el.className = 'cert-3d-tag';
@@ -8076,9 +8105,9 @@
       let certDrawerOpen = false;
       let certAnimPaused = false;
       let certStepIdx = 0;
-      let certPhase = 'scan'; // 'walk' | 'scan' | 'ok' | 'complete'
+      let certPhase = 'scan'; // 'walk' | 'scan' | 'ok' | 'nok' | 'complete'
       let certPhaseTime = 0;
-      let certPassed = CERT_CHECKS.map(() => false);
+      let certResults = CERT_CHECKS.map(() => null); // null | 'ok' | 'nok'
       let certActiveGroup = 0;
       let certInspectPulse = 0;
 
@@ -8091,10 +8120,13 @@
       let inspWalkPhase = 0;
       let inspLegSwing = 0;
       let inspArmAngle = 0;
+      let inspArmWaveY = 0;
+      let inspHeadShake = 0;
       let inspBobY = 0;
 
       const CERT_SCAN_DUR = 1.25;
       const CERT_OK_HOLD = 1.05;
+      const CERT_NOK_HOLD = 1.45;
       const CERT_COMPLETE_HOLD = 2.80;
 
       function buildPerimPath(fromIdx, toIdx) {
@@ -8108,8 +8140,11 @@
       }
 
       function refreshCertUI() {
-        const passedCount = certPassed.filter(Boolean).length;
-        if (certProgPill) certProgPill.textContent = `${passedCount}/${CERT_CHECKS.length} OK`;
+        const okCount = certResults.filter(r => r === 'ok').length;
+        const nokCount = certResults.filter(r => r === 'nok').length;
+        if (certProgPill) {
+          certProgPill.textContent = nokCount > 0 ? `${okCount} OK · ${nokCount} NOK` : `${okCount}/${CERT_CHECKS.length} OK`;
+        }
 
         const cur = CERT_CHECKS[Math.min(certStepIdx, CERT_CHECKS.length - 1)];
 
@@ -8118,13 +8153,16 @@
           const badge = document.getElementById(`sideCertStatus_${rKey}`);
           const related = CERT_CHECKS.filter(c => c.reqKey === rKey);
           const anyActive = (certPhase === 'scan' || certPhase === 'walk') && related.some(c => c.idx === certStepIdx);
-          const allReqOk = related.length > 0 && related.every(c => certPassed[c.idx]);
+          const anyNok = related.some(c => certResults[c.idx] === 'nok');
+          const allReqOk = related.length > 0 && related.every(c => certResults[c.idx] === 'ok');
           reqEl.classList.toggle('cert-scanning', anyActive);
           reqEl.classList.toggle('cert-passed', allReqOk);
+          reqEl.classList.toggle('cert-failed', anyNok);
           if (badge) {
             badge.classList.toggle('scanning', anyActive);
             badge.classList.toggle('ok', allReqOk);
-            badge.textContent = allReqOk ? 'OK ✓' : (anyActive ? (certPhase === 'walk' ? 'YÜRÜYOR...' : 'DENETİM...') : 'BEKLİYOR');
+            badge.classList.toggle('nok', anyNok);
+            badge.textContent = anyNok ? 'NOK ✕' : (allReqOk ? 'OK ✓' : (anyActive ? (certPhase === 'walk' ? 'YÜRÜYOR...' : 'DENETİM...') : 'BEKLİYOR'));
           }
         });
 
@@ -8139,7 +8177,7 @@
         certStepIdx = 0;
         certPhase = 'scan';
         certPhaseTime = 0;
-        certPassed = CERT_CHECKS.map(() => false);
+        certResults = CERT_CHECKS.map(() => null);
         inspTrackIdx = CERT_CHECKS[0].trackIdx;
         inspX = PERIM_TRACK[inspTrackIdx][0];
         inspZ = PERIM_TRACK[inspTrackIdx][1];
@@ -8147,6 +8185,8 @@
         inspYaw = Math.atan2(CERT_CHECKS[0].anchor3d[0] - inspX, CERT_CHECKS[0].anchor3d[2] - inspZ);
         inspLegSwing = 0;
         inspArmAngle = 0;
+        inspArmWaveY = 0;
+        inspHeadShake = 0;
         inspBobY = 0;
         certInspectPulse = 0.85;
         refreshCertUI();
@@ -8157,7 +8197,7 @@
         const targetTrack = CERT_CHECKS[nextIdx].trackIdx;
         certStepIdx = nextIdx;
         certPhaseTime = 0;
-        certPassed[nextIdx] = false;
+        certResults[nextIdx] = null;
         inspPath = buildPerimPath(inspTrackIdx, targetTrack);
         certPhase = inspPath.length > 0 ? 'walk' : 'scan';
         certInspectPulse = 0.85;
@@ -8249,6 +8289,8 @@
           inspLegSwing = Math.sin(inspWalkPhase) * 0.48;
           inspBobY = Math.abs(Math.sin(inspWalkPhase)) * 0.014;
           inspArmAngle += (Math.sin(inspWalkPhase + Math.PI) * 0.28 - inspArmAngle) * Math.min(1, dt * 10);
+          inspArmWaveY += (0 - inspArmWaveY) * Math.min(1, dt * 12);
+          inspHeadShake += (0 - inspHeadShake) * Math.min(1, dt * 12);
           return;
         }
 
@@ -8260,21 +8302,38 @@
           inspYaw = turnToward(inspYaw, lookYaw, dt * 8.5);
         }
 
-        const targetArm = (certPhase === 'ok' || certPhase === 'complete') ? -2.35 : -0.18;
-        inspArmAngle += (targetArm - inspArmAngle) * Math.min(1, dt * 9.5);
-
         certPhaseTime += dt;
+
+        // Expressive arm & head gestures per verdict phase!
+        if (certPhase === 'nok') {
+          // Arm extended forward at chest level waving sharply left-right ("olmadı / hayır") + head shake!
+          inspArmAngle += (-1.52 - inspArmAngle) * Math.min(1, dt * 12);
+          inspArmWaveY = Math.sin(certPhaseTime * 17.5) * 0.72;
+          inspHeadShake = Math.sin(certPhaseTime * 15.0) * 0.44;
+        } else if (certPhase === 'ok' || certPhase === 'complete') {
+          // Arm raised high in approval salute
+          inspArmAngle += (-2.35 - inspArmAngle) * Math.min(1, dt * 9.5);
+          inspArmWaveY += (0 - inspArmWaveY) * Math.min(1, dt * 12);
+          inspHeadShake += (0 - inspHeadShake) * Math.min(1, dt * 12);
+        } else {
+          inspArmAngle += (-0.18 - inspArmAngle) * Math.min(1, dt * 9.5);
+          inspArmWaveY += (0 - inspArmWaveY) * Math.min(1, dt * 12);
+          inspHeadShake += (0 - inspHeadShake) * Math.min(1, dt * 12);
+        }
+
         if (certPhase === 'scan') {
           certInspectPulse = 0.45 + 0.35 * Math.sin(elapsed * 7.0);
           if (certPhaseTime >= CERT_SCAN_DUR) {
-            certPassed[certStepIdx] = true;
-            certPhase = 'ok';
+            const passed = cur ? cur.pass : true;
+            certResults[certStepIdx] = passed ? 'ok' : 'nok';
+            certPhase = passed ? 'ok' : 'nok';
             certPhaseTime = 0;
             certInspectPulse = 1.0;
             refreshCertUI();
           }
-        } else if (certPhase === 'ok') {
-          if (certPhaseTime >= CERT_OK_HOLD) {
+        } else if (certPhase === 'ok' || certPhase === 'nok') {
+          const holdDur = certPhase === 'nok' ? CERT_NOK_HOLD : CERT_OK_HOLD;
+          if (certPhaseTime >= holdDur) {
             if (certStepIdx + 1 < CERT_CHECKS.length) {
               walkInspectorToStop(certStepIdx + 1);
             } else {
@@ -8285,7 +8344,7 @@
           }
         } else if (certPhase === 'complete') {
           if (certPhaseTime >= CERT_COMPLETE_HOLD) {
-            certPassed = CERT_CHECKS.map(() => false);
+            certResults = CERT_CHECKS.map(() => null);
             walkInspectorToStop(0);
           }
         }
@@ -8305,8 +8364,8 @@
           if (!el) return;
           const p = project3D(c.anchor3d, latestMVP, vwO, vhO);
           const isScanning = (certPhase === 'scan' && certStepIdx === idx);
-          const isOk = certPassed[idx];
-          if (!p || (!isScanning && !isOk)) {
+          const res = certResults[idx];
+          if (!p || (!isScanning && !res)) {
             el.classList.remove('visible');
             return;
           }
@@ -8314,8 +8373,15 @@
           el.style.top = `${p.y.toFixed(1)}px`;
           el.classList.add('visible');
           el.classList.toggle('scanning', isScanning);
-          el.classList.toggle('ok', isOk && !isScanning);
-          el.textContent = isScanning ? `${c.reqId} · DENETİM...` : `${c.reqId} OK ✓`;
+          el.classList.toggle('ok', res === 'ok' && !isScanning);
+          el.classList.toggle('nok', res === 'nok' && !isScanning);
+          if (isScanning) {
+            el.textContent = `${c.reqId} · DENETİM...`;
+          } else if (res === 'nok') {
+            el.textContent = `${c.reqId} NOK ✕`;
+          } else {
+            el.textContent = `${c.reqId} OK ✓`;
+          }
         });
 
         // Position speech bubble directly above the 3D walking inspector's helmet
@@ -8325,12 +8391,16 @@
           cert3dBubbleEl.style.left = `${pHead.x.toFixed(1)}px`;
           cert3dBubbleEl.style.top = `${pHead.y.toFixed(1)}px`;
           cert3dBubbleEl.classList.add('visible');
-          const isApprove = (certPhase === 'ok' || certPhase === 'complete');
-          cert3dBubbleEl.classList.toggle('ok', isApprove);
+          const okCount = certResults.filter(r => r === 'ok').length;
+          const nokCount = certResults.filter(r => r === 'nok').length;
+          cert3dBubbleEl.classList.toggle('ok', certPhase === 'ok' || (certPhase === 'complete' && nokCount === 0));
+          cert3dBubbleEl.classList.toggle('nok', certPhase === 'nok');
           if (certPhase === 'complete') {
-            cert3dBubbleEl.textContent = 'TÜMÜ OK ✓ (5/5)';
+            cert3dBubbleEl.textContent = `${okCount} OK ✓ · ${nokCount} NOK ✕`;
           } else if (certPhase === 'ok') {
             cert3dBubbleEl.textContent = `${cur.reqId} OK ✓`;
+          } else if (certPhase === 'nok') {
+            cert3dBubbleEl.textContent = `${cur.reqId} · HAYIR ✕`;
           } else if (certPhase === 'walk') {
             cert3dBubbleEl.textContent = `${cur.reqId}`;
           } else {
@@ -8461,11 +8531,14 @@
           }
 
           // Precompute 3D Walking Certification Inspector transforms when Certification box is open
-          let inspRootMV = null, inspGroundMV = null, inspLegLMV = null, inspLegRMV = null, inspArmRMV = null;
+          let inspRootMV = null, inspGroundMV = null, inspHeadMV = null, inspLegLMV = null, inspLegRMV = null, inspArmRMV = null;
           if (certDrawerOpen) {
             inspGroundMV = mat4Multiply(mv, mat4Translate(inspX, Y_GROUND, inspZ));
             inspRootMV = mat4Multiply(mv, mat4Translate(inspX, Y_GROUND + inspBobY, inspZ));
             inspRootMV = mat4Multiply(inspRootMV, mat4RotateY(inspYaw));
+
+            inspHeadMV = mat4Multiply(inspRootMV, mat4Translate(0, 0.450, 0));
+            if (Math.abs(inspHeadShake) > 0.001) inspHeadMV = mat4Multiply(inspHeadMV, mat4RotateY(inspHeadShake));
 
             inspLegLMV = mat4Multiply(inspRootMV, mat4Translate( 0.044, 0.24, 0));
             inspLegLMV = mat4Multiply(inspLegLMV, mat4RotateX(inspLegSwing));
@@ -8474,6 +8547,7 @@
             inspLegRMV = mat4Multiply(inspLegRMV, mat4RotateX(-inspLegSwing));
 
             inspArmRMV = mat4Multiply(inspRootMV, mat4Translate(-0.092, 0.415, 0));
+            if (Math.abs(inspArmWaveY) > 0.001) inspArmRMV = mat4Multiply(inspArmRMV, mat4RotateY(inspArmWaveY));
             inspArmRMV = mat4Multiply(inspArmRMV, mat4RotateX(inspArmAngle));
           }
 
@@ -8494,7 +8568,9 @@
           }
           if (certDrawerOpen && inspGroundMV) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, inspGroundMV);
-            if (certPhase === 'ok' || certPhase === 'complete') {
+            if (certPhase === 'nok') {
+              drawLines(certInspector3D.ringMesh, 0.98, 0.28, 0.38, 0.92);
+            } else if (certPhase === 'ok' || certPhase === 'complete') {
               drawLines(certInspector3D.ringMesh, 0.20, 0.88, 0.62, 0.85);
             } else {
               drawLines(certInspector3D.ringMesh, 0.98, 0.75, 0.16, 0.78);
@@ -8546,6 +8622,9 @@
             gl.uniformMatrix4fv(sLoc.uModelView, false, inspRootMV);
             bindSolid(certInspector3D.bodyMesh); gl.drawArrays(gl.TRIANGLES, 0, certInspector3D.bodyMesh.count);
 
+            gl.uniformMatrix4fv(sLoc.uModelView, false, inspHeadMV);
+            bindSolid(certInspector3D.headMesh); gl.drawArrays(gl.TRIANGLES, 0, certInspector3D.headMesh.count);
+
             gl.uniformMatrix4fv(sLoc.uModelView, false, inspLegLMV);
             bindSolid(certInspector3D.legMesh); gl.drawArrays(gl.TRIANGLES, 0, certInspector3D.legMesh.count);
 
@@ -8585,7 +8664,7 @@
             gl.uniformMatrix4fv(lLoc.uModelView, false, simHzMV);
             drawLines(simGround.hzWireMesh, 0.18, 0.83, 0.75, Math.min(1.0, 0.78 + simGroundPulse * 0.22));
           }
-          if (certDrawerOpen && (certPhase === 'scan' || certPhase === 'ok')) {
+          if (certDrawerOpen && (certPhase === 'scan' || certPhase === 'ok' || certPhase === 'nok')) {
             const curChk = CERT_CHECKS[Math.min(certStepIdx, CERT_CHECKS.length - 1)];
             if (curChk) {
               const tx = inspX + Math.sin(inspYaw) * 0.16;
@@ -8596,7 +8675,9 @@
               gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([tx, tyS, tz, curChk.anchor3d[0], curChk.anchor3d[1], curChk.anchor3d[2]]));
               gl.enableVertexAttribArray(lLoc.aPos);
               gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-              if (certPhase === 'ok') {
+              if (certPhase === 'nok') {
+                gl.uniform4f(lLoc.uLineColor, 0.98, 0.28, 0.38, 0.94);
+              } else if (certPhase === 'ok') {
                 gl.uniform4f(lLoc.uLineColor, 0.20, 0.90, 0.62, 0.92);
               } else {
                 gl.uniform4f(lLoc.uLineColor, 0.22, 0.78, 0.98, 0.88);
