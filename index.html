@@ -3094,10 +3094,10 @@
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 30px;
+      gap: 24px;
       pointer-events: none;
       max-width: calc(100% - 32px);
-      max-height: calc(100% - 66px);
+      max-height: calc(100% - 62px);
     }
 
     #l1TraceSvg {
@@ -3138,6 +3138,17 @@
       filter: drop-shadow(0 0 9px rgba(52, 211, 153, 0.86));
     }
 
+    .l1-trace-path.frs-arrow {
+      stroke: rgba(167, 139, 250, 0.84);
+      filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.48));
+    }
+
+    .l1-trace-path.frs-arrow.lit {
+      stroke: #c4b5fd;
+      stroke-width: 2.6;
+      filter: drop-shadow(0 0 9px rgba(167, 139, 250, 0.90));
+    }
+
     @keyframes floatTraceFlow {
       from { stroke-dashoffset: 22; }
       to   { stroke-dashoffset: 0; }
@@ -3152,7 +3163,8 @@
       pointer-events: none;
     }
 
-    .l2-float-row {
+    .l2-float-row,
+    .l3-float-row {
       position: relative;
       z-index: 2;
       display: flex;
@@ -3164,7 +3176,8 @@
       transition: padding-left 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .l1-float-stack.ts-active .l2-float-row {
+    .l1-float-stack.ts-active .l2-float-row,
+    .l1-float-stack.ts-active .l3-float-row {
       padding-left: 0;
     }
 
@@ -3191,7 +3204,70 @@
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56), 0 0 26px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* Technical Spec (Subcontractor Green Card with TS Badge) */
+    /* IBM DOORS Floating Module Theme (Functional Requirements — matches İzlenebilirlik violet theme!) */
+    .l1-float-stack .dx-spec-card.doors-spec {
+      --spec-accent: #a78bfa;
+      --spec-border: rgba(167, 139, 250, 0.58);
+      --spec-glow: rgba(139, 92, 246, 0.30);
+      background: linear-gradient(165deg, rgba(38, 23, 72, 0.94), rgba(19, 12, 40, 0.97));
+      border-color: rgba(167, 139, 250, 0.58);
+    }
+
+    .l1-float-stack .dx-spec-card.doors-spec:hover,
+    .l1-float-stack .dx-spec-card.doors-spec:not(.collapsed) {
+      border-color: rgba(196, 181, 253, 0.88);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58), 0 0 26px rgba(139, 92, 246, 0.30), inset 0 1px 0 rgba(221, 214, 254, 0.14);
+    }
+
+    .l1-float-stack .dx-spec-card.doors-spec:not(.collapsed) {
+      width: 358px;
+    }
+
+    .doors-spec .dx-state-pill.frs-pill {
+      background: rgba(139, 92, 246, 0.24);
+      border-color: rgba(167, 139, 250, 0.72);
+      color: #ddd6fe;
+    }
+
+    .doors-spec .cert-spec-chevron {
+      background: rgba(139, 92, 246, 0.22);
+      color: #c4b5fd;
+    }
+
+    .doors-spec:not(.collapsed) .cert-spec-chevron {
+      background: rgba(139, 92, 246, 0.38);
+    }
+
+    .doors-spec .cert-float-body {
+      background: rgba(16, 10, 34, 0.86);
+      scrollbar-color: rgba(167, 139, 250, 0.42) transparent;
+    }
+
+    .doors-spec .dx-req-obj {
+      border-color: rgba(167, 139, 250, 0.26);
+      background: rgba(24, 15, 48, 0.82);
+    }
+
+    .doors-spec .dx-req-obj:hover {
+      border-color: rgba(196, 181, 253, 0.78);
+      background: rgba(44, 26, 84, 0.90);
+    }
+
+    .doors-spec .dx-req-obj.cert-scanning {
+      border-color: rgba(196, 181, 253, 0.95);
+      background: rgba(54, 30, 102, 0.94);
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.36);
+    }
+
+    .doors-spec .dx-pseudo {
+      font-size: 0.62rem;
+      line-height: 1.45;
+      padding: 6px 8px;
+      border-color: rgba(167, 139, 250, 0.28);
+      background: rgba(9, 6, 20, 0.90);
+    }
+
+    /* Technical Requirements (Subcontractor Green Card with TS Badge) */
     .l1-float-stack .dx-spec-card.ts-spec {
       --spec-accent: #34d399;
       --spec-border: rgba(16, 185, 129, 0.58);
@@ -3256,11 +3332,15 @@
     }
 
     .l1-float-row .cert-float-body {
-      max-height: calc(100vh - 260px);
+      max-height: calc(100vh - 332px);
     }
 
     .l2-float-row .cert-float-body {
-      max-height: calc(100vh - 224px);
+      max-height: calc(100vh - 300px);
+    }
+
+    .l3-float-row .cert-float-body {
+      max-height: calc(100vh - 296px);
     }
 
     .cert-float-card:hover {
@@ -3440,7 +3520,8 @@
     #cert3dOverlay,
     #avrd3dOverlay,
     #sys3dOverlay,
-    #ts3dOverlay {
+    #ts3dOverlay,
+    #frs3dOverlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -3452,7 +3533,8 @@
     #cert3dOverlay.active,
     #avrd3dOverlay.active,
     #sys3dOverlay.active,
-    #ts3dOverlay.active {
+    #ts3dOverlay.active,
+    #frs3dOverlay.active {
       display: block;
     }
 
@@ -3696,10 +3778,37 @@
       color: #bef264;
     }
 
+    .avrd-3d-bubble.frs-eng {
+      background: rgba(34, 20, 68, 0.96);
+      border: 1.6px solid rgba(167, 139, 250, 0.96);
+      color: #ede9fe;
+      max-width: 265px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.56), 0 0 20px rgba(139, 92, 246, 0.42);
+    }
+
+    .avrd-3d-bubble.frs-eng .avrd-speaker-role {
+      color: #c4b5fd;
+    }
+
+    .avrd-3d-tag.frs-src {
+      background: rgba(56, 34, 8, 0.95);
+      border: 1.6px solid rgba(251, 191, 36, 0.96);
+      color: #fef3c7;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.48), 0 0 18px rgba(251, 191, 36, 0.48);
+    }
+
+    .avrd-3d-tag.frs-dst {
+      background: rgba(44, 22, 84, 0.96);
+      border: 1.6px solid rgba(196, 181, 253, 0.96);
+      color: #ede9fe;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.48), 0 0 20px rgba(167, 139, 250, 0.54);
+    }
+
     .avrd-3d-bubble.engineer.confirmed,
     .avrd-3d-bubble.eps-eng.confirmed,
     .avrd-3d-bubble.sub-lead.confirmed,
-    .avrd-3d-bubble.sub-meas.confirmed {
+    .avrd-3d-bubble.sub-meas.confirmed,
+    .avrd-3d-bubble.frs-eng.confirmed {
       background: rgba(6, 52, 42, 0.96);
       border-color: rgba(52, 211, 153, 0.96);
       color: #ecfdf5;
@@ -3709,7 +3818,8 @@
     .avrd-3d-bubble.engineer.confirmed .avrd-speaker-role,
     .avrd-3d-bubble.eps-eng.confirmed .avrd-speaker-role,
     .avrd-3d-bubble.sub-lead.confirmed .avrd-speaker-role,
-    .avrd-3d-bubble.sub-meas.confirmed .avrd-speaker-role {
+    .avrd-3d-bubble.sub-meas.confirmed .avrd-speaker-role,
+    .avrd-3d-bubble.frs-eng.confirmed .avrd-speaker-role {
       color: #6ee7b7;
     }
 
@@ -3725,6 +3835,10 @@
       left: 468px;
     }
 
+    .unified-frame.frs-open .hud-bl {
+      left: 486px;
+    }
+
     @media (max-width: 820px) {
       .hud-bl input[type="range"] { width: 52px; }
       .equip-dock,
@@ -3735,7 +3849,8 @@
       }
       #l1TraceSvg { display: none; }
       .l1-float-row,
-      .l2-float-row {
+      .l2-float-row,
+      .l3-float-row {
         flex-direction: column;
         justify-content: flex-start;
         padding-left: 0;
@@ -3744,7 +3859,8 @@
       .l1-float-stack .cert-float-card.dx-spec-card,
       .l1-float-stack .cert-float-card:not(.collapsed).dx-spec-card { width: min(320px, calc(100vw - 24px)); }
       .unified-frame.cert-open .hud-bl,
-      .unified-frame.sys-open .hud-bl { left: 16px; }
+      .unified-frame.sys-open .hud-bl,
+      .unified-frame.frs-open .hud-bl { left: 16px; }
     }
   </style>
 </head>
@@ -3836,8 +3952,9 @@
         <div id="avrd3dOverlay" aria-hidden="true"></div>
         <div id="sys3dOverlay" aria-hidden="true"></div>
         <div id="ts3dOverlay" aria-hidden="true"></div>
+        <div id="frs3dOverlay" aria-hidden="true"></div>
 
-        <!-- Floating 3DEXPERIENCE Traceability Hierarchy (Cert + AVRD on Top, System + Technical Spec Below with Trace Arrows) -->
+        <!-- Floating 3DEXPERIENCE + DOORS Traceability Hierarchy (Cert + AVRD -> System + TS -> Functional Requirements) -->
         <div class="l1-float-stack" id="l1FloatStack">
           <svg id="l1TraceSvg" aria-hidden="true">
             <defs>
@@ -3853,10 +3970,17 @@
               <marker id="floatTraceArrowTsLit" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6ee7b7"/>
               </marker>
+              <marker id="floatTraceArrowFrs" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#a78bfa"/>
+              </marker>
+              <marker id="floatTraceArrowFrsLit" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#c4b5fd"/>
+              </marker>
             </defs>
             <path id="floatArrowToCert" class="l1-trace-path" marker-end="url(#floatTraceArrow)"/>
             <path id="floatArrowToAvrd" class="l1-trace-path" marker-end="url(#floatTraceArrow)"/>
             <path id="floatArrowTsToSys" class="l1-trace-path ts-arrow" marker-end="url(#floatTraceArrowTs)"/>
+            <path id="floatArrowFrsToSys" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
           </svg>
 
           <!-- Top Row: Level 1 Certification Requirements + Airvehicle Requirements -->
@@ -4345,6 +4469,104 @@
                     <div class="dx-req-title">Emergency Endurance (≥ 30 min) &amp; 1553B Telemetry</div>
                     <div class="dx-req-text">Upon dual-generator loss, the battery shall sustain flight-critical 28V DC emergency buses for ≥ 30 minutes and transmit SoC, SoH, cell temperature, and BIT status over MIL-STD-1553B at 20 Hz.</div>
                     <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>A</b> · Released</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Row 3: IBM DOORS Functional Requirements (FRS — Directly Under System Requirements, Clicking Starts 3D Engineer Signal Routing Walkthrough!) -->
+          <div class="l3-float-row" id="l3FloatRow">
+            <article class="dx-spec-card sys-spec doors-spec cert-float-card collapsed" id="frsFloatCard" aria-label="Functional Requirements">
+              <div class="dx-spec-head" id="frsFloatHead" role="button" tabindex="0" aria-expanded="false">
+                <div class="dx-spec-left">
+                  <div class="dx-spec-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="11" fill="#0062a8"/>
+                      <path d="M12.6 7.0H16.2V17.4H12.6V16.1H14.9V8.3H12.6Z" fill="#ffffff"/>
+                      <path d="M7.6 7.0L12.9 6.0V18.3L7.6 17.3Z" fill="#ffffff"/>
+                      <path d="M12.0 11.2C12.5 11.2 12.6 11.6 12.6 12.2C12.6 12.8 12.5 13.2 12.0 13.2V11.2Z" fill="#0062a8"/>
+                    </svg>
+                  </div>
+                  <div class="dx-spec-titles">
+                    <div class="dx-meta-row">
+                      <span class="dx-state-pill frs-pill">FRS</span>
+                    </div>
+                    <div class="dx-spec-name">Functional Requirements</div>
+                  </div>
+                </div>
+                <div class="cert-float-head-right">
+                  <div class="cert-head-ctrls">
+                    <span class="cert-prog-pill" id="frsProgPill">0/4 FRS</span>
+                    <button type="button" class="cert-mini-btn" id="btnFrsAnimPlay" title="Duraklat / Devam Et" aria-label="FRS sinyal akışını duraklat veya devam ettir">❚❚</button>
+                    <button type="button" class="cert-mini-btn" id="btnFrsAnimReset" title="Baştan Başlat" aria-label="FRS sinyal akışını baştan başlat">↻</button>
+                  </div>
+                  <span class="cert-spec-chevron" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="cert-float-body">
+                <div class="dx-req-obj" data-frs-req="KAAN_FRS_412" data-frs-idx="0">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">KAAN_FRS_412</span></span>
+                      <span class="cert-req-badge" id="sideFrsStatus_KAAN_FRS_412">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">Battery Low-Voltage &amp; Battery Mode Logic</div>
+                    <div class="dx-pseudo"><span class="pk">WHEN</span> signal <span class="ps">BAT_VOLT_28V</span> received:
+  <span class="pk">IF</span> (<span class="ps">BAT_VOLT_28V</span> &lt; <span class="pv">22.0f</span>) <span class="pk">AND</span> (<span class="ps">BAT_SW_STATE</span> == <span class="pv">TRUE</span>)
+    <span class="pk">THEN SET</span> <span class="ps">BATTERY_MODE</span> = <span class="pv">TRUE</span>
+    <span class="pk">AND  SET</span> <span class="ps">CAS_BAT_CAUTION</span> = <span class="pv">ACTIVE</span>
+  <span class="pk">ELSE SET</span> <span class="ps">BATTERY_MODE</span> = <span class="pv">FALSE</span></div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-frs-req="KAAN_FRS_735" data-frs-idx="1">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">KAAN_FRS_735</span></span>
+                      <span class="cert-req-badge" id="sideFrsStatus_KAAN_FRS_735">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">Dual Generator Loss Emergency Transfer</div>
+                    <div class="dx-pseudo"><span class="pk">WHEN</span> (<span class="ps">GEN1_STATUS</span> == <span class="pv">FAULT</span>) <span class="pk">AND</span> (<span class="ps">GEN2_STATUS</span> == <span class="pv">FAULT</span>):
+  <span class="pk">SET</span> <span class="ps">EMERG_BAT_BUS</span> = <span class="pv">ENGAGED</span>
+  <span class="pk">SET</span> <span class="ps">BATTERY_MODE</span> = <span class="pv">TRUE</span>
+  <span class="pk">IF</span> (<span class="ps">BUS_LOAD</span> &gt; <span class="pv">EMERG_LIMIT</span>)
+    <span class="pk">THEN CALL</span> <span class="ps">EmergLoad_Shed</span>(<span class="pv">NON_ESSENTIAL</span>)</div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-frs-req="KAAN_FRS_289" data-frs-idx="2">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">KAAN_FRS_289</span></span>
+                      <span class="cert-req-badge" id="sideFrsStatus_KAAN_FRS_289">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">TRU Over/Under-Voltage Isolation</div>
+                    <div class="dx-pseudo"><span class="pk">WHEN</span> signal <span class="ps">TRU_OUT_VOLT</span> received:
+  <span class="pk">IF</span> (<span class="ps">TRU_OUT_VOLT</span> &lt; <span class="pv">24.0f</span>) <span class="pk">OR</span> (<span class="ps">TRU_OUT_VOLT</span> &gt; <span class="pv">31.5f</span>)
+    <span class="pk">THEN SET</span> <span class="ps">TRU_CONT_CMD</span> = <span class="pv">OPEN</span>
+    <span class="pk">AND  SET</span> <span class="ps">TRU_HEALTH</span> = <span class="pv">DEGRADED</span>
+  <span class="pk">ELSE SET</span> <span class="ps">TRU_HEALTH</span> = <span class="pv">OK</span></div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-frs-req="KAAN_FRS_614" data-frs-idx="3">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">KAAN_FRS_614</span></span>
+                      <span class="cert-req-badge" id="sideFrsStatus_KAAN_FRS_614">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">SPDU Solid-State Over-Current Trip</div>
+                    <div class="dx-pseudo"><span class="pk">WHEN</span> signal <span class="ps">SPDU_CH_CURR</span> received:
+  <span class="pk">IF</span> (<span class="ps">SPDU_CH_CURR</span> &gt; <span class="pv">CH_TRIP_LIMIT</span>)
+    <span class="pk">THEN SET</span> <span class="ps">SSPC_CH_STATE</span> = <span class="pv">TRIPPED</span>
+    <span class="pk">AND  INCREMENT</span> <span class="ps">FAULT_COUNTER</span>
+    <span class="pk">AND  LOG_FDR</span>(<span class="pv">SPDU_OC_EVENT</span>)</div>
                   </div>
                 </div>
               </div>
@@ -7239,6 +7461,48 @@
         return { sub1BodyMesh, sub1HeadMesh, sub1ArmRMesh, sub2BodyMesh, sub2HeadMesh, sub2ArmRMesh, measBuf };
       })();
 
+      // Articulated 3D Walking Systems Engineer for Functional Requirements (FRS Signal Routing around KAAN!)
+      const frsEng3D = (() => {
+        // Upper torso only (walks with articulated certInspector3D.legMesh!)
+        const b = createMeshBuilder();
+        b.addBox(0, 0.256, 0, 0.146, 0.056, 0.084, '#1e1b4b', 0.35, 0, 0);
+        // Indigo-violet systems logic jacket matching DOORS FRS card
+        b.addBox(0, 0.356, 0, 0.162, 0.156, 0.094, '#4f46e5', 0.46, 0.10, 0);
+        b.addBox(0, 0.436, 0, 0.158, 0.028, 0.084, '#312e81', 0.44, 0.08, 0);
+        // Violet lanyard + ID badge
+        b.addBox(0, 0.414, 0.049, 0.034, 0.054, 0.008, '#c4b5fd', 0.72, 0.28, 0);
+        b.addBox(0, 0.372, 0.051, 0.032, 0.038, 0.009, '#f8fafc', 0.62, 0.16, 0);
+        // Left arm holding glowing violet-cyan FRS logic tablet
+        b.addTube([0.092, 0.415, 0.00], [0.104, 0.346, 0.048], 0.023, 0.021, 10, '#4f46e5', 0.42, 0, 0);
+        b.addTube([0.104, 0.346, 0.048], [0.068, 0.340, 0.132], 0.020, 0.018, 10, '#6366f1', 0.42, 0, 0);
+        b.addBox(0.052, 0.358, 0.162, 0.106, 0.082, 0.014, '#0f172a', 0.65, 0, 0);
+        b.addBox(0.052, 0.358, 0.170, 0.090, 0.066, 0.006, '#a78bfa', 0.92, 0.80, 0);
+        const bodyMesh = b.upload();
+
+        // Matching indigo-violet right gesturing arm (pivots at [-0.092, 0.415, 0])
+        const a = createMeshBuilder();
+        a.addTube([0, 0, 0], [-0.012, -0.156, 0.018], 0.023, 0.020, 10, '#4f46e5', 0.42, 0, 0);
+        a.addEllipsoid(-0.014, -0.176, 0.022, 0.025, 0.027, 0.021, 8, 10, '#f3c69f', 0.32, 0.05, 0);
+        const armRMesh = a.upload();
+
+        // Dynamic scan laser buffer (2 vertices: engineer tablet -> source equipment)
+        const scanBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, scanBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(6), gl.DYNAMIC_DRAW);
+
+        // Dynamic 3D signal routing arc buffer (12 segments = 24 vertices = 72 floats: source equipment -> target equipment!)
+        const sigArcBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, sigArcBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(72), gl.DYNAMIC_DRAW);
+
+        // Bright traveling signal pulse segment along the 3D arc (2 vertices)
+        const sigPulseBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, sigPulseBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(6), gl.DYNAMIC_DRAW);
+
+        return { bodyMesh, armRMesh, scanBuf, sigArcBuf, sigPulseBuf };
+      })();
+
       // =========================================================================
       // 1B. SELF-CONTAINED WEBGL 3D FLIGHT SIMULATOR (6-DOF + ANIMATED PILOT + DOME)
       // Same textureless aerospace CAD cutaway style as KAAN!
@@ -9161,6 +9425,9 @@
         if (certDrawerOpen && typeof setTsCardOpen === 'function' && tsOpen) {
           setTsCardOpen(false);
         }
+        if (certDrawerOpen && typeof setFrsCardOpen === 'function' && frsOpen) {
+          setFrsCardOpen(false);
+        }
         if (certFloatCard) certFloatCard.classList.toggle('collapsed', !certDrawerOpen);
         if (certFloatHead) certFloatHead.setAttribute('aria-expanded', String(certDrawerOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('cert-open', certDrawerOpen);
@@ -9536,6 +9803,9 @@
         if (avrdOpen && typeof setTsCardOpen === 'function' && tsOpen) {
           setTsCardOpen(false);
         }
+        if (avrdOpen && typeof setFrsCardOpen === 'function' && frsOpen) {
+          setFrsCardOpen(false);
+        }
         if (avrdFloatCard) avrdFloatCard.classList.toggle('collapsed', !avrdOpen);
         if (avrdFloatHead) avrdFloatHead.setAttribute('aria-expanded', String(avrdOpen));
         if (avrd3dOverlay) avrd3dOverlay.classList.toggle('active', avrdOpen && showAircraft);
@@ -9841,7 +10111,7 @@
         floatArrowToCert.setAttribute('marker-end', lit ? 'url(#floatTraceArrowLit)' : 'url(#floatTraceArrow)');
         floatArrowToAvrd.setAttribute('marker-end', lit ? 'url(#floatTraceArrowLit)' : 'url(#floatTraceArrow)');
 
-        // Green horizontal arrow: Technical Spec (right) -> System Requirements (left)
+        // Green horizontal arrow: Technical Requirements (right) -> System Requirements (left)
         const tsCardEl = document.getElementById('tsFloatCard');
         const tsArrowEl = document.getElementById('floatArrowTsToSys');
         if (tsCardEl && tsArrowEl) {
@@ -9853,6 +10123,22 @@
           const tsLit = (typeof tsOpen !== 'undefined') && tsOpen;
           tsArrowEl.classList.toggle('lit', tsLit);
           tsArrowEl.setAttribute('marker-end', tsLit ? 'url(#floatTraceArrowTsLit)' : 'url(#floatTraceArrowTs)');
+        }
+
+        // Violet upward arrow: Functional Requirements (bottom) -> System Requirements (middle)
+        const frsCardEl = document.getElementById('frsFloatCard');
+        const frsArrowEl = document.getElementById('floatArrowFrsToSys');
+        if (frsCardEl && frsArrowEl) {
+          const frsR = frsCardEl.getBoundingClientRect();
+          const frsX = (frsR.left - sr.left) + frsR.width * 0.50;
+          const frsTopY = frsR.top - sr.top;
+          const sysMidX = (sysR.left - sr.left) + sysR.width * 0.50;
+          const sysBotY = (sysR.bottom - sr.top) + 3;
+          const midFrsY = sysBotY + (frsTopY - sysBotY) * 0.50;
+          frsArrowEl.setAttribute('d', `M ${frsX.toFixed(1)},${frsTopY.toFixed(1)} C ${frsX.toFixed(1)},${midFrsY.toFixed(1)} ${sysMidX.toFixed(1)},${midFrsY.toFixed(1)} ${sysMidX.toFixed(1)},${sysBotY.toFixed(1)}`);
+          const frsLit = (typeof frsOpen !== 'undefined') && frsOpen;
+          frsArrowEl.classList.toggle('lit', frsLit);
+          frsArrowEl.setAttribute('marker-end', frsLit ? 'url(#floatTraceArrowFrsLit)' : 'url(#floatTraceArrowFrs)');
         }
       }
 
@@ -9937,6 +10223,9 @@
         }
         if (sysOpen && typeof setTsCardOpen === 'function' && tsOpen) {
           setTsCardOpen(false);
+        }
+        if (sysOpen && typeof setFrsCardOpen === 'function' && frsOpen) {
+          setFrsCardOpen(false);
         }
         if (sysFloatCard) sysFloatCard.classList.toggle('collapsed', !sysOpen);
         if (sysFloatHead) sysFloatHead.setAttribute('aria-expanded', String(sysOpen));
@@ -10287,6 +10576,7 @@
         if (tsOpen && certDrawerOpen) setCertCardOpen(false);
         if (tsOpen && avrdOpen) setAvrdCardOpen(false);
         if (tsOpen && sysOpen) setSysCardOpen(false);
+        if (tsOpen && typeof setFrsCardOpen === 'function' && frsOpen) setFrsCardOpen(false);
         if (tsFloatCard) tsFloatCard.classList.toggle('collapsed', !tsOpen);
         if (tsFloatHead) tsFloatHead.setAttribute('aria-expanded', String(tsOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('ts-active', tsOpen);
@@ -10500,6 +10790,380 @@
       requestAnimationFrame(updateFloatTraceArrows);
 
       // =========================================================================
+      // 5F. FLOATING FUNCTIONAL REQUIREMENTS (DOORS FRS) + 3D ENGINEER SIGNAL ROUTING WALKTHROUGH
+      // =========================================================================
+      const frsFloatCard = document.getElementById('frsFloatCard');
+      const frsFloatHead = document.getElementById('frsFloatHead');
+      const frsProgPill = document.getElementById('frsProgPill');
+      const btnFrsAnimPlay = document.getElementById('btnFrsAnimPlay');
+      const btnFrsAnimReset = document.getElementById('btnFrsAnimReset');
+      const frs3dOverlay = document.getElementById('frs3dOverlay');
+      const sideFrsReqEls = Array.from(document.querySelectorAll('#frsFloatCard .dx-req-obj'));
+
+      // Collision-free +X hangar perimeter track right beside KAAN's EPS equipment bays
+      const FRS_TRACK = [
+        [ 0.66,  0.90], // 0: BAT-1/2 (Forward-Left Battery Bay)
+        [ 1.18,  0.04], // 1: TRU-1/2 & EPDC (Mid-Left Power Bay)
+        [ 1.54, -0.88], // 2: SPDU/SSPC (Left Wing Distribution Bay)
+        [ 1.24, -1.72], // 3: Tail-Left Corner Waypoint
+        [ 0.48, -1.92]  // 4: GEN-1/2 & APU (Twin Engine Generators)
+      ];
+
+      const FRS_STEPS = [
+        {
+          idx: 0, reqId: 'KAAN_FRS_412', trackIdx: 0,
+          srcGroup: 6, dstGroup: 5,
+          src3d: [0.10, 0.10, 0.54],   // BAT-1/2
+          dst3d: [0.00, 0.24, 1.08],   // Kokpit MFD / CAS
+          srcTag: 'BAT-1/2 ▸ BAT_VOLT_28V',
+          dstTag: 'KOKPİT MFD ◂ BATTERY_MODE / CAS',
+          srcLine: 'BAT-1/2 batarya bu BAT_VOLT_28V ve BAT_SW_STATE sinyallerini üretiyor!',
+          routeLine: 'O zaman mantıken <22V olunca BATTERY_MODE=TRUE olup CAS uyarısı Kokpit MFD’ye gitmeli!'
+        },
+        {
+          idx: 1, reqId: 'KAAN_FRS_735', trackIdx: 4,
+          srcGroup: 1, dstGroup: 3,
+          src3d: [0.00, 0.10, -1.32],  // GEN-1/2
+          dst3d: [0.84, 0.06, -0.68],  // SPDU / EmergLoad_Shed
+          srcTag: 'GEN-1/2 ▸ GEN1/2_STATUS = FAULT',
+          dstTag: 'BAT + SPDU ◂ EMERG_BUS & SHED',
+          srcLine: 'GEN-1 ve GEN-2 jeneratörleri GEN1_STATUS / GEN2_STATUS arıza sinyallerini üretiyor!',
+          routeLine: 'O zaman çift arızada mantıken EMERG_BAT_BUS Bataryaya, EmergLoad_Shed komutu SPDU’ya gitmeli!'
+        },
+        {
+          idx: 2, reqId: 'KAAN_FRS_289', trackIdx: 1,
+          srcGroup: 4, dstGroup: 5,
+          src3d: [0.00, 0.14, 0.08],   // TRU-1/2 & EPDC
+          dst3d: [0.00, 0.24, 1.08],   // Kokpit MFD / Health
+          srcTag: 'TRU-1/2 ▸ TRU_OUT_VOLT',
+          dstTag: 'EPDC / MFD ◂ TRU_CONT_CMD = OPEN',
+          srcLine: 'TRU-1/2 doğrultucusu TRU_OUT_VOLT çıkış gerilim sinyalini üretiyor!',
+          routeLine: 'O zaman 24V–31.5V dışına çıkınca mantıken TRU_CONT_CMD=OPEN EPDC’ye, TRU_HEALTH Kokpite gitmeli!'
+        },
+        {
+          idx: 3, reqId: 'KAAN_FRS_614', trackIdx: 2,
+          srcGroup: 3, dstGroup: 4,
+          src3d: [0.84, 0.06, -0.68],  // SPDU/SSPC
+          dst3d: [0.00, 0.14, 0.08],   // EPDC / FDR Logger
+          srcTag: 'SPDU/SSPC ▸ SPDU_CH_CURR',
+          dstTag: 'EPDC / FDR ◂ LOG_FDR(SPDU_OC)',
+          srcLine: 'Kanattaki SPDU/SSPC birimi kanal akımı SPDU_CH_CURR sinyalini üretiyor!',
+          routeLine: 'O zaman aşırı akımda mantıken SSPC_CH_STATE=TRIPPED olup LOG_FDR kaydı merkezi birime gitmeli!'
+        }
+      ];
+
+      // Floating 3D Source & Destination signal tags on KAAN
+      const frsSrcTagEl = document.createElement('div');
+      frsSrcTagEl.className = 'avrd-3d-tag frs-src';
+      if (frs3dOverlay) frs3dOverlay.appendChild(frsSrcTagEl);
+
+      const frsDstTagEl = document.createElement('div');
+      frsDstTagEl.className = 'avrd-3d-tag frs-dst';
+      if (frs3dOverlay) frs3dOverlay.appendChild(frsDstTagEl);
+
+      // Speech bubble glued above the walking FRS Systems Engineer
+      const frsEngBubbleEl = document.createElement('div');
+      frsEngBubbleEl.className = 'avrd-3d-bubble frs-eng';
+      frsEngBubbleEl.innerHTML = '<span class="avrd-speaker-role">Sistem Mühendisi · FRS</span><span class="avrd-speaker-text"></span>';
+      if (frs3dOverlay) frs3dOverlay.appendChild(frsEngBubbleEl);
+      const frsEngTextEl = frsEngBubbleEl.querySelector('.avrd-speaker-text');
+
+      let frsOpen = false;
+      let frsAnimPaused = false;
+      let frsStepIdx = 0;
+      let frsPhase = 'source'; // 'walk' | 'source' | 'route' | 'complete'
+      let frsPhaseTime = 0;
+      let frsVerified = FRS_STEPS.map(() => false);
+      let frsActiveGroup = 0;
+      let frsPulse = 0;
+
+      // Walking FRS Systems Engineer Kinematic State
+      let frsX = FRS_TRACK[0][0];
+      let frsZ = FRS_TRACK[0][1];
+      let frsTrackIdx = 0;
+      let frsPath = [];
+      let frsYaw = Math.atan2(FRS_STEPS[0].src3d[0] - frsX, FRS_STEPS[0].src3d[2] - frsZ);
+      let frsWalkPhase = 0;
+      let frsLegSwing = 0;
+      let frsBobY = 0;
+      let frsArmAngle = -0.25;
+      let frsArmSweepY = 0;
+      let frsHeadPitch = 0;
+
+      const FRS_SRC_DUR = 2.35;
+      const FRS_ROUTE_DUR = 2.65;
+      const FRS_COMPLETE_HOLD = 3.00;
+
+      function buildFrsPath(fromIdx, toIdx) {
+        const pts = [];
+        if (fromIdx === toIdx) return pts;
+        const dir = toIdx > fromIdx ? 1 : -1;
+        for (let i = fromIdx + dir; dir > 0 ? i <= toIdx : i >= toIdx; i += dir) {
+          pts.push({ x: FRS_TRACK[i][0], z: FRS_TRACK[i][1], trackIdx: i });
+        }
+        return pts;
+      }
+
+      function refreshFrsUI() {
+        const doneCount = frsVerified.filter(Boolean).length;
+        if (frsProgPill) {
+          frsProgPill.textContent = `${doneCount}/${FRS_STEPS.length} FRS`;
+        }
+        const cur = FRS_STEPS[Math.min(frsStepIdx, FRS_STEPS.length - 1)];
+
+        sideFrsReqEls.forEach((reqEl) => {
+          const rId = reqEl.dataset.frsReq;
+          const badge = document.getElementById(`sideFrsStatus_${rId}`);
+          const stepObj = FRS_STEPS.find(s => s.reqId === rId);
+          const isActive = frsOpen && frsPhase !== 'complete' && stepObj && stepObj.idx === frsStepIdx;
+          const isDone = stepObj && frsVerified[stepObj.idx];
+          reqEl.classList.toggle('cert-scanning', isActive);
+          reqEl.classList.toggle('cert-passed', isDone && !isActive);
+          if (badge) {
+            badge.classList.toggle('scanning', isActive);
+            badge.classList.toggle('ok', isDone && !isActive);
+            badge.textContent = (isDone && !isActive) ? 'EŞLENDİ ✓' : (isActive ? (frsPhase === 'walk' ? 'YÜRÜYOR...' : (frsPhase === 'source' ? 'SİNYAL...' : 'YÖNLENDİRME...')) : 'BEKLİYOR');
+          }
+        });
+
+        if (!frsOpen || frsPhase === 'complete' || frsPhase === 'walk') {
+          frsActiveGroup = 0;
+        } else if (cur) {
+          frsActiveGroup = frsPhase === 'route' ? cur.dstGroup : cur.srcGroup;
+        }
+      }
+
+      function resetFrsWalk() {
+        frsStepIdx = 0;
+        frsPhase = 'source';
+        frsPhaseTime = 0;
+        frsVerified = FRS_STEPS.map(() => false);
+        frsTrackIdx = FRS_STEPS[0].trackIdx;
+        frsX = FRS_TRACK[frsTrackIdx][0];
+        frsZ = FRS_TRACK[frsTrackIdx][1];
+        frsPath = [];
+        frsYaw = Math.atan2(FRS_STEPS[0].src3d[0] - frsX, FRS_STEPS[0].src3d[2] - frsZ);
+        frsLegSwing = 0;
+        frsBobY = 0;
+        frsArmAngle = -0.25;
+        frsArmSweepY = 0;
+        frsHeadPitch = 0;
+        frsPulse = 0.85;
+        refreshFrsUI();
+      }
+
+      function walkFrsToStep(idx) {
+        const nextIdx = Math.max(0, Math.min(FRS_STEPS.length - 1, idx));
+        const targetTrack = FRS_STEPS[nextIdx].trackIdx;
+        frsStepIdx = nextIdx;
+        frsPhaseTime = 0;
+        frsVerified[nextIdx] = false;
+        frsPath = buildFrsPath(frsTrackIdx, targetTrack);
+        frsPhase = frsPath.length > 0 ? 'walk' : 'source';
+        frsPulse = 0.85;
+        refreshFrsUI();
+      }
+
+      function setFrsCardOpen(open) {
+        frsOpen = !!open;
+        if (frsOpen && certDrawerOpen) setCertCardOpen(false);
+        if (frsOpen && avrdOpen) setAvrdCardOpen(false);
+        if (frsOpen && sysOpen) setSysCardOpen(false);
+        if (frsOpen && tsOpen) setTsCardOpen(false);
+        if (frsFloatCard) frsFloatCard.classList.toggle('collapsed', !frsOpen);
+        if (frsFloatHead) frsFloatHead.setAttribute('aria-expanded', String(frsOpen));
+        if (unifiedFrameEl) unifiedFrameEl.classList.toggle('frs-open', frsOpen);
+        if (frs3dOverlay) frs3dOverlay.classList.toggle('active', frsOpen && showAircraft);
+        if (frsOpen) {
+          frsAnimPaused = false;
+          if (btnFrsAnimPlay) btnFrsAnimPlay.textContent = '❚❚';
+          resetFrsWalk();
+        } else {
+          frsActiveGroup = 0;
+        }
+        scheduleFloatTraceArrows();
+      }
+
+      if (frsFloatHead) {
+        frsFloatHead.addEventListener('click', (e) => {
+          if (e.target.closest('.cert-mini-btn')) return;
+          setFrsCardOpen(!frsOpen);
+        });
+        frsFloatHead.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFrsCardOpen(!frsOpen); }
+        });
+      }
+      if (btnFrsAnimPlay) {
+        btnFrsAnimPlay.addEventListener('click', (e) => {
+          e.stopPropagation();
+          frsAnimPaused = !frsAnimPaused;
+          btnFrsAnimPlay.textContent = frsAnimPaused ? '▶' : '❚❚';
+        });
+      }
+      if (btnFrsAnimReset) {
+        btnFrsAnimReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          resetFrsWalk();
+        });
+      }
+
+      sideFrsReqEls.forEach((reqEl) => {
+        reqEl.addEventListener('click', () => walkFrsToStep(parseInt(reqEl.dataset.frsIdx, 10) || 0));
+      });
+
+      function updateFrsWalk(dt) {
+        frsPulse = Math.max(0, frsPulse - dt * 1.3);
+        if (!frsOpen || frsAnimPaused || dt <= 0) return;
+
+        const cur = FRS_STEPS[Math.min(frsStepIdx, FRS_STEPS.length - 1)];
+
+        if (frsPhase === 'walk') {
+          if (frsPath.length === 0) {
+            frsPhase = 'source';
+            frsPhaseTime = 0;
+            refreshFrsUI();
+            return;
+          }
+          const wp = frsPath[0];
+          const dx = wp.x - frsX;
+          const dz = wp.z - frsZ;
+          const distWp = Math.hypot(dx, dz);
+          const speed = 1.65;
+          if (distWp <= speed * dt + 0.02) {
+            frsX = wp.x;
+            frsZ = wp.z;
+            frsTrackIdx = wp.trackIdx;
+            frsPath.shift();
+            if (frsPath.length === 0) {
+              frsPhase = 'source';
+              frsPhaseTime = 0;
+              frsPulse = 0.85;
+              refreshFrsUI();
+            }
+          } else {
+            frsX += (dx / distWp) * speed * dt;
+            frsZ += (dz / distWp) * speed * dt;
+            frsYaw = turnToward(frsYaw, Math.atan2(dx, dz), dt * 10);
+          }
+          frsWalkPhase += dt * 11.0;
+          frsLegSwing = Math.sin(frsWalkPhase) * 0.46;
+          frsBobY = Math.abs(Math.sin(frsWalkPhase)) * 0.014;
+          frsArmAngle += (Math.sin(frsWalkPhase + Math.PI) * 0.25 - frsArmAngle) * Math.min(1, dt * 10);
+          frsArmSweepY += (0 - frsArmSweepY) * Math.min(1, dt * 12);
+          frsHeadPitch += (0 - frsHeadPitch) * Math.min(1, dt * 12);
+          return;
+        }
+
+        // Standing beside equipment bay
+        frsLegSwing += (0 - frsLegSwing) * Math.min(1, dt * 12);
+        frsBobY += (0 - frsBobY) * Math.min(1, dt * 12);
+        frsPhaseTime += dt;
+
+        if (frsPhase === 'source' && cur) {
+          const lookSrc = Math.atan2(cur.src3d[0] - frsX, cur.src3d[2] - frsZ);
+          frsYaw = turnToward(frsYaw, lookSrc, dt * 8.5);
+          frsArmAngle += ((-1.35 + Math.sin(frsPhaseTime * 6.0) * 0.14) - frsArmAngle) * Math.min(1, dt * 10);
+          frsArmSweepY = Math.sin(frsPhaseTime * 4.2) * 0.14;
+          frsHeadPitch = Math.sin(frsPhaseTime * 5.0) * 0.08;
+          frsPulse = 0.45 + 0.30 * Math.sin(elapsed * 6.5);
+
+          if (frsPhaseTime >= FRS_SRC_DUR) {
+            frsPhase = 'route';
+            frsPhaseTime = 0;
+            frsVerified[frsStepIdx] = true;
+            frsPulse = 1.0;
+            refreshFrsUI();
+          }
+        } else if (frsPhase === 'route' && cur) {
+          // Point from source equipment toward destination equipment as 3D signal arc flies across KAAN!
+          const lookDst = Math.atan2(cur.dst3d[0] - frsX, cur.dst3d[2] - frsZ);
+          frsYaw = turnToward(frsYaw, lookDst, dt * 7.5);
+          frsArmAngle += (-1.82 - frsArmAngle) * Math.min(1, dt * 9.5);
+          frsArmSweepY = Math.sin(frsPhaseTime * 4.5) * 0.18;
+          frsHeadPitch = Math.sin(frsPhaseTime * 7.5) * 0.12;
+          frsPulse = 0.65 + 0.30 * Math.sin(elapsed * 8.0);
+
+          if (frsPhaseTime >= FRS_ROUTE_DUR) {
+            if (frsStepIdx + 1 < FRS_STEPS.length) {
+              walkFrsToStep(frsStepIdx + 1);
+            } else {
+              frsPhase = 'complete';
+              frsPhaseTime = 0;
+              refreshFrsUI();
+            }
+          }
+        } else if (frsPhase === 'complete') {
+          frsArmAngle += (-2.25 - frsArmAngle) * Math.min(1, dt * 8.5);
+          frsArmSweepY += (0 - frsArmSweepY) * Math.min(1, dt * 10);
+          frsHeadPitch = Math.sin(frsPhaseTime * 6.0) * 0.10;
+          if (frsPhaseTime >= FRS_COMPLETE_HOLD) {
+            frsVerified = FRS_STEPS.map(() => false);
+            walkFrsToStep(0);
+          }
+        }
+      }
+
+      function syncFrs3DOverlay() {
+        if (!frs3dOverlay) return;
+        const active = frsOpen && showAircraft && !traceMode && !!latestMVP;
+        frs3dOverlay.classList.toggle('active', active);
+        if (!active) return;
+
+        const vwO = Math.max(1, viewport.clientWidth);
+        const vhO = Math.max(1, viewport.clientHeight);
+        const cur = FRS_STEPS[Math.min(frsStepIdx, FRS_STEPS.length - 1)];
+
+        // Source equipment signal tag
+        const showSrc = cur && (frsPhase === 'source' || frsPhase === 'route');
+        const pSrc = showSrc ? project3D([cur.src3d[0], cur.src3d[1] + 0.12, cur.src3d[2]], latestMVP, vwO, vhO) : null;
+        if (pSrc) {
+          frsSrcTagEl.style.left = `${pSrc.x.toFixed(1)}px`;
+          frsSrcTagEl.style.top = `${pSrc.y.toFixed(1)}px`;
+          frsSrcTagEl.textContent = cur.srcTag;
+          frsSrcTagEl.classList.add('visible');
+        } else {
+          frsSrcTagEl.classList.remove('visible');
+        }
+
+        // Destination equipment signal tag (visible during 'route' phase as signal arrives!)
+        const showDst = cur && frsPhase === 'route';
+        const pDst = showDst ? project3D([cur.dst3d[0], cur.dst3d[1] + 0.14, cur.dst3d[2]], latestMVP, vwO, vhO) : null;
+        if (pDst) {
+          frsDstTagEl.style.left = `${pDst.x.toFixed(1)}px`;
+          frsDstTagEl.style.top = `${pDst.y.toFixed(1)}px`;
+          frsDstTagEl.textContent = cur.dstTag;
+          frsDstTagEl.classList.add('visible');
+        } else {
+          frsDstTagEl.classList.remove('visible');
+        }
+
+        // Speech bubble glued above the walking Systems Engineer
+        const pHead = project3D([frsX, Y_GROUND + 0.67 + frsBobY, frsZ], latestMVP, vwO, vhO);
+        if (pHead && cur) {
+          frsEngBubbleEl.style.left = `${pHead.x.toFixed(1)}px`;
+          frsEngBubbleEl.style.top = `${pHead.y.toFixed(1)}px`;
+          frsEngBubbleEl.classList.add('visible');
+          frsEngBubbleEl.classList.toggle('confirmed', frsPhase === 'complete');
+          if (frsEngTextEl) {
+            if (frsPhase === 'complete') {
+              frsEngTextEl.textContent = 'Tüm FRS sinyal akışları ve ekipman yönlendirmeleri tamamlandı ✓ (4/4)';
+            } else if (frsPhase === 'walk') {
+              frsEngTextEl.textContent = `${cur.reqId} · Ekipman başına geçiliyor...`;
+            } else if (frsPhase === 'source') {
+              frsEngTextEl.textContent = cur.srcLine;
+            } else {
+              frsEngTextEl.textContent = cur.routeLine;
+            }
+          }
+        } else {
+          frsEngBubbleEl.classList.remove('visible');
+        }
+      }
+
+      refreshFrsUI();
+      requestAnimationFrame(updateFloatTraceArrows);
+
+      // =========================================================================
       // 6. MAIN RENDER & SIMULATION LOOP
       // =========================================================================
       let lastTime = performance.now(), elapsed = 0;
@@ -10522,6 +11186,7 @@
         updateAvrdDesign(simDt);
         updateSysDiscussion(simDt);
         updateTsBriefing(simDt);
+        updateFrsWalk(simDt);
         if (autoRotate && !isDragging && !globalPaused) targetYaw += simDt * 0.28;
 
         const k = Math.min(1, dt * 8.5);
@@ -10539,7 +11204,7 @@
         let targetOcc = 0;
         let targetLeftOcc = 0;
         let targetExtraDist = 0;
-        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen || tsOpen;
+        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen || tsOpen || frsOpen;
         if (certDrawerOpen && certFloatCard) {
           targetLeftOcc = Math.min(vw * 0.40, (certFloatCard.offsetWidth || 336) + 20);
         } else if (avrdOpen && avrdFloatCard) {
@@ -10551,6 +11216,9 @@
         } else if (tsOpen && tsFloatCard) {
           const tsRightEdge = (tsFloatCard.offsetLeft || 268) + (tsFloatCard.offsetWidth || 336) + 24;
           targetLeftOcc = Math.min(vw * 0.45, tsRightEdge);
+        } else if (frsOpen && frsFloatCard) {
+          const frsRightEdge = (frsFloatCard.offsetLeft || 96) + (frsFloatCard.offsetWidth || 358) + 24;
+          targetLeftOcc = Math.min(vw * 0.44, frsRightEdge);
         }
         if (dispatchOpen) {
           const nomDispW = (showAircraft ? dispatchBox.offsetWidth : dispatchRehostedBox.offsetWidth) || 260;
@@ -10691,7 +11359,7 @@
             sysE2ArmRMV   = mat4Multiply(sysE2ArmRMV, mat4RotateX(sysEng2ArmAngle));
           }
 
-          // Precompute 3D TUSAŞ Engineer + 2 Subcontractors (Listener + Ruler Measurer) transforms when Technical Spec is open
+          // Precompute 3D TUSAŞ Engineer + 2 Subcontractors (Listener + Ruler Measurer) transforms when Technical Requirements is open
           let tsTGroundMV = null, tsTRootMV = null, tsTHeadMV = null, tsTArmRMV = null;
           let tsS1GroundMV = null, tsS1RootMV = null, tsS1HeadMV = null, tsS1ArmRMV = null;
           let tsS2GroundMV = null, tsS2RootMV = null, tsS2HeadMV = null, tsS2ArmRMV = null;
@@ -10721,9 +11389,26 @@
             tsS2ArmRMV   = mat4Multiply(tsS2ArmRMV, mat4RotateX(tsSub2ArmAngle));
           }
 
-          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : 0))));
-          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : 0))));
-          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : (sysOpen ? sysPulse : (tsOpen ? tsPulse : 0))));
+          // Precompute 3D Walking FRS Systems Engineer transforms when Functional Requirements box is open
+          let frsGroundMV = null, frsRootMV = null, frsHeadMV = null, frsLegLMV = null, frsLegRMV = null, frsArmRMV = null;
+          if (frsOpen) {
+            frsGroundMV = mat4Multiply(mv, mat4Translate(frsX, Y_GROUND, frsZ));
+            frsRootMV   = mat4Multiply(mv, mat4Translate(frsX, Y_GROUND + frsBobY, frsZ));
+            frsRootMV   = mat4Multiply(frsRootMV, mat4RotateY(frsYaw));
+            frsHeadMV   = mat4Multiply(frsRootMV, mat4Translate(0, 0.450, 0));
+            if (Math.abs(frsHeadPitch) > 0.001) frsHeadMV = mat4Multiply(frsHeadMV, mat4RotateX(frsHeadPitch));
+            frsLegLMV   = mat4Multiply(frsRootMV, mat4Translate( 0.044, 0.24, 0));
+            frsLegLMV   = mat4Multiply(frsLegLMV, mat4RotateX(frsLegSwing));
+            frsLegRMV   = mat4Multiply(frsRootMV, mat4Translate(-0.044, 0.24, 0));
+            frsLegRMV   = mat4Multiply(frsLegRMV, mat4RotateX(-frsLegSwing));
+            frsArmRMV   = mat4Multiply(frsRootMV, mat4Translate(-0.092, 0.415, 0));
+            if (Math.abs(frsArmSweepY) > 0.001) frsArmRMV = mat4Multiply(frsArmRMV, mat4RotateY(frsArmSweepY));
+            frsArmRMV   = mat4Multiply(frsArmRMV, mat4RotateX(frsArmAngle));
+          }
+
+          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : 0)))));
+          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : 0)))));
+          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : (sysOpen ? sysPulse : (tsOpen ? tsPulse : (frsOpen ? frsPulse : 0)))));
           gl.enable(gl.DEPTH_TEST);
 
           // Pass 0: Ground Grid & Contact Rings (+ Inspector / Design Team Ground Rings)
@@ -10769,6 +11454,16 @@
             drawLines(avrdTeam3D.ringMesh, 0.18, 0.86, 0.44, (tsPhase === 'sub' || tsPhase === 'agree') ? 0.94 : 0.52);
             gl.uniformMatrix4fv(lLoc.uModelView, false, tsS2GroundMV);
             drawLines(avrdTeam3D.ringMesh, 0.74, 0.94, 0.22, 0.88);
+          }
+          if (frsOpen && frsGroundMV) {
+            gl.uniformMatrix4fv(lLoc.uModelView, false, frsGroundMV);
+            if (frsPhase === 'complete') {
+              drawLines(avrdTeam3D.ringMesh, 0.20, 0.88, 0.62, 0.90);
+            } else if (frsPhase === 'route') {
+              drawLines(avrdTeam3D.ringMesh, 0.72, 0.54, 0.98, 0.94);
+            } else {
+              drawLines(avrdTeam3D.ringMesh, 0.98, 0.76, 0.22, 0.88);
+            }
           }
           gl.depthMask(true);
 
@@ -10914,6 +11609,27 @@
             bindSolid(tsTeam3D.sub2ArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, tsTeam3D.sub2ArmRMesh.count);
           }
 
+          if (frsOpen && frsRootMV) {
+            gl.uniform1f(sLoc.uRimWeight, 0.22);
+            gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
+
+            // Render Walking Systems Engineer (Indigo-Violet FRS Jacket + Logic Tablet)
+            gl.uniformMatrix4fv(sLoc.uModelView, false, frsRootMV);
+            bindSolid(frsEng3D.bodyMesh); gl.drawArrays(gl.TRIANGLES, 0, frsEng3D.bodyMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, frsHeadMV);
+            bindSolid(avrdTeam3D.engHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdTeam3D.engHeadMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, frsLegLMV);
+            bindSolid(certInspector3D.legMesh); gl.drawArrays(gl.TRIANGLES, 0, certInspector3D.legMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, frsLegRMV);
+            bindSolid(certInspector3D.legMesh); gl.drawArrays(gl.TRIANGLES, 0, certInspector3D.legMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, frsArmRMV);
+            bindSolid(frsEng3D.armRMesh); gl.drawArrays(gl.TRIANGLES, 0, frsEng3D.armRMesh.count);
+          }
+
           // Pass 2: Translucent CAD Shell (+ Simulator Projection Dome)
           gl.useProgram(solidProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
@@ -10930,7 +11646,7 @@
             bindSolid(simGround.domeMesh); gl.drawArrays(gl.TRIANGLES, 0, simGround.domeMesh.count);
           }
 
-          // Pass 3: Crisp CAD Wireframe Lines (+ Simulator Dome Ribs & Inspector / Design / Measurement Rays)
+          // Pass 3: Crisp CAD Wireframe Lines (+ Simulator Dome Ribs & Inspector / Design / Measurement / FRS Signal Rays)
           gl.useProgram(lineProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
           gl.uniformMatrix4fv(lLoc.uProj, false, proj); gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
@@ -11029,6 +11745,70 @@
             gl.uniform4f(lLoc.uLineColor, 0.98, 0.84, 0.16, 0.96);
             gl.drawArrays(gl.LINES, 0, 6);
           }
+          if (frsOpen && (frsPhase === 'source' || frsPhase === 'route')) {
+            const curFrs = FRS_STEPS[Math.min(frsStepIdx, FRS_STEPS.length - 1)];
+            if (curFrs) {
+              // 1) Tablet-to-Source Equipment inspection laser
+              const tx = frsX + Math.sin(frsYaw) * 0.16;
+              const tyS = Y_GROUND + 0.36 + frsBobY;
+              const tz = frsZ + Math.cos(frsYaw) * 0.16;
+              gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
+              gl.bindBuffer(gl.ARRAY_BUFFER, frsEng3D.scanBuf);
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([tx, tyS, tz, curFrs.src3d[0], curFrs.src3d[1], curFrs.src3d[2]]));
+              gl.enableVertexAttribArray(lLoc.aPos);
+              gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+              if (frsPhase === 'route') {
+                gl.uniform4f(lLoc.uLineColor, 0.68, 0.54, 0.98, 0.86);
+              } else {
+                gl.uniform4f(lLoc.uLineColor, 0.98, 0.76, 0.24, 0.92);
+              }
+              gl.drawArrays(gl.LINES, 0, 2);
+
+              // 2) Live 3D parabolic signal routing arc + traveling pulse from Source Equipment -> Destination Equipment!
+              if (frsPhase === 'route') {
+                const segs = 12;
+                const arcVerts = new Float32Array(segs * 6);
+                const sx = curFrs.src3d[0], sy = curFrs.src3d[1], sz = curFrs.src3d[2];
+                const dx = curFrs.dst3d[0], dy = curFrs.dst3d[1], dz = curFrs.dst3d[2];
+                const archH = 0.24;
+                for (let i = 0; i < segs; i++) {
+                  const t0 = i / segs;
+                  const t1 = (i + 1) / segs;
+                  const x0 = sx + (dx - sx) * t0;
+                  const y0 = sy + (dy - sy) * t0 + Math.sin(t0 * Math.PI) * archH;
+                  const z0 = sz + (dz - sz) * t0;
+                  const x1 = sx + (dx - sx) * t1;
+                  const y1 = sy + (dy - sy) * t1 + Math.sin(t1 * Math.PI) * archH;
+                  const z1 = sz + (dz - sz) * t1;
+                  const o = i * 6;
+                  arcVerts[o] = x0; arcVerts[o + 1] = y0; arcVerts[o + 2] = z0;
+                  arcVerts[o + 3] = x1; arcVerts[o + 4] = y1; arcVerts[o + 5] = z1;
+                }
+                gl.bindBuffer(gl.ARRAY_BUFFER, frsEng3D.sigArcBuf);
+                gl.bufferSubData(gl.ARRAY_BUFFER, 0, arcVerts);
+                gl.enableVertexAttribArray(lLoc.aPos);
+                gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+                gl.uniform4f(lLoc.uLineColor, 0.76, 0.56, 0.98, 0.92);
+                gl.drawArrays(gl.LINES, 0, segs * 2);
+
+                // Bright golden-cyan traveling signal pulse along the 3D arc
+                const tp0 = (elapsed * 1.15) % 1.0;
+                const tp1 = Math.min(1.0, tp0 + 0.14);
+                const px0 = sx + (dx - sx) * tp0;
+                const py0 = sy + (dy - sy) * tp0 + Math.sin(tp0 * Math.PI) * archH;
+                const pz0 = sz + (dz - sz) * tp0;
+                const px1 = sx + (dx - sx) * tp1;
+                const py1 = sy + (dy - sy) * tp1 + Math.sin(tp1 * Math.PI) * archH;
+                const pz1 = sz + (dz - sz) * tp1;
+                gl.bindBuffer(gl.ARRAY_BUFFER, frsEng3D.sigPulseBuf);
+                gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([px0, py0, pz0, px1, py1, pz1]));
+                gl.enableVertexAttribArray(lLoc.aPos);
+                gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+                gl.uniform4f(lLoc.uLineColor, 0.99, 0.92, 0.36, 1.0);
+                gl.drawArrays(gl.LINES, 0, 2);
+              }
+            }
+          }
           gl.depthMask(true); gl.disable(gl.BLEND);
 
           // Pass 4: Project 3D Anchors (KAAN EPS Units + Ground Simulator Cockpit)
@@ -11043,6 +11823,7 @@
         syncAvrd3DOverlay();
         syncSys3DOverlay();
         syncTs3DOverlay();
+        syncFrs3DOverlay();
 
         calloutSvg.style.display = (showAircraft && showLabels) ? 'block' : 'none';
         if (showAircraft && showLabels && latestMVP) {
