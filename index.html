@@ -8058,11 +8058,11 @@
 
       const sideCertReqEls = Array.from(document.querySelectorAll('#certFloatCard .dx-req-obj'));
 
-      // Floating MIL-STD-... OK badges projected directly onto the 3D KAAN aircraft
+      // Floating TF-Req-... OK badges projected directly onto the 3D KAAN aircraft
       const cert3dTagEls = CERT_CHECKS.map((c) => {
         const el = document.createElement('div');
         el.className = 'cert-3d-tag';
-        el.textContent = c.std;
+        el.textContent = c.reqId;
         if (cert3dOverlay) cert3dOverlay.appendChild(el);
         return el;
       });
@@ -8315,7 +8315,7 @@
           el.classList.add('visible');
           el.classList.toggle('scanning', isScanning);
           el.classList.toggle('ok', isOk && !isScanning);
-          el.textContent = isScanning ? `${c.std} · DENETİM...` : `${c.std} OK ✓`;
+          el.textContent = isScanning ? `${c.reqId} · DENETİM...` : `${c.reqId} OK ✓`;
         });
 
         // Position speech bubble directly above the 3D walking inspector's helmet
