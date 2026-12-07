@@ -3084,19 +3084,70 @@
     }
 
     /* =====================================================================
-       FLOATING 3DEXPERIENCE LEVEL 1 BOXES (CERTIFICATION + AIRVEHICLE) + 3D OVERLAYS
+       FLOATING 3DEXPERIENCE TRACEABILITY HIERARCHY (CERT + AVRD + SYS) + 3D OVERLAYS
        ===================================================================== */
-    .l1-float-row {
+    .l1-float-stack {
       position: absolute;
       top: 52px;
       left: 16px;
       z-index: 20;
       display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 30px;
+      pointer-events: none;
+      max-width: calc(100% - 32px);
+      max-height: calc(100% - 66px);
+    }
+
+    #l1TraceSvg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .l1-trace-path {
+      fill: none;
+      stroke: rgba(56, 189, 248, 0.72);
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.36));
+      transition: stroke 0.22s ease, stroke-width 0.22s ease, filter 0.22s ease, opacity 0.22s ease;
+    }
+
+    .l1-trace-path.lit {
+      stroke: #7dd3fc;
+      stroke-width: 2.5;
+      stroke-dasharray: 7 4;
+      animation: floatTraceFlow 0.85s linear infinite;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.78));
+    }
+
+    @keyframes floatTraceFlow {
+      from { stroke-dashoffset: 22; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    .l1-float-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
       align-items: flex-start;
       gap: 10px;
       pointer-events: none;
-      max-width: calc(100% - 32px);
-      max-height: calc(100% - 76px);
+    }
+
+    .l2-float-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      pointer-events: none;
     }
 
     .cert-float-card {
@@ -3104,7 +3155,6 @@
       pointer-events: auto;
       width: 244px;
       max-width: calc(100vw - 32px);
-      max-height: calc(100vh - 135px);
       display: flex;
       flex-direction: column;
       border-radius: 13px;
@@ -3112,15 +3162,23 @@
       transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .cert-float-card.dx-spec-card {
+    .l1-float-stack .cert-float-card.dx-spec-card {
       width: 244px;
       min-width: 0;
     }
 
-    .cert-float-card:not(.collapsed).dx-spec-card {
+    .l1-float-stack .cert-float-card:not(.collapsed).dx-spec-card {
       width: 336px;
       border-color: rgba(56, 189, 248, 0.72);
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56), 0 0 26px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .l1-float-row .cert-float-body {
+      max-height: calc(100vh - 260px);
+    }
+
+    .l2-float-row .cert-float-body {
+      max-height: calc(100vh - 224px);
     }
 
     .cert-float-card:hover {
@@ -3298,7 +3356,8 @@
 
     /* Live 3D Aircraft Floating TF-Req Stamps + Walking Inspector / Design Team Speech Bubbles */
     #cert3dOverlay,
-    #avrd3dOverlay {
+    #avrd3dOverlay,
+    #sys3dOverlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -3308,7 +3367,8 @@
     }
 
     #cert3dOverlay.active,
-    #avrd3dOverlay.active {
+    #avrd3dOverlay.active,
+    #sys3dOverlay.active {
       display: block;
     }
 
@@ -3510,14 +3570,34 @@
       color: #38bdf8;
     }
 
-    .avrd-3d-bubble.engineer.confirmed {
+    .avrd-3d-bubble.eps-eng {
+      background: rgba(6, 46, 44, 0.96);
+      border: 1.6px solid rgba(45, 212, 191, 0.96);
+      color: #ccfbf1;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.54), 0 0 18px rgba(20, 184, 166, 0.38);
+    }
+
+    .avrd-3d-bubble.eps-eng .avrd-speaker-role {
+      color: #5eead4;
+    }
+
+    .avrd-3d-tag.eps-locked {
+      background: rgba(6, 52, 46, 0.95);
+      border: 1.6px solid rgba(45, 212, 191, 0.96);
+      color: #99f6e4;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 18px rgba(20, 184, 166, 0.48);
+    }
+
+    .avrd-3d-bubble.engineer.confirmed,
+    .avrd-3d-bubble.eps-eng.confirmed {
       background: rgba(6, 52, 42, 0.96);
       border-color: rgba(52, 211, 153, 0.96);
       color: #ecfdf5;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.54), 0 0 20px rgba(16, 185, 129, 0.44);
     }
 
-    .avrd-3d-bubble.engineer.confirmed .avrd-speaker-role {
+    .avrd-3d-bubble.engineer.confirmed .avrd-speaker-role,
+    .avrd-3d-bubble.eps-eng.confirmed .avrd-speaker-role {
       color: #6ee7b7;
     }
 
@@ -3529,18 +3609,29 @@
       left: 368px;
     }
 
+    .unified-frame.sys-open .hud-bl {
+      left: 468px;
+    }
+
     @media (max-width: 820px) {
       .hud-bl input[type="range"] { width: 52px; }
       .equip-dock,
       .equip-dock.dual-dock { grid-template-columns: repeat(2, 1fr); }
-      .l1-float-row {
+      .l1-float-stack {
         left: 12px;
+        gap: 10px;
+      }
+      #l1TraceSvg { display: none; }
+      .l1-float-row,
+      .l2-float-row {
         flex-direction: column;
+        justify-content: flex-start;
         gap: 8px;
       }
-      .cert-float-card.dx-spec-card,
-      .cert-float-card:not(.collapsed).dx-spec-card { width: min(320px, calc(100vw - 24px)); }
-      .unified-frame.cert-open .hud-bl { left: 16px; }
+      .l1-float-stack .cert-float-card.dx-spec-card,
+      .l1-float-stack .cert-float-card:not(.collapsed).dx-spec-card { width: min(320px, calc(100vw - 24px)); }
+      .unified-frame.cert-open .hud-bl,
+      .unified-frame.sys-open .hud-bl { left: 16px; }
     }
   </style>
 </head>
@@ -3630,9 +3721,25 @@
         <div id="packetLayer" aria-hidden="true"></div>
         <div id="cert3dOverlay" aria-hidden="true"></div>
         <div id="avrd3dOverlay" aria-hidden="true"></div>
+        <div id="sys3dOverlay" aria-hidden="true"></div>
 
-        <!-- Floating 3DEXPERIENCE Level 1 Boxes Row (Certification Requirements + Airvehicle Requirements) -->
-        <div class="l1-float-row" id="l1FloatRow">
+        <!-- Floating 3DEXPERIENCE Traceability Hierarchy (Cert + AVRD on Top, System Requirements Centered Below with Upward Arrows) -->
+        <div class="l1-float-stack" id="l1FloatStack">
+          <svg id="l1TraceSvg" aria-hidden="true">
+            <defs>
+              <marker id="floatTraceArrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#38bdf8"/>
+              </marker>
+              <marker id="floatTraceArrowLit" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7dd3fc"/>
+              </marker>
+            </defs>
+            <path id="floatArrowToCert" class="l1-trace-path" marker-end="url(#floatTraceArrow)"/>
+            <path id="floatArrowToAvrd" class="l1-trace-path" marker-end="url(#floatTraceArrow)"/>
+          </svg>
+
+          <!-- Top Row: Level 1 Certification Requirements + Airvehicle Requirements -->
+          <div class="l1-float-row" id="l1FloatRow">
           <!-- Floating 3DEXPERIENCE Level 1 Certification Requirements Box (Requirements Only — Clicking Starts 3D Aircraft Walkaround Inspection!) -->
           <article class="dx-spec-card cert-spec cert-float-card collapsed" id="certFloatCard" aria-label="Certification Requirements">
             <div class="dx-spec-head" id="certFloatHead" role="button" tabindex="0" aria-expanded="false">
@@ -3885,6 +3992,126 @@
               </div>
             </div>
           </article>
+          </div>
+
+          <!-- Centered Bottom Row: Level 3 System Requirements (Electrical Power System — Clicking Starts 3D Engineers EPS Architecture Discussion!) -->
+          <div class="l2-float-row" id="l2FloatRow">
+            <article class="dx-spec-card sys-spec cert-float-card collapsed" id="sysFloatCard" aria-label="System Requirements">
+              <div class="dx-spec-head" id="sysFloatHead" role="button" tabindex="0" aria-expanded="false">
+                <div class="dx-spec-left">
+                  <div class="dx-spec-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                      <path d="M2 6.8V2H6.8M17.2 2H22V6.8M2 17.2V22H6.8M17.2 22H22V17.2" fill="none" stroke="#6fb6cf" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"/>
+                      <circle cx="8.3" cy="8.3" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                      <path d="M8.3 5.9V10.7M5.9 8.3H10.7" stroke="#18222e" stroke-width="0.75"/>
+                      <circle cx="15.7" cy="8.3" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                      <path d="M15.7 5.9V10.7M13.3 8.3H18.1" stroke="#18222e" stroke-width="0.75"/>
+                      <circle cx="8.3" cy="15.7" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                      <path d="M8.3 13.3V18.1M5.9 15.7H10.7" stroke="#18222e" stroke-width="0.75"/>
+                      <circle cx="15.7" cy="15.7" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                      <path d="M15.7 13.3V18.1M13.3 15.7H18.1" stroke="#18222e" stroke-width="0.75"/>
+                    </svg>
+                  </div>
+                  <div class="dx-spec-titles">
+                    <div class="dx-meta-row">
+                      <span class="dx-state-pill">Level 3</span>
+                    </div>
+                    <div class="dx-spec-name">System Requirements</div>
+                  </div>
+                </div>
+                <div class="cert-float-head-right">
+                  <div class="cert-head-ctrls">
+                    <span class="cert-prog-pill" id="sysProgPill">0/4 EPS</span>
+                    <button type="button" class="cert-mini-btn" id="btnSysAnimPlay" title="Duraklat / Devam Et" aria-label="EPS mimari tartışmasını duraklat veya devam ettir">❚❚</button>
+                    <button type="button" class="cert-mini-btn" id="btnSysAnimReset" title="Baştan Başlat" aria-label="EPS mimari tartışmasını baştan başlat">↻</button>
+                  </div>
+                  <span class="cert-spec-chevron" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="cert-float-body">
+                <div class="dx-req-obj" data-sys-req="TF-Req-0003481" data-sys-idx="0">
+                  <div class="dx-req-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                      <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                      <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
+                    </svg>
+                  </div>
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0003481</span></span>
+                      <span class="cert-req-badge" id="sideSysStatus_TF-Req-0003481">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">EPS Primary &amp; Auxiliary Generation (GEN-1/2 &amp; APU)</div>
+                    <div class="dx-req-text">The Electrical Power System shall generate regulated 115V AC / 400 Hz primary power via dual engine-driven generators and auxiliary power via APU-GEN with automatic bus transfer upon single generator failure.</div>
+                    <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>C</b> · Released</span></div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-sys-req="TF-Req-0006829" data-sys-idx="1">
+                  <div class="dx-req-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                      <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                      <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
+                    </svg>
+                  </div>
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0006829</span></span>
+                      <span class="cert-req-badge" id="sideSysStatus_TF-Req-0006829">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">EPS AC-to-DC Conversion &amp; Regulation (TRU-1/2)</div>
+                    <div class="dx-req-text">The Electrical Power System shall convert 115V AC bus power to regulated 28V DC via dual Transformer Rectifier Units (TRU-1/2) maintaining voltage quality within MIL-STD-704F transient envelopes.</div>
+                    <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>B</b> · Released</span></div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-sys-req="TF-Req-0001954" data-sys-idx="2">
+                  <div class="dx-req-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                      <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                      <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
+                    </svg>
+                  </div>
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0001954</span></span>
+                      <span class="cert-req-badge" id="sideSysStatus_TF-Req-0001954">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">EPS Primary &amp; Secondary Power Distribution (EPDC &amp; SPDU)</div>
+                    <div class="dx-req-text">The Electrical Power System shall distribute 270V DC and 28V DC power across EPDC and Solid-State Power Distribution Units (SPDU/SSPC) with over-current isolation and automated priority load shedding.</div>
+                    <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>D</b> · Released</span></div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-sys-req="TF-Req-0008216" data-sys-idx="3">
+                  <div class="dx-req-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                      <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                      <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
+                    </svg>
+                  </div>
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0008216</span></span>
+                      <span class="cert-req-badge" id="sideSysStatus_TF-Req-0008216">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">EPS Energy Storage &amp; Emergency Battery Bus (BAT-1/2)</div>
+                    <div class="dx-req-text">The Electrical Power System shall manage main and emergency 28V DC battery charge control, state-of-health monitoring, autonomous APU start power, and emergency bus sustainment during dual-generator loss.</div>
+                    <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>B</b> · Released</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
 
         <div class="hud-chip hud-tl">
@@ -6649,6 +6876,51 @@
         return { custBodyMesh, custHeadMesh, custArmRMesh, engBodyMesh, engHeadMesh, engArmRMesh, ringMesh, rayBuf };
       })();
 
+      // Second Articulated 3D Engineer (EPS Electrical Systems Designer in Emerald-Teal Jacket — debates with Lead Systems Engineer!)
+      const sysTeam3D = (() => {
+        const eb = createMeshBuilder();
+        // Trousers & hangar boots
+        eb.addTube([ 0.044, 0.248, 0.00], [ 0.046, 0.032, 0.00], 0.029, 0.024, 10, '#1e293b', 0.34, 0, 0);
+        eb.addTube([-0.044, 0.248, 0.00], [-0.046, 0.032, 0.00], 0.029, 0.024, 10, '#1e293b', 0.34, 0, 0);
+        eb.addBox( 0.046, 0.018, 0.020, 0.048, 0.034, 0.088, '#0f172a', 0.45, 0, 0);
+        eb.addBox(-0.046, 0.018, 0.020, 0.048, 0.034, 0.088, '#0f172a', 0.45, 0, 0);
+        // Belt & emerald-teal EPS engineering jacket
+        eb.addBox(0, 0.256, 0, 0.146, 0.056, 0.084, '#0f172a', 0.35, 0, 0);
+        eb.addBox(0, 0.356, 0, 0.162, 0.156, 0.094, '#0f766e', 0.46, 0.10, 0);
+        eb.addBox(0, 0.436, 0, 0.158, 0.028, 0.084, '#115e59', 0.44, 0.08, 0);
+        // Bright teal lanyard + white ID badge + yellow high-voltage lapel stripe
+        eb.addBox(0, 0.414, 0.049, 0.036, 0.056, 0.008, '#2dd4bf', 0.75, 0.30, 0);
+        eb.addBox(0, 0.372, 0.051, 0.034, 0.040, 0.009, '#f8fafc', 0.62, 0.16, 0);
+        eb.addBox(0, 0.326, 0.049, 0.164, 0.014, 0.008, '#facc15', 0.72, 0.26, 0);
+        // Left arm holding glowing emerald EPS electrical schematic tablet in front (+Z)
+        eb.addTube([0.092, 0.415, 0.00], [0.104, 0.346, 0.048], 0.023, 0.021, 10, '#0f766e', 0.42, 0, 0);
+        eb.addTube([0.104, 0.346, 0.048], [0.068, 0.340, 0.132], 0.020, 0.018, 10, '#14b8a6', 0.42, 0, 0);
+        eb.addBox(0.052, 0.358, 0.162, 0.108, 0.084, 0.014, '#0f172a', 0.65, 0, 0);
+        eb.addBox(0.052, 0.358, 0.170, 0.092, 0.068, 0.006, '#2dd4bf', 0.92, 0.80, 0);
+        const epsBodyMesh = eb.upload();
+
+        // EPS Engineer articulated head (pivots at neck y = 0.450)
+        const eh = createMeshBuilder();
+        eh.addCylinder(0, 0.008, 0, 0.024, 0.026, 0.034, 10, 'y', '#eab88f', 0.25, 0, 0, true);
+        eh.addEllipsoid(0, 0.052, 0.005, 0.055, 0.061, 0.057, 10, 14, '#f3c69f', 0.28, 0, 0);
+        eh.addEllipsoid(0, 0.084, -0.004, 0.059, 0.041, 0.062, 10, 14, '#3f2e26', 0.34, 0, 0);
+        eh.addBox(0, 0.058, 0.054, 0.074, 0.014, 0.012, '#2dd4bf', 0.85, 0.42, 0);
+        const epsHeadMesh = eh.upload();
+
+        // EPS Engineer articulated right gesturing arm (pivots at right shoulder [-0.092, 0.415, 0])
+        const ea = createMeshBuilder();
+        ea.addTube([0, 0, 0], [-0.012, -0.156, 0.018], 0.023, 0.020, 10, '#0f766e', 0.42, 0, 0);
+        ea.addEllipsoid(-0.014, -0.176, 0.022, 0.025, 0.027, 0.021, 8, 10, '#f3c69f', 0.32, 0.05, 0);
+        const epsArmRMesh = ea.upload();
+
+        // Dynamic 3D EPS architecture beam buffer (2 vertices: EPS Engineer tablet -> KAAN EPS unit)
+        const rayBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, rayBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(6), gl.DYNAMIC_DRAW);
+
+        return { epsBodyMesh, epsHeadMesh, epsArmRMesh, rayBuf };
+      })();
+
       // =========================================================================
       // 1B. SELF-CONTAINED WEBGL 3D FLIGHT SIMULATOR (6-DOF + ANIMATED PILOT + DOME)
       // Same textureless aerospace CAD cutaway style as KAAN!
@@ -8565,6 +8837,9 @@
         if (certDrawerOpen && typeof setAvrdCardOpen === 'function' && avrdOpen) {
           setAvrdCardOpen(false);
         }
+        if (certDrawerOpen && typeof setSysCardOpen === 'function' && sysOpen) {
+          setSysCardOpen(false);
+        }
         if (certFloatCard) certFloatCard.classList.toggle('collapsed', !certDrawerOpen);
         if (certFloatHead) certFloatHead.setAttribute('aria-expanded', String(certDrawerOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('cert-open', certDrawerOpen);
@@ -8576,6 +8851,7 @@
         } else {
           certActiveGroup = 0;
         }
+        if (typeof scheduleFloatTraceArrows === 'function') scheduleFloatTraceArrows();
       }
 
       if (certFloatHead) {
@@ -8933,6 +9209,9 @@
         if (avrdOpen && certDrawerOpen) {
           setCertCardOpen(false);
         }
+        if (avrdOpen && typeof setSysCardOpen === 'function' && sysOpen) {
+          setSysCardOpen(false);
+        }
         if (avrdFloatCard) avrdFloatCard.classList.toggle('collapsed', !avrdOpen);
         if (avrdFloatHead) avrdFloatHead.setAttribute('aria-expanded', String(avrdOpen));
         if (avrd3dOverlay) avrd3dOverlay.classList.toggle('active', avrdOpen && showAircraft);
@@ -8943,6 +9222,7 @@
         } else {
           avrdActiveGroup = 0;
         }
+        if (typeof scheduleFloatTraceArrows === 'function') scheduleFloatTraceArrows();
       }
 
       if (avrdFloatHead) {
@@ -9109,6 +9389,403 @@
       refreshAvrdUI();
 
       // =========================================================================
+      // 5D. FLOATING SYSTEM REQUIREMENTS (EPS) + UPWARD TRACE ARROWS + 3D ENGINEERS DEBATE
+      // =========================================================================
+      const l1FloatStack = document.getElementById('l1FloatStack');
+      const floatArrowToCert = document.getElementById('floatArrowToCert');
+      const floatArrowToAvrd = document.getElementById('floatArrowToAvrd');
+      const sysFloatCard = document.getElementById('sysFloatCard');
+      const sysFloatHead = document.getElementById('sysFloatHead');
+      const sysProgPill = document.getElementById('sysProgPill');
+      const btnSysAnimPlay = document.getElementById('btnSysAnimPlay');
+      const btnSysAnimReset = document.getElementById('btnSysAnimReset');
+      const sys3dOverlay = document.getElementById('sys3dOverlay');
+      const sideSysReqEls = Array.from(document.querySelectorAll('#sysFloatCard .dx-req-obj'));
+
+      // Standing coordinates for the two debating EPS engineers beside KAAN (front-left hangar bay)
+      const SYS_ENG1_POS = [1.08, Y_GROUND, 0.98];
+      const SYS_ENG2_POS = [1.48, Y_GROUND, 0.50];
+
+      const SYS_STEPS = [
+        {
+          idx: 0, reqId: 'TF-Req-0003481', group: 1,
+          anchor3d: [0.00, 0.10, -1.32],
+          tagLabel: 'GEN-1/2 + APU · 115V AC ✓',
+          tagPending: 'GÜÇ ÜRETİMİ...',
+          eng1Line: 'Müşteri çift motor & tek arızada kesintisiz güç istiyor; sertifikasyon da yedek kaynak şartı koyuyor!',
+          eng2Line: 'O zaman çift 115V AC/400Hz GEN-1/2 + APU-GEN koyup otomatik bara transferi tasarlayalım ✓'
+        },
+        {
+          idx: 1, reqId: 'TF-Req-0006829', group: 4,
+          anchor3d: [0.00, 0.14, 0.08],
+          tagLabel: 'TRU-1/2 · 28V DC REG ✓',
+          tagPending: 'AC→DC DÖNÜŞÜM...',
+          eng1Line: 'Müşteri AESA radar ve aviyonikler için temiz 28V DC istiyor, MIL-STD-704F limitleri çok sıkı!',
+          eng2Line: 'O zaman çift yedekli TRU-1/2 doğrultucu ile 115V AC→28V DC dönüşümünü regüle edelim ✓'
+        },
+        {
+          idx: 2, reqId: 'TF-Req-0001954', group: 3,
+          anchor3d: [0.86, 0.06, -0.68],
+          tagLabel: 'EPDC + SPDU/SSPC ✓',
+          tagPending: 'AKILLI DAĞITIM...',
+          eng1Line: 'Müşteri akıllı kanat/EHA ve arızada kritik olmayan yüklerin otomatik kesilmesini istiyor!',
+          eng2Line: 'O zaman 270V/28V DC EPDC ve katı-hal SPDU/SSPC ile öncelikli yük atma kuralım ✓'
+        },
+        {
+          idx: 3, reqId: 'TF-Req-0008216', group: 6,
+          anchor3d: [0.00, 0.16, 0.56],
+          tagLabel: 'BAT-1/2 · ACİL BARA ✓',
+          tagPending: 'ENERJİ DEPOLAMA...',
+          eng1Line: 'Müşteri yer ekipmansız otonom APU başlatma ve çift jeneratör kaybında acil yedek güç istiyor!',
+          eng2Line: 'O zaman BMS kontrollü ana + acil 28V DC BAT-1/2 grubu ile acil barayı besleyelim ✓'
+        }
+      ];
+
+      // Floating EPS architecture stamps projected onto KAAN's internal EPS units
+      const sys3dTagEls = SYS_STEPS.map((s) => {
+        const el = document.createElement('div');
+        el.className = 'avrd-3d-tag';
+        el.textContent = s.tagLabel;
+        if (sys3dOverlay) sys3dOverlay.appendChild(el);
+        return el;
+      });
+
+      // Speech bubbles above Lead Systems Engineer (Blue) and EPS Design Engineer (Emerald-Teal)
+      const sysEng1BubbleEl = document.createElement('div');
+      sysEng1BubbleEl.className = 'avrd-3d-bubble engineer';
+      sysEng1BubbleEl.innerHTML = '<span class="avrd-speaker-role">Sistem Mühendisi</span><span class="avrd-speaker-text"></span>';
+      if (sys3dOverlay) sys3dOverlay.appendChild(sysEng1BubbleEl);
+      const sysEng1TextEl = sysEng1BubbleEl.querySelector('.avrd-speaker-text');
+
+      const sysEng2BubbleEl = document.createElement('div');
+      sysEng2BubbleEl.className = 'avrd-3d-bubble eps-eng';
+      sysEng2BubbleEl.innerHTML = '<span class="avrd-speaker-role">EPS Tasarım Müh.</span><span class="avrd-speaker-text"></span>';
+      if (sys3dOverlay) sys3dOverlay.appendChild(sysEng2BubbleEl);
+      const sysEng2TextEl = sysEng2BubbleEl.querySelector('.avrd-speaker-text');
+
+      let sysOpen = false;
+      let sysAnimPaused = false;
+      let sysStepIdx = 0;
+      let sysPhase = 'eng1'; // 'eng1' | 'eng2' | 'complete'
+      let sysPhaseTime = 0;
+      let sysDecided = SYS_STEPS.map(() => false);
+      let sysActiveGroup = 0;
+      let sysPulse = 0;
+
+      // 3D Debating Engineers Kinematic State
+      let sysEng1Yaw = Math.atan2(SYS_ENG2_POS[0] - SYS_ENG1_POS[0], SYS_ENG2_POS[2] - SYS_ENG1_POS[2]);
+      let sysEng1ArmAngle = -0.25;
+      let sysEng1ArmSweepY = 0;
+      let sysEng1HeadPitch = 0;
+      let sysEng2Yaw = Math.atan2(SYS_ENG1_POS[0] - SYS_ENG2_POS[0], SYS_ENG1_POS[2] - SYS_ENG2_POS[2]);
+      let sysEng2ArmAngle = -0.25;
+      let sysEng2ArmSweepY = 0;
+      let sysEng2HeadPitch = 0;
+
+      const SYS_ENG1_DUR = 2.65;
+      const SYS_ENG2_DUR = 2.55;
+      const SYS_COMPLETE_HOLD = 3.10;
+
+      // Keep SVG upward traceability arrows (System -> Certification & Airvehicle) perfectly aligned
+      function updateFloatTraceArrows() {
+        if (!l1FloatStack || !sysFloatCard || !certFloatCard || !avrdFloatCard || !floatArrowToCert || !floatArrowToAvrd) return;
+        const sr = l1FloatStack.getBoundingClientRect();
+        if (sr.width < 10 || sr.height < 10) return;
+        const sysR = sysFloatCard.getBoundingClientRect();
+        const certR = certFloatCard.getBoundingClientRect();
+        const avrdR = avrdFloatCard.getBoundingClientRect();
+
+        const sysTopY = sysR.top - sr.top;
+        const sysLeftX = (sysR.left - sr.left) + sysR.width * 0.30;
+        const sysRightX = (sysR.left - sr.left) + sysR.width * 0.70;
+
+        const certX = (certR.left - sr.left) + certR.width * 0.50;
+        const certBotY = (certR.bottom - sr.top) + 3;
+
+        const avrdX = (avrdR.left - sr.left) + avrdR.width * 0.50;
+        const avrdBotY = (avrdR.bottom - sr.top) + 3;
+
+        const midCertY = certBotY + (sysTopY - certBotY) * 0.52;
+        const midAvrdY = avrdBotY + (sysTopY - avrdBotY) * 0.52;
+
+        floatArrowToCert.setAttribute('d', `M ${sysLeftX.toFixed(1)},${sysTopY.toFixed(1)} C ${sysLeftX.toFixed(1)},${midCertY.toFixed(1)} ${certX.toFixed(1)},${midCertY.toFixed(1)} ${certX.toFixed(1)},${certBotY.toFixed(1)}`);
+        floatArrowToAvrd.setAttribute('d', `M ${sysRightX.toFixed(1)},${sysTopY.toFixed(1)} C ${sysRightX.toFixed(1)},${midAvrdY.toFixed(1)} ${avrdX.toFixed(1)},${midAvrdY.toFixed(1)} ${avrdX.toFixed(1)},${avrdBotY.toFixed(1)}`);
+
+        const lit = sysOpen;
+        floatArrowToCert.classList.toggle('lit', lit);
+        floatArrowToAvrd.classList.toggle('lit', lit);
+        floatArrowToCert.setAttribute('marker-end', lit ? 'url(#floatTraceArrowLit)' : 'url(#floatTraceArrow)');
+        floatArrowToAvrd.setAttribute('marker-end', lit ? 'url(#floatTraceArrowLit)' : 'url(#floatTraceArrow)');
+      }
+
+      let floatArrowRaf = 0;
+      function scheduleFloatTraceArrows() {
+        const start = performance.now();
+        if (floatArrowRaf) cancelAnimationFrame(floatArrowRaf);
+        function step(now) {
+          updateFloatTraceArrows();
+          if (now - start < 340) {
+            floatArrowRaf = requestAnimationFrame(step);
+          } else {
+            floatArrowRaf = 0;
+          }
+        }
+        floatArrowRaf = requestAnimationFrame(step);
+      }
+      window.addEventListener('resize', updateFloatTraceArrows);
+
+      function refreshSysUI() {
+        const doneCount = sysDecided.filter(Boolean).length;
+        if (sysProgPill) {
+          sysProgPill.textContent = `${doneCount}/${SYS_STEPS.length} EPS`;
+        }
+        const cur = SYS_STEPS[Math.min(sysStepIdx, SYS_STEPS.length - 1)];
+
+        sideSysReqEls.forEach((reqEl) => {
+          const rId = reqEl.dataset.sysReq;
+          const badge = document.getElementById(`sideSysStatus_${rId}`);
+          const stepObj = SYS_STEPS.find(s => s.reqId === rId);
+          const isActive = sysOpen && sysPhase !== 'complete' && stepObj && stepObj.idx === sysStepIdx;
+          const isDone = stepObj && sysDecided[stepObj.idx];
+          reqEl.classList.toggle('cert-scanning', isActive);
+          reqEl.classList.toggle('cert-passed', isDone && !isActive);
+          if (badge) {
+            badge.classList.toggle('scanning', isActive);
+            badge.classList.toggle('ok', isDone && !isActive);
+            badge.textContent = (isDone && !isActive) ? 'TASARLANDI ✓' : (isActive ? (sysPhase === 'eng1' ? 'ANALİZ...' : 'MİMARİ...') : 'BEKLİYOR');
+          }
+        });
+
+        if (!sysOpen || sysPhase === 'complete') {
+          sysActiveGroup = 0;
+        } else if (cur) {
+          sysActiveGroup = cur.group;
+        }
+      }
+
+      function resetSysDiscussion() {
+        sysStepIdx = 0;
+        sysPhase = 'eng1';
+        sysPhaseTime = 0;
+        sysDecided = SYS_STEPS.map(() => false);
+        sysPulse = 0.85;
+        sysEng1Yaw = Math.atan2(SYS_ENG2_POS[0] - SYS_ENG1_POS[0], SYS_ENG2_POS[2] - SYS_ENG1_POS[2]);
+        sysEng2Yaw = Math.atan2(SYS_ENG1_POS[0] - SYS_ENG2_POS[0], SYS_ENG1_POS[2] - SYS_ENG2_POS[2]);
+        sysEng1ArmAngle = -0.25;
+        sysEng1ArmSweepY = 0;
+        sysEng1HeadPitch = 0;
+        sysEng2ArmAngle = -0.25;
+        sysEng2ArmSweepY = 0;
+        sysEng2HeadPitch = 0;
+        refreshSysUI();
+      }
+
+      function jumpSysToStep(idx) {
+        sysStepIdx = Math.max(0, Math.min(SYS_STEPS.length - 1, idx));
+        sysPhase = 'eng1';
+        sysPhaseTime = 0;
+        sysDecided[sysStepIdx] = false;
+        sysPulse = 0.85;
+        refreshSysUI();
+      }
+
+      function setSysCardOpen(open) {
+        sysOpen = !!open;
+        if (sysOpen && certDrawerOpen) {
+          setCertCardOpen(false);
+        }
+        if (sysOpen && avrdOpen) {
+          setAvrdCardOpen(false);
+        }
+        if (sysFloatCard) sysFloatCard.classList.toggle('collapsed', !sysOpen);
+        if (sysFloatHead) sysFloatHead.setAttribute('aria-expanded', String(sysOpen));
+        if (unifiedFrameEl) unifiedFrameEl.classList.toggle('sys-open', sysOpen);
+        if (sys3dOverlay) sys3dOverlay.classList.toggle('active', sysOpen && showAircraft);
+        if (sysOpen) {
+          sysAnimPaused = false;
+          if (btnSysAnimPlay) btnSysAnimPlay.textContent = '❚❚';
+          resetSysDiscussion();
+        } else {
+          sysActiveGroup = 0;
+        }
+        scheduleFloatTraceArrows();
+      }
+
+      if (sysFloatHead) {
+        sysFloatHead.addEventListener('click', (e) => {
+          if (e.target.closest('.cert-mini-btn')) return;
+          setSysCardOpen(!sysOpen);
+        });
+        sysFloatHead.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSysCardOpen(!sysOpen); }
+        });
+      }
+      if (btnSysAnimPlay) {
+        btnSysAnimPlay.addEventListener('click', (e) => {
+          e.stopPropagation();
+          sysAnimPaused = !sysAnimPaused;
+          btnSysAnimPlay.textContent = sysAnimPaused ? '▶' : '❚❚';
+        });
+      }
+      if (btnSysAnimReset) {
+        btnSysAnimReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          resetSysDiscussion();
+        });
+      }
+
+      sideSysReqEls.forEach((reqEl) => {
+        reqEl.addEventListener('click', () => jumpSysToStep(parseInt(reqEl.dataset.sysIdx, 10) || 0));
+      });
+
+      function updateSysDiscussion(dt) {
+        sysPulse = Math.max(0, sysPulse - dt * 1.3);
+        if (!sysOpen || sysAnimPaused || dt <= 0) return;
+
+        const cur = SYS_STEPS[Math.min(sysStepIdx, SYS_STEPS.length - 1)];
+        sysPhaseTime += dt;
+
+        const yaw1To2     = Math.atan2(SYS_ENG2_POS[0] - SYS_ENG1_POS[0], SYS_ENG2_POS[2] - SYS_ENG1_POS[2]);
+        const yaw2To1     = Math.atan2(SYS_ENG1_POS[0] - SYS_ENG2_POS[0], SYS_ENG1_POS[2] - SYS_ENG2_POS[2]);
+        const yaw1ToPlane = cur ? Math.atan2(cur.anchor3d[0] - SYS_ENG1_POS[0], cur.anchor3d[2] - SYS_ENG1_POS[2]) : -2.1;
+        const yaw2ToPlane = cur ? Math.atan2(cur.anchor3d[0] - SYS_ENG2_POS[0], cur.anchor3d[2] - SYS_ENG2_POS[2]) : -2.0;
+
+        if (sysPhase === 'eng1') {
+          // Lead Systems Engineer faces EPS Engineer (slightly angled toward KAAN) explaining Customer & Certification constraints
+          const discussYaw1 = turnToward(yaw1To2, yaw1ToPlane, 0.22);
+          sysEng1Yaw = turnToward(sysEng1Yaw, discussYaw1, dt * 7.5);
+          sysEng2Yaw = turnToward(sysEng2Yaw, yaw2To1, dt * 7.5);
+          sysEng1ArmAngle += ((-1.38 + Math.sin(sysPhaseTime * 7.2) * 0.22) - sysEng1ArmAngle) * Math.min(1, dt * 10);
+          sysEng1ArmSweepY = Math.sin(sysPhaseTime * 5.0) * 0.26;
+          sysEng1HeadPitch = Math.sin(sysPhaseTime * 6.0) * 0.10;
+          sysEng2ArmAngle += (-0.75 - sysEng2ArmAngle) * Math.min(1, dt * 9);
+          sysEng2ArmSweepY += (0 - sysEng2ArmSweepY) * Math.min(1, dt * 10);
+          sysEng2HeadPitch = Math.sin(sysPhaseTime * 4.8) * 0.12;
+          sysPulse = 0.40 + 0.25 * Math.sin(elapsed * 6.0);
+
+          if (sysPhaseTime >= SYS_ENG1_DUR) {
+            sysPhase = 'eng2';
+            sysPhaseTime = 0;
+            sysDecided[sysStepIdx] = true;
+            sysPulse = 1.0;
+            refreshSysUI();
+          }
+        } else if (sysPhase === 'eng2') {
+          // EPS Design Engineer turns to KAAN, projects glowing emerald schematic ray onto internal EPS unit, explains EPS solution
+          const watchYaw1 = turnToward(yaw1ToPlane, yaw1To2, 0.28);
+          sysEng1Yaw = turnToward(sysEng1Yaw, watchYaw1, dt * 6.5);
+          sysEng2Yaw = turnToward(sysEng2Yaw, yaw2ToPlane, dt * 8.5);
+          sysEng1ArmAngle += (-0.30 - sysEng1ArmAngle) * Math.min(1, dt * 9);
+          sysEng1ArmSweepY += (0 - sysEng1ArmSweepY) * Math.min(1, dt * 10);
+          sysEng1HeadPitch = Math.sin(sysPhaseTime * 7.5) * 0.14;
+          sysEng2ArmAngle += ((-1.85 + Math.sin(sysPhaseTime * 6.0) * 0.14) - sysEng2ArmAngle) * Math.min(1, dt * 9.5);
+          sysEng2ArmSweepY = Math.sin(sysPhaseTime * 4.5) * 0.16;
+          sysEng2HeadPitch = Math.sin(sysPhaseTime * 8.5) * 0.14;
+          sysPulse = 0.60 + 0.35 * Math.sin(elapsed * 8.0);
+
+          if (sysPhaseTime >= SYS_ENG2_DUR) {
+            if (sysStepIdx + 1 < SYS_STEPS.length) {
+              sysStepIdx += 1;
+              sysPhase = 'eng1';
+              sysPhaseTime = 0;
+              sysPulse = 0.85;
+              refreshSysUI();
+            } else {
+              sysPhase = 'complete';
+              sysPhaseTime = 0;
+              refreshSysUI();
+            }
+          }
+        } else if (sysPhase === 'complete') {
+          sysEng1Yaw = turnToward(sysEng1Yaw, yaw1To2, dt * 6.5);
+          sysEng2Yaw = turnToward(sysEng2Yaw, yaw2To1, dt * 6.5);
+          sysEng1ArmAngle += (-2.15 - sysEng1ArmAngle) * Math.min(1, dt * 8);
+          sysEng1ArmSweepY += (0 - sysEng1ArmSweepY) * Math.min(1, dt * 10);
+          sysEng1HeadPitch = Math.sin(sysPhaseTime * 6.0) * 0.10;
+          sysEng2ArmAngle += (-2.20 - sysEng2ArmAngle) * Math.min(1, dt * 8);
+          sysEng2ArmSweepY += (0 - sysEng2ArmSweepY) * Math.min(1, dt * 10);
+          sysEng2HeadPitch = Math.sin(sysPhaseTime * 6.0) * 0.10;
+
+          if (sysPhaseTime >= SYS_COMPLETE_HOLD) {
+            resetSysDiscussion();
+          }
+        }
+      }
+
+      function syncSys3DOverlay() {
+        if (!sys3dOverlay) return;
+        const active = sysOpen && showAircraft && !traceMode && !!latestMVP;
+        sys3dOverlay.classList.toggle('active', active);
+        if (!active) return;
+
+        const vwO = Math.max(1, viewport.clientWidth);
+        const vhO = Math.max(1, viewport.clientHeight);
+
+        SYS_STEPS.forEach((s, idx) => {
+          const el = sys3dTagEls[idx];
+          if (!el) return;
+          const p = project3D(s.anchor3d, latestMVP, vwO, vhO);
+          const isDiscussing = (sysPhase === 'eng1' && sysStepIdx === idx);
+          const isLocked = sysDecided[idx];
+          if (!p || (!isDiscussing && !isLocked)) {
+            el.classList.remove('visible');
+            return;
+          }
+          el.style.left = `${p.x.toFixed(1)}px`;
+          el.style.top = `${p.y.toFixed(1)}px`;
+          el.classList.add('visible');
+          el.classList.toggle('discussing', isDiscussing && !isLocked);
+          el.classList.toggle('eps-locked', isLocked);
+          el.textContent = isLocked ? s.tagLabel : s.tagPending;
+        });
+
+        const cur = SYS_STEPS[Math.min(sysStepIdx, SYS_STEPS.length - 1)];
+
+        // Lead Systems Engineer bubble
+        const pE1 = project3D([SYS_ENG1_POS[0], Y_GROUND + 0.67, SYS_ENG1_POS[2]], latestMVP, vwO, vhO);
+        const showE1 = pE1 && (sysPhase === 'eng1' || sysPhase === 'complete');
+        if (showE1 && cur) {
+          sysEng1BubbleEl.style.left = `${pE1.x.toFixed(1)}px`;
+          sysEng1BubbleEl.style.top = `${pE1.y.toFixed(1)}px`;
+          sysEng1BubbleEl.classList.add('visible');
+          sysEng1BubbleEl.classList.toggle('confirmed', sysPhase === 'complete');
+          if (sysEng1TextEl) {
+            sysEng1TextEl.textContent = sysPhase === 'complete'
+              ? 'Tüm müşteri & sertifikasyon isterleri EPS mimarisine bağlandı ✓'
+              : cur.eng1Line;
+          }
+        } else {
+          sysEng1BubbleEl.classList.remove('visible');
+        }
+
+        // EPS Design Engineer bubble
+        const pE2 = project3D([SYS_ENG2_POS[0], Y_GROUND + 0.67, SYS_ENG2_POS[2]], latestMVP, vwO, vhO);
+        const showE2 = pE2 && (sysPhase === 'eng2' || sysPhase === 'complete');
+        if (showE2 && cur) {
+          sysEng2BubbleEl.style.left = `${pE2.x.toFixed(1)}px`;
+          sysEng2BubbleEl.style.top = `${pE2.y.toFixed(1)}px`;
+          sysEng2BubbleEl.classList.add('visible');
+          sysEng2BubbleEl.classList.toggle('confirmed', sysPhase === 'complete');
+          if (sysEng2TextEl) {
+            sysEng2TextEl.textContent = sysPhase === 'complete'
+              ? 'EPS Sistem Gereksinimleri onaylandı · 4/4 mimari karar ✓'
+              : cur.eng2Line;
+          }
+        } else {
+          sysEng2BubbleEl.classList.remove('visible');
+        }
+      }
+
+      refreshSysUI();
+      requestAnimationFrame(updateFloatTraceArrows);
+      if (typeof ResizeObserver === 'function' && l1FloatStack) {
+        new ResizeObserver(updateFloatTraceArrows).observe(l1FloatStack);
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateFloatTraceArrows);
+      }
+
+      // =========================================================================
       // 6. MAIN RENDER & SIMULATION LOOP
       // =========================================================================
       let lastTime = performance.now(), elapsed = 0;
@@ -9129,6 +9806,7 @@
         simGroundTime += simDt;
         updateCertInspection(simDt);
         updateAvrdDesign(simDt);
+        updateSysDiscussion(simDt);
         if (autoRotate && !isDragging && !globalPaused) targetYaw += simDt * 0.28;
 
         const k = Math.min(1, dt * 8.5);
@@ -9146,12 +9824,15 @@
         let targetOcc = 0;
         let targetLeftOcc = 0;
         let targetExtraDist = 0;
-        const leftBoxOpen = certDrawerOpen || avrdOpen;
+        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen;
         if (certDrawerOpen && certFloatCard) {
           targetLeftOcc = Math.min(vw * 0.40, (certFloatCard.offsetWidth || 336) + 20);
         } else if (avrdOpen && avrdFloatCard) {
           const avrdRightEdge = (avrdFloatCard.offsetLeft || 254) + (avrdFloatCard.offsetWidth || 336) + 24;
           targetLeftOcc = Math.min(vw * 0.45, avrdRightEdge);
+        } else if (sysOpen && sysFloatCard) {
+          const sysRightEdge = (sysFloatCard.offsetLeft || 82) + (sysFloatCard.offsetWidth || 336) + 24;
+          targetLeftOcc = Math.min(vw * 0.42, sysRightEdge);
         }
         if (dispatchOpen) {
           const nomDispW = (showAircraft ? dispatchBox.offsetWidth : dispatchRehostedBox.offsetWidth) || 260;
@@ -9271,9 +9952,30 @@
             engArmRMV    = mat4Multiply(engArmRMV, mat4RotateX(engArmAngle));
           }
 
-          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : 0));
-          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : 0));
-          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : 0));
+          // Precompute 3D Debating Systems & EPS Engineers transforms when System Requirements box is open
+          let sysE1GroundMV = null, sysE1RootMV = null, sysE1HeadMV = null, sysE1ArmRMV = null;
+          let sysE2GroundMV = null, sysE2RootMV = null, sysE2HeadMV = null, sysE2ArmRMV = null;
+          if (sysOpen) {
+            sysE1GroundMV = mat4Multiply(mv, mat4Translate(SYS_ENG1_POS[0], Y_GROUND, SYS_ENG1_POS[2]));
+            sysE1RootMV   = mat4Multiply(sysE1GroundMV, mat4RotateY(sysEng1Yaw));
+            sysE1HeadMV   = mat4Multiply(sysE1RootMV, mat4Translate(0, 0.450, 0));
+            if (Math.abs(sysEng1HeadPitch) > 0.001) sysE1HeadMV = mat4Multiply(sysE1HeadMV, mat4RotateX(sysEng1HeadPitch));
+            sysE1ArmRMV   = mat4Multiply(sysE1RootMV, mat4Translate(-0.092, 0.415, 0));
+            if (Math.abs(sysEng1ArmSweepY) > 0.001) sysE1ArmRMV = mat4Multiply(sysE1ArmRMV, mat4RotateY(sysEng1ArmSweepY));
+            sysE1ArmRMV   = mat4Multiply(sysE1ArmRMV, mat4RotateX(sysEng1ArmAngle));
+
+            sysE2GroundMV = mat4Multiply(mv, mat4Translate(SYS_ENG2_POS[0], Y_GROUND, SYS_ENG2_POS[2]));
+            sysE2RootMV   = mat4Multiply(sysE2GroundMV, mat4RotateY(sysEng2Yaw));
+            sysE2HeadMV   = mat4Multiply(sysE2RootMV, mat4Translate(0, 0.450, 0));
+            if (Math.abs(sysEng2HeadPitch) > 0.001) sysE2HeadMV = mat4Multiply(sysE2HeadMV, mat4RotateX(sysEng2HeadPitch));
+            sysE2ArmRMV   = mat4Multiply(sysE2RootMV, mat4Translate(-0.092, 0.415, 0));
+            if (Math.abs(sysEng2ArmSweepY) > 0.001) sysE2ArmRMV = mat4Multiply(sysE2ArmRMV, mat4RotateY(sysEng2ArmSweepY));
+            sysE2ArmRMV   = mat4Multiply(sysE2ArmRMV, mat4RotateX(sysEng2ArmAngle));
+          }
+
+          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : 0)));
+          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : 0)));
+          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : (sysOpen ? sysPulse : 0)));
           gl.enable(gl.DEPTH_TEST);
 
           // Pass 0: Ground Grid & Contact Rings (+ Inspector / Design Team Ground Rings)
@@ -9305,6 +10007,12 @@
             } else {
               drawLines(avrdTeam3D.ringMesh, 0.22, 0.78, 0.98, avrdPhase === 'engineer' ? 0.92 : 0.48);
             }
+          }
+          if (sysOpen && sysE1GroundMV && sysE2GroundMV) {
+            gl.uniformMatrix4fv(lLoc.uModelView, false, sysE1GroundMV);
+            drawLines(avrdTeam3D.ringMesh, 0.22, 0.78, 0.98, sysPhase === 'eng1' ? 0.92 : 0.50);
+            gl.uniformMatrix4fv(lLoc.uModelView, false, sysE2GroundMV);
+            drawLines(avrdTeam3D.ringMesh, 0.18, 0.88, 0.76, (sysPhase === 'eng2' || sysPhase === 'complete') ? 0.94 : 0.50);
           }
           gl.depthMask(true);
 
@@ -9390,6 +10098,31 @@
             bindSolid(avrdTeam3D.engArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdTeam3D.engArmRMesh.count);
           }
 
+          if (sysOpen && sysE1RootMV && sysE2RootMV) {
+            gl.uniform1f(sLoc.uRimWeight, 0.22);
+            gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
+
+            // Render Lead Systems Engineer (Steel-Blue Jacket)
+            gl.uniformMatrix4fv(sLoc.uModelView, false, sysE1RootMV);
+            bindSolid(avrdTeam3D.engBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdTeam3D.engBodyMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, sysE1HeadMV);
+            bindSolid(avrdTeam3D.engHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdTeam3D.engHeadMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, sysE1ArmRMV);
+            bindSolid(avrdTeam3D.engArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdTeam3D.engArmRMesh.count);
+
+            // Render EPS Design Engineer (Emerald-Teal Jacket)
+            gl.uniformMatrix4fv(sLoc.uModelView, false, sysE2RootMV);
+            bindSolid(sysTeam3D.epsBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsBodyMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, sysE2HeadMV);
+            bindSolid(sysTeam3D.epsHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsHeadMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, sysE2ArmRMV);
+            bindSolid(sysTeam3D.epsArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsArmRMesh.count);
+          }
+
           // Pass 2: Translucent CAD Shell (+ Simulator Projection Dome)
           gl.useProgram(solidProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
@@ -9460,6 +10193,26 @@
               gl.drawArrays(gl.LINES, 0, 2);
             }
           }
+          if (sysOpen && (sysPhase === 'eng1' || sysPhase === 'eng2')) {
+            const curSys = SYS_STEPS[Math.min(sysStepIdx, SYS_STEPS.length - 1)];
+            if (curSys) {
+              const isE2 = sysPhase === 'eng2';
+              const srcX = isE2 ? (SYS_ENG2_POS[0] + Math.sin(sysEng2Yaw) * 0.16) : (SYS_ENG1_POS[0] + Math.sin(sysEng1Yaw) * 0.16);
+              const srcY = Y_GROUND + 0.36;
+              const srcZ = isE2 ? (SYS_ENG2_POS[2] + Math.cos(sysEng2Yaw) * 0.16) : (SYS_ENG1_POS[2] + Math.cos(sysEng1Yaw) * 0.16);
+              gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
+              gl.bindBuffer(gl.ARRAY_BUFFER, sysTeam3D.rayBuf);
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([srcX, srcY, srcZ, curSys.anchor3d[0], curSys.anchor3d[1], curSys.anchor3d[2]]));
+              gl.enableVertexAttribArray(lLoc.aPos);
+              gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+              if (isE2) {
+                gl.uniform4f(lLoc.uLineColor, 0.18, 0.90, 0.76, 0.94);
+              } else {
+                gl.uniform4f(lLoc.uLineColor, 0.22, 0.78, 0.98, 0.78);
+              }
+              gl.drawArrays(gl.LINES, 0, 2);
+            }
+          }
           gl.depthMask(true); gl.disable(gl.BLEND);
 
           // Pass 4: Project 3D Anchors (KAAN EPS Units + Ground Simulator Cockpit)
@@ -9472,6 +10225,7 @@
 
         syncCert3DOverlay();
         syncAvrd3DOverlay();
+        syncSys3DOverlay();
 
         calloutSvg.style.display = (showAircraft && showLabels) ? 'block' : 'none';
         if (showAircraft && showLabels && latestMVP) {
