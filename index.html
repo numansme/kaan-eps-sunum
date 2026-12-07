@@ -3127,6 +3127,17 @@
       filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.78));
     }
 
+    .l1-trace-path.ts-arrow {
+      stroke: rgba(52, 211, 153, 0.82);
+      filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.44));
+    }
+
+    .l1-trace-path.ts-arrow.lit {
+      stroke: #6ee7b7;
+      stroke-width: 2.6;
+      filter: drop-shadow(0 0 9px rgba(52, 211, 153, 0.86));
+    }
+
     @keyframes floatTraceFlow {
       from { stroke-dashoffset: 22; }
       to   { stroke-dashoffset: 0; }
@@ -3145,15 +3156,22 @@
       position: relative;
       z-index: 2;
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       align-items: flex-start;
+      gap: 32px;
+      padding-left: 96px;
       pointer-events: none;
+      transition: padding-left 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .l1-float-stack.ts-active .l2-float-row {
+      padding-left: 0;
     }
 
     .cert-float-card {
       position: relative;
       pointer-events: auto;
-      width: 244px;
+      width: 236px;
       max-width: calc(100vw - 32px);
       display: flex;
       flex-direction: column;
@@ -3163,7 +3181,7 @@
     }
 
     .l1-float-stack .cert-float-card.dx-spec-card {
-      width: 244px;
+      width: 236px;
       min-width: 0;
     }
 
@@ -3171,6 +3189,70 @@
       width: 336px;
       border-color: rgba(56, 189, 248, 0.72);
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56), 0 0 26px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Technical Spec (Subcontractor Green Card with TS Badge) */
+    .l1-float-stack .dx-spec-card.ts-spec {
+      --spec-accent: #34d399;
+      --spec-border: rgba(16, 185, 129, 0.58);
+      --spec-glow: rgba(16, 185, 129, 0.26);
+      background: linear-gradient(165deg, rgba(8, 44, 34, 0.94), rgba(5, 24, 20, 0.97));
+      border-color: rgba(16, 185, 129, 0.58);
+    }
+
+    .l1-float-stack .dx-spec-card.ts-spec:hover,
+    .l1-float-stack .dx-spec-card.ts-spec:not(.collapsed) {
+      border-color: rgba(52, 211, 153, 0.88);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56), 0 0 26px rgba(16, 185, 129, 0.26), inset 0 1px 0 rgba(110, 231, 183, 0.14);
+    }
+
+    .ts-spec .ts-icon-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.34), rgba(5, 150, 105, 0.24));
+      border: 1.5px solid rgba(52, 211, 153, 0.88);
+      color: #6ee7b7;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.28);
+      flex: 0 0 auto;
+    }
+
+    .ts-spec .dx-state-pill.ts-pill {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.72);
+      color: #6ee7b7;
+    }
+
+    .ts-spec .cert-spec-chevron {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .ts-spec:not(.collapsed) .cert-spec-chevron {
+      background: rgba(16, 185, 129, 0.32);
+    }
+
+    .ts-spec .cert-float-body {
+      background: rgba(5, 20, 17, 0.82);
+      scrollbar-color: rgba(52, 211, 153, 0.38) transparent;
+    }
+
+    .ts-spec .dx-req-obj:hover {
+      border-color: rgba(52, 211, 153, 0.75);
+      background: rgba(8, 44, 34, 0.88);
+    }
+
+    .ts-spec .dx-req-obj.cert-scanning {
+      border-color: rgba(52, 211, 153, 0.94);
+      background: rgba(10, 52, 40, 0.94);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.32);
     }
 
     .l1-float-row .cert-float-body {
@@ -3357,7 +3439,8 @@
     /* Live 3D Aircraft Floating TF-Req Stamps + Walking Inspector / Design Team Speech Bubbles */
     #cert3dOverlay,
     #avrd3dOverlay,
-    #sys3dOverlay {
+    #sys3dOverlay,
+    #ts3dOverlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -3368,7 +3451,8 @@
 
     #cert3dOverlay.active,
     #avrd3dOverlay.active,
-    #sys3dOverlay.active {
+    #sys3dOverlay.active,
+    #ts3dOverlay.active {
       display: block;
     }
 
@@ -3588,8 +3672,34 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 18px rgba(20, 184, 166, 0.48);
     }
 
+    .avrd-3d-bubble.sub-lead {
+      background: rgba(6, 46, 26, 0.96);
+      border: 1.6px solid rgba(34, 197, 94, 0.96);
+      color: #dcfce7;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.54), 0 0 18px rgba(34, 197, 94, 0.36);
+    }
+
+    .avrd-3d-bubble.sub-lead .avrd-speaker-role {
+      color: #4ade80;
+    }
+
+    .avrd-3d-bubble.sub-meas {
+      background: rgba(34, 44, 10, 0.95);
+      border: 1.6px solid rgba(163, 230, 53, 0.94);
+      color: #ecfccb;
+      max-width: 215px;
+      font-size: 0.64rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.54), 0 0 16px rgba(132, 204, 22, 0.34);
+    }
+
+    .avrd-3d-bubble.sub-meas .avrd-speaker-role {
+      color: #bef264;
+    }
+
     .avrd-3d-bubble.engineer.confirmed,
-    .avrd-3d-bubble.eps-eng.confirmed {
+    .avrd-3d-bubble.eps-eng.confirmed,
+    .avrd-3d-bubble.sub-lead.confirmed,
+    .avrd-3d-bubble.sub-meas.confirmed {
       background: rgba(6, 52, 42, 0.96);
       border-color: rgba(52, 211, 153, 0.96);
       color: #ecfdf5;
@@ -3597,7 +3707,9 @@
     }
 
     .avrd-3d-bubble.engineer.confirmed .avrd-speaker-role,
-    .avrd-3d-bubble.eps-eng.confirmed .avrd-speaker-role {
+    .avrd-3d-bubble.eps-eng.confirmed .avrd-speaker-role,
+    .avrd-3d-bubble.sub-lead.confirmed .avrd-speaker-role,
+    .avrd-3d-bubble.sub-meas.confirmed .avrd-speaker-role {
       color: #6ee7b7;
     }
 
@@ -3626,6 +3738,7 @@
       .l2-float-row {
         flex-direction: column;
         justify-content: flex-start;
+        padding-left: 0;
         gap: 8px;
       }
       .l1-float-stack .cert-float-card.dx-spec-card,
@@ -3722,8 +3835,9 @@
         <div id="cert3dOverlay" aria-hidden="true"></div>
         <div id="avrd3dOverlay" aria-hidden="true"></div>
         <div id="sys3dOverlay" aria-hidden="true"></div>
+        <div id="ts3dOverlay" aria-hidden="true"></div>
 
-        <!-- Floating 3DEXPERIENCE Traceability Hierarchy (Cert + AVRD on Top, System Requirements Centered Below with Upward Arrows) -->
+        <!-- Floating 3DEXPERIENCE Traceability Hierarchy (Cert + AVRD on Top, System + Technical Spec Below with Trace Arrows) -->
         <div class="l1-float-stack" id="l1FloatStack">
           <svg id="l1TraceSvg" aria-hidden="true">
             <defs>
@@ -3733,9 +3847,16 @@
               <marker id="floatTraceArrowLit" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7dd3fc"/>
               </marker>
+              <marker id="floatTraceArrowTs" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#34d399"/>
+              </marker>
+              <marker id="floatTraceArrowTsLit" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6ee7b7"/>
+              </marker>
             </defs>
             <path id="floatArrowToCert" class="l1-trace-path" marker-end="url(#floatTraceArrow)"/>
             <path id="floatArrowToAvrd" class="l1-trace-path" marker-end="url(#floatTraceArrow)"/>
+            <path id="floatArrowTsToSys" class="l1-trace-path ts-arrow" marker-end="url(#floatTraceArrowTs)"/>
           </svg>
 
           <!-- Top Row: Level 1 Certification Requirements + Airvehicle Requirements -->
@@ -4107,6 +4228,111 @@
                     <div class="dx-req-title">EPS Energy Storage &amp; Emergency Battery Bus (BAT-1/2)</div>
                     <div class="dx-req-text">The Electrical Power System shall manage main and emergency 28V DC battery charge control, state-of-health monitoring, autonomous APU start power, and emergency bus sustainment during dual-generator loss.</div>
                     <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>B</b> · Released</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Green Subcontractor Technical Spec (TS) Box — Right of System Requirements (Clicking Starts TUSAŞ + 2 Subcontractors Battery Briefing & Ruler Measurement!) -->
+            <article class="dx-spec-card ts-spec cert-float-card collapsed" id="tsFloatCard" aria-label="Technical Spec">
+              <div class="dx-spec-head" id="tsFloatHead" role="button" tabindex="0" aria-expanded="false">
+                <div class="dx-spec-left">
+                  <div class="ts-icon-box" aria-hidden="true">TS</div>
+                  <div class="dx-spec-titles">
+                    <div class="dx-meta-row">
+                      <span class="dx-state-pill ts-pill">TS</span>
+                    </div>
+                    <div class="dx-spec-name">Technical Spec</div>
+                  </div>
+                </div>
+                <div class="cert-float-head-right">
+                  <div class="cert-head-ctrls">
+                    <span class="cert-prog-pill" id="tsProgPill">0/4 BAT</span>
+                    <button type="button" class="cert-mini-btn" id="btnTsAnimPlay" title="Duraklat / Devam Et" aria-label="Alt yüklenici brifingini duraklat veya devam ettir">❚❚</button>
+                    <button type="button" class="cert-mini-btn" id="btnTsAnimReset" title="Baştan Başlat" aria-label="Alt yüklenici brifingini baştan başlat">↻</button>
+                  </div>
+                  <span class="cert-spec-chevron" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="cert-float-body">
+                <div class="dx-req-obj" data-ts-req="TS-BAT-001" data-ts-idx="0">
+                  <div class="dx-req-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="9.2" fill="#34d399" stroke="#065f46" stroke-width="1.2"/>
+                      <circle cx="12" cy="12" r="4.9" fill="none" stroke="#052e16" stroke-width="1.2"/>
+                      <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#052e16" stroke-width="1.1"/>
+                    </svg>
+                  </div>
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">TS-BAT-001</span></span>
+                      <span class="cert-req-badge" id="sideTsStatus_TS-BAT-001">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">28V DC Nominal Voltage &amp; High-Rate APU Start</div>
+                    <div class="dx-req-text">Subcontractor main/emergency battery assembly shall deliver ≥ 40 Ah nominal capacity and sustain 650 A peak cranking current for autonomous APU start down to −40 °C.</div>
+                    <div class="dx-req-foot"><span>Supplier: <b>Batarya Alt Yüklenici</b></span><span>Rev: <b>A</b> · TS</span></div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-ts-req="TS-BAT-002" data-ts-idx="1">
+                  <div class="dx-req-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="9.2" fill="#34d399" stroke="#065f46" stroke-width="1.2"/>
+                      <circle cx="12" cy="12" r="4.9" fill="none" stroke="#052e16" stroke-width="1.2"/>
+                      <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#052e16" stroke-width="1.1"/>
+                    </svg>
+                  </div>
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">TS-BAT-002</span></span>
+                      <span class="cert-req-badge" id="sideTsStatus_TS-BAT-002">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">Envelope Dimensions, Mass &amp; Bay Mounting</div>
+                    <div class="dx-req-text">Battery LRU shall fit strictly inside KAAN forward avionics bay envelope (320 × 210 × 195 mm max), weigh ≤ 22.5 kg, and integrate quick-release MIL-DTL-38999 blind-mate locking mounts.</div>
+                    <div class="dx-req-foot"><span>Supplier: <b>Batarya Alt Yüklenici</b></span><span>Rev: <b>A</b> · TS</span></div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-ts-req="TS-BAT-003" data-ts-idx="2">
+                  <div class="dx-req-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="9.2" fill="#34d399" stroke="#065f46" stroke-width="1.2"/>
+                      <circle cx="12" cy="12" r="4.9" fill="none" stroke="#052e16" stroke-width="1.2"/>
+                      <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#052e16" stroke-width="1.1"/>
+                    </svg>
+                  </div>
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">TS-BAT-003</span></span>
+                      <span class="cert-req-badge" id="sideTsStatus_TS-BAT-003">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">Integrated BMS, Thermal Containment &amp; MIL-STD-810H</div>
+                    <div class="dx-req-text">Battery shall embed an independent BMS providing cell balancing, thermal runaway containment, and full qualification to MIL-STD-810H vibration, shock, and altitude envelopes.</div>
+                    <div class="dx-req-foot"><span>Supplier: <b>Batarya Alt Yüklenici</b></span><span>Rev: <b>A</b> · TS</span></div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-ts-req="TS-BAT-004" data-ts-idx="3">
+                  <div class="dx-req-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="9.2" fill="#34d399" stroke="#065f46" stroke-width="1.2"/>
+                      <circle cx="12" cy="12" r="4.9" fill="none" stroke="#052e16" stroke-width="1.2"/>
+                      <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#052e16" stroke-width="1.1"/>
+                    </svg>
+                  </div>
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">TS-BAT-004</span></span>
+                      <span class="cert-req-badge" id="sideTsStatus_TS-BAT-004">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">Emergency Endurance (≥ 30 min) &amp; 1553B Telemetry</div>
+                    <div class="dx-req-text">Upon dual-generator loss, the battery shall sustain flight-critical 28V DC emergency buses for ≥ 30 minutes and transmit SoC, SoH, cell temperature, and BIT status over MIL-STD-1553B at 20 Hz.</div>
+                    <div class="dx-req-foot"><span>Supplier: <b>Batarya Alt Yüklenici</b></span><span>Rev: <b>A</b> · TS</span></div>
                   </div>
                 </div>
               </div>
@@ -6921,6 +7147,86 @@
         return { epsBodyMesh, epsHeadMesh, epsArmRMesh, rayBuf };
       })();
 
+      // Articulated 3D Subcontractor Battery Team (1 Listener with TS Clipboard + 1 Measurer with 3D Yellow Ruler at KAAN's Battery Bay!)
+      const tsTeam3D = (() => {
+        // --- 1. Subcontractor Lead / Listener (Emerald-Green Jacket + White TS Spec Clipboard) ---
+        const s1b = createMeshBuilder();
+        s1b.addTube([ 0.044, 0.248, 0.00], [ 0.046, 0.032, 0.00], 0.029, 0.024, 10, '#1e293b', 0.34, 0, 0);
+        s1b.addTube([-0.044, 0.248, 0.00], [-0.046, 0.032, 0.00], 0.029, 0.024, 10, '#1e293b', 0.34, 0, 0);
+        s1b.addBox( 0.046, 0.018, 0.020, 0.048, 0.034, 0.088, '#0f172a', 0.45, 0, 0);
+        s1b.addBox(-0.046, 0.018, 0.020, 0.048, 0.034, 0.088, '#0f172a', 0.45, 0, 0);
+        // Emerald subcontractor jacket + white inner collar + green supplier badge
+        s1b.addBox(0, 0.256, 0, 0.146, 0.056, 0.084, '#0f172a', 0.35, 0, 0);
+        s1b.addBox(0, 0.356, 0, 0.162, 0.156, 0.094, '#15803d', 0.44, 0.08, 0);
+        s1b.addBox(0, 0.436, 0, 0.158, 0.028, 0.084, '#166534', 0.42, 0.06, 0);
+        s1b.addBox(0, 0.418, 0.048, 0.042, 0.044, 0.010, '#f8fafc', 0.55, 0.08, 0);
+        s1b.addBox(0.038, 0.378, 0.051, 0.030, 0.036, 0.009, '#4ade80', 0.72, 0.28, 0);
+        // Left arm holding Technical Spec clipboard & green header clip
+        s1b.addTube([0.092, 0.415, 0.00], [0.104, 0.346, 0.048], 0.023, 0.021, 10, '#15803d', 0.40, 0, 0);
+        s1b.addTube([0.104, 0.346, 0.048], [0.068, 0.340, 0.130], 0.020, 0.018, 10, '#16a34a', 0.40, 0, 0);
+        s1b.addBox(0.052, 0.356, 0.158, 0.098, 0.114, 0.012, '#334155', 0.50, 0, 0);
+        s1b.addBox(0.052, 0.356, 0.166, 0.084, 0.096, 0.006, '#f8fafc', 0.68, 0.18, 0);
+        s1b.addBox(0.052, 0.408, 0.169, 0.044, 0.014, 0.008, '#22c55e', 0.78, 0.32, 0);
+        const sub1BodyMesh = s1b.upload();
+
+        const s1h = createMeshBuilder();
+        s1h.addCylinder(0, 0.008, 0, 0.024, 0.026, 0.034, 10, 'y', '#eab88f', 0.25, 0, 0, true);
+        s1h.addEllipsoid(0, 0.052, 0.005, 0.055, 0.061, 0.057, 10, 14, '#f3c69f', 0.28, 0, 0);
+        s1h.addEllipsoid(0, 0.084, -0.005, 0.058, 0.040, 0.061, 10, 14, '#1c1917', 0.34, 0, 0);
+        const sub1HeadMesh = s1h.upload();
+
+        const s1a = createMeshBuilder();
+        s1a.addTube([0, 0, 0], [-0.012, -0.156, 0.018], 0.023, 0.020, 10, '#15803d', 0.40, 0, 0);
+        s1a.addEllipsoid(-0.014, -0.176, 0.022, 0.025, 0.027, 0.021, 8, 10, '#f3c69f', 0.32, 0.05, 0);
+        const sub1ArmRMesh = s1a.upload();
+
+        // --- 2. Subcontractor Mechanical Measurer (Emerald-Green Jacket + Yellow Safety Trim + 3D Yellow Ruler!) ---
+        const s2b = createMeshBuilder();
+        s2b.addTube([ 0.044, 0.248, 0.00], [ 0.048, 0.032, 0.00], 0.029, 0.024, 10, '#1e293b', 0.34, 0, 0);
+        s2b.addTube([-0.044, 0.248, 0.00], [-0.048, 0.032, 0.00], 0.029, 0.024, 10, '#1e293b', 0.34, 0, 0);
+        s2b.addBox( 0.048, 0.018, 0.020, 0.048, 0.034, 0.088, '#0f172a', 0.45, 0, 0);
+        s2b.addBox(-0.048, 0.018, 0.020, 0.048, 0.034, 0.088, '#0f172a', 0.45, 0, 0);
+        // Emerald jacket + yellow-lime measurement crew stripe
+        s2b.addBox(0, 0.256, 0, 0.146, 0.056, 0.084, '#0f172a', 0.35, 0, 0);
+        s2b.addBox(0, 0.356, 0, 0.162, 0.156, 0.094, '#15803d', 0.44, 0.08, 0);
+        s2b.addBox(0, 0.336, 0, 0.168, 0.020, 0.098, '#facc15', 0.78, 0.28, 0);
+        s2b.addBox(0, 0.436, 0, 0.158, 0.028, 0.084, '#166534', 0.42, 0.06, 0);
+        // Left arm holding compact yellow tape-measure reel
+        s2b.addTube([0.092, 0.415, 0.00], [0.106, 0.334, 0.056], 0.023, 0.020, 10, '#15803d', 0.40, 0, 0);
+        s2b.addEllipsoid(0.108, 0.320, 0.072, 0.022, 0.024, 0.020, 8, 10, '#f3c69f', 0.30, 0, 0);
+        s2b.addBox(0.108, 0.320, 0.098, 0.036, 0.042, 0.040, '#facc15', 0.78, 0.30, 0);
+        const sub2BodyMesh = s2b.upload();
+
+        const s2h = createMeshBuilder();
+        s2h.addCylinder(0, 0.008, 0, 0.024, 0.026, 0.034, 10, 'y', '#eab88f', 0.25, 0, 0, true);
+        s2h.addEllipsoid(0, 0.052, 0.005, 0.055, 0.061, 0.057, 10, 14, '#f3c69f', 0.28, 0, 0);
+        // Neat lime-green technical cap + dark hair
+        s2h.addEllipsoid(0, 0.082, -0.004, 0.060, 0.042, 0.064, 10, 14, '#16a34a', 0.52, 0.10, 0);
+        s2h.addBox(0, 0.072, 0.054, 0.086, 0.012, 0.036, '#15803d', 0.52, 0.08, 0);
+        const sub2HeadMesh = s2h.upload();
+
+        // Articulated Right Arm holding a clearly visible 3D BRIGHT YELLOW RULER with black millimeter ticks!
+        const s2a = createMeshBuilder();
+        s2a.addTube([0, 0, 0], [-0.012, -0.156, 0.018], 0.023, 0.020, 10, '#15803d', 0.40, 0, 0);
+        s2a.addEllipsoid(-0.014, -0.176, 0.022, 0.025, 0.027, 0.021, 8, 10, '#f3c69f', 0.32, 0.05, 0);
+        // 3D Yellow Ruler Bar (0.28 units long along -Y so when arm lifts R_x(-1.55) it extends forward toward KAAN!)
+        s2a.addBox(-0.014, -0.258, 0.032, 0.028, 0.240, 0.009, '#facc15', 0.85, 0.48, 0);
+        // Crisp dark millimeter graduation ticks along the ruler blade
+        for (let t = 0; t < 7; t++) {
+          const tyTick = -0.160 - t * 0.032;
+          const tickW = (t % 2 === 0) ? 0.020 : 0.013;
+          s2a.addBox(-0.018, tyTick, 0.038, tickW, 0.005, 0.004, '#0f172a', 0.40, 0, 0);
+        }
+        const sub2ArmRMesh = s2a.upload();
+
+        // Dynamic 3D measurement bracket buffer (6 vertices = 3 line segments: main span + 2 end-ticks on KAAN battery bay!)
+        const measBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, measBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(18), gl.DYNAMIC_DRAW);
+
+        return { sub1BodyMesh, sub1HeadMesh, sub1ArmRMesh, sub2BodyMesh, sub2HeadMesh, sub2ArmRMesh, measBuf };
+      })();
+
       // =========================================================================
       // 1B. SELF-CONTAINED WEBGL 3D FLIGHT SIMULATOR (6-DOF + ANIMATED PILOT + DOME)
       // Same textureless aerospace CAD cutaway style as KAAN!
@@ -8840,6 +9146,9 @@
         if (certDrawerOpen && typeof setSysCardOpen === 'function' && sysOpen) {
           setSysCardOpen(false);
         }
+        if (certDrawerOpen && typeof setTsCardOpen === 'function' && tsOpen) {
+          setTsCardOpen(false);
+        }
         if (certFloatCard) certFloatCard.classList.toggle('collapsed', !certDrawerOpen);
         if (certFloatHead) certFloatHead.setAttribute('aria-expanded', String(certDrawerOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('cert-open', certDrawerOpen);
@@ -9212,6 +9521,9 @@
         if (avrdOpen && typeof setSysCardOpen === 'function' && sysOpen) {
           setSysCardOpen(false);
         }
+        if (avrdOpen && typeof setTsCardOpen === 'function' && tsOpen) {
+          setTsCardOpen(false);
+        }
         if (avrdFloatCard) avrdFloatCard.classList.toggle('collapsed', !avrdOpen);
         if (avrdFloatHead) avrdFloatHead.setAttribute('aria-expanded', String(avrdOpen));
         if (avrd3dOverlay) avrd3dOverlay.classList.toggle('active', avrdOpen && showAircraft);
@@ -9486,7 +9798,7 @@
       const SYS_ENG2_DUR = 2.55;
       const SYS_COMPLETE_HOLD = 3.10;
 
-      // Keep SVG upward traceability arrows (System -> Certification & Airvehicle) perfectly aligned
+      // Keep SVG traceability arrows (System -> Cert/AVRD + Technical Spec -> System) perfectly aligned
       function updateFloatTraceArrows() {
         if (!l1FloatStack || !sysFloatCard || !certFloatCard || !avrdFloatCard || !floatArrowToCert || !floatArrowToAvrd) return;
         const sr = l1FloatStack.getBoundingClientRect();
@@ -9516,6 +9828,20 @@
         floatArrowToAvrd.classList.toggle('lit', lit);
         floatArrowToCert.setAttribute('marker-end', lit ? 'url(#floatTraceArrowLit)' : 'url(#floatTraceArrow)');
         floatArrowToAvrd.setAttribute('marker-end', lit ? 'url(#floatTraceArrowLit)' : 'url(#floatTraceArrow)');
+
+        // Green horizontal arrow: Technical Spec (right) -> System Requirements (left)
+        const tsCardEl = document.getElementById('tsFloatCard');
+        const tsArrowEl = document.getElementById('floatArrowTsToSys');
+        if (tsCardEl && tsArrowEl) {
+          const tsR = tsCardEl.getBoundingClientRect();
+          const tsStartX = tsR.left - sr.left;
+          const sysEndX = (sysR.right - sr.left) + 3;
+          const arrowY = (sysR.top - sr.top) + Math.min(28, sysR.height * 0.5);
+          tsArrowEl.setAttribute('d', `M ${tsStartX.toFixed(1)},${arrowY.toFixed(1)} L ${sysEndX.toFixed(1)},${arrowY.toFixed(1)}`);
+          const tsLit = (typeof tsOpen !== 'undefined') && tsOpen;
+          tsArrowEl.classList.toggle('lit', tsLit);
+          tsArrowEl.setAttribute('marker-end', tsLit ? 'url(#floatTraceArrowTsLit)' : 'url(#floatTraceArrowTs)');
+        }
       }
 
       let floatArrowRaf = 0;
@@ -9596,6 +9922,9 @@
         }
         if (sysOpen && avrdOpen) {
           setAvrdCardOpen(false);
+        }
+        if (sysOpen && typeof setTsCardOpen === 'function' && tsOpen) {
+          setTsCardOpen(false);
         }
         if (sysFloatCard) sysFloatCard.classList.toggle('collapsed', !sysOpen);
         if (sysFloatHead) sysFloatHead.setAttribute('aria-expanded', String(sysOpen));
@@ -9786,6 +10115,379 @@
       }
 
       // =========================================================================
+      // 5E. FLOATING TECHNICAL SPEC (TS - GREEN) + TUSAŞ & 2 SUBCONTRACTORS (LISTENER + RULER MEASURER)
+      // =========================================================================
+      const tsFloatCard = document.getElementById('tsFloatCard');
+      const tsFloatHead = document.getElementById('tsFloatHead');
+      const tsProgPill = document.getElementById('tsProgPill');
+      const btnTsAnimPlay = document.getElementById('btnTsAnimPlay');
+      const btnTsAnimReset = document.getElementById('btnTsAnimReset');
+      const ts3dOverlay = document.getElementById('ts3dOverlay');
+      const sideTsReqEls = Array.from(document.querySelectorAll('#tsFloatCard .dx-req-obj'));
+
+      // Standing coordinates beside KAAN's forward-left battery bay (BAT-1/2 at [0.095, 0.075, 0.54])
+      const TS_TUSAS_POS = [1.34, Y_GROUND, 1.12]; // TUSAŞ Engineer giving requirements
+      const TS_SUB1_POS  = [1.56, Y_GROUND, 0.60]; // Subcontractor 1: Listening & taking notes on clipboard
+      const TS_SUB2_POS  = [0.60, Y_GROUND, 0.56]; // Subcontractor 2: Measuring KAAN's battery bay with 3D yellow ruler!
+      const TS_BAT_BAY   = [0.16, 0.09, 0.54];     // KAAN forward-left battery bay target
+
+      const TS_STEPS = [
+        {
+          idx: 0, reqId: 'TS-BAT-001', measAxis: 'width',
+          tusasLine: '28V DC, en az 40 Ah kapasiteli ve −40°C’de 650A APU marş gücü verecek batarya yapın!',
+          sub1Line: 'Anlaşıldı · Yüksek deşarjlı hücre paketiyle karşılarız ✓',
+          sub2Line: '📏 En ölçümü: 320 mm yuva genişliği...',
+          bayTag: 'BAT-1/2 · 28V / 40 Ah · 650A ✓'
+        },
+        {
+          idx: 1, reqId: 'TS-BAT-002', measAxis: 'height',
+          tusasLine: 'Ön aviyonik yuvaya tam oturmalı: maks 320×210×195 mm, 22.5 kg ve hızlı kilitli konnektör!',
+          sub1Line: 'Not aldım · Mekanik zarf ve 22.5 kg sınırı tamam ✓',
+          sub2Line: '📏 Yükseklik 195 mm · derinlik 210 mm ölçüldü ✓',
+          bayTag: 'BAT-1/2 · 320×210×195 mm ✓'
+        },
+        {
+          idx: 2, reqId: 'TS-BAT-003', measAxis: 'width',
+          tusasLine: 'İçinde bağımsız BMS, termal kaçak koruması ve MIL-STD-810H titreşim dayanımı şart!',
+          sub1Line: 'Tamam · Çift korumalı BMS ve 810H gövde tasarlarız ✓',
+          sub2Line: '📏 Titreşim takozu & soğutma boşluğu ölçülüyor...',
+          bayTag: 'BAT-1/2 · BMS + MIL-STD-810H ✓'
+        },
+        {
+          idx: 3, reqId: 'TS-BAT-004', measAxis: 'height',
+          tusasLine: 'Çift jeneratör arızasında 30 dk acil barayı besleyip 1553B’den 20 Hz telemetri basmalı!',
+          sub1Line: 'Kesinlikle · 30 dk acil yedek ve 1553B arayüzü hazır olur ✓',
+          sub2Line: '📏 MIL-DTL-38999 konnektör hizası kontrol edildi ✓',
+          bayTag: 'BAT-1/2 · 30 DK ACİL + 1553B ✓'
+        }
+      ];
+
+      // Floating battery bay 3D dimension / spec tag on KAAN
+      const tsBayTagEl = document.createElement('div');
+      tsBayTagEl.className = 'avrd-3d-tag';
+      tsBayTagEl.textContent = 'BAT-1/2 · 320×210×195 mm';
+      if (ts3dOverlay) ts3dOverlay.appendChild(tsBayTagEl);
+
+      // Speech bubbles: TUSAŞ Engineer, Subcontractor Lead (Listener), Subcontractor Measurer (with Ruler)
+      const tsTusasBubbleEl = document.createElement('div');
+      tsTusasBubbleEl.className = 'avrd-3d-bubble engineer';
+      tsTusasBubbleEl.innerHTML = '<span class="avrd-speaker-role">TUSAŞ</span><span class="avrd-speaker-text"></span>';
+      if (ts3dOverlay) ts3dOverlay.appendChild(tsTusasBubbleEl);
+      const tsTusasTextEl = tsTusasBubbleEl.querySelector('.avrd-speaker-text');
+
+      const tsSub1BubbleEl = document.createElement('div');
+      tsSub1BubbleEl.className = 'avrd-3d-bubble sub-lead';
+      tsSub1BubbleEl.innerHTML = '<span class="avrd-speaker-role">Alt Yüklenici</span><span class="avrd-speaker-text"></span>';
+      if (ts3dOverlay) ts3dOverlay.appendChild(tsSub1BubbleEl);
+      const tsSub1TextEl = tsSub1BubbleEl.querySelector('.avrd-speaker-text');
+
+      const tsSub2BubbleEl = document.createElement('div');
+      tsSub2BubbleEl.className = 'avrd-3d-bubble sub-meas';
+      tsSub2BubbleEl.innerHTML = '<span class="avrd-speaker-role">Alt Yüklenici · Ölçüm</span><span class="avrd-speaker-text"></span>';
+      if (ts3dOverlay) ts3dOverlay.appendChild(tsSub2BubbleEl);
+      const tsSub2TextEl = tsSub2BubbleEl.querySelector('.avrd-speaker-text');
+
+      let tsOpen = false;
+      let tsAnimPaused = false;
+      let tsStepIdx = 0;
+      let tsPhase = 'tusas'; // 'tusas' | 'sub' | 'agree'
+      let tsPhaseTime = 0;
+      let tsAccepted = TS_STEPS.map(() => false);
+      let tsActiveGroup = 0;
+      let tsPulse = 0;
+
+      // 3D Kinematic State for TUSAŞ Engineer + 2 Subcontractor Personnel
+      let tsTusasYaw = Math.atan2(TS_SUB1_POS[0] - TS_TUSAS_POS[0], TS_SUB1_POS[2] - TS_TUSAS_POS[2]);
+      let tsTusasArmAngle = -0.25;
+      let tsTusasArmSweepY = 0;
+      let tsTusasHeadPitch = 0;
+
+      let tsSub1Yaw = Math.atan2(TS_TUSAS_POS[0] - TS_SUB1_POS[0], TS_TUSAS_POS[2] - TS_SUB1_POS[2]);
+      let tsSub1ArmAngle = -0.65;
+      let tsSub1HeadPitch = 0;
+
+      let tsSub2Yaw = Math.atan2(TS_BAT_BAY[0] - TS_SUB2_POS[0], TS_BAT_BAY[2] - TS_SUB2_POS[2]);
+      let tsSub2ArmAngle = -1.55;
+      let tsSub2ArmSweepY = 0;
+      let tsSub2HeadPitch = 0;
+      let tsSub2BobY = 0;
+
+      const TS_TUSAS_DUR = 2.45;
+      const TS_SUB_DUR   = 2.15;
+      const TS_AGREE_HOLD = 3.60;
+
+      function refreshTsUI() {
+        const doneCount = tsAccepted.filter(Boolean).length;
+        if (tsProgPill) {
+          tsProgPill.textContent = `${doneCount}/${TS_STEPS.length} BAT`;
+        }
+
+        sideTsReqEls.forEach((reqEl) => {
+          const rId = reqEl.dataset.tsReq;
+          const badge = document.getElementById(`sideTsStatus_${rId}`);
+          const stepObj = TS_STEPS.find(s => s.reqId === rId);
+          const isActive = tsOpen && tsPhase !== 'agree' && stepObj && stepObj.idx === tsStepIdx;
+          const isDone = stepObj && tsAccepted[stepObj.idx];
+          reqEl.classList.toggle('cert-scanning', isActive);
+          reqEl.classList.toggle('cert-passed', isDone && !isActive);
+          if (badge) {
+            badge.classList.toggle('scanning', isActive);
+            badge.classList.toggle('ok', isDone && !isActive);
+            badge.textContent = (isDone && !isActive) ? 'ÜRETİLİR ✓' : (isActive ? (tsPhase === 'tusas' ? 'TUSAŞ...' : 'ÖLÇÜM...') : 'BEKLİYOR');
+          }
+        });
+
+        tsActiveGroup = tsOpen ? 6 : 0; // Highlight KAAN's BAT-1/2 (group 6) throughout Technical Spec session
+      }
+
+      function resetTsBriefing() {
+        tsStepIdx = 0;
+        tsPhase = 'tusas';
+        tsPhaseTime = 0;
+        tsAccepted = TS_STEPS.map(() => false);
+        tsPulse = 0.85;
+        tsTusasYaw = Math.atan2(TS_SUB1_POS[0] - TS_TUSAS_POS[0], TS_SUB1_POS[2] - TS_TUSAS_POS[2]);
+        tsSub1Yaw = Math.atan2(TS_TUSAS_POS[0] - TS_SUB1_POS[0], TS_TUSAS_POS[2] - TS_SUB1_POS[2]);
+        tsSub2Yaw = Math.atan2(TS_BAT_BAY[0] - TS_SUB2_POS[0], TS_BAT_BAY[2] - TS_SUB2_POS[2]);
+        tsTusasArmAngle = -0.25;
+        tsTusasArmSweepY = 0;
+        tsTusasHeadPitch = 0;
+        tsSub1ArmAngle = -0.65;
+        tsSub1HeadPitch = 0;
+        tsSub2ArmAngle = -1.55;
+        tsSub2ArmSweepY = 0;
+        tsSub2HeadPitch = 0;
+        tsSub2BobY = 0;
+        refreshTsUI();
+      }
+
+      function jumpTsToStep(idx) {
+        tsStepIdx = Math.max(0, Math.min(TS_STEPS.length - 1, idx));
+        tsPhase = 'tusas';
+        tsPhaseTime = 0;
+        tsAccepted[tsStepIdx] = false;
+        tsPulse = 0.85;
+        refreshTsUI();
+      }
+
+      function setTsCardOpen(open) {
+        tsOpen = !!open;
+        if (tsOpen && certDrawerOpen) setCertCardOpen(false);
+        if (tsOpen && avrdOpen) setAvrdCardOpen(false);
+        if (tsOpen && sysOpen) setSysCardOpen(false);
+        if (tsFloatCard) tsFloatCard.classList.toggle('collapsed', !tsOpen);
+        if (tsFloatHead) tsFloatHead.setAttribute('aria-expanded', String(tsOpen));
+        if (l1FloatStack) l1FloatStack.classList.toggle('ts-active', tsOpen);
+        if (ts3dOverlay) ts3dOverlay.classList.toggle('active', tsOpen && showAircraft);
+        if (tsOpen) {
+          tsAnimPaused = false;
+          if (btnTsAnimPlay) btnTsAnimPlay.textContent = '❚❚';
+          resetTsBriefing();
+        } else {
+          tsActiveGroup = 0;
+        }
+        scheduleFloatTraceArrows();
+      }
+
+      if (tsFloatHead) {
+        tsFloatHead.addEventListener('click', (e) => {
+          if (e.target.closest('.cert-mini-btn')) return;
+          setTsCardOpen(!tsOpen);
+        });
+        tsFloatHead.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setTsCardOpen(!tsOpen); }
+        });
+      }
+      if (btnTsAnimPlay) {
+        btnTsAnimPlay.addEventListener('click', (e) => {
+          e.stopPropagation();
+          tsAnimPaused = !tsAnimPaused;
+          btnTsAnimPlay.textContent = tsAnimPaused ? '▶' : '❚❚';
+        });
+      }
+      if (btnTsAnimReset) {
+        btnTsAnimReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          resetTsBriefing();
+        });
+      }
+
+      sideTsReqEls.forEach((reqEl) => {
+        reqEl.addEventListener('click', () => jumpTsToStep(parseInt(reqEl.dataset.tsIdx, 10) || 0));
+      });
+
+      function updateTsBriefing(dt) {
+        tsPulse = Math.max(0, tsPulse - dt * 1.2);
+        if (!tsOpen || tsAnimPaused || dt <= 0) return;
+
+        const cur = TS_STEPS[Math.min(tsStepIdx, TS_STEPS.length - 1)];
+        tsPhaseTime += dt;
+
+        const yawTusasToSub1 = Math.atan2(TS_SUB1_POS[0] - TS_TUSAS_POS[0], TS_SUB1_POS[2] - TS_TUSAS_POS[2]);
+        const yawTusasToBay  = Math.atan2(TS_BAT_BAY[0]  - TS_TUSAS_POS[0], TS_BAT_BAY[2]  - TS_TUSAS_POS[2]);
+        const yawSub1ToTusas = Math.atan2(TS_TUSAS_POS[0] - TS_SUB1_POS[0], TS_TUSAS_POS[2] - TS_SUB1_POS[2]);
+        const yawSub2ToBay   = Math.atan2(TS_BAT_BAY[0]  - TS_SUB2_POS[0], TS_BAT_BAY[2]  - TS_SUB2_POS[2]);
+        const yawSub2ToTusas = Math.atan2(TS_TUSAS_POS[0] - TS_SUB2_POS[0], TS_TUSAS_POS[2] - TS_SUB2_POS[2]);
+
+        if (tsPhase === 'tusas' || tsPhase === 'sub') {
+          // Subcontractor 2 actively measures KAAN's battery bay with his 3D yellow ruler!
+          const isWidth = !cur || cur.measAxis === 'width';
+          tsSub2Yaw = turnToward(tsSub2Yaw, yawSub2ToBay + (isWidth ? Math.sin(elapsed * 3.6) * 0.14 : 0), dt * 8.0);
+          if (isWidth) {
+            tsSub2ArmAngle += (-1.58 - tsSub2ArmAngle) * Math.min(1, dt * 10);
+            tsSub2ArmSweepY = Math.sin(elapsed * 4.4) * 0.44;
+            tsSub2BobY = Math.sin(elapsed * 2.4) * 0.008;
+          } else {
+            tsSub2ArmAngle += ((-1.55 + Math.sin(elapsed * 4.6) * 0.34) - tsSub2ArmAngle) * Math.min(1, dt * 10);
+            tsSub2ArmSweepY += (0.04 - tsSub2ArmSweepY) * Math.min(1, dt * 10);
+            tsSub2BobY = Math.sin(elapsed * 4.6) * 0.015;
+          }
+          tsSub2HeadPitch = 0.12 + Math.sin(elapsed * 4.2) * 0.08;
+        }
+
+        if (tsPhase === 'tusas') {
+          // TUSAŞ Engineer instructs Subcontractor 1 while gesturing toward KAAN's battery bay; Subcontractor 1 listens & nods
+          const instructYaw = turnToward(yawTusasToSub1, yawTusasToBay, 0.25);
+          tsTusasYaw = turnToward(tsTusasYaw, instructYaw, dt * 7.5);
+          tsTusasArmAngle += ((-1.42 + Math.sin(tsPhaseTime * 6.8) * 0.18) - tsTusasArmAngle) * Math.min(1, dt * 10);
+          tsTusasArmSweepY = Math.sin(tsPhaseTime * 4.6) * 0.24;
+          tsTusasHeadPitch = Math.sin(tsPhaseTime * 5.2) * 0.08;
+
+          tsSub1Yaw = turnToward(tsSub1Yaw, yawSub1ToTusas, dt * 7.5);
+          tsSub1ArmAngle += ((-0.88 + Math.sin(tsPhaseTime * 8.5) * 0.08) - tsSub1ArmAngle) * Math.min(1, dt * 9); // writing notes on clipboard!
+          tsSub1HeadPitch = Math.sin(tsPhaseTime * 5.6) * 0.14;
+          tsPulse = 0.45 + 0.25 * Math.sin(elapsed * 6.5);
+
+          if (tsPhaseTime >= TS_TUSAS_DUR) {
+            tsPhase = 'sub';
+            tsPhaseTime = 0;
+            tsAccepted[tsStepIdx] = true;
+            tsPulse = 1.0;
+            refreshTsUI();
+          }
+        } else if (tsPhase === 'sub') {
+          // Subcontractor 1 confirms requirement; TUSAŞ Engineer listens approvingly
+          tsTusasYaw = turnToward(tsTusasYaw, yawTusasToSub1, dt * 7.0);
+          tsTusasArmAngle += (-0.28 - tsTusasArmAngle) * Math.min(1, dt * 9);
+          tsTusasArmSweepY += (0 - tsTusasArmSweepY) * Math.min(1, dt * 10);
+          tsTusasHeadPitch = Math.sin(tsPhaseTime * 6.2) * 0.10;
+
+          tsSub1Yaw = turnToward(tsSub1Yaw, yawSub1ToTusas, dt * 8.0);
+          tsSub1ArmAngle += (-1.85 - tsSub1ArmAngle) * Math.min(1, dt * 9);
+          tsSub1HeadPitch = Math.sin(tsPhaseTime * 8.0) * 0.16;
+          tsPulse = 0.65 + 0.30 * Math.sin(elapsed * 7.5);
+
+          if (tsPhaseTime >= TS_SUB_DUR) {
+            if (tsStepIdx + 1 < TS_STEPS.length) {
+              tsStepIdx += 1;
+              tsPhase = 'tusas';
+              tsPhaseTime = 0;
+              tsPulse = 0.85;
+              refreshTsUI();
+            } else {
+              tsPhase = 'agree';
+              tsPhaseTime = 0;
+              tsPulse = 1.0;
+              refreshTsUI();
+            }
+          }
+        } else if (tsPhase === 'agree') {
+          // Final Commitment: Both Subcontractors turn toward TUSAŞ & raise arms: "Tamamdır, biz böyle bir ekipman yaparız size!"
+          tsTusasYaw = turnToward(tsTusasYaw, yawTusasToSub1, dt * 6.5);
+          tsTusasArmAngle += (-2.05 - tsTusasArmAngle) * Math.min(1, dt * 8);
+          tsTusasArmSweepY += (0 - tsTusasArmSweepY) * Math.min(1, dt * 10);
+          tsTusasHeadPitch = Math.sin(tsPhaseTime * 6.0) * 0.10;
+
+          tsSub1Yaw = turnToward(tsSub1Yaw, yawSub1ToTusas, dt * 7.5);
+          tsSub1ArmAngle += (-2.28 - tsSub1ArmAngle) * Math.min(1, dt * 8.5);
+          tsSub1HeadPitch = Math.sin(tsPhaseTime * 7.0) * 0.14;
+
+          tsSub2Yaw = turnToward(tsSub2Yaw, yawSub2ToTusas, dt * 7.5);
+          tsSub2ArmAngle += (-2.22 - tsSub2ArmAngle) * Math.min(1, dt * 8.5);
+          tsSub2ArmSweepY += (0 - tsSub2ArmSweepY) * Math.min(1, dt * 10);
+          tsSub2HeadPitch = Math.sin(tsPhaseTime * 7.0) * 0.14;
+          tsSub2BobY += (0 - tsSub2BobY) * Math.min(1, dt * 10);
+          tsPulse = 0.70 + 0.25 * Math.sin(elapsed * 6.0);
+
+          if (tsPhaseTime >= TS_AGREE_HOLD) {
+            resetTsBriefing();
+          }
+        }
+      }
+
+      function syncTs3DOverlay() {
+        if (!ts3dOverlay) return;
+        const active = tsOpen && showAircraft && !traceMode && !!latestMVP;
+        ts3dOverlay.classList.toggle('active', active);
+        if (!active) return;
+
+        const vwO = Math.max(1, viewport.clientWidth);
+        const vhO = Math.max(1, viewport.clientHeight);
+        const cur = TS_STEPS[Math.min(tsStepIdx, TS_STEPS.length - 1)];
+
+        // KAAN Battery Bay 3D Tag
+        const pBay = project3D([TS_BAT_BAY[0], TS_BAT_BAY[1] + 0.14, TS_BAT_BAY[2]], latestMVP, vwO, vhO);
+        if (pBay && cur) {
+          tsBayTagEl.style.left = `${pBay.x.toFixed(1)}px`;
+          tsBayTagEl.style.top = `${pBay.y.toFixed(1)}px`;
+          tsBayTagEl.classList.add('visible');
+          tsBayTagEl.classList.toggle('discussing', tsPhase === 'tusas');
+          tsBayTagEl.classList.toggle('eps-locked', tsPhase === 'sub' || tsPhase === 'agree');
+          tsBayTagEl.textContent = tsPhase === 'agree'
+            ? 'BAT-1/2 · 320×210×195 mm · ONAYLANDI ✓'
+            : (tsPhase === 'sub' ? cur.bayTag : 'BAT-1/2 YUVASI · ÖLÇÜLÜYOR...');
+        } else {
+          tsBayTagEl.classList.remove('visible');
+        }
+
+        // TUSAŞ Engineer Speech Bubble
+        const pTusas = project3D([TS_TUSAS_POS[0], Y_GROUND + 0.68, TS_TUSAS_POS[2]], latestMVP, vwO, vhO);
+        if (pTusas && cur && tsPhase === 'tusas') {
+          tsTusasBubbleEl.style.left = `${pTusas.x.toFixed(1)}px`;
+          tsTusasBubbleEl.style.top = `${pTusas.y.toFixed(1)}px`;
+          tsTusasBubbleEl.classList.add('visible');
+          if (tsTusasTextEl) tsTusasTextEl.textContent = cur.tusasLine;
+        } else {
+          tsTusasBubbleEl.classList.remove('visible');
+        }
+
+        // Subcontractor Lead (Listener) Speech Bubble
+        const pSub1 = project3D([TS_SUB1_POS[0], Y_GROUND + 0.68, TS_SUB1_POS[2]], latestMVP, vwO, vhO);
+        if (pSub1 && cur && (tsPhase === 'sub' || tsPhase === 'agree')) {
+          tsSub1BubbleEl.style.left = `${pSub1.x.toFixed(1)}px`;
+          tsSub1BubbleEl.style.top = `${pSub1.y.toFixed(1)}px`;
+          tsSub1BubbleEl.classList.add('visible');
+          tsSub1BubbleEl.classList.toggle('confirmed', tsPhase === 'agree');
+          if (tsSub1TextEl) {
+            tsSub1TextEl.textContent = tsPhase === 'agree'
+              ? 'Tamamdır! Biz böyle bir batarya ekipmanını size yaparız ✓'
+              : cur.sub1Line;
+          }
+        } else {
+          tsSub1BubbleEl.classList.remove('visible');
+        }
+
+        // Subcontractor Measurer (with 3D Yellow Ruler) Speech Bubble
+        const pSub2 = project3D([TS_SUB2_POS[0], Y_GROUND + 0.68 + tsSub2BobY, TS_SUB2_POS[2]], latestMVP, vwO, vhO);
+        if (pSub2 && cur) {
+          tsSub2BubbleEl.style.left = `${pSub2.x.toFixed(1)}px`;
+          tsSub2BubbleEl.style.top = `${pSub2.y.toFixed(1)}px`;
+          tsSub2BubbleEl.classList.add('visible');
+          tsSub2BubbleEl.classList.toggle('confirmed', tsPhase === 'agree');
+          if (tsSub2TextEl) {
+            tsSub2TextEl.textContent = tsPhase === 'agree'
+              ? 'Yuva ölçüleri tam oturdu, bu ekipmanı birebir yaparız ✓'
+              : cur.sub2Line;
+          }
+        } else {
+          tsSub2BubbleEl.classList.remove('visible');
+        }
+      }
+
+      refreshTsUI();
+      requestAnimationFrame(updateFloatTraceArrows);
+
+      // =========================================================================
       // 6. MAIN RENDER & SIMULATION LOOP
       // =========================================================================
       let lastTime = performance.now(), elapsed = 0;
@@ -9807,6 +10509,7 @@
         updateCertInspection(simDt);
         updateAvrdDesign(simDt);
         updateSysDiscussion(simDt);
+        updateTsBriefing(simDt);
         if (autoRotate && !isDragging && !globalPaused) targetYaw += simDt * 0.28;
 
         const k = Math.min(1, dt * 8.5);
@@ -9824,15 +10527,18 @@
         let targetOcc = 0;
         let targetLeftOcc = 0;
         let targetExtraDist = 0;
-        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen;
+        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen || tsOpen;
         if (certDrawerOpen && certFloatCard) {
           targetLeftOcc = Math.min(vw * 0.40, (certFloatCard.offsetWidth || 336) + 20);
         } else if (avrdOpen && avrdFloatCard) {
-          const avrdRightEdge = (avrdFloatCard.offsetLeft || 254) + (avrdFloatCard.offsetWidth || 336) + 24;
+          const avrdRightEdge = (avrdFloatCard.offsetLeft || 246) + (avrdFloatCard.offsetWidth || 336) + 24;
           targetLeftOcc = Math.min(vw * 0.45, avrdRightEdge);
         } else if (sysOpen && sysFloatCard) {
-          const sysRightEdge = (sysFloatCard.offsetLeft || 82) + (sysFloatCard.offsetWidth || 336) + 24;
+          const sysRightEdge = (sysFloatCard.offsetLeft || 96) + (sysFloatCard.offsetWidth || 336) + 24;
           targetLeftOcc = Math.min(vw * 0.42, sysRightEdge);
+        } else if (tsOpen && tsFloatCard) {
+          const tsRightEdge = (tsFloatCard.offsetLeft || 268) + (tsFloatCard.offsetWidth || 336) + 24;
+          targetLeftOcc = Math.min(vw * 0.45, tsRightEdge);
         }
         if (dispatchOpen) {
           const nomDispW = (showAircraft ? dispatchBox.offsetWidth : dispatchRehostedBox.offsetWidth) || 260;
@@ -9973,9 +10679,39 @@
             sysE2ArmRMV   = mat4Multiply(sysE2ArmRMV, mat4RotateX(sysEng2ArmAngle));
           }
 
-          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : 0)));
-          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : 0)));
-          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : (sysOpen ? sysPulse : 0)));
+          // Precompute 3D TUSAŞ Engineer + 2 Subcontractors (Listener + Ruler Measurer) transforms when Technical Spec is open
+          let tsTGroundMV = null, tsTRootMV = null, tsTHeadMV = null, tsTArmRMV = null;
+          let tsS1GroundMV = null, tsS1RootMV = null, tsS1HeadMV = null, tsS1ArmRMV = null;
+          let tsS2GroundMV = null, tsS2RootMV = null, tsS2HeadMV = null, tsS2ArmRMV = null;
+          if (tsOpen) {
+            tsTGroundMV = mat4Multiply(mv, mat4Translate(TS_TUSAS_POS[0], Y_GROUND, TS_TUSAS_POS[2]));
+            tsTRootMV   = mat4Multiply(tsTGroundMV, mat4RotateY(tsTusasYaw));
+            tsTHeadMV   = mat4Multiply(tsTRootMV, mat4Translate(0, 0.450, 0));
+            if (Math.abs(tsTusasHeadPitch) > 0.001) tsTHeadMV = mat4Multiply(tsTHeadMV, mat4RotateX(tsTusasHeadPitch));
+            tsTArmRMV   = mat4Multiply(tsTRootMV, mat4Translate(-0.092, 0.415, 0));
+            if (Math.abs(tsTusasArmSweepY) > 0.001) tsTArmRMV = mat4Multiply(tsTArmRMV, mat4RotateY(tsTusasArmSweepY));
+            tsTArmRMV   = mat4Multiply(tsTArmRMV, mat4RotateX(tsTusasArmAngle));
+
+            tsS1GroundMV = mat4Multiply(mv, mat4Translate(TS_SUB1_POS[0], Y_GROUND, TS_SUB1_POS[2]));
+            tsS1RootMV   = mat4Multiply(tsS1GroundMV, mat4RotateY(tsSub1Yaw));
+            tsS1HeadMV   = mat4Multiply(tsS1RootMV, mat4Translate(0, 0.450, 0));
+            if (Math.abs(tsSub1HeadPitch) > 0.001) tsS1HeadMV = mat4Multiply(tsS1HeadMV, mat4RotateX(tsSub1HeadPitch));
+            tsS1ArmRMV   = mat4Multiply(tsS1RootMV, mat4Translate(-0.092, 0.415, 0));
+            tsS1ArmRMV   = mat4Multiply(tsS1ArmRMV, mat4RotateX(tsSub1ArmAngle));
+
+            tsS2GroundMV = mat4Multiply(mv, mat4Translate(TS_SUB2_POS[0], Y_GROUND, TS_SUB2_POS[2]));
+            tsS2RootMV   = mat4Multiply(mv, mat4Translate(TS_SUB2_POS[0], Y_GROUND + tsSub2BobY, TS_SUB2_POS[2]));
+            tsS2RootMV   = mat4Multiply(tsS2RootMV, mat4RotateY(tsSub2Yaw));
+            tsS2HeadMV   = mat4Multiply(tsS2RootMV, mat4Translate(0, 0.450, 0));
+            if (Math.abs(tsSub2HeadPitch) > 0.001) tsS2HeadMV = mat4Multiply(tsS2HeadMV, mat4RotateX(tsSub2HeadPitch));
+            tsS2ArmRMV   = mat4Multiply(tsS2RootMV, mat4Translate(-0.092, 0.415, 0));
+            if (Math.abs(tsSub2ArmSweepY) > 0.001) tsS2ArmRMV = mat4Multiply(tsS2ArmRMV, mat4RotateY(tsSub2ArmSweepY));
+            tsS2ArmRMV   = mat4Multiply(tsS2ArmRMV, mat4RotateX(tsSub2ArmAngle));
+          }
+
+          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : 0))));
+          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : 0))));
+          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : (sysOpen ? sysPulse : (tsOpen ? tsPulse : 0))));
           gl.enable(gl.DEPTH_TEST);
 
           // Pass 0: Ground Grid & Contact Rings (+ Inspector / Design Team Ground Rings)
@@ -10013,6 +10749,14 @@
             drawLines(avrdTeam3D.ringMesh, 0.22, 0.78, 0.98, sysPhase === 'eng1' ? 0.92 : 0.50);
             gl.uniformMatrix4fv(lLoc.uModelView, false, sysE2GroundMV);
             drawLines(avrdTeam3D.ringMesh, 0.18, 0.88, 0.76, (sysPhase === 'eng2' || sysPhase === 'complete') ? 0.94 : 0.50);
+          }
+          if (tsOpen && tsTGroundMV && tsS1GroundMV && tsS2GroundMV) {
+            gl.uniformMatrix4fv(lLoc.uModelView, false, tsTGroundMV);
+            drawLines(avrdTeam3D.ringMesh, 0.22, 0.78, 0.98, tsPhase === 'tusas' ? 0.94 : 0.48);
+            gl.uniformMatrix4fv(lLoc.uModelView, false, tsS1GroundMV);
+            drawLines(avrdTeam3D.ringMesh, 0.18, 0.86, 0.44, (tsPhase === 'sub' || tsPhase === 'agree') ? 0.94 : 0.52);
+            gl.uniformMatrix4fv(lLoc.uModelView, false, tsS2GroundMV);
+            drawLines(avrdTeam3D.ringMesh, 0.74, 0.94, 0.22, 0.88);
           }
           gl.depthMask(true);
 
@@ -10123,6 +10867,41 @@
             bindSolid(sysTeam3D.epsArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsArmRMesh.count);
           }
 
+          if (tsOpen && tsTRootMV && tsS1RootMV && tsS2RootMV) {
+            gl.uniform1f(sLoc.uRimWeight, 0.22);
+            gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
+
+            // Render TUSAŞ Engineer (Steel-Blue Jacket)
+            gl.uniformMatrix4fv(sLoc.uModelView, false, tsTRootMV);
+            bindSolid(avrdTeam3D.engBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdTeam3D.engBodyMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, tsTHeadMV);
+            bindSolid(avrdTeam3D.engHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdTeam3D.engHeadMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, tsTArmRMV);
+            bindSolid(avrdTeam3D.engArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdTeam3D.engArmRMesh.count);
+
+            // Render Subcontractor 1: Listener with TS Spec Clipboard (Emerald-Green Jacket)
+            gl.uniformMatrix4fv(sLoc.uModelView, false, tsS1RootMV);
+            bindSolid(tsTeam3D.sub1BodyMesh); gl.drawArrays(gl.TRIANGLES, 0, tsTeam3D.sub1BodyMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, tsS1HeadMV);
+            bindSolid(tsTeam3D.sub1HeadMesh); gl.drawArrays(gl.TRIANGLES, 0, tsTeam3D.sub1HeadMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, tsS1ArmRMV);
+            bindSolid(tsTeam3D.sub1ArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, tsTeam3D.sub1ArmRMesh.count);
+
+            // Render Subcontractor 2: Mechanical Measurer with 3D Yellow Ruler at KAAN's Battery Bay!
+            gl.uniformMatrix4fv(sLoc.uModelView, false, tsS2RootMV);
+            bindSolid(tsTeam3D.sub2BodyMesh); gl.drawArrays(gl.TRIANGLES, 0, tsTeam3D.sub2BodyMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, tsS2HeadMV);
+            bindSolid(tsTeam3D.sub2HeadMesh); gl.drawArrays(gl.TRIANGLES, 0, tsTeam3D.sub2HeadMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, tsS2ArmRMV);
+            bindSolid(tsTeam3D.sub2ArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, tsTeam3D.sub2ArmRMesh.count);
+          }
+
           // Pass 2: Translucent CAD Shell (+ Simulator Projection Dome)
           gl.useProgram(solidProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
@@ -10139,7 +10918,7 @@
             bindSolid(simGround.domeMesh); gl.drawArrays(gl.TRIANGLES, 0, simGround.domeMesh.count);
           }
 
-          // Pass 3: Crisp CAD Wireframe Lines (+ Simulator Dome Ribs & Inspector / Design Rays)
+          // Pass 3: Crisp CAD Wireframe Lines (+ Simulator Dome Ribs & Inspector / Design / Measurement Rays)
           gl.useProgram(lineProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
           gl.uniformMatrix4fv(lLoc.uProj, false, proj); gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
@@ -10213,6 +10992,31 @@
               gl.drawArrays(gl.LINES, 0, 2);
             }
           }
+          if (tsOpen && tsPhase !== 'agree') {
+            // Live glowing 3D golden-lime dimension bracket on KAAN's forward-left battery bay while Subcontractor 2 measures!
+            const curTs = TS_STEPS[Math.min(tsStepIdx, TS_STEPS.length - 1)];
+            const isWidth = !curTs || curTs.measAxis === 'width';
+            const bx = 0.285, by = 0.085, bz = 0.54;
+            const span = isWidth ? (0.16 + 0.03 * Math.sin(elapsed * 4.4)) : (0.11 + 0.025 * Math.sin(elapsed * 4.6));
+            const verts = isWidth
+              ? new Float32Array([
+                  bx, by, bz - span,   bx, by, bz + span,
+                  bx, by - 0.038, bz - span,   bx, by + 0.038, bz - span,
+                  bx, by - 0.038, bz + span,   bx, by + 0.038, bz + span
+                ])
+              : new Float32Array([
+                  bx, by - span, bz,   bx, by + span, bz,
+                  bx, by - span, bz - 0.042,   bx, by - span, bz + 0.042,
+                  bx, by + span, bz - 0.042,   bx, by + span, bz + 0.042
+                ]);
+            gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
+            gl.bindBuffer(gl.ARRAY_BUFFER, tsTeam3D.measBuf);
+            gl.bufferSubData(gl.ARRAY_BUFFER, 0, verts);
+            gl.enableVertexAttribArray(lLoc.aPos);
+            gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+            gl.uniform4f(lLoc.uLineColor, 0.98, 0.84, 0.16, 0.96);
+            gl.drawArrays(gl.LINES, 0, 6);
+          }
           gl.depthMask(true); gl.disable(gl.BLEND);
 
           // Pass 4: Project 3D Anchors (KAAN EPS Units + Ground Simulator Cockpit)
@@ -10226,6 +11030,7 @@
         syncCert3DOverlay();
         syncAvrd3DOverlay();
         syncSys3DOverlay();
+        syncTs3DOverlay();
 
         calloutSvg.style.display = (showAircraft && showLabels) ? 'block' : 'none';
         if (showAircraft && showLabels && latestMVP) {
