@@ -8552,7 +8552,33 @@
         }
         const simRingMesh = ringB.upload();
 
-        // Dynamic 3D beams: Digital Board -> Simulator data transfer beam & Engineer -> Board pointer beam
+        // Seated MBD / Simulink Engineer at Computer Desk (matches silTeam3D.deskMesh coordinates!)
+        const eb = createMeshBuilder();
+        eb.addBox(0, 0.205, -0.02, 0.146, 0.058, 0.110, '#1e293b', 0.34, 0, 0);
+        for (const sx of [-0.044, 0.044]) {
+          eb.addTube([sx, 0.198, -0.01], [sx, 0.190, 0.105], 0.030, 0.026, 10, '#1e293b', 0.34, 0, 0);
+          eb.addTube([sx, 0.190, 0.105], [sx, 0.026, 0.112], 0.025, 0.021, 10, '#1e293b', 0.34, 0, 0);
+          eb.addBox(sx, 0.016, 0.128, 0.045, 0.031, 0.075, '#0f172a', 0.50, 0, 0);
+        }
+        eb.addBox(0, 0.308, -0.02, 0.160, 0.156, 0.092, '#0d9488', 0.48, 0.12, 0);
+        eb.addBox(0, 0.388, -0.02, 0.156, 0.028, 0.084, '#0f766e', 0.44, 0.08, 0);
+        eb.addBox(0, 0.366, 0.028, 0.032, 0.052, 0.008, '#99f6e4', 0.72, 0.26, 0);
+        eb.addBox(0, 0.326, 0.030, 0.030, 0.036, 0.009, '#f8fafc', 0.62, 0.16, 0);
+        const engBodyMesh = eb.upload();
+
+        const eal = createMeshBuilder();
+        eal.addTube([0, 0, 0], [0.008, -0.082, 0.056], 0.021, 0.019, 10, '#0d9488', 0.44, 0, 0);
+        eal.addTube([0.008, -0.082, 0.056], [-0.038, -0.088, 0.158], 0.018, 0.016, 10, '#14b8a6', 0.44, 0, 0);
+        eal.addEllipsoid(-0.042, -0.089, 0.172, 0.021, 0.017, 0.023, 8, 10, '#f3c69f', 0.32, 0.05, 0);
+        const engArmLMesh = eal.upload();
+
+        const ear = createMeshBuilder();
+        ear.addTube([0, 0, 0], [-0.008, -0.082, 0.056], 0.021, 0.019, 10, '#0d9488', 0.44, 0, 0);
+        ear.addTube([-0.008, -0.082, 0.056], [0.038, -0.088, 0.158], 0.018, 0.016, 10, '#14b8a6', 0.44, 0, 0);
+        ear.addEllipsoid(0.042, -0.089, 0.172, 0.021, 0.017, 0.023, 8, 10, '#f3c69f', 0.32, 0.05, 0);
+        const engArmRMesh = ear.upload();
+
+        // Dynamic 3D beams: Digital Board -> Simulator data transfer beam & Computer Monitor -> Board stream beam
         const beamBuf = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, beamBuf);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(6), gl.DYNAMIC_DRAW);
@@ -8561,7 +8587,7 @@
         gl.bindBuffer(gl.ARRAY_BUFFER, ptrBuf);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(6), gl.DYNAMIC_DRAW);
 
-        return { boardMesh, simRingMesh, beamBuf, ptrBuf };
+        return { boardMesh, simRingMesh, engBodyMesh, engArmLMesh, engArmRMesh, beamBuf, ptrBuf };
       })();
 
       // =========================================================================
@@ -13925,12 +13951,13 @@
       const mto3dOverlay   = document.getElementById('mto3dOverlay');
       const sideMtoReqEls  = Array.from(document.querySelectorAll('#mtoFloatCard .dx-req-obj[data-mto-req]'));
 
-      // 3D Stage Positions: Flight Simulator (left-center), Engineer (middle), Large Digital Board (right)
+      // 3D Stage Positions: Flight Simulator (left-center), Seated Engineer at Computer Desk (beside Simulator), Large Digital Board (upper-right)
       const MTO_SIM_SCALE  = 0.72;
       const MTO_SIM_POS    = [-0.66, Y_GROUND + 0.86 * MTO_SIM_SCALE, 0.16];
       const MTO_SIM_YAW    = SIM_GROUND_ROT_Y + 0.36;
-      const MTO_ENG_POS    = [0.16, Y_GROUND, 0.72];
-      const MTO_BOARD_POS  = [1.02, Y_GROUND, -0.10];
+      const MTO_ENG_POS    = [0.48, Y_GROUND, 0.96];
+      const MTO_ENG_YAW    = 2.68; // Desk & Monitor angled cleanly toward Large Digital Board & visible from front-right camera
+      const MTO_BOARD_POS  = [1.05, Y_GROUND, -0.38];
       const MTO_BOARD_YAW  = -0.34;
 
       const MTO_STEPS = [
@@ -13943,7 +13970,6 @@
             '2. DEBOUNCE 100 ms (5 cycles @ 50Hz)',
             '3. THEN SET BATTERY_MODE = TRUE & CAS_BAT_CAUTION'
           ],
-          engLine: '1/3 · KAAN_FRS_412 okunuyor: BAT_VOLT < 22.0 V ve 100 ms gecikme Simulink blokları otomatik üretiliyor!',
           b1: { top: 'BAT_VOLT', bot: '22.0 V', botIsConst: true },
           b2: { main: '<', sub: 'RELOP', stroke: '#38bdf8', fill: 'rgba(13,28,52,0.96)', txt: '#f8fafc', big: true },
           b3: { main: '1/z', sub: '100ms', stroke: '#60a5fa', fill: 'rgba(18,30,58,0.96)', txt: '#e0f2fe' },
@@ -13958,7 +13984,6 @@
             '2. CHECK BUS_LOAD > EMERG_LIMIT -> SHED SWITCH',
             '3. THEN ENGAGE EMERG_BAT_BUS & EmergLoad_Shed'
           ],
-          engLine: '2/3 · KAAN_FRS_735 okunuyor: Çift jeneratör arızası AND + Switch yük atma blokları otomatik oluşturuluyor!',
           b1: { top: 'GEN1_FLT', bot: 'GEN2_FLT', botIsConst: false },
           b2: { main: 'AND', sub: 'LOGIC', stroke: '#a78bfa', fill: 'rgba(26,20,58,0.96)', txt: '#ede9fe', big: false },
           b3: { main: 'SWITCH', sub: 'LOAD SHED', stroke: '#fb923c', fill: 'rgba(38,24,14,0.96)', txt: '#ffedd5' },
@@ -13973,7 +13998,6 @@
             '2. EVALUATE VOLTAGE WINDOW -> OR ISOLATION',
             '3. THEN SET TRU_CONT_CMD = OPEN & DEGRADED'
           ],
-          engLine: '3/3 · KAAN_FRS_289 okunuyor: TRU voltaj penceresi (<24 | >31.5 V) ve izolasyon blokları otomatik oluşturuluyor!',
           b1: { top: 'TRU_VOLT', bot: '24..31.5V', botIsConst: true },
           b2: { main: '<24|>31.5', sub: 'WINDOW', stroke: '#fbbf24', fill: 'rgba(34,24,12,0.95)', txt: '#fde68a', big: false },
           b3: { main: 'OR', sub: 'ISOLATE', stroke: '#a78bfa', fill: 'rgba(26,20,58,0.96)', txt: '#ede9fe' },
@@ -13981,7 +14005,7 @@
         }
       ];
 
-      // Build Large Digital Smartboard Overlay & Single-Speaker MBD Engineer Speech Bubble
+      // Build Large Digital Smartboard Overlay (silent seated engineer — no speech bubble!)
       const mtoBoardEl = document.createElement('div');
       mtoBoardEl.className = 'mto-digital-board';
       mtoBoardEl.innerHTML = `
@@ -14000,28 +14024,20 @@
       const mtoBoardSvgWrapEl = document.getElementById('mtoBoardSvgWrap');
       const mtoBoardPipeEl    = document.getElementById('mtoBoardPipe');
 
-      const mtoEngBubbleEl = document.createElement('div');
-      mtoEngBubbleEl.className = 'avrd-3d-bubble eps-eng';
-      mtoEngBubbleEl.innerHTML = '<span class="avrd-speaker-role">⚡ MBD / SIMULINK MÜHENDİSİ · mToFRS</span><span class="avrd-speaker-text" id="mtoEngText"></span>';
-      if (mto3dOverlay) mto3dOverlay.appendChild(mtoEngBubbleEl);
-      const mtoEngTextEl = document.getElementById('mtoEngText');
-
       let mtoOpen = false;
       let mtoAnimPaused = false;
       let mtoStepIdx = 0;
-      let mtoPhase = 'intro'; // 'intro' -> 'gen' (0..2) -> 'complete'
+      let mtoPhase = 'gen'; // 'gen' (0..2) -> 'complete'
       let mtoPhaseTime = 0;
       let mtoGenerated = MTO_STEPS.map(() => false);
       let mtoBoardRenderKey = '';
       let mtoStepPulseSent = false;
 
-      // Engineer animation state
-      let mtoEngYaw = 0.65;
-      let mtoEngArmAngle = -0.35;
-      let mtoEngHeadPitch = 0;
+      // Seated Engineer keyboard typing animation state
+      let mtoEngHeadYaw = 0, mtoEngHeadPitch = -0.10;
+      let mtoEngArmLAngle = 0, mtoEngArmRAngle = 0;
 
-      const MTO_INTRO_DUR = 2.90;
-      const MTO_GEN_DUR   = 4.60;
+      const MTO_GEN_DUR = 4.50;
 
       function buildMtoBoardSVG(stepObj, isComplete, isIntro) {
         if (isComplete) {
@@ -14154,14 +14170,13 @@
 
       function resetMtoScene() {
         mtoStepIdx = 0;
-        mtoPhase = 'intro';
+        mtoPhase = 'gen';
         mtoPhaseTime = 0;
         mtoGenerated = MTO_STEPS.map(() => false);
         mtoBoardRenderKey = '';
         mtoStepPulseSent = false;
-        mtoEngYaw = 0.65;
-        mtoEngArmAngle = -0.35;
-        mtoEngHeadPitch = 0;
+        mtoEngHeadYaw = 0; mtoEngHeadPitch = -0.10;
+        mtoEngArmLAngle = 0; mtoEngArmRAngle = 0;
         refreshMtoUI();
       }
 
@@ -14255,28 +14270,13 @@
         if (!mtoOpen || traceMode || mtoAnimPaused) return;
         mtoPhaseTime += simDt;
 
-        const toBoardYaw = Math.atan2(MTO_BOARD_POS[0] - MTO_ENG_POS[0], MTO_BOARD_POS[2] - MTO_ENG_POS[2]);
-        const toSimYaw   = Math.atan2(MTO_SIM_POS[0] - MTO_ENG_POS[0], MTO_SIM_POS[2] - MTO_ENG_POS[2]);
-
-        if (mtoPhase === 'intro') {
-          mtoEngYaw = turnToward(mtoEngYaw, (toBoardYaw + toSimYaw) * 0.5 + Math.sin(elapsed * 1.4) * 0.25, simDt * 4.5);
-          mtoEngArmAngle = -0.85 + Math.sin(elapsed * 4.2) * 0.24;
-          mtoEngHeadPitch = -0.06 + Math.sin(elapsed * 2.5) * 0.05;
-          if (mtoPhaseTime >= MTO_INTRO_DUR) {
-            mtoPhase = 'gen';
-            mtoPhaseTime = 0;
-            mtoStepIdx = 0;
-            mtoBoardRenderKey = '';
-            mtoStepPulseSent = false;
-            refreshMtoUI();
-          }
-        } else if (mtoPhase === 'gen') {
+        if (mtoPhase === 'gen') {
           const p = Math.min(1, mtoPhaseTime / MTO_GEN_DUR);
-          // Engineer faces Digital Board while blocks build, then glances at Simulator as model uploads!
-          const targetYaw = p > 0.82 ? toSimYaw : toBoardYaw;
-          mtoEngYaw = turnToward(mtoEngYaw, targetYaw, simDt * 5.2);
-          mtoEngArmAngle = -1.05 + Math.sin(elapsed * 5.8) * 0.26;
-          mtoEngHeadPitch = -0.10 + Math.sin(elapsed * 3.4) * 0.05;
+          // Seated Engineer actively typing at computer to auto-generate Simulink blocks on Large Digital Board
+          mtoEngArmLAngle = Math.sin(elapsed * 14.8) * 0.095;
+          mtoEngArmRAngle = Math.cos(elapsed * 16.0 + 0.8) * 0.095;
+          mtoEngHeadYaw   = Math.sin(elapsed * 1.8) * 0.16;
+          mtoEngHeadPitch = -0.09 + Math.sin(elapsed * 3.4) * 0.04;
           if (p >= 0.86 && !mtoStepPulseSent) {
             mtoStepPulseSent = true;
             simGroundPulse = 1.0;
@@ -14300,8 +14300,9 @@
             }
           }
         } else if (mtoPhase === 'complete') {
-          mtoEngYaw = turnToward(mtoEngYaw, toSimYaw, simDt * 4.0);
-          mtoEngArmAngle = -0.42;
+          mtoEngArmLAngle = Math.sin(elapsed * 4.2) * 0.02;
+          mtoEngArmRAngle = Math.cos(elapsed * 4.5) * 0.02;
+          mtoEngHeadYaw   = 0.05;
           mtoEngHeadPitch = -0.04;
         }
       }
@@ -14316,11 +14317,11 @@
         const vhO = Math.max(1, viewport.clientHeight);
         const cur = MTO_STEPS[Math.min(mtoStepIdx, MTO_STEPS.length - 1)];
 
-        // 1) Update Large Digital Smartboard SVG template when phase/step changes
+        // Update Large Digital Smartboard SVG template when phase/step changes
         const key = `${mtoPhase}_${mtoStepIdx}`;
         if (mtoBoardSvgWrapEl && mtoBoardRenderKey !== key) {
           mtoBoardRenderKey = key;
-          mtoBoardSvgWrapEl.innerHTML = buildMtoBoardSVG(cur, mtoPhase === 'complete', mtoPhase === 'intro');
+          mtoBoardSvgWrapEl.innerHTML = buildMtoBoardSVG(cur, mtoPhase === 'complete', false);
         }
 
         // Drive live progressive block/wire generation on the Large Digital Board!
@@ -14349,11 +14350,8 @@
           if (mtoPhase === 'complete') {
             mtoBoardStatusEl.textContent = '3/3 .SLX HAZIR ✓';
             mtoBoardStatusEl.classList.add('done');
-          } else if (mtoPhase === 'gen' && cur) {
+          } else if (cur) {
             mtoBoardStatusEl.textContent = `${mtoStepIdx + 1}/3 · ${cur.slxFile}`;
-            mtoBoardStatusEl.classList.remove('done');
-          } else {
-            mtoBoardStatusEl.textContent = 'MOTOR HAZIR';
             mtoBoardStatusEl.classList.remove('done');
           }
         }
@@ -14361,40 +14359,17 @@
           mtoBoardPipeEl.textContent = (mtoPhase === 'gen' && cur) ? `${cur.reqId} → ${cur.slxFile}` : 'KAAN_FRS → .slx (3/3)';
         }
 
-        // Anchor Large Digital Smartboard right over the 3D board stand (cleanly right of Simulator & left card!)
-        const pBoard = project3D([MTO_BOARD_POS[0], Y_GROUND + 0.70, MTO_BOARD_POS[2]], latestMVP, vwO, vhO);
+        // Anchor Large Digital Smartboard cleanly in upper-right above the 3D board stand (never covering seated engineer/desk!)
+        const pBoard = project3D([MTO_BOARD_POS[0], Y_GROUND + 0.85, MTO_BOARD_POS[2]], latestMVP, vwO, vhO);
         const boardW = mtoBoardEl.offsetWidth || 420;
         const boardH = mtoBoardEl.offsetHeight || 275;
         const bxRaw = pBoard ? pBoard.x : (vwO - boardW * 0.5 - 22);
-        const byRaw = pBoard ? pBoard.y : (vhO * 0.56);
+        const byRaw = pBoard ? (pBoard.y - 42) : (vhO * 0.36);
         const bx = Math.max(Math.min(vwO - boardW * 0.5 - 18, 560 + boardW * 0.5), Math.min(vwO - boardW * 0.5 - 18, bxRaw));
-        const by = Math.max(225 + boardH * 0.5, Math.min(vhO - boardH * 0.5 - 24, byRaw));
+        const by = Math.max(82 + boardH * 0.5, Math.min(Math.max(82 + boardH * 0.5, vhO * 0.44), byRaw));
         mtoBoardEl.style.left = `${bx.toFixed(1)}px`;
         mtoBoardEl.style.top = `${by.toFixed(1)}px`;
         mtoBoardEl.classList.add('visible');
-
-        // 2) Position Single-Speaker MBD Engineer Bubble cleanly ABOVE Engineer (never overlaps Digital Board!)
-        const pEng = project3D([MTO_ENG_POS[0], Y_GROUND + 0.72, MTO_ENG_POS[2]], latestMVP, vwO, vhO);
-        if (pEng) {
-          const ex = Math.max(540, Math.min(vwO - 165, pEng.x));
-          const maxBubbleY = Math.max(96, by - boardH * 0.5 - 32);
-          const ey = Math.max(88, Math.min(maxBubbleY, pEng.y));
-          mtoEngBubbleEl.style.left = `${ex.toFixed(1)}px`;
-          mtoEngBubbleEl.style.top = `${ey.toFixed(1)}px`;
-          mtoEngBubbleEl.classList.toggle('confirmed', mtoPhase === 'complete');
-          mtoEngBubbleEl.classList.add('visible');
-          if (mtoEngTextEl) {
-            if (mtoPhase === 'intro') {
-              mtoEngTextEl.textContent = '🖥️ Artık uçağın yerine Simülatöre geçiyoruz! mToFRS ile FRS’lerden büyük dijital tahtada Simulink bloklarını otomatik oluşturuyoruz.';
-            } else if (mtoPhase === 'complete') {
-              mtoEngTextEl.textContent = 'Harika! 3/3 FRS maddesinden Simulink blokları otomatik oluşturuldu ve Simülatöre yüklendi ✓';
-            } else if (cur) {
-              mtoEngTextEl.textContent = cur.engLine;
-            }
-          }
-        } else {
-          mtoEngBubbleEl.classList.remove('visible');
-        }
       }
 
       refreshMtoUI();
@@ -14779,17 +14754,20 @@
             srsDev3ArmRMV   = mat4Multiply(srsDev3ArmRMV, mat4RotateX(srsDev3ArmRAngle));
           }
 
-          // Precompute 3D mToFRS Scene (Simulator Pad + MBD Engineer + Large Digital Smartboard beside Simulator)
-          let mtoSimGroundMV = null, mtoEngGroundMV = null, mtoEngRootMV = null, mtoEngHeadMV = null, mtoEngArmRMV = null;
+          // Precompute 3D mToFRS Scene (Simulator Pad + Seated Engineer at Computer Desk + Large Digital Smartboard)
+          let mtoSimGroundMV = null, mtoEngGroundMV = null, mtoEngRootMV = null, mtoEngHeadMV = null, mtoEngArmLMV = null, mtoEngArmRMV = null;
           let mtoBoardGroundMV = null, mtoBoardRootMV = null;
           if (mtoOpen) {
             mtoSimGroundMV   = mat4Multiply(mv, mat4Translate(MTO_SIM_POS[0], Y_GROUND, MTO_SIM_POS[2]));
             mtoEngGroundMV   = mat4Multiply(mv, mat4Translate(MTO_ENG_POS[0], Y_GROUND, MTO_ENG_POS[2]));
-            mtoEngRootMV     = mat4Multiply(mtoEngGroundMV, mat4RotateY(mtoEngYaw));
-            mtoEngHeadMV     = mat4Multiply(mtoEngRootMV, mat4Translate(0, 0.450, 0));
+            mtoEngRootMV     = mat4Multiply(mtoEngGroundMV, mat4RotateY(MTO_ENG_YAW));
+            mtoEngHeadMV     = mat4Multiply(mtoEngRootMV, mat4Translate(0, 0.402, -0.02));
+            if (Math.abs(mtoEngHeadYaw) > 0.001) mtoEngHeadMV = mat4Multiply(mtoEngHeadMV, mat4RotateY(mtoEngHeadYaw));
             if (Math.abs(mtoEngHeadPitch) > 0.001) mtoEngHeadMV = mat4Multiply(mtoEngHeadMV, mat4RotateX(mtoEngHeadPitch));
-            mtoEngArmRMV     = mat4Multiply(mtoEngRootMV, mat4Translate(-0.092, 0.415, 0));
-            mtoEngArmRMV     = mat4Multiply(mtoEngArmRMV, mat4RotateX(mtoEngArmAngle));
+            mtoEngArmLMV     = mat4Multiply(mtoEngRootMV, mat4Translate( 0.086, 0.368, -0.02));
+            mtoEngArmLMV     = mat4Multiply(mtoEngArmLMV, mat4RotateX(mtoEngArmLAngle));
+            mtoEngArmRMV     = mat4Multiply(mtoEngRootMV, mat4Translate(-0.086, 0.368, -0.02));
+            mtoEngArmRMV     = mat4Multiply(mtoEngArmRMV, mat4RotateX(mtoEngArmRAngle));
 
             mtoBoardGroundMV = mat4Multiply(mv, mat4Translate(MTO_BOARD_POS[0], Y_GROUND, MTO_BOARD_POS[2]));
             mtoBoardRootMV   = mat4Multiply(mtoBoardGroundMV, mat4RotateY(MTO_BOARD_YAW));
@@ -15197,13 +15175,16 @@
             gl.uniform1f(sLoc.uRimWeight, 0.22);
             gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
 
-            // 1) Render MBD / Simulink Systems Engineer beside the Simulator
+            // 1) Render 3D Computer Workstation + Seated Typing MBD Engineer beside the Simulator
             gl.uniformMatrix4fv(sLoc.uModelView, false, mtoEngRootMV);
-            bindSolid(sysTeam3D.epsBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsBodyMesh.count);
+            bindSolid(silTeam3D.deskMesh); gl.drawArrays(gl.TRIANGLES, 0, silTeam3D.deskMesh.count);
+            bindSolid(mtoScene3D.engBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, mtoScene3D.engBodyMesh.count);
             gl.uniformMatrix4fv(sLoc.uModelView, false, mtoEngHeadMV);
             bindSolid(sysTeam3D.epsHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsHeadMesh.count);
+            gl.uniformMatrix4fv(sLoc.uModelView, false, mtoEngArmLMV);
+            bindSolid(mtoScene3D.engArmLMesh); gl.drawArrays(gl.TRIANGLES, 0, mtoScene3D.engArmLMesh.count);
             gl.uniformMatrix4fv(sLoc.uModelView, false, mtoEngArmRMV);
-            bindSolid(sysTeam3D.epsArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsArmRMesh.count);
+            bindSolid(mtoScene3D.engArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, mtoScene3D.engArmRMesh.count);
 
             // 2) Render 3D Large Digital Smartboard Stand beside the Simulator
             gl.uniformMatrix4fv(sLoc.uModelView, false, mtoBoardRootMV);
@@ -15474,16 +15455,16 @@
           }
           if (mtoOpen) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
-            // 1) Engineer tablet/pointer -> Large Digital Board ray during generation
+            // 1) Seated engineer's computer monitor -> Large Digital Board live synthesis beam
             if (mtoPhase === 'gen') {
-              const ex = MTO_ENG_POS[0] + Math.sin(mtoEngYaw) * 0.16;
-              const ey = Y_GROUND + 0.38;
-              const ez = MTO_ENG_POS[2] + Math.cos(mtoEngYaw) * 0.16;
+              const ex = MTO_ENG_POS[0] + Math.sin(MTO_ENG_YAW) * 0.25;
+              const ey = Y_GROUND + 0.376;
+              const ez = MTO_ENG_POS[2] + Math.cos(MTO_ENG_YAW) * 0.25;
               gl.bindBuffer(gl.ARRAY_BUFFER, mtoScene3D.ptrBuf);
-              gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([ex, ey, ez, MTO_BOARD_POS[0] - 0.18, Y_GROUND + 0.68, MTO_BOARD_POS[2] + 0.04]));
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([ex, ey, ez, MTO_BOARD_POS[0] - 0.16, Y_GROUND + 0.68, MTO_BOARD_POS[2] + 0.04]));
               gl.enableVertexAttribArray(lLoc.aPos);
               gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-              gl.uniform4f(lLoc.uLineColor, 0.22, 0.88, 0.98, 0.88);
+              gl.uniform4f(lLoc.uLineColor, 0.22, 0.88, 0.98, 0.90);
               gl.drawArrays(gl.LINES, 0, 2);
             }
             // 2) Live emerald-teal Simulink model upload beam from Large Digital Board -> 3D Flight Simulator cockpit!
