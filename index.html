@@ -3198,6 +3198,14 @@
       width: 170px;
     }
 
+    .l1-float-stack.mto-active .l4-float-row {
+      gap: 14px;
+    }
+
+    .l1-float-stack.mto-active .l4-float-row .cert-float-card.dx-spec-card.collapsed {
+      width: 184px;
+    }
+
     .l1-float-stack.ts-active .l2-float-row {
       padding-left: 48px;
     }
@@ -3225,7 +3233,7 @@
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56), 0 0 26px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* IBM DOORS Floating Module Theme (ICD, Functional Requirements & SIL Tests — matches İzlenebilirlik violet theme!) */
+    /* IBM DOORS Floating Module Theme (ICD, Functional Requirements, SIL Tests & SRS — matches İzlenebilirlik violet theme!) */
     .l1-float-stack .dx-spec-card.doors-spec {
       --spec-accent: #a78bfa;
       --spec-border: rgba(167, 139, 250, 0.58);
@@ -3242,6 +3250,75 @@
 
     .l1-float-stack .dx-spec-card.doors-spec:not(.collapsed) {
       width: 358px;
+    }
+
+    /* Simulink / mToFRS Floating Theme (Deep Emerald-Teal — matches İzlenebilirlik #specMtoFrs!) */
+    .l1-float-stack .dx-spec-card.sim-spec {
+      --spec-accent: #2dd4bf;
+      --spec-border: rgba(45, 212, 191, 0.56);
+      --spec-glow: rgba(20, 184, 166, 0.30);
+      background: linear-gradient(165deg, rgba(11, 54, 52, 0.94), rgba(6, 29, 30, 0.97));
+      border-color: rgba(45, 212, 191, 0.56);
+    }
+
+    .l1-float-stack .dx-spec-card.sim-spec:hover,
+    .l1-float-stack .dx-spec-card.sim-spec:not(.collapsed) {
+      border-color: rgba(94, 234, 212, 0.90);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58), 0 0 26px rgba(20, 184, 166, 0.32), inset 0 1px 0 rgba(153, 246, 228, 0.14);
+    }
+
+    .l1-float-stack .dx-spec-card.sim-spec:not(.collapsed) {
+      width: 358px;
+    }
+
+    .l1-float-stack .sim-spec .dx-state-pill.mto-pill {
+      background: rgba(20, 184, 166, 0.22);
+      border-color: rgba(45, 212, 191, 0.72);
+      color: #99f6e4;
+    }
+
+    .l1-float-stack .sim-spec .cert-spec-chevron {
+      background: rgba(20, 184, 166, 0.22);
+      color: #5eead4;
+    }
+
+    .l1-float-stack .sim-spec:not(.collapsed) .cert-spec-chevron {
+      background: rgba(20, 184, 166, 0.38);
+    }
+
+    .l1-float-stack .sim-spec .cert-float-body {
+      background: rgba(5, 21, 22, 0.88);
+      scrollbar-color: rgba(45, 212, 191, 0.44) transparent;
+    }
+
+    .l1-float-stack .sim-spec .dx-req-obj {
+      background: rgba(8, 34, 35, 0.80);
+      border-color: rgba(45, 212, 191, 0.30);
+    }
+
+    .l1-float-stack .sim-spec .dx-req-obj:hover {
+      border-color: rgba(94, 234, 212, 0.76);
+      background: rgba(11, 48, 49, 0.92);
+    }
+
+    .l1-float-stack .sim-spec .dx-req-obj.cert-scanning {
+      border-color: rgba(94, 234, 212, 0.96);
+      background: rgba(13, 56, 54, 0.96);
+      box-shadow: 0 0 14px rgba(45, 212, 191, 0.36);
+    }
+
+    .mto-mini-slx {
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      background: rgba(4, 15, 18, 0.88);
+      padding: 4px 5px;
+    }
+
+    .mto-mini-slx svg {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
     .doors-spec .dx-state-pill.frs-pill {
@@ -3589,7 +3666,8 @@
     #frs3dOverlay,
     #icd3dOverlay,
     #sil3dOverlay,
-    #srs3dOverlay {
+    #srs3dOverlay,
+    #mto3dOverlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -3605,7 +3683,8 @@
     #frs3dOverlay.active,
     #icd3dOverlay.active,
     #sil3dOverlay.active,
-    #srs3dOverlay.active {
+    #srs3dOverlay.active,
+    #mto3dOverlay.active {
       display: block;
     }
 
@@ -4005,7 +4084,127 @@
       left: 740px;
     }
 
+    .unified-frame.mto-open .hud-bl {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Large Digital Smartboard Overlay Beside 3D Simulator for mToFRS Auto-Generation */
+    .mto-digital-board {
+      position: absolute;
+      width: 420px;
+      max-width: calc(100vw - 560px);
+      transform: translate(-50%, -50%);
+      border-radius: 14px;
+      background: linear-gradient(168deg, rgba(8, 36, 38, 0.96), rgba(4, 17, 22, 0.98));
+      border: 2px solid rgba(45, 212, 191, 0.88);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), 0 0 32px rgba(20, 184, 166, 0.34), inset 0 1px 0 rgba(153, 246, 228, 0.22);
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.24s ease;
+      pointer-events: none;
+    }
+
+    .mto-digital-board.visible {
+      opacity: 1;
+    }
+
+    .mto-board-bezel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      background: linear-gradient(90deg, rgba(13, 62, 60, 0.96), rgba(8, 38, 44, 0.94));
+      border-bottom: 1px solid rgba(45, 212, 191, 0.38);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #99f6e4;
+    }
+
+    .mto-board-bezel-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mto-board-status {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.22);
+      border: 1px solid rgba(45, 212, 191, 0.62);
+      color: #5eead4;
+    }
+
+    .mto-board-status.done {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: rgba(52, 211, 153, 0.86);
+      color: #6ee7b7;
+    }
+
+    .mto-board-svg-wrap {
+      padding: 8px 10px 6px;
+      background: radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.08), transparent 70%), rgba(3, 14, 18, 0.92);
+    }
+
+    .mto-board-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .mto-board-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 11px;
+      background: rgba(6, 26, 30, 0.96);
+      border-top: 1px solid rgba(45, 212, 191, 0.24);
+      font-family: var(--font-mono);
+      font-size: 0.61rem;
+      color: #94a3b8;
+    }
+
+    .mto-board-foot b {
+      color: #5eead4;
+    }
+
+    .db-blk {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0.76);
+      transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .db-blk.on {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .db-wire {
+      fill: none;
+      stroke: #2dd4bf;
+      stroke-width: 2.0;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 120;
+      stroke-dashoffset: 120;
+      opacity: 0;
+      transition: stroke-dashoffset 0.42s ease-out, opacity 0.22s ease;
+    }
+
+    .db-wire.on {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+
     @media (max-width: 820px) {
+      .mto-digital-board { width: min(340px, calc(100vw - 24px)); max-width: calc(100vw - 24px); }
       .hud-bl input[type="range"] { width: 52px; }
       .equip-dock,
       .equip-dock.dual-dock { grid-template-columns: repeat(2, 1fr); }
@@ -4128,8 +4327,9 @@
         <div id="icd3dOverlay" aria-hidden="true"></div>
         <div id="sil3dOverlay" aria-hidden="true"></div>
         <div id="srs3dOverlay" aria-hidden="true"></div>
+        <div id="mto3dOverlay" aria-hidden="true"></div>
 
-        <!-- Floating 3DEXPERIENCE + DOORS Traceability Hierarchy (Cert + AVRD -> System + TS -> ICD -> FRS <- SIL Tests, SRS -> FRS) -->
+        <!-- Floating 3DEXPERIENCE + DOORS + Simulink Traceability Hierarchy (Cert + AVRD -> System + TS -> ICD -> FRS <- SIL Tests, SRS + mToFRS -> FRS) -->
         <div class="l1-float-stack" id="l1FloatStack">
           <svg id="l1TraceSvg" aria-hidden="true">
             <defs>
@@ -4159,6 +4359,7 @@
             <path id="floatArrowIcdToFrs" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
             <path id="floatArrowSilToFrs" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
             <path id="floatArrowSrsToFrs" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
+            <path id="floatArrowMtoToFrs" class="l1-trace-path ts-arrow" marker-end="url(#floatTraceArrowTs)"/>
           </svg>
 
           <!-- Top Row: Level 1 Certification Requirements + Airvehicle Requirements -->
@@ -4997,6 +5198,130 @@
     <span class="ps">TRU_ISOL_RELAY_OPEN</span> = <span class="pv">TRUE</span>
     <span class="ps">DC_TIE_BUS_CLOSE</span>    = <span class="pv">TRUE</span>
     <span class="ps">TRU_FAULT_FLAG</span>      = <span class="pv">TRUE</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="dx-spec-card sys-spec sim-spec cert-float-card collapsed" id="mtoFloatCard" aria-label="mToFRS">
+              <div class="dx-spec-head" id="mtoFloatHead" role="button" tabindex="0" aria-expanded="false">
+                <div class="dx-spec-left">
+                  <div class="dx-spec-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                      <defs>
+                        <linearGradient id="mtoFloatTriG" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#38bdf8"/>
+                          <stop offset="100%" stop-color="#0284c7"/>
+                        </linearGradient>
+                        <linearGradient id="mtoFloatBoxG" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#fb923c"/>
+                          <stop offset="100%" stop-color="#ea580c"/>
+                        </linearGradient>
+                      </defs>
+                      <circle cx="7.4" cy="7.4" r="4.8" fill="rgba(11, 54, 52, 0.9)" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="2.4 1.6"/>
+                      <circle cx="7.4" cy="7.4" r="1.9" fill="#5eead4"/>
+                      <path d="M12.2 7.4H17.6V11.2" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+                      <polygon points="15.6,10.6 19.6,10.6 17.6,13.2" fill="#2dd4bf"/>
+                      <polygon points="2.6,13.6 11.4,18.2 2.6,22.8" fill="url(#mtoFloatTriG)" stroke="#38bdf8" stroke-width="0.4" stroke-linejoin="round"/>
+                      <line x1="11.2" y1="18.2" x2="13.8" y2="18.2" stroke="#5eead4" stroke-width="1.5"/>
+                      <rect x="13.8" y="13.6" width="8.6" height="8.6" rx="1.1" fill="url(#mtoFloatBoxG)" stroke="#fb923c" stroke-width="0.4"/>
+                    </svg>
+                  </div>
+                  <div class="dx-spec-titles">
+                    <div class="dx-meta-row">
+                      <span class="dx-state-pill mto-pill">Auto Model</span>
+                    </div>
+                    <div class="dx-spec-name">mToFRS</div>
+                  </div>
+                </div>
+                <div class="cert-float-head-right">
+                  <div class="cert-head-ctrls">
+                    <span class="cert-prog-pill" id="mtoProgPill">0/3 .slx</span>
+                    <button type="button" class="cert-mini-btn" id="btnMtoAnimPlay" title="Duraklat / Devam Et" aria-label="mToFRS Simulink animasyonunu duraklat veya devam ettir">❚❚</button>
+                    <button type="button" class="cert-mini-btn" id="btnMtoAnimReset" title="Baştan Başlat" aria-label="mToFRS Simulink animasyonunu baştan başlat">↻</button>
+                  </div>
+                  <span class="cert-spec-chevron" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="cert-float-body">
+                <div class="dx-req-obj" data-mto-req="KAAN_FRS_412" data-mto-idx="0">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">FRS_412 → BAT_LowVolt.slx</span></span>
+                      <span class="cert-req-badge" id="sideMtoStatus_KAAN_FRS_412">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">Battery Low-Voltage Simulink Subsystem</div>
+                    <div class="mto-mini-slx">
+                      <svg viewBox="0 0 310 56" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 64 18 H 78 V 25 H 90 M 64 40 H 78 V 33 H 90 M 126 29 H 148 M 196 29 H 218" fill="none" stroke="#2dd4bf" stroke-width="1.5"/>
+                        <rect x="4" y="8" width="60" height="18" rx="9" fill="rgba(14,34,62,0.95)" stroke="#38bdf8" stroke-width="1.1"/>
+                        <text x="34" y="20" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="6.8" font-weight="700">BAT_VOLT</text>
+                        <rect x="4" y="31" width="60" height="18" rx="4" fill="rgba(34,24,12,0.92)" stroke="#fbbf24" stroke-width="1.1"/>
+                        <text x="34" y="43" text-anchor="middle" fill="#fde68a" font-family="var(--font-mono)" font-size="7.0" font-weight="700">22.0 V</text>
+                        <rect x="90" y="13" width="36" height="32" rx="4" fill="rgba(13,28,52,0.96)" stroke="#38bdf8" stroke-width="1.2"/>
+                        <text x="108" y="34" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="13" font-weight="800">&lt;</text>
+                        <rect x="148" y="13" width="48" height="32" rx="4" fill="rgba(18,30,58,0.96)" stroke="#60a5fa" stroke-width="1.2"/>
+                        <text x="172" y="27" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="8.6" font-weight="800">1/z</text>
+                        <text x="172" y="39" text-anchor="middle" fill="#93c5fd" font-family="var(--font-mono)" font-size="6.4" font-weight="700">100ms</text>
+                        <rect x="218" y="17" width="88" height="24" rx="12" fill="rgba(8,38,34,0.95)" stroke="#34d399" stroke-width="1.2"/>
+                        <text x="262" y="32" text-anchor="middle" fill="#ecfdf5" font-family="var(--font-mono)" font-size="6.8" font-weight="700">BATTERY_MODE</text>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-mto-req="KAAN_FRS_735" data-mto-idx="1">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">FRS_735 → DualGen_Emerg.slx</span></span>
+                      <span class="cert-req-badge" id="sideMtoStatus_KAAN_FRS_735">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">Dual Generator Emergency Bus Transfer</div>
+                    <div class="mto-mini-slx">
+                      <svg viewBox="0 0 310 56" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 64 18 H 78 V 25 H 90 M 64 40 H 78 V 33 H 90 M 132 29 H 152 M 200 29 H 218" fill="none" stroke="#2dd4bf" stroke-width="1.5"/>
+                        <rect x="4" y="8" width="60" height="18" rx="9" fill="rgba(14,34,62,0.95)" stroke="#38bdf8" stroke-width="1.1"/>
+                        <text x="34" y="20" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="6.6" font-weight="700">GEN1_FLT</text>
+                        <rect x="4" y="31" width="60" height="18" rx="9" fill="rgba(14,34,62,0.95)" stroke="#38bdf8" stroke-width="1.1"/>
+                        <text x="34" y="43" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="6.6" font-weight="700">GEN2_FLT</text>
+                        <rect x="90" y="13" width="42" height="32" rx="4" fill="rgba(26,20,58,0.96)" stroke="#a78bfa" stroke-width="1.2"/>
+                        <text x="111" y="32.5" text-anchor="middle" fill="#ede9fe" font-family="var(--font-mono)" font-size="8.6" font-weight="800">AND</text>
+                        <rect x="152" y="13" width="48" height="32" rx="4" fill="rgba(38,24,14,0.96)" stroke="#fb923c" stroke-width="1.2"/>
+                        <text x="176" y="27" text-anchor="middle" fill="#ffedd5" font-family="var(--font-mono)" font-size="7.4" font-weight="800">SWITCH</text>
+                        <text x="176" y="39" text-anchor="middle" fill="#fdba74" font-family="var(--font-mono)" font-size="6.2" font-weight="700">SHED</text>
+                        <rect x="218" y="17" width="88" height="24" rx="12" fill="rgba(8,38,34,0.95)" stroke="#34d399" stroke-width="1.2"/>
+                        <text x="262" y="32" text-anchor="middle" fill="#ecfdf5" font-family="var(--font-mono)" font-size="6.6" font-weight="700">EMERG_BAT_BUS</text>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-mto-req="KAAN_FRS_289" data-mto-idx="2">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">FRS_289 → TRU_Isol.slx</span></span>
+                      <span class="cert-req-badge" id="sideMtoStatus_KAAN_FRS_289">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">TRU Over/Under-Voltage Isolation Logic</div>
+                    <div class="mto-mini-slx">
+                      <svg viewBox="0 0 310 56" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 64 29 H 86 M 146 29 H 164 M 204 29 H 222" fill="none" stroke="#2dd4bf" stroke-width="1.5"/>
+                        <rect x="4" y="18" width="60" height="22" rx="11" fill="rgba(14,34,62,0.95)" stroke="#38bdf8" stroke-width="1.1"/>
+                        <text x="34" y="32" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="6.6" font-weight="700">TRU_VOLT</text>
+                        <rect x="86" y="12" width="60" height="34" rx="4" fill="rgba(34,24,12,0.94)" stroke="#fbbf24" stroke-width="1.2"/>
+                        <text x="116" y="26" text-anchor="middle" fill="#fde68a" font-family="var(--font-mono)" font-size="6.8" font-weight="800">&lt;24 | &gt;31.5</text>
+                        <text x="116" y="39" text-anchor="middle" fill="#fcd34d" font-family="var(--font-mono)" font-size="6.2" font-weight="700">WINDOW</text>
+                        <rect x="164" y="14" width="40" height="30" rx="4" fill="rgba(26,20,58,0.96)" stroke="#a78bfa" stroke-width="1.2"/>
+                        <text x="184" y="32.5" text-anchor="middle" fill="#ede9fe" font-family="var(--font-mono)" font-size="8.2" font-weight="800">OR</text>
+                        <rect x="222" y="17" width="84" height="24" rx="12" fill="rgba(8,38,34,0.95)" stroke="#34d399" stroke-width="1.2"/>
+                        <text x="264" y="32" text-anchor="middle" fill="#ecfdf5" font-family="var(--font-mono)" font-size="6.6" font-weight="700">TRU_CONT_OPEN</text>
+                      </svg>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -8184,6 +8509,62 @@
       })();
 
       // =========================================================================
+      // 1A-IX. 3D LARGE DIGITAL SMARTBOARD + SIMULATOR PAD FOR mToFRS ANIMATION
+      // Stands right beside the 3D 6-DOF Flight Simulator & MBD Engineer!
+      // =========================================================================
+      const mtoScene3D = (() => {
+        const b = createMeshBuilder();
+        // Heavy brushed-metal dual-leg floor stand resting cleanly on Y_GROUND
+        b.addBox(0, 0.018, 0, 0.84, 0.036, 0.28, '#1e293b', 0.65, 0, 0);
+        for (const sx of [-0.30, 0.30]) {
+          b.addBox(sx, 0.022, 0, 0.08, 0.032, 0.36, '#334155', 0.72, 0, 0);
+          b.addBox(sx, 0.22, -0.02, 0.044, 0.40, 0.044, '#475569', 0.74, 0, 0);
+        }
+        // Horizontal mounting crossbar
+        b.addBox(0, 0.39, -0.02, 0.78, 0.038, 0.038, '#334155', 0.68, 0, 0);
+        // Large Digital Smartboard Chassis & Glowing Teal Bezel
+        b.addBox(0, 0.70, 0.00, 1.08, 0.66, 0.044, '#0f172a', 0.72, 0.06, 0);
+        // Glowing emerald-teal border frame strips
+        b.addBox(0, 1.028, 0.018, 1.08, 0.018, 0.018, '#2dd4bf', 0.96, 0.85, 0);
+        b.addBox(0, 0.372, 0.018, 1.08, 0.018, 0.018, '#2dd4bf', 0.96, 0.65, 0);
+        b.addBox(-0.536, 0.70, 0.018, 0.018, 0.66, 0.018, '#2dd4bf', 0.96, 0.65, 0);
+        b.addBox( 0.536, 0.70, 0.018, 0.018, 0.66, 0.018, '#2dd4bf', 0.96, 0.65, 0);
+        // Dark-teal illuminated glass display screen
+        b.addBox(0, 0.70, 0.024, 1.02, 0.60, 0.008, '#0b3634', 0.88, 0.42, 0);
+        // Decorative glowing Simulink blocks on the 3D screen backing
+        b.addBox(-0.34, 0.78, 0.030, 0.16, 0.10, 0.006, '#38bdf8', 0.96, 0.85, 0);
+        b.addBox(-0.34, 0.62, 0.030, 0.16, 0.10, 0.006, '#fbbf24', 0.96, 0.85, 0);
+        b.addBox(-0.08, 0.70, 0.030, 0.15, 0.14, 0.006, '#60a5fa', 0.96, 0.85, 0);
+        b.addBox( 0.16, 0.70, 0.030, 0.16, 0.14, 0.006, '#a78bfa', 0.96, 0.85, 0);
+        b.addBox( 0.38, 0.70, 0.030, 0.18, 0.12, 0.006, '#34d399', 0.96, 0.90, 0);
+        const boardMesh = b.upload();
+
+        // Simulator Contact Pad Ring centered at local origin (0, 0, 0)
+        const ringB = createLineBuilder();
+        for (const rad of [0.76, 0.88]) {
+          const pts = [];
+          const segs = 36;
+          for (let i = 0; i < segs; i++) {
+            const a = (i / segs) * Math.PI * 2;
+            pts.push([Math.cos(a) * rad, 0.003, Math.sin(a) * rad]);
+          }
+          ringB.addPolyline(pts, true);
+        }
+        const simRingMesh = ringB.upload();
+
+        // Dynamic 3D beams: Digital Board -> Simulator data transfer beam & Engineer -> Board pointer beam
+        const beamBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, beamBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(6), gl.DYNAMIC_DRAW);
+
+        const ptrBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, ptrBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(6), gl.DYNAMIC_DRAW);
+
+        return { boardMesh, simRingMesh, beamBuf, ptrBuf };
+      })();
+
+      // =========================================================================
       // 1B. SELF-CONTAINED WEBGL 3D FLIGHT SIMULATOR (6-DOF + ANIMATED PILOT + DOME)
       // Same textureless aerospace CAD cutaway style as KAAN!
       // =========================================================================
@@ -10117,6 +10498,9 @@
         if (certDrawerOpen && typeof setSrsCardOpen === 'function' && srsOpen) {
           setSrsCardOpen(false);
         }
+        if (certDrawerOpen && typeof setMtoCardOpen === 'function' && mtoOpen) {
+          setMtoCardOpen(false);
+        }
         if (certFloatCard) certFloatCard.classList.toggle('collapsed', !certDrawerOpen);
         if (certFloatHead) certFloatHead.setAttribute('aria-expanded', String(certDrawerOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('cert-open', certDrawerOpen);
@@ -10520,6 +10904,9 @@
         if (avrdOpen && typeof setSrsCardOpen === 'function' && srsOpen) {
           setSrsCardOpen(false);
         }
+        if (avrdOpen && typeof setMtoCardOpen === 'function' && mtoOpen) {
+          setMtoCardOpen(false);
+        }
         if (avrdFloatCard) avrdFloatCard.classList.toggle('collapsed', !avrdOpen);
         if (avrdFloatHead) avrdFloatHead.setAttribute('aria-expanded', String(avrdOpen));
         if (avrd3dOverlay) avrd3dOverlay.classList.toggle('active', avrdOpen && showAircraft);
@@ -10900,29 +11287,38 @@
           silArrowEl.setAttribute('marker-end', silLit ? 'url(#floatTraceArrowFrsLit)' : 'url(#floatTraceArrowFrs)');
         }
 
-        // Violet traceability arrow: Software Requirements (Row 4, under ICD) -> Functional Requirements (Row 3, center)
+        // Violet traceability arrow: Software Requirements (Row 4, left under ICD) -> Functional Requirements (Row 3, center)
         const srsCardEl = document.getElementById('srsFloatCard');
         const srsArrowEl = document.getElementById('floatArrowSrsToFrs');
         if (srsCardEl && frsCardEl && srsArrowEl) {
           const srsR = srsCardEl.getBoundingClientRect();
           const frsR = frsCardEl.getBoundingClientRect();
-          const frsMidX = (frsR.left - sr.left) + frsR.width * 0.50;
-          const frsBotY = (frsR.bottom - sr.top) + 3;
-          const srsRightX = srsR.right - sr.left;
+          const srsStartX = (srsR.left - sr.left) + Math.min(srsR.width * 0.74, 152);
           const srsTopY = srsR.top - sr.top;
-          if (srsRightX + 14 < frsMidX) {
-            // Smooth right-then-up elbow curve from SRS right edge to FRS bottom-center (never touches ICD!)
-            const srsMidY = srsTopY + Math.min(28, srsR.height * 0.5);
-            srsArrowEl.setAttribute('d', `M ${srsRightX.toFixed(1)},${srsMidY.toFixed(1)} C ${frsMidX.toFixed(1)},${srsMidY.toFixed(1)} ${frsMidX.toFixed(1)},${srsMidY.toFixed(1)} ${frsMidX.toFixed(1)},${frsBotY.toFixed(1)}`);
-          } else {
-            // When SRS card is expanded directly beneath FRS, shoot cleanly up from SRS top edge to FRS bottom-center
-            const startX = Math.max((srsR.left - sr.left) + 24, Math.min(srsRightX - 24, frsMidX));
-            const midY = frsBotY + (srsTopY - frsBotY) * 0.50;
-            srsArrowEl.setAttribute('d', `M ${startX.toFixed(1)},${srsTopY.toFixed(1)} C ${startX.toFixed(1)},${midY.toFixed(1)} ${frsMidX.toFixed(1)},${midY.toFixed(1)} ${frsMidX.toFixed(1)},${frsBotY.toFixed(1)}`);
-          }
+          const frsLeftX = (frsR.left - sr.left) + frsR.width * 0.28;
+          const frsBotY = (frsR.bottom - sr.top) + 3;
+          const midY = frsBotY + (srsTopY - frsBotY) * 0.52;
+          srsArrowEl.setAttribute('d', `M ${srsStartX.toFixed(1)},${srsTopY.toFixed(1)} C ${srsStartX.toFixed(1)},${midY.toFixed(1)} ${frsLeftX.toFixed(1)},${midY.toFixed(1)} ${frsLeftX.toFixed(1)},${frsBotY.toFixed(1)}`);
           const srsLit = ((typeof srsOpen !== 'undefined') && srsOpen) || ((typeof frsOpen !== 'undefined') && frsOpen);
           srsArrowEl.classList.toggle('lit', srsLit);
           srsArrowEl.setAttribute('marker-end', srsLit ? 'url(#floatTraceArrowFrsLit)' : 'url(#floatTraceArrowFrs)');
+        }
+
+        // Emerald-teal upward arrow: mToFRS (Row 4, center directly under FRS) -> Functional Requirements (Row 3, center)
+        const mtoCardEl = document.getElementById('mtoFloatCard');
+        const mtoArrowEl = document.getElementById('floatArrowMtoToFrs');
+        if (mtoCardEl && frsCardEl && mtoArrowEl) {
+          const mtoR = mtoCardEl.getBoundingClientRect();
+          const frsR = frsCardEl.getBoundingClientRect();
+          const mtoMidX = (mtoR.left - sr.left) + mtoR.width * 0.50;
+          const mtoTopY = mtoR.top - sr.top;
+          const frsTargetX = (frsR.left - sr.left) + frsR.width * 0.54;
+          const frsBotY = (frsR.bottom - sr.top) + 3;
+          const midMtoY = frsBotY + (mtoTopY - frsBotY) * 0.52;
+          mtoArrowEl.setAttribute('d', `M ${mtoMidX.toFixed(1)},${mtoTopY.toFixed(1)} C ${mtoMidX.toFixed(1)},${midMtoY.toFixed(1)} ${frsTargetX.toFixed(1)},${midMtoY.toFixed(1)} ${frsTargetX.toFixed(1)},${frsBotY.toFixed(1)}`);
+          const mtoLit = ((typeof mtoOpen !== 'undefined') && mtoOpen) || ((typeof frsOpen !== 'undefined') && frsOpen);
+          mtoArrowEl.classList.toggle('lit', mtoLit);
+          mtoArrowEl.setAttribute('marker-end', mtoLit ? 'url(#floatTraceArrowTsLit)' : 'url(#floatTraceArrowTs)');
         }
       }
 
@@ -11020,6 +11416,9 @@
         }
         if (sysOpen && typeof setSrsCardOpen === 'function' && srsOpen) {
           setSrsCardOpen(false);
+        }
+        if (sysOpen && typeof setMtoCardOpen === 'function' && mtoOpen) {
+          setMtoCardOpen(false);
         }
         if (sysFloatCard) sysFloatCard.classList.toggle('collapsed', !sysOpen);
         if (sysFloatHead) sysFloatHead.setAttribute('aria-expanded', String(sysOpen));
@@ -11389,6 +11788,7 @@
         if (tsOpen && typeof setIcdCardOpen === 'function' && icdOpen) setIcdCardOpen(false);
         if (tsOpen && typeof setSilCardOpen === 'function' && silOpen) setSilCardOpen(false);
         if (tsOpen && typeof setSrsCardOpen === 'function' && srsOpen) setSrsCardOpen(false);
+        if (tsOpen && typeof setMtoCardOpen === 'function' && mtoOpen) setMtoCardOpen(false);
         if (tsFloatCard) tsFloatCard.classList.toggle('collapsed', !tsOpen);
         if (tsFloatHead) tsFloatHead.setAttribute('aria-expanded', String(tsOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('ts-active', tsOpen);
@@ -11800,6 +12200,7 @@
         if (frsOpen && typeof setIcdCardOpen === 'function' && icdOpen) setIcdCardOpen(false);
         if (frsOpen && typeof setSilCardOpen === 'function' && silOpen) setSilCardOpen(false);
         if (frsOpen && typeof setSrsCardOpen === 'function' && srsOpen) setSrsCardOpen(false);
+        if (frsOpen && typeof setMtoCardOpen === 'function' && mtoOpen) setMtoCardOpen(false);
         if (frsFloatCard) frsFloatCard.classList.toggle('collapsed', !frsOpen);
         if (frsFloatHead) frsFloatHead.setAttribute('aria-expanded', String(frsOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('frs-open', frsOpen);
@@ -12225,6 +12626,7 @@
         if (icdOpen && frsOpen) setFrsCardOpen(false);
         if (icdOpen && typeof setSilCardOpen === 'function' && silOpen) setSilCardOpen(false);
         if (icdOpen && typeof setSrsCardOpen === 'function' && srsOpen) setSrsCardOpen(false);
+        if (icdOpen && typeof setMtoCardOpen === 'function' && mtoOpen) setMtoCardOpen(false);
         if (icdFloatCard) icdFloatCard.classList.toggle('collapsed', !icdOpen);
         if (icdFloatHead) icdFloatHead.setAttribute('aria-expanded', String(icdOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('icd-open', icdOpen);
@@ -12921,6 +13323,7 @@
         if (silOpen && frsOpen) setFrsCardOpen(false);
         if (silOpen && icdOpen) setIcdCardOpen(false);
         if (silOpen && typeof setSrsCardOpen === 'function' && srsOpen) setSrsCardOpen(false);
+        if (silOpen && typeof setMtoCardOpen === 'function' && mtoOpen) setMtoCardOpen(false);
         if (silFloatCard) silFloatCard.classList.toggle('collapsed', !silOpen);
         if (silFloatHead) silFloatHead.setAttribute('aria-expanded', String(silOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('sil-active', silOpen);
@@ -13331,6 +13734,7 @@
         if (srsOpen && frsOpen) setFrsCardOpen(false);
         if (srsOpen && icdOpen) setIcdCardOpen(false);
         if (srsOpen && silOpen) setSilCardOpen(false);
+        if (srsOpen && typeof setMtoCardOpen === 'function' && mtoOpen) setMtoCardOpen(false);
         if (srsFloatCard) srsFloatCard.classList.toggle('collapsed', !srsOpen);
         if (srsFloatHead) srsFloatHead.setAttribute('aria-expanded', String(srsOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('srs-open', srsOpen);
@@ -13507,6 +13911,493 @@
       }
 
       refreshSrsUI();
+
+      // =========================================================================
+      // 5J. FLOATING mToFRS AUTO-MODEL GENERATOR + 3D SIMULATOR SCENE
+      //     (Simulator Replaces Aircraft + MBD Engineer + Large Digital Smartboard
+      //      Auto-Generating Simulink Blocks from FRS Requirements!)
+      // =========================================================================
+      const mtoFloatCard   = document.getElementById('mtoFloatCard');
+      const mtoFloatHead   = document.getElementById('mtoFloatHead');
+      const mtoProgPill    = document.getElementById('mtoProgPill');
+      const btnMtoAnimPlay = document.getElementById('btnMtoAnimPlay');
+      const btnMtoAnimReset= document.getElementById('btnMtoAnimReset');
+      const mto3dOverlay   = document.getElementById('mto3dOverlay');
+      const sideMtoReqEls  = Array.from(document.querySelectorAll('#mtoFloatCard .dx-req-obj[data-mto-req]'));
+
+      // 3D Stage Positions: Flight Simulator (left-center), Engineer (middle), Large Digital Board (right)
+      const MTO_SIM_SCALE  = 0.72;
+      const MTO_SIM_POS    = [-0.66, Y_GROUND + 0.86 * MTO_SIM_SCALE, 0.16];
+      const MTO_SIM_YAW    = SIM_GROUND_ROT_Y + 0.36;
+      const MTO_ENG_POS    = [0.16, Y_GROUND, 0.72];
+      const MTO_BOARD_POS  = [1.02, Y_GROUND, -0.10];
+      const MTO_BOARD_YAW  = -0.34;
+
+      const MTO_STEPS = [
+        {
+          idx: 0,
+          reqId: 'KAAN_FRS_412',
+          slxFile: 'BAT_LowVolt.slx',
+          clauses: [
+            '1. WHEN BAT_VOLT_28V < 22.0f AND BAT_SW == TRUE',
+            '2. DEBOUNCE 100 ms (5 cycles @ 50Hz)',
+            '3. THEN SET BATTERY_MODE = TRUE & CAS_BAT_CAUTION'
+          ],
+          engLine: '1/3 · KAAN_FRS_412 okunuyor: BAT_VOLT < 22.0 V ve 100 ms gecikme Simulink blokları otomatik üretiliyor!',
+          b1: { top: 'BAT_VOLT', bot: '22.0 V', botIsConst: true },
+          b2: { main: '<', sub: 'RELOP', stroke: '#38bdf8', fill: 'rgba(13,28,52,0.96)', txt: '#f8fafc', big: true },
+          b3: { main: '1/z', sub: '100ms', stroke: '#60a5fa', fill: 'rgba(18,30,58,0.96)', txt: '#e0f2fe' },
+          b4: { main: 'BATTERY_MODE', sub: 'CAS_CAUTION' }
+        },
+        {
+          idx: 1,
+          reqId: 'KAAN_FRS_735',
+          slxFile: 'DualGen_Emerg.slx',
+          clauses: [
+            '1. WHEN GEN1_STATUS == FAULT AND GEN2 == FAULT',
+            '2. CHECK BUS_LOAD > EMERG_LIMIT -> SHED SWITCH',
+            '3. THEN ENGAGE EMERG_BAT_BUS & EmergLoad_Shed'
+          ],
+          engLine: '2/3 · KAAN_FRS_735 okunuyor: Çift jeneratör arızası AND + Switch yük atma blokları otomatik oluşturuluyor!',
+          b1: { top: 'GEN1_FLT', bot: 'GEN2_FLT', botIsConst: false },
+          b2: { main: 'AND', sub: 'LOGIC', stroke: '#a78bfa', fill: 'rgba(26,20,58,0.96)', txt: '#ede9fe', big: false },
+          b3: { main: 'SWITCH', sub: 'LOAD SHED', stroke: '#fb923c', fill: 'rgba(38,24,14,0.96)', txt: '#ffedd5' },
+          b4: { main: 'EMERG_BAT_BUS', sub: 'LOAD_SHED' }
+        },
+        {
+          idx: 2,
+          reqId: 'KAAN_FRS_289',
+          slxFile: 'TRU_Isol.slx',
+          clauses: [
+            '1. WHEN TRU_OUT_VOLT < 24.0f OR > 31.5f',
+            '2. EVALUATE VOLTAGE WINDOW -> OR ISOLATION',
+            '3. THEN SET TRU_CONT_CMD = OPEN & DEGRADED'
+          ],
+          engLine: '3/3 · KAAN_FRS_289 okunuyor: TRU voltaj penceresi (<24 | >31.5 V) ve izolasyon blokları otomatik oluşturuluyor!',
+          b1: { top: 'TRU_VOLT', bot: '24..31.5V', botIsConst: true },
+          b2: { main: '<24|>31.5', sub: 'WINDOW', stroke: '#fbbf24', fill: 'rgba(34,24,12,0.95)', txt: '#fde68a', big: false },
+          b3: { main: 'OR', sub: 'ISOLATE', stroke: '#a78bfa', fill: 'rgba(26,20,58,0.96)', txt: '#ede9fe' },
+          b4: { main: 'TRU_CONT_OPEN', sub: 'TRU_DEGRADED' }
+        }
+      ];
+
+      // Build Large Digital Smartboard Overlay & Single-Speaker MBD Engineer Speech Bubble
+      const mtoBoardEl = document.createElement('div');
+      mtoBoardEl.className = 'mto-digital-board';
+      mtoBoardEl.innerHTML = `
+        <div class="mto-board-bezel">
+          <span class="mto-board-bezel-left"><span class="mto-pulse-dot"></span>mToFRS DİJİTAL TAHTA · SIMULINK AUTO-GEN</span>
+          <span class="mto-board-status" id="mtoBoardStatus">HAZIR</span>
+        </div>
+        <div class="mto-board-svg-wrap" id="mtoBoardSvgWrap"></div>
+        <div class="mto-board-foot">
+          <span>Pipeline: <b id="mtoBoardPipe">KAAN_FRS → .slx</b></span>
+          <span>Target: <b>KAAN 6-DOF SİMÜLATÖR</b></span>
+        </div>
+      `;
+      if (mto3dOverlay) mto3dOverlay.appendChild(mtoBoardEl);
+      const mtoBoardStatusEl  = document.getElementById('mtoBoardStatus');
+      const mtoBoardSvgWrapEl = document.getElementById('mtoBoardSvgWrap');
+      const mtoBoardPipeEl    = document.getElementById('mtoBoardPipe');
+
+      const mtoEngBubbleEl = document.createElement('div');
+      mtoEngBubbleEl.className = 'avrd-3d-bubble eps-eng';
+      mtoEngBubbleEl.innerHTML = '<span class="avrd-speaker-role">⚡ MBD / SIMULINK MÜHENDİSİ · mToFRS</span><span class="avrd-speaker-text" id="mtoEngText"></span>';
+      if (mto3dOverlay) mto3dOverlay.appendChild(mtoEngBubbleEl);
+      const mtoEngTextEl = document.getElementById('mtoEngText');
+
+      let mtoOpen = false;
+      let mtoAnimPaused = false;
+      let mtoStepIdx = 0;
+      let mtoPhase = 'intro'; // 'intro' -> 'gen' (0..2) -> 'complete'
+      let mtoPhaseTime = 0;
+      let mtoGenerated = MTO_STEPS.map(() => false);
+      let mtoBoardRenderKey = '';
+      let mtoStepPulseSent = false;
+
+      // Engineer animation state
+      let mtoEngYaw = 0.65;
+      let mtoEngArmAngle = -0.35;
+      let mtoEngHeadPitch = 0;
+
+      const MTO_INTRO_DUR = 2.90;
+      const MTO_GEN_DUR   = 4.60;
+
+      function buildMtoBoardSVG(stepObj, isComplete, isIntro) {
+        if (isComplete) {
+          return `
+            <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="364" height="196" rx="8" fill="rgba(6, 28, 28, 0.94)" stroke="rgba(52, 211, 153, 0.72)" stroke-width="1.3"/>
+              <text x="190" y="30" text-anchor="middle" fill="#6ee7b7" font-family="var(--font-mono)" font-size="9.5" font-weight="800">✓ 3/3 SIMULINK SUBSYSTEM OTOMATİK OLUŞTURULDU</text>
+              <rect x="20" y="44" width="340" height="36" rx="6" fill="rgba(11, 48, 46, 0.92)" stroke="#2dd4bf" stroke-width="1.15"/>
+              <text x="32" y="60" fill="#99f6e4" font-family="var(--font-mono)" font-size="8.2" font-weight="800">KAAN_FRS_412  →  BAT_LowVolt.slx</text>
+              <text x="32" y="73" fill="#cbd5e1" font-family="var(--font-mono)" font-size="7.2">BAT_VOLT &lt; 22.0V → 1/z (100ms) → BATTERY_MODE</text>
+              <text x="348" y="65" text-anchor="end" fill="#34d399" font-family="var(--font-mono)" font-size="8.2" font-weight="800">AKTİF ✓</text>
+
+              <rect x="20" y="88" width="340" height="36" rx="6" fill="rgba(11, 48, 46, 0.92)" stroke="#2dd4bf" stroke-width="1.15"/>
+              <text x="32" y="104" fill="#99f6e4" font-family="var(--font-mono)" font-size="8.2" font-weight="800">KAAN_FRS_735  →  DualGen_Emerg.slx</text>
+              <text x="32" y="117" fill="#cbd5e1" font-family="var(--font-mono)" font-size="7.2">GEN1_FLT &amp; GEN2_FLT → AND → SWITCH → EMERG_BAT_BUS</text>
+              <text x="348" y="109" text-anchor="end" fill="#34d399" font-family="var(--font-mono)" font-size="8.2" font-weight="800">AKTİF ✓</text>
+
+              <rect x="20" y="132" width="340" height="36" rx="6" fill="rgba(11, 48, 46, 0.92)" stroke="#2dd4bf" stroke-width="1.15"/>
+              <text x="32" y="148" fill="#99f6e4" font-family="var(--font-mono)" font-size="8.2" font-weight="800">KAAN_FRS_289  →  TRU_Isol.slx</text>
+              <text x="32" y="161" fill="#cbd5e1" font-family="var(--font-mono)" font-size="7.2">TRU_VOLT (&lt;24 | &gt;31.5V) → OR → TRU_CONT_OPEN</text>
+              <text x="348" y="153" text-anchor="end" fill="#34d399" font-family="var(--font-mono)" font-size="8.2" font-weight="800">AKTİF ✓</text>
+
+              <rect x="74" y="176" width="232" height="20" rx="10" fill="rgba(16, 185, 129, 0.24)" stroke="#34d399" stroke-width="1.1"/>
+              <text x="190" y="189" text-anchor="middle" fill="#6ee7b7" font-family="var(--font-mono)" font-size="8.0" font-weight="800">⚡ KAAN 6-DOF SİMÜLATÖRE YÜKLENDİ ✓</text>
+            </svg>
+          `;
+        }
+        const s = stepObj || MTO_STEPS[0];
+        const b1BotFill = s.b1.botIsConst ? 'rgba(34,24,12,0.94)' : 'rgba(14,34,62,0.95)';
+        const b1BotStroke = s.b1.botIsConst ? '#fbbf24' : '#38bdf8';
+        const b1BotTxt = s.b1.botIsConst ? '#fde68a' : '#e0f2fe';
+        const b1BotRx = s.b1.botIsConst ? 4 : 11;
+        return `
+          <svg viewBox="0 0 380 212" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="mtoBoardArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#2dd4bf"/>
+              </marker>
+            </defs>
+
+            <!-- Top Panel: FRS Source Clauses Being Parsed -->
+            <rect x="8" y="6" width="364" height="62" rx="7" fill="rgba(30, 18, 58, 0.90)" stroke="rgba(167, 139, 250, 0.62)" stroke-width="1.2"/>
+            <text x="18" y="19" fill="#c4b5fd" font-family="var(--font-mono)" font-size="8.0" font-weight="800">${s.reqId} · KAYNAK FRS GEREKSİNİMİ</text>
+            <rect id="mtoBoardScanBar" x="13" y="23" width="354" height="12.5" rx="3" fill="rgba(45, 212, 191, 0.22)" stroke="rgba(45, 212, 191, 0.70)" stroke-width="0.9"/>
+            <text x="19" y="32.5" fill="#f1f5f9" font-family="var(--font-mono)" font-size="7.6">${s.clauses[0]}</text>
+            <text x="19" y="46.5" fill="#e2e8f0" font-family="var(--font-mono)" font-size="7.6">${s.clauses[1]}</text>
+            <text x="19" y="60.5" fill="#e2e8f0" font-family="var(--font-mono)" font-size="7.6">${s.clauses[2]}</text>
+
+            <!-- Middle Automated Synthesis Bridge -->
+            <line x1="104" y1="69" x2="104" y2="102" stroke="#2dd4bf" stroke-width="1.5" class="mto-stream" marker-end="url(#mtoBoardArr)"/>
+            <line x1="190" y1="69" x2="190" y2="102" stroke="#38bdf8" stroke-width="1.6" class="mto-stream" marker-end="url(#mtoBoardArr)"/>
+            <line x1="276" y1="69" x2="276" y2="102" stroke="#2dd4bf" stroke-width="1.5" class="mto-stream" marker-end="url(#mtoBoardArr)"/>
+            <rect x="112" y="75" width="156" height="20" rx="10" fill="rgba(9, 44, 43, 0.98)" stroke="#2dd4bf" stroke-width="1.2"/>
+            <text x="190" y="88.2" text-anchor="middle" fill="#99f6e4" font-family="var(--font-mono)" font-size="7.8" font-weight="800">${isIntro ? '⚡ mToFRS MOTORU HAZIR' : '⚡ mToFRS OTOMATİK SENTEZ'}</text>
+
+            <!-- Bottom Panel: Live Auto-Materializing Simulink Subsystem -->
+            <rect x="8" y="105" width="364" height="101" rx="7" fill="rgba(5, 20, 24, 0.94)" stroke="rgba(45, 212, 191, 0.44)" stroke-width="1.2"/>
+            <text x="18" y="118" fill="#5eead4" font-family="var(--font-mono)" font-size="7.8" font-weight="800">OTOMATİK OLUŞTURULAN SIMULINK BLOKLARI · ${s.slxFile}</text>
+
+            <!-- Animated Wires -->
+            <path id="mtoDbW1" class="db-wire" d="M 88 139 H 101 V 149 H 112 M 88 169 H 101 V 159 H 112"/>
+            <path id="mtoDbW2" class="db-wire" d="M 170 154 H 194" marker-end="url(#mtoBoardArr)"/>
+            <path id="mtoDbW3" class="db-wire" d="M 254 154 H 276" marker-end="url(#mtoBoardArr)"/>
+
+            <!-- Block 1: Inputs -->
+            <g id="mtoDbB1" class="db-blk">
+              <rect x="16" y="128" width="72" height="22" rx="11" fill="rgba(14, 34, 62, 0.95)" stroke="#38bdf8" stroke-width="1.25"/>
+              <text x="52" y="142" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="7.6" font-weight="700">${s.b1.top}</text>
+              <rect x="16" y="158" width="72" height="22" rx="${b1BotRx}" fill="${b1BotFill}" stroke="${b1BotStroke}" stroke-width="1.25"/>
+              <text x="52" y="172" text-anchor="middle" fill="${b1BotTxt}" font-family="var(--font-mono)" font-size="7.6" font-weight="700">${s.b1.bot}</text>
+            </g>
+
+            <!-- Block 2: Operator / Logic -->
+            <g id="mtoDbB2" class="db-blk">
+              <rect x="114" y="133" width="56" height="42" rx="6" fill="${s.b2.fill}" stroke="${s.b2.stroke}" stroke-width="1.35"/>
+              <text x="142" y="${s.b2.big ? '156' : '152'}" text-anchor="middle" fill="${s.b2.txt}" font-family="var(--font-mono)" font-size="${s.b2.big ? '15' : '8.8'}" font-weight="800">${s.b2.main}</text>
+              <text x="142" y="168" text-anchor="middle" fill="#94a3b8" font-family="var(--font-mono)" font-size="6.4" font-weight="700">${s.b2.sub}</text>
+            </g>
+
+            <!-- Block 3: Debounce / Switch / Isolation -->
+            <g id="mtoDbB3" class="db-blk">
+              <rect x="196" y="133" width="58" height="42" rx="6" fill="${s.b3.fill}" stroke="${s.b3.stroke}" stroke-width="1.35"/>
+              <text x="225" y="152" text-anchor="middle" fill="${s.b3.txt}" font-family="var(--font-mono)" font-size="9.0" font-weight="800">${s.b3.main}</text>
+              <text x="225" y="167" text-anchor="middle" fill="#93c5fd" font-family="var(--font-mono)" font-size="6.5" font-weight="700">${s.b3.sub}</text>
+            </g>
+
+            <!-- Block 4: Outport -->
+            <g id="mtoDbB4" class="db-blk">
+              <rect x="278" y="135" width="86" height="38" rx="14" fill="rgba(8, 38, 34, 0.96)" stroke="#34d399" stroke-width="1.35"/>
+              <text x="321" y="151.5" text-anchor="middle" fill="#ecfdf5" font-family="var(--font-mono)" font-size="7.4" font-weight="800">${s.b4.main}</text>
+              <text x="321" y="164" text-anchor="middle" fill="#6ee7b7" font-family="var(--font-mono)" font-size="6.3" font-weight="700">${s.b4.sub}</text>
+            </g>
+
+            <!-- Step Generated Pill -->
+            <g id="mtoDbDone" class="db-blk">
+              <rect x="92" y="183" width="196" height="17" rx="8.5" fill="rgba(16, 185, 129, 0.24)" stroke="#34d399" stroke-width="1.0"/>
+              <text x="190" y="194.2" text-anchor="middle" fill="#6ee7b7" font-family="var(--font-mono)" font-size="7.4" font-weight="800">✓ ${s.slxFile} → SİMÜLATÖRE AKTARILDI</text>
+            </g>
+          </svg>
+        `;
+      }
+
+      function refreshMtoUI() {
+        const doneCount = mtoGenerated.filter(Boolean).length;
+        if (mtoProgPill) {
+          mtoProgPill.textContent = `${doneCount}/${MTO_STEPS.length} .slx`;
+        }
+        const cur = MTO_STEPS[Math.min(mtoStepIdx, MTO_STEPS.length - 1)];
+        sideMtoReqEls.forEach((el) => {
+          const rId = el.dataset.mtoReq;
+          const stepObj = MTO_STEPS.find(s => s.reqId === rId);
+          if (!stepObj) return;
+          const isCur = mtoOpen && mtoPhase === 'gen' && cur && cur.reqId === rId;
+          const isDone = mtoGenerated[stepObj.idx];
+          el.classList.toggle('cert-scanning', isCur);
+          el.classList.toggle('cert-verified', isDone && !isCur);
+
+          const badge = document.getElementById(`sideMtoStatus_${rId}`);
+          if (badge) {
+            if (isCur) {
+              badge.textContent = 'ÜRETİLİYOR...';
+            } else if (isDone) {
+              badge.textContent = 'OLUŞTURULDU ✓';
+            } else {
+              badge.textContent = 'BEKLİYOR';
+            }
+          }
+        });
+      }
+
+      function resetMtoScene() {
+        mtoStepIdx = 0;
+        mtoPhase = 'intro';
+        mtoPhaseTime = 0;
+        mtoGenerated = MTO_STEPS.map(() => false);
+        mtoBoardRenderKey = '';
+        mtoStepPulseSent = false;
+        mtoEngYaw = 0.65;
+        mtoEngArmAngle = -0.35;
+        mtoEngHeadPitch = 0;
+        refreshMtoUI();
+      }
+
+      function jumpToMtoStep(idx) {
+        const nextIdx = Math.max(0, Math.min(MTO_STEPS.length - 1, idx));
+        mtoStepIdx = nextIdx;
+        mtoPhase = 'gen';
+        mtoPhaseTime = 0;
+        mtoGenerated[nextIdx] = false;
+        mtoBoardRenderKey = '';
+        mtoStepPulseSent = false;
+        refreshMtoUI();
+      }
+
+      function setMtoCardOpen(open) {
+        mtoOpen = !!open;
+        if (mtoOpen && certDrawerOpen) setCertCardOpen(false);
+        if (mtoOpen && avrdOpen) setAvrdCardOpen(false);
+        if (mtoOpen && sysOpen) setSysCardOpen(false);
+        if (mtoOpen && tsOpen) setTsCardOpen(false);
+        if (mtoOpen && frsOpen) setFrsCardOpen(false);
+        if (mtoOpen && icdOpen) setIcdCardOpen(false);
+        if (mtoOpen && silOpen) setSilCardOpen(false);
+        if (mtoOpen && srsOpen) setSrsCardOpen(false);
+        if (mtoFloatCard) mtoFloatCard.classList.toggle('collapsed', !mtoOpen);
+        if (mtoFloatHead) mtoFloatHead.setAttribute('aria-expanded', String(mtoOpen));
+        if (l1FloatStack) l1FloatStack.classList.toggle('mto-active', mtoOpen);
+        if (unifiedFrameEl) unifiedFrameEl.classList.toggle('mto-open', mtoOpen);
+        if (mto3dOverlay) mto3dOverlay.classList.toggle('active', mtoOpen && !traceMode);
+        if (mtoOpen) {
+          mtoAnimPaused = false;
+          if (btnMtoAnimPlay) btnMtoAnimPlay.textContent = '❚❚';
+          if (canvas) canvas.style.display = 'block';
+          if (simStage) { simStage.classList.remove('visible', 'solo'); }
+          if (stageModeBadge) stageModeBadge.innerHTML = '<b>SİMÜLATÖR</b> · mToFRS AUTO-GEN';
+          resetMtoScene();
+        } else {
+          syncSourceAndDispatchLayout();
+        }
+        scheduleFloatTraceArrows();
+      }
+
+      if (mtoFloatHead) {
+        mtoFloatHead.addEventListener('click', (e) => {
+          if (e.target.closest('.cert-mini-btn')) return;
+          if (mtoOpen && mtoPhase === 'complete' && !e.target.closest('.cert-spec-chevron')) {
+            mtoAnimPaused = false;
+            if (btnMtoAnimPlay) btnMtoAnimPlay.textContent = '❚❚';
+            resetMtoScene();
+            return;
+          }
+          setMtoCardOpen(!mtoOpen);
+        });
+        mtoFloatHead.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMtoCardOpen(!mtoOpen); }
+        });
+      }
+      if (btnMtoAnimPlay) {
+        btnMtoAnimPlay.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (mtoPhase === 'complete') {
+            mtoAnimPaused = false;
+            btnMtoAnimPlay.textContent = '❚❚';
+            resetMtoScene();
+            return;
+          }
+          mtoAnimPaused = !mtoAnimPaused;
+          btnMtoAnimPlay.textContent = mtoAnimPaused ? '▶' : '❚❚';
+        });
+      }
+      if (btnMtoAnimReset) {
+        btnMtoAnimReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          mtoAnimPaused = false;
+          if (btnMtoAnimPlay) btnMtoAnimPlay.textContent = '❚❚';
+          resetMtoScene();
+        });
+      }
+      sideMtoReqEls.forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = parseInt(el.dataset.mtoIdx || '0', 10);
+          if (!mtoOpen) setMtoCardOpen(true);
+          mtoAnimPaused = false;
+          if (btnMtoAnimPlay) btnMtoAnimPlay.textContent = '❚❚';
+          jumpToMtoStep(idx);
+        });
+      });
+
+      function updateMtoScene(simDt) {
+        if (!mtoOpen || traceMode || mtoAnimPaused) return;
+        mtoPhaseTime += simDt;
+
+        const toBoardYaw = Math.atan2(MTO_BOARD_POS[0] - MTO_ENG_POS[0], MTO_BOARD_POS[2] - MTO_ENG_POS[2]);
+        const toSimYaw   = Math.atan2(MTO_SIM_POS[0] - MTO_ENG_POS[0], MTO_SIM_POS[2] - MTO_ENG_POS[2]);
+
+        if (mtoPhase === 'intro') {
+          mtoEngYaw = turnToward(mtoEngYaw, (toBoardYaw + toSimYaw) * 0.5 + Math.sin(elapsed * 1.4) * 0.25, simDt * 4.5);
+          mtoEngArmAngle = -0.85 + Math.sin(elapsed * 4.2) * 0.24;
+          mtoEngHeadPitch = -0.06 + Math.sin(elapsed * 2.5) * 0.05;
+          if (mtoPhaseTime >= MTO_INTRO_DUR) {
+            mtoPhase = 'gen';
+            mtoPhaseTime = 0;
+            mtoStepIdx = 0;
+            mtoBoardRenderKey = '';
+            mtoStepPulseSent = false;
+            refreshMtoUI();
+          }
+        } else if (mtoPhase === 'gen') {
+          const p = Math.min(1, mtoPhaseTime / MTO_GEN_DUR);
+          // Engineer faces Digital Board while blocks build, then glances at Simulator as model uploads!
+          const targetYaw = p > 0.82 ? toSimYaw : toBoardYaw;
+          mtoEngYaw = turnToward(mtoEngYaw, targetYaw, simDt * 5.2);
+          mtoEngArmAngle = -1.05 + Math.sin(elapsed * 5.8) * 0.26;
+          mtoEngHeadPitch = -0.10 + Math.sin(elapsed * 3.4) * 0.05;
+          if (p >= 0.86 && !mtoStepPulseSent) {
+            mtoStepPulseSent = true;
+            simGroundPulse = 1.0;
+          }
+          if (mtoPhaseTime >= MTO_GEN_DUR) {
+            mtoGenerated[mtoStepIdx] = true;
+            if (mtoStepIdx < MTO_STEPS.length - 1) {
+              mtoStepIdx += 1;
+              mtoPhaseTime = 0;
+              mtoBoardRenderKey = '';
+              mtoStepPulseSent = false;
+              refreshMtoUI();
+            } else {
+              mtoPhase = 'complete';
+              mtoPhaseTime = 0;
+              mtoBoardRenderKey = '';
+              simGroundPulse = 1.0;
+              mtoAnimPaused = true;
+              if (btnMtoAnimPlay) btnMtoAnimPlay.textContent = '▶';
+              refreshMtoUI();
+            }
+          }
+        } else if (mtoPhase === 'complete') {
+          mtoEngYaw = turnToward(mtoEngYaw, toSimYaw, simDt * 4.0);
+          mtoEngArmAngle = -0.42;
+          mtoEngHeadPitch = -0.04;
+        }
+      }
+
+      function syncMto3DOverlay() {
+        if (!mto3dOverlay) return;
+        const active = mtoOpen && !traceMode && !!latestMVP;
+        mto3dOverlay.classList.toggle('active', active);
+        if (!active) return;
+
+        const vwO = Math.max(1, viewport.clientWidth);
+        const vhO = Math.max(1, viewport.clientHeight);
+        const cur = MTO_STEPS[Math.min(mtoStepIdx, MTO_STEPS.length - 1)];
+
+        // 1) Update Large Digital Smartboard SVG template when phase/step changes
+        const key = `${mtoPhase}_${mtoStepIdx}`;
+        if (mtoBoardSvgWrapEl && mtoBoardRenderKey !== key) {
+          mtoBoardRenderKey = key;
+          mtoBoardSvgWrapEl.innerHTML = buildMtoBoardSVG(cur, mtoPhase === 'complete', mtoPhase === 'intro');
+        }
+
+        // Drive live progressive block/wire generation on the Large Digital Board!
+        if (mtoPhase === 'gen') {
+          const p = Math.min(1, mtoPhaseTime / MTO_GEN_DUR);
+          const scanEl = document.getElementById('mtoBoardScanBar');
+          if (scanEl) {
+            const scanRow = p < 0.30 ? 0 : (p < 0.60 ? 14 : 28);
+            scanEl.setAttribute('transform', `translate(0, ${scanRow})`);
+          }
+          const toggleOn = (id, cond) => {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('on', cond);
+          };
+          toggleOn('mtoDbB1', p >= 0.14);
+          toggleOn('mtoDbW1', p >= 0.28);
+          toggleOn('mtoDbB2', p >= 0.34);
+          toggleOn('mtoDbW2', p >= 0.48);
+          toggleOn('mtoDbB3', p >= 0.54);
+          toggleOn('mtoDbW3', p >= 0.68);
+          toggleOn('mtoDbB4', p >= 0.74);
+          toggleOn('mtoDbDone', p >= 0.86);
+        }
+
+        if (mtoBoardStatusEl) {
+          if (mtoPhase === 'complete') {
+            mtoBoardStatusEl.textContent = '3/3 .SLX HAZIR ✓';
+            mtoBoardStatusEl.classList.add('done');
+          } else if (mtoPhase === 'gen' && cur) {
+            mtoBoardStatusEl.textContent = `${mtoStepIdx + 1}/3 · ${cur.slxFile}`;
+            mtoBoardStatusEl.classList.remove('done');
+          } else {
+            mtoBoardStatusEl.textContent = 'MOTOR HAZIR';
+            mtoBoardStatusEl.classList.remove('done');
+          }
+        }
+        if (mtoBoardPipeEl) {
+          mtoBoardPipeEl.textContent = (mtoPhase === 'gen' && cur) ? `${cur.reqId} → ${cur.slxFile}` : 'KAAN_FRS → .slx (3/3)';
+        }
+
+        // Anchor Large Digital Smartboard right over the 3D board stand (cleanly right of Simulator & left card!)
+        const pBoard = project3D([MTO_BOARD_POS[0], Y_GROUND + 0.70, MTO_BOARD_POS[2]], latestMVP, vwO, vhO);
+        const boardW = mtoBoardEl.offsetWidth || 420;
+        const boardH = mtoBoardEl.offsetHeight || 275;
+        const bxRaw = pBoard ? pBoard.x : (vwO - boardW * 0.5 - 22);
+        const byRaw = pBoard ? pBoard.y : (vhO * 0.56);
+        const bx = Math.max(Math.min(vwO - boardW * 0.5 - 18, 560 + boardW * 0.5), Math.min(vwO - boardW * 0.5 - 18, bxRaw));
+        const by = Math.max(225 + boardH * 0.5, Math.min(vhO - boardH * 0.5 - 24, byRaw));
+        mtoBoardEl.style.left = `${bx.toFixed(1)}px`;
+        mtoBoardEl.style.top = `${by.toFixed(1)}px`;
+        mtoBoardEl.classList.add('visible');
+
+        // 2) Position Single-Speaker MBD Engineer Bubble cleanly ABOVE Engineer (never overlaps Digital Board!)
+        const pEng = project3D([MTO_ENG_POS[0], Y_GROUND + 0.72, MTO_ENG_POS[2]], latestMVP, vwO, vhO);
+        if (pEng) {
+          const ex = Math.max(540, Math.min(vwO - 165, pEng.x));
+          const maxBubbleY = Math.max(96, by - boardH * 0.5 - 32);
+          const ey = Math.max(88, Math.min(maxBubbleY, pEng.y));
+          mtoEngBubbleEl.style.left = `${ex.toFixed(1)}px`;
+          mtoEngBubbleEl.style.top = `${ey.toFixed(1)}px`;
+          mtoEngBubbleEl.classList.toggle('confirmed', mtoPhase === 'complete');
+          mtoEngBubbleEl.classList.add('visible');
+          if (mtoEngTextEl) {
+            if (mtoPhase === 'intro') {
+              mtoEngTextEl.textContent = '🖥️ Artık uçağın yerine Simülatöre geçiyoruz! mToFRS ile FRS’lerden büyük dijital tahtada Simulink bloklarını otomatik oluşturuyoruz.';
+            } else if (mtoPhase === 'complete') {
+              mtoEngTextEl.textContent = 'Harika! 3/3 FRS maddesinden Simulink blokları otomatik oluşturuldu ve Simülatöre yüklendi ✓';
+            } else if (cur) {
+              mtoEngTextEl.textContent = cur.engLine;
+            }
+          }
+        } else {
+          mtoEngBubbleEl.classList.remove('visible');
+        }
+      }
+
+      refreshMtoUI();
       requestAnimationFrame(updateFloatTraceArrows);
 
       // =========================================================================
@@ -13536,6 +14427,7 @@
         updateIcdScene(simDt);
         updateSilScene(simDt);
         updateSrsScene(simDt);
+        updateMtoScene(simDt);
         if (autoRotate && !isDragging && !globalPaused) targetYaw += simDt * 0.28;
 
         const k = Math.min(1, dt * 8.5);
@@ -13546,14 +14438,14 @@
 
         const vw = Math.max(1, viewport.clientWidth);
         const vh = Math.max(1, viewport.clientHeight);
-        const dual = showAircraft && showSim;
+        const dual = showAircraft && showSim && !mtoOpen;
         dualBlend += ((dual ? 1 : 0) - dualBlend) * Math.min(1, dt * 6.8);
 
         // Exact dynamic centering & auto-fit zoom of KAAN / Simulator using nominal panel widths
         let targetOcc = 0;
         let targetLeftOcc = 0;
         let targetExtraDist = 0;
-        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen || tsOpen || frsOpen || icdOpen || silOpen || srsOpen;
+        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen || tsOpen || frsOpen || icdOpen || silOpen || srsOpen || mtoOpen;
         if (certDrawerOpen && certFloatCard) {
           targetLeftOcc = Math.min(vw * 0.40, (certFloatCard.offsetWidth || 336) + 20);
         } else if (avrdOpen && avrdFloatCard) {
@@ -13577,6 +14469,9 @@
         } else if (srsOpen && srsFloatCard) {
           const srsRightEdge = (srsFloatCard.offsetLeft || 0) + (srsFloatCard.offsetWidth || 358) + 24;
           targetLeftOcc = Math.min(vw * 0.44, srsRightEdge);
+        } else if (mtoOpen && mtoFloatCard) {
+          const mtoRightEdge = (mtoFloatCard.offsetLeft || 170) + (mtoFloatCard.offsetWidth || 358) + 24;
+          targetLeftOcc = Math.min(vw * 0.44, mtoRightEdge);
         }
         if (dispatchOpen) {
           const nomDispW = (showAircraft ? dispatchBox.offsetWidth : dispatchRehostedBox.offsetWidth) || 260;
@@ -13601,13 +14496,13 @@
 
         simStage.style.width = '';
 
-        // Render Solo 3D Simulator only when Aircraft is hidden
-        if (showSim && !showAircraft) {
+        // Render Solo 3D Simulator only when Aircraft is hidden and mToFRS scene is not active
+        if (showSim && !showAircraft && !mtoOpen) {
           sim3D.render(dt, (leftOccupiedPx - occupiedPx) / vw, globalPaused);
         }
 
-        // Render 3D KAAN Aircraft (+ Ground-Mounted 3D Simulator + Walking 3D Inspector / Design Team)
-        if (showAircraft) {
+        // Render 3D KAAN Aircraft (+ Ground-Mounted 3D Simulator / mToFRS Simulator + Digital Board Scene)
+        if (showAircraft || mtoOpen) {
           gl.viewport(0, 0, canvas.width, canvas.height);
           gl.clearColor(0, 0, 0, 0);
           gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -13626,16 +14521,22 @@
           }
           latestMVP = mat4Multiply(proj, mv);
 
-          // Precompute ground-mounted 3D Simulator transforms for Dual Mode
+          // Precompute ground-mounted 3D Simulator transforms (for Dual Mode OR mToFRS Simulator Replacement Scene!)
           let simWorldMV = null, simPlatMV = null, simHelmMV = null, simStickMV = null, simThrotMV = null, simHzMV = null;
-          if (dual) {
+          if (dual || mtoOpen) {
             const stickRoll = Math.sin(simGroundTime * 1.15) * 0.24;
             const stickPitch = Math.cos(simGroundTime * 0.85) * 0.18;
             const throtSlide = Math.sin(simGroundTime * 0.72) * 0.055;
 
-            simWorldMV = mat4Multiply(mv, mat4Translate(SIM_GROUND_X, SIM_GROUND_Y, SIM_GROUND_Z));
-            if (SIM_GROUND_ROT_Y) simWorldMV = mat4Multiply(simWorldMV, mat4RotateY(SIM_GROUND_ROT_Y));
-            simWorldMV = mat4Multiply(simWorldMV, mat4Scale(SIM_GROUND_SCALE));
+            const sx = mtoOpen ? MTO_SIM_POS[0] : SIM_GROUND_X;
+            const sy = mtoOpen ? MTO_SIM_POS[1] : SIM_GROUND_Y;
+            const sz = mtoOpen ? MTO_SIM_POS[2] : SIM_GROUND_Z;
+            const sRot = mtoOpen ? MTO_SIM_YAW : SIM_GROUND_ROT_Y;
+            const sScale = mtoOpen ? MTO_SIM_SCALE : SIM_GROUND_SCALE;
+
+            simWorldMV = mat4Multiply(mv, mat4Translate(sx, sy, sz));
+            if (sRot) simWorldMV = mat4Multiply(simWorldMV, mat4RotateY(sRot));
+            simWorldMV = mat4Multiply(simWorldMV, mat4Scale(sScale));
 
             simPlatMV = mat4Multiply(simWorldMV, mat4Translate(0, -0.34, 0));
             simPlatMV = mat4Multiply(simPlatMV, mat4RotateX(stickRoll * 0.20));
@@ -13878,17 +14779,35 @@
             srsDev3ArmRMV   = mat4Multiply(srsDev3ArmRMV, mat4RotateX(srsDev3ArmRAngle));
           }
 
+          // Precompute 3D mToFRS Scene (Simulator Pad + MBD Engineer + Large Digital Smartboard beside Simulator)
+          let mtoSimGroundMV = null, mtoEngGroundMV = null, mtoEngRootMV = null, mtoEngHeadMV = null, mtoEngArmRMV = null;
+          let mtoBoardGroundMV = null, mtoBoardRootMV = null;
+          if (mtoOpen) {
+            mtoSimGroundMV   = mat4Multiply(mv, mat4Translate(MTO_SIM_POS[0], Y_GROUND, MTO_SIM_POS[2]));
+            mtoEngGroundMV   = mat4Multiply(mv, mat4Translate(MTO_ENG_POS[0], Y_GROUND, MTO_ENG_POS[2]));
+            mtoEngRootMV     = mat4Multiply(mtoEngGroundMV, mat4RotateY(mtoEngYaw));
+            mtoEngHeadMV     = mat4Multiply(mtoEngRootMV, mat4Translate(0, 0.450, 0));
+            if (Math.abs(mtoEngHeadPitch) > 0.001) mtoEngHeadMV = mat4Multiply(mtoEngHeadMV, mat4RotateX(mtoEngHeadPitch));
+            mtoEngArmRMV     = mat4Multiply(mtoEngRootMV, mat4Translate(-0.092, 0.415, 0));
+            mtoEngArmRMV     = mat4Multiply(mtoEngArmRMV, mat4RotateX(mtoEngArmAngle));
+
+            mtoBoardGroundMV = mat4Multiply(mv, mat4Translate(MTO_BOARD_POS[0], Y_GROUND, MTO_BOARD_POS[2]));
+            mtoBoardRootMV   = mat4Multiply(mtoBoardGroundMV, mat4RotateY(MTO_BOARD_YAW));
+          }
+
           const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : (silOpen ? silActiveGroup : (srsOpen ? srsActiveGroup : 0))))))));
           const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : (silOpen ? silActiveGroup : (srsOpen ? srsActiveGroup : 0))))))));
           const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : (sysOpen ? sysPulse : (tsOpen ? tsPulse : (frsOpen ? frsPulse : (icdOpen ? icdPulse : (silOpen ? silPulse : (srsOpen ? srsPulse : 0))))))));
           gl.enable(gl.DEPTH_TEST);
 
-          // Pass 0: Ground Grid & Contact Rings (+ Inspector / Design Team Ground Rings)
+          // Pass 0: Ground Grid & Contact Rings (+ Inspector / Design Team / mToFRS Simulator Ground Rings)
           gl.useProgram(lineProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
           gl.uniformMatrix4fv(lLoc.uProj, false, proj); gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
           drawLines(dual ? dualGridMesh : gridMesh, 0.45, 0.58, 0.76, 0.10);
-          drawLines(contactMesh, 0.22, 0.74, 0.97, 0.35);
+          if (!mtoOpen) {
+            drawLines(contactMesh, 0.22, 0.74, 0.97, 0.35);
+          }
           if (dual) {
             const padBoost = hoverGroup === 7 ? 0.26 : simGroundPulse * 0.25;
             drawLines(simContactMesh, 0.18, 0.83, 0.75, Math.min(1.0, 0.42 + padBoost));
@@ -13971,6 +14890,14 @@
             gl.uniformMatrix4fv(lLoc.uModelView, false, srsDev3GroundMV);
             drawLines(avrdTeam3D.ringMesh, 0.98, 0.58, 0.22, 0.76);
           }
+          if (mtoOpen && mtoSimGroundMV && mtoEngGroundMV && mtoBoardGroundMV) {
+            gl.uniformMatrix4fv(lLoc.uModelView, false, mtoSimGroundMV);
+            drawLines(mtoScene3D.simRingMesh, 0.18, 0.86, 0.78, Math.min(1.0, 0.54 + simGroundPulse * 0.42));
+            gl.uniformMatrix4fv(lLoc.uModelView, false, mtoEngGroundMV);
+            drawLines(avrdTeam3D.ringMesh, 0.18, 0.90, 0.76, 0.92);
+            gl.uniformMatrix4fv(lLoc.uModelView, false, mtoBoardGroundMV);
+            drawLines(avrdTeam3D.ringMesh, 0.22, 0.84, 0.96, 0.78);
+          }
           gl.depthMask(true);
 
           // Pass 1: Opaque Equipment + Harnesses + Landing Gear (+ Ground Simulator + 3D Inspector / Design Team)
@@ -13981,14 +14908,16 @@
           gl.uniform1f(sLoc.uFocusGroup, focusGroup); gl.uniform1f(sLoc.uEmitGroup, effEmitGroup);
           gl.uniform1f(sLoc.uEmitPulse, effEmitPulse); gl.uniform1f(sLoc.uTime, elapsed);
 
-          bindSolid(equipMesh); gl.drawArrays(gl.TRIANGLES, 0, equipMesh.count);
-          if (showHarness) { bindSolid(harnessMesh); gl.drawArrays(gl.TRIANGLES, 0, harnessMesh.count); }
-          if (showShell) {
-            gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0);
-            bindSolid(gearMesh); gl.drawArrays(gl.TRIANGLES, 0, gearMesh.count);
+          if (!mtoOpen) {
+            bindSolid(equipMesh); gl.drawArrays(gl.TRIANGLES, 0, equipMesh.count);
+            if (showHarness) { bindSolid(harnessMesh); gl.drawArrays(gl.TRIANGLES, 0, harnessMesh.count); }
+            if (showShell) {
+              gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0);
+              bindSolid(gearMesh); gl.drawArrays(gl.TRIANGLES, 0, gearMesh.count);
+            }
           }
 
-          if (dual) {
+          if ((dual || mtoOpen) && simWorldMV) {
             gl.uniform1f(sLoc.uRimWeight, 0.18);
             gl.uniform1f(sLoc.uFocusGroup, focusGroup === 7 ? 7 : 0);
             gl.uniform1f(sLoc.uEmitGroup, 7);
@@ -14264,16 +15193,33 @@
             bindSolid(srsTeam3D.dev3ArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, srsTeam3D.dev3ArmRMesh.count);
           }
 
+          if (mtoOpen && mtoEngRootMV && mtoBoardRootMV) {
+            gl.uniform1f(sLoc.uRimWeight, 0.22);
+            gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
+
+            // 1) Render MBD / Simulink Systems Engineer beside the Simulator
+            gl.uniformMatrix4fv(sLoc.uModelView, false, mtoEngRootMV);
+            bindSolid(sysTeam3D.epsBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsBodyMesh.count);
+            gl.uniformMatrix4fv(sLoc.uModelView, false, mtoEngHeadMV);
+            bindSolid(sysTeam3D.epsHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsHeadMesh.count);
+            gl.uniformMatrix4fv(sLoc.uModelView, false, mtoEngArmRMV);
+            bindSolid(sysTeam3D.epsArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsArmRMesh.count);
+
+            // 2) Render 3D Large Digital Smartboard Stand beside the Simulator
+            gl.uniformMatrix4fv(sLoc.uModelView, false, mtoBoardRootMV);
+            bindSolid(mtoScene3D.boardMesh); gl.drawArrays(gl.TRIANGLES, 0, mtoScene3D.boardMesh.count);
+          }
+
           // Pass 2: Translucent CAD Shell (+ Simulator Projection Dome)
           gl.useProgram(solidProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-          if (showShell && shellAlpha > 0.005) {
+          if (!mtoOpen && showShell && shellAlpha > 0.005) {
             gl.uniformMatrix4fv(sLoc.uModelView, false, mv);
             gl.uniform1f(sLoc.uAlpha, shellAlpha); gl.uniform1f(sLoc.uRimWeight, 0.36);
             gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0);
             bindSolid(shellMesh); gl.drawArrays(gl.TRIANGLES, 0, shellMesh.count);
           }
-          if (dual) {
+          if ((dual || mtoOpen) && simPlatMV) {
             gl.uniformMatrix4fv(sLoc.uModelView, false, simPlatMV);
             gl.uniform1f(sLoc.uAlpha, 0.17); gl.uniform1f(sLoc.uRimWeight, 0.36);
             gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0);
@@ -14284,10 +15230,12 @@
           gl.useProgram(lineProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
           gl.uniformMatrix4fv(lLoc.uProj, false, proj); gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
-          drawLines(shellWireMesh, 0.60, 0.74, 0.88, lineOpacity * 0.72);
-          drawLines(accentWireMesh, 0.48, 0.82, 0.98, Math.min(1.0, lineOpacity * 1.08));
-          drawLines(gearWireMesh, 0.74, 0.86, 0.98, Math.min(1.0, lineOpacity * 0.96));
-          if (dual) {
+          if (!mtoOpen) {
+            drawLines(shellWireMesh, 0.60, 0.74, 0.88, lineOpacity * 0.72);
+            drawLines(accentWireMesh, 0.48, 0.82, 0.98, Math.min(1.0, lineOpacity * 1.08));
+            drawLines(gearWireMesh, 0.74, 0.86, 0.98, Math.min(1.0, lineOpacity * 0.96));
+          }
+          if ((dual || mtoOpen) && simPlatMV && simHzMV) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, simPlatMV);
             drawLines(simGround.domeWireMesh, 0.56, 0.68, 0.80, 0.34);
             gl.uniformMatrix4fv(lLoc.uModelView, false, simHzMV);
@@ -14524,6 +15472,35 @@
               gl.drawArrays(gl.LINES, 0, 2);
             }
           }
+          if (mtoOpen) {
+            gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
+            // 1) Engineer tablet/pointer -> Large Digital Board ray during generation
+            if (mtoPhase === 'gen') {
+              const ex = MTO_ENG_POS[0] + Math.sin(mtoEngYaw) * 0.16;
+              const ey = Y_GROUND + 0.38;
+              const ez = MTO_ENG_POS[2] + Math.cos(mtoEngYaw) * 0.16;
+              gl.bindBuffer(gl.ARRAY_BUFFER, mtoScene3D.ptrBuf);
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([ex, ey, ez, MTO_BOARD_POS[0] - 0.18, Y_GROUND + 0.68, MTO_BOARD_POS[2] + 0.04]));
+              gl.enableVertexAttribArray(lLoc.aPos);
+              gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+              gl.uniform4f(lLoc.uLineColor, 0.22, 0.88, 0.98, 0.88);
+              gl.drawArrays(gl.LINES, 0, 2);
+            }
+            // 2) Live emerald-teal Simulink model upload beam from Large Digital Board -> 3D Flight Simulator cockpit!
+            const bx = MTO_BOARD_POS[0] - 0.48;
+            const by = Y_GROUND + 0.66;
+            const bz = MTO_BOARD_POS[2] + 0.02;
+            const tx = MTO_SIM_POS[0] + 0.20;
+            const tyT = MTO_SIM_POS[1] + 0.05;
+            const tz = MTO_SIM_POS[2];
+            gl.bindBuffer(gl.ARRAY_BUFFER, mtoScene3D.beamBuf);
+            gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([bx, by, bz, tx, tyT, tz]));
+            gl.enableVertexAttribArray(lLoc.aPos);
+            gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+            const beamAlpha = mtoPhase === 'complete' ? 0.96 : (0.58 + 0.38 * Math.abs(Math.sin(elapsed * 4.2)));
+            gl.uniform4f(lLoc.uLineColor, 0.18, 0.92, 0.78, beamAlpha);
+            gl.drawArrays(gl.LINES, 0, 2);
+          }
           gl.depthMask(true); gl.disable(gl.BLEND);
 
           // Pass 4: Project 3D Anchors (KAAN EPS Units + Ground Simulator Cockpit)
@@ -14542,9 +15519,10 @@
         syncIcd3DOverlay();
         syncSil3DOverlay();
         syncSrs3DOverlay();
+        syncMto3DOverlay();
 
-        calloutSvg.style.display = (showAircraft && showLabels) ? 'block' : 'none';
-        if (showAircraft && showLabels && latestMVP) {
+        calloutSvg.style.display = (showAircraft && showLabels && !mtoOpen) ? 'block' : 'none';
+        if (showAircraft && showLabels && !mtoOpen && latestMVP) {
           const focusGroup = hoverGroup;
           for (const c of calloutNodes) {
             if (c.group === 7 && !showSim) { c.g.style.display = 'none'; continue; }
