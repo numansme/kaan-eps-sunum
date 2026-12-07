@@ -3084,29 +3084,41 @@
     }
 
     /* =====================================================================
-       FLOATING 3DEXPERIENCE CERTIFICATION REQUIREMENTS BOX (LEFT) + 3D OVERLAY
+       FLOATING 3DEXPERIENCE LEVEL 1 BOXES (CERTIFICATION + AIRVEHICLE) + 3D OVERLAYS
        ===================================================================== */
-    .cert-float-card {
+    .l1-float-row {
       position: absolute;
       top: 52px;
       left: 16px;
-      width: 282px;
+      z-index: 20;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      pointer-events: none;
       max-width: calc(100% - 32px);
       max-height: calc(100% - 76px);
-      z-index: 20;
+    }
+
+    .cert-float-card {
+      position: relative;
+      pointer-events: auto;
+      width: 244px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 135px);
       display: flex;
       flex-direction: column;
       border-radius: 13px;
+      flex: 0 0 auto;
       transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .cert-float-card.dx-spec-card {
-      width: 282px;
+      width: 244px;
       min-width: 0;
     }
 
     .cert-float-card:not(.collapsed).dx-spec-card {
-      width: 344px;
+      width: 336px;
       border-color: rgba(56, 189, 248, 0.72);
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56), 0 0 26px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
@@ -3116,17 +3128,18 @@
     }
 
     .cert-float-card .dx-spec-head {
-      padding: 10px 12px;
+      padding: 10px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
       user-select: none;
     }
 
     .cert-float-card .dx-spec-name {
-      font-size: 0.84rem;
+      font-size: 0.81rem;
+      white-space: nowrap;
     }
 
     .cert-float-head-right {
@@ -3283,8 +3296,9 @@
       box-shadow: 0 0 10px rgba(244, 63, 94, 0.38);
     }
 
-    /* Live 3D Aircraft Floating TF-Req Stamps + Walking Inspector Speech Bubble */
-    #cert3dOverlay {
+    /* Live 3D Aircraft Floating TF-Req Stamps + Walking Inspector / Design Team Speech Bubbles */
+    #cert3dOverlay,
+    #avrd3dOverlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -3293,7 +3307,8 @@
       display: none;
     }
 
-    #cert3dOverlay.active {
+    #cert3dOverlay.active,
+    #avrd3dOverlay.active {
       display: block;
     }
 
@@ -3392,20 +3407,139 @@
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.52), 0 0 20px rgba(244, 63, 94, 0.54);
     }
 
+    /* Airvehicle Requirements 3D Customer & Engineer Design Conversation Overlay */
+    .avrd-3d-tag {
+      position: absolute;
+      transform: translate(-50%, -140%);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0;
+      transition: opacity 0.24s ease, background 0.2s ease, border-color 0.2s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .avrd-3d-tag.visible {
+      opacity: 1;
+    }
+
+    .avrd-3d-tag.discussing {
+      background: rgba(52, 32, 8, 0.94);
+      border: 1.6px solid rgba(251, 191, 36, 0.94);
+      color: #fef3c7;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.48), 0 0 18px rgba(251, 191, 36, 0.42);
+    }
+
+    .avrd-3d-tag.locked {
+      background: rgba(6, 46, 56, 0.94);
+      border: 1.6px solid rgba(56, 189, 248, 0.95);
+      color: #e0f2fe;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 18px rgba(56, 189, 248, 0.45);
+    }
+
+    .avrd-3d-bubble {
+      position: absolute;
+      transform: translate(-50%, -125%);
+      max-width: 245px;
+      padding: 5px 10px;
+      border-radius: 11px;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.32;
+      text-align: center;
+      white-space: normal;
+      opacity: 0;
+      transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.2s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .avrd-3d-bubble::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 8px;
+      height: 8px;
+      transform: translateX(-50%) rotate(45deg);
+      background: inherit;
+      border-right: inherit;
+      border-bottom: inherit;
+    }
+
+    .avrd-3d-bubble.visible {
+      opacity: 1;
+    }
+
+    .avrd-3d-bubble .avrd-speaker-role {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .avrd-3d-bubble.customer {
+      background: rgba(18, 24, 38, 0.95);
+      border: 1.6px solid rgba(251, 191, 36, 0.92);
+      color: #fef9c3;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.54), 0 0 18px rgba(251, 191, 36, 0.28);
+    }
+
+    .avrd-3d-bubble.customer .avrd-speaker-role {
+      color: #fbbf24;
+    }
+
+    .avrd-3d-bubble.engineer {
+      background: rgba(7, 29, 48, 0.95);
+      border: 1.6px solid rgba(56, 189, 248, 0.95);
+      color: #e0f2fe;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.54), 0 0 18px rgba(56, 189, 248, 0.34);
+    }
+
+    .avrd-3d-bubble.engineer .avrd-speaker-role {
+      color: #38bdf8;
+    }
+
+    .avrd-3d-bubble.engineer.confirmed {
+      background: rgba(6, 52, 42, 0.96);
+      border-color: rgba(52, 211, 153, 0.96);
+      color: #ecfdf5;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.54), 0 0 20px rgba(16, 185, 129, 0.44);
+    }
+
+    .avrd-3d-bubble.engineer.confirmed .avrd-speaker-role {
+      color: #6ee7b7;
+    }
+
     .hud-bl {
       transition: left 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .unified-frame.cert-open .hud-bl {
-      left: 376px;
+      left: 368px;
     }
 
     @media (max-width: 820px) {
       .hud-bl input[type="range"] { width: 52px; }
       .equip-dock,
       .equip-dock.dual-dock { grid-template-columns: repeat(2, 1fr); }
+      .l1-float-row {
+        left: 12px;
+        flex-direction: column;
+        gap: 8px;
+      }
       .cert-float-card.dx-spec-card,
-      .cert-float-card:not(.collapsed).dx-spec-card { width: min(320px, calc(100% - 24px)); left: 12px; }
+      .cert-float-card:not(.collapsed).dx-spec-card { width: min(320px, calc(100vw - 24px)); }
       .unified-frame.cert-open .hud-bl { left: 16px; }
     }
   </style>
@@ -3495,142 +3629,263 @@
         <svg id="fnFlowSvg" aria-hidden="true"></svg>
         <div id="packetLayer" aria-hidden="true"></div>
         <div id="cert3dOverlay" aria-hidden="true"></div>
+        <div id="avrd3dOverlay" aria-hidden="true"></div>
 
-        <!-- Floating 3DEXPERIENCE Level 1 Certification Requirements Box (Requirements Only — Clicking Starts 3D Aircraft Walkaround Inspection!) -->
-        <article class="dx-spec-card cert-spec cert-float-card collapsed" id="certFloatCard" aria-label="Certification Requirements">
-          <div class="dx-spec-head" id="certFloatHead" role="button" tabindex="0" aria-expanded="false">
-            <div class="dx-spec-left">
-              <div class="dx-spec-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24">
-                  <path d="M2 6.8V2H6.8M17.2 2H22V6.8M2 17.2V22H6.8M17.2 22H22V17.2" fill="none" stroke="#6fb6cf" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"/>
-                  <circle cx="8.3" cy="8.3" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
-                  <path d="M8.3 5.9V10.7M5.9 8.3H10.7" stroke="#18222e" stroke-width="0.75"/>
-                  <circle cx="15.7" cy="8.3" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
-                  <path d="M15.7 5.9V10.7M13.3 8.3H18.1" stroke="#18222e" stroke-width="0.75"/>
-                  <circle cx="8.3" cy="15.7" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
-                  <path d="M8.3 13.3V18.1M5.9 15.7H10.7" stroke="#18222e" stroke-width="0.75"/>
-                  <circle cx="15.7" cy="15.7" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
-                  <path d="M15.7 13.3V18.1M13.3 15.7H18.1" stroke="#18222e" stroke-width="0.75"/>
-                </svg>
-              </div>
-              <div class="dx-spec-titles">
-                <div class="dx-meta-row">
-                  <span class="dx-state-pill">Level 1</span>
+        <!-- Floating 3DEXPERIENCE Level 1 Boxes Row (Certification Requirements + Airvehicle Requirements) -->
+        <div class="l1-float-row" id="l1FloatRow">
+          <!-- Floating 3DEXPERIENCE Level 1 Certification Requirements Box (Requirements Only — Clicking Starts 3D Aircraft Walkaround Inspection!) -->
+          <article class="dx-spec-card cert-spec cert-float-card collapsed" id="certFloatCard" aria-label="Certification Requirements">
+            <div class="dx-spec-head" id="certFloatHead" role="button" tabindex="0" aria-expanded="false">
+              <div class="dx-spec-left">
+                <div class="dx-spec-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M2 6.8V2H6.8M17.2 2H22V6.8M2 17.2V22H6.8M17.2 22H22V17.2" fill="none" stroke="#6fb6cf" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"/>
+                    <circle cx="8.3" cy="8.3" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                    <path d="M8.3 5.9V10.7M5.9 8.3H10.7" stroke="#18222e" stroke-width="0.75"/>
+                    <circle cx="15.7" cy="8.3" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                    <path d="M15.7 5.9V10.7M13.3 8.3H18.1" stroke="#18222e" stroke-width="0.75"/>
+                    <circle cx="8.3" cy="15.7" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                    <path d="M8.3 13.3V18.1M5.9 15.7H10.7" stroke="#18222e" stroke-width="0.75"/>
+                    <circle cx="15.7" cy="15.7" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                    <path d="M15.7 13.3V18.1M13.3 15.7H18.1" stroke="#18222e" stroke-width="0.75"/>
+                  </svg>
                 </div>
-                <div class="dx-spec-name">Certification Requirements</div>
-              </div>
-            </div>
-            <div class="cert-float-head-right">
-              <div class="cert-head-ctrls">
-                <span class="cert-prog-pill" id="certProgPill">0/5 OK</span>
-                <button type="button" class="cert-mini-btn" id="btnCertAnimPlay" title="Duraklat / Devam Et" aria-label="Denetimi duraklat veya devam ettir">❚❚</button>
-                <button type="button" class="cert-mini-btn" id="btnCertAnimReset" title="Baştan Başlat" aria-label="Denetimi baştan başlat">↻</button>
-              </div>
-              <span class="cert-spec-chevron" aria-hidden="true">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </span>
-            </div>
-          </div>
-
-          <div class="cert-float-body">
-            <div class="dx-req-obj" data-cert-req="MIL-STD-1797" data-cert-idx="0">
-              <div class="dx-req-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
-                  <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
-                  <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
-                </svg>
-              </div>
-              <div class="dx-req-content">
-                <div class="dx-req-top">
-                  <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0002641 · MIL-STD-1797</span></span>
-                  <span class="cert-req-badge" id="sideCertStatus_MIL-STD-1797">BEKLİYOR</span>
+                <div class="dx-spec-titles">
+                  <div class="dx-meta-row">
+                    <span class="dx-state-pill">Level 1</span>
+                  </div>
+                  <div class="dx-spec-name">Certification Requirements</div>
                 </div>
-                <div class="dx-req-title">Flying Qualities &amp; Flight-Critical Control Power</div>
-                <div class="dx-req-text">Flight-critical control surfaces and cockpit buses shall sustain regulated power across normal &amp; emergency recovery envelopes.</div>
-                <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>C</b> · Released</span></div>
+              </div>
+              <div class="cert-float-head-right">
+                <div class="cert-head-ctrls">
+                  <span class="cert-prog-pill" id="certProgPill">0/5 OK</span>
+                  <button type="button" class="cert-mini-btn" id="btnCertAnimPlay" title="Duraklat / Devam Et" aria-label="Denetimi duraklat veya devam ettir">❚❚</button>
+                  <button type="button" class="cert-mini-btn" id="btnCertAnimReset" title="Baştan Başlat" aria-label="Denetimi baştan başlat">↻</button>
+                </div>
+                <span class="cert-spec-chevron" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
               </div>
             </div>
 
-            <div class="dx-req-obj" data-cert-req="MIL-STD-1568" data-cert-idx="1">
-              <div class="dx-req-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
-                  <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
-                  <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
-                </svg>
-              </div>
-              <div class="dx-req-content">
-                <div class="dx-req-top">
-                  <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0005168 · MIL-STD-1568</span></span>
-                  <span class="cert-req-badge" id="sideCertStatus_MIL-STD-1568">BEKLİYOR</span>
+            <div class="cert-float-body">
+              <div class="dx-req-obj" data-cert-req="MIL-STD-1797" data-cert-idx="0">
+                <div class="dx-req-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
+                  </svg>
                 </div>
-                <div class="dx-req-title">Airframe Corrosion Control &amp; Harness Bonding</div>
-                <div class="dx-req-text">Airframe structures, wing harnesses, and electrical grounding paths shall comply with MIL-STD-1568 corrosion &amp; bonding criteria.</div>
-                <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>B</b> · Released</span></div>
+                <div class="dx-req-content">
+                  <div class="dx-req-top">
+                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0002641 · MIL-STD-1797</span></span>
+                    <span class="cert-req-badge" id="sideCertStatus_MIL-STD-1797">BEKLİYOR</span>
+                  </div>
+                  <div class="dx-req-title">Flying Qualities &amp; Flight-Critical Control Power</div>
+                  <div class="dx-req-text">Flight-critical control surfaces and cockpit buses shall sustain regulated power across normal &amp; emergency recovery envelopes.</div>
+                  <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>C</b> · Released</span></div>
+                </div>
+              </div>
+
+              <div class="dx-req-obj" data-cert-req="MIL-STD-1568" data-cert-idx="1">
+                <div class="dx-req-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
+                  </svg>
+                </div>
+                <div class="dx-req-content">
+                  <div class="dx-req-top">
+                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0005168 · MIL-STD-1568</span></span>
+                    <span class="cert-req-badge" id="sideCertStatus_MIL-STD-1568">BEKLİYOR</span>
+                  </div>
+                  <div class="dx-req-title">Airframe Corrosion Control &amp; Harness Bonding</div>
+                  <div class="dx-req-text">Airframe structures, wing harnesses, and electrical grounding paths shall comply with MIL-STD-1568 corrosion &amp; bonding criteria.</div>
+                  <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>B</b> · Released</span></div>
+                </div>
+              </div>
+
+              <div class="dx-req-obj" data-cert-req="MIL-STD-704F" data-cert-idx="2">
+                <div class="dx-req-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
+                  </svg>
+                </div>
+                <div class="dx-req-content">
+                  <div class="dx-req-top">
+                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0008924 · MIL-STD-704F</span></span>
+                    <span class="cert-req-badge" id="sideCertStatus_MIL-STD-704F">BEKLİYOR</span>
+                  </div>
+                  <div class="dx-req-title">Power Quality &amp; Transient Compliance</div>
+                  <div class="dx-req-text">Electrical bus voltage, frequency, and switching transients (115V AC / 270V DC / 28V DC) shall remain within MIL-STD-704F envelopes.</div>
+                  <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>A</b> · Released</span></div>
+                </div>
+              </div>
+
+              <div class="dx-req-obj" data-cert-req="DO-178C" data-cert-idx="3">
+                <div class="dx-req-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
+                  </svg>
+                </div>
+                <div class="dx-req-content">
+                  <div class="dx-req-top">
+                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0007385 · DO-178C</span></span>
+                    <span class="cert-req-badge" id="sideCertStatus_DO-178C">BEKLİYOR</span>
+                  </div>
+                  <div class="dx-req-title">Airborne Software Assurance &amp; Load Shedding</div>
+                  <div class="dx-req-text">Software performing electrical protection, contactor control, and SSPC load shedding shall satisfy DAL-A / B / C verification objectives.</div>
+                  <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>A</b> · Released</span></div>
+                </div>
+              </div>
+
+              <div class="dx-req-obj" data-cert-req="MIL-HDBK-516C" data-cert-idx="4">
+                <div class="dx-req-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
+                  </svg>
+                </div>
+                <div class="dx-req-content">
+                  <div class="dx-req-top">
+                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0004178 · MIL-HDBK-516C</span></span>
+                    <span class="cert-req-badge" id="sideCertStatus_MIL-HDBK-516C">BEKLİYOR</span>
+                  </div>
+                  <div class="dx-req-title">Primary &amp; Emergency Electrical Power Generation</div>
+                  <div class="dx-req-text">Dual engine-driven generators and APU backup shall provide continuous regulated power including single-source failure conditions.</div>
+                  <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>B</b> · Released</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Floating 3DEXPERIENCE Level 1 Airvehicle Requirements Box (Clicking Starts 3D Customer in Suit & Engineer Design Session!) -->
+          <article class="dx-spec-card avrd-spec cert-float-card collapsed" id="avrdFloatCard" aria-label="Airvehicle Requirements">
+            <div class="dx-spec-head" id="avrdFloatHead" role="button" tabindex="0" aria-expanded="false">
+              <div class="dx-spec-left">
+                <div class="dx-spec-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24">
+                    <path d="M2 6.8V2H6.8M17.2 2H22V6.8M2 17.2V22H6.8M17.2 22H22V17.2" fill="none" stroke="#6fb6cf" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter"/>
+                    <circle cx="8.3" cy="8.3" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                    <path d="M8.3 5.9V10.7M5.9 8.3H10.7" stroke="#18222e" stroke-width="0.75"/>
+                    <circle cx="15.7" cy="8.3" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                    <path d="M15.7 5.9V10.7M13.3 8.3H18.1" stroke="#18222e" stroke-width="0.75"/>
+                    <circle cx="8.3" cy="15.7" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                    <path d="M8.3 13.3V18.1M5.9 15.7H10.7" stroke="#18222e" stroke-width="0.75"/>
+                    <circle cx="15.7" cy="15.7" r="3.0" fill="#87919c" stroke="#1e293b" stroke-width="0.65"/>
+                    <path d="M15.7 13.3V18.1M13.3 15.7H18.1" stroke="#18222e" stroke-width="0.75"/>
+                  </svg>
+                </div>
+                <div class="dx-spec-titles">
+                  <div class="dx-meta-row">
+                    <span class="dx-state-pill">Level 1</span>
+                  </div>
+                  <div class="dx-spec-name">Airvehicle Requirements</div>
+                </div>
+              </div>
+              <div class="cert-float-head-right">
+                <div class="cert-head-ctrls">
+                  <span class="cert-prog-pill" id="avrdProgPill">0/5 KARAR</span>
+                  <button type="button" class="cert-mini-btn" id="btnAvrdAnimPlay" title="Duraklat / Devam Et" aria-label="Tasarım toplantısını duraklat veya devam ettir">❚❚</button>
+                  <button type="button" class="cert-mini-btn" id="btnAvrdAnimReset" title="Baştan Başlat" aria-label="Tasarım toplantısını baştan başlat">↻</button>
+                </div>
+                <span class="cert-spec-chevron" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
               </div>
             </div>
 
-            <div class="dx-req-obj" data-cert-req="MIL-STD-704F" data-cert-idx="2">
-              <div class="dx-req-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
-                  <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
-                  <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
-                </svg>
-              </div>
-              <div class="dx-req-content">
-                <div class="dx-req-top">
-                  <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0008924 · MIL-STD-704F</span></span>
-                  <span class="cert-req-badge" id="sideCertStatus_MIL-STD-704F">BEKLİYOR</span>
+            <div class="cert-float-body">
+              <div class="dx-req-obj" data-avrd-req="TF-Req-0005193" data-avrd-idx="0">
+                <div class="dx-req-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
+                  </svg>
                 </div>
-                <div class="dx-req-title">Power Quality &amp; Transient Compliance</div>
-                <div class="dx-req-text">Electrical bus voltage, frequency, and switching transients (115V AC / 270V DC / 28V DC) shall remain within MIL-STD-704F envelopes.</div>
-                <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>A</b> · Released</span></div>
+                <div class="dx-req-content">
+                  <div class="dx-req-top">
+                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0005193</span></span>
+                    <span class="cert-req-badge" id="sideAvrdStatus_TF-Req-0005193">BEKLİYOR</span>
+                  </div>
+                  <div class="dx-req-title">Fault-Tolerant Dual-Channel EPS Architecture</div>
+                  <div class="dx-req-text">The air vehicle shall implement a redundant electrical generation, conversion, distribution, and storage architecture such that no single failure causes loss of flight-critical power.</div>
+                  <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>B</b> · Released</span></div>
+                </div>
               </div>
-            </div>
 
-            <div class="dx-req-obj" data-cert-req="DO-178C" data-cert-idx="3">
-              <div class="dx-req-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
-                  <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
-                  <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
-                </svg>
-              </div>
-              <div class="dx-req-content">
-                <div class="dx-req-top">
-                  <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0007385 · DO-178C</span></span>
-                  <span class="cert-req-badge" id="sideCertStatus_DO-178C">BEKLİYOR</span>
+              <div class="dx-req-obj" data-avrd-req="TF-Req-0001837" data-avrd-idx="4">
+                <div class="dx-req-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
+                  </svg>
                 </div>
-                <div class="dx-req-title">Airborne Software Assurance &amp; Load Shedding</div>
-                <div class="dx-req-text">Software performing electrical protection, contactor control, and SSPC load shedding shall satisfy DAL-A / B / C verification objectives.</div>
-                <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>A</b> · Released</span></div>
+                <div class="dx-req-content">
+                  <div class="dx-req-top">
+                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0001837</span></span>
+                    <span class="cert-req-badge" id="sideAvrdStatus_TF-Req-0001837">BEKLİYOR</span>
+                  </div>
+                  <div class="dx-req-title">Autonomous Ground Start &amp; Emergency Storage</div>
+                  <div class="dx-req-text">The air vehicle energy storage system shall enable autonomous APU startup without external ground cart and supply continuous 28V DC emergency backup power during dual-generator loss.</div>
+                  <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>A</b> · Released</span></div>
+                </div>
               </div>
-            </div>
 
-            <div class="dx-req-obj" data-cert-req="MIL-HDBK-516C" data-cert-idx="4">
-              <div class="dx-req-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
-                  <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
-                  <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
-                </svg>
-              </div>
-              <div class="dx-req-content">
-                <div class="dx-req-top">
-                  <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0004178 · MIL-HDBK-516C</span></span>
-                  <span class="cert-req-badge" id="sideCertStatus_MIL-HDBK-516C">BEKLİYOR</span>
+              <div class="dx-req-obj" data-avrd-req="TF-Req-0006452" data-avrd-idx="2">
+                <div class="dx-req-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
+                  </svg>
                 </div>
-                <div class="dx-req-title">Primary &amp; Emergency Electrical Power Generation</div>
-                <div class="dx-req-text">Dual engine-driven generators and APU backup shall provide continuous regulated power including single-source failure conditions.</div>
-                <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>B</b> · Released</span></div>
+                <div class="dx-req-content">
+                  <div class="dx-req-top">
+                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0006452</span></span>
+                    <span class="cert-req-badge" id="sideAvrdStatus_TF-Req-0006452">BEKLİYOR</span>
+                  </div>
+                  <div class="dx-req-title">Automated Electrical Load Management &amp; Shedding</div>
+                  <div class="dx-req-text">The air vehicle shall automatically prioritize mission loads and shed non-essential electrical consumers via Solid-State Power Controllers (SPDU/SSPC) under degraded power conditions.</div>
+                  <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>C</b> · Released</span></div>
+                </div>
+              </div>
+
+              <div class="dx-req-obj" data-avrd-req="TF-Req-0009046" data-avrd-idx="1">
+                <div class="dx-req-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9.2" fill="#7ec4e2" stroke="#2c5368" stroke-width="1.2"/>
+                    <circle cx="12" cy="12" r="4.9" fill="none" stroke="#152b3b" stroke-width="1.2"/>
+                    <path d="M12 4.4V19.6M4.4 12H19.6" stroke="#152b3b" stroke-width="1.1"/>
+                  </svg>
+                </div>
+                <div class="dx-req-content">
+                  <div class="dx-req-top">
+                    <span class="dx-req-id-wrap"><span class="dx-req-id">TF-Req-0009046</span></span>
+                    <span class="cert-req-badge" id="sideAvrdStatus_TF-Req-0009046">BEKLİYOR</span>
+                  </div>
+                  <div class="dx-req-title">Cockpit Caution Alerting &amp; Built-In-Test (BIT)</div>
+                  <div class="dx-req-text">The air vehicle shall execute continuous electrical health monitoring (PBIT/CBIT), display crew advisories and cautions on cockpit MFDs, and log fault records to non-volatile memory (FDR).</div>
+                  <div class="dx-req-foot"><span>Type: <b>Requirement</b></span><span>Rev: <b>B</b> · Released</span></div>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
 
         <div class="hud-chip hud-tl">
           <div class="spec-line">
@@ -6293,6 +6548,107 @@
         return { bodyMesh, headMesh, legMesh, armRMesh, ringMesh, scanBuf };
       })();
 
+      // Articulated 3D Suit Customer & Aerospace Engineer (stand beside KAAN for Airvehicle Requirements design decisions!)
+      const avrdTeam3D = (() => {
+        // --- 1. Executive Customer in Tailored Dark Suit, White Shirt, Crimson Tie & Briefcase ---
+        const cb = createMeshBuilder();
+        // Standing trousers & polished dress shoes
+        cb.addTube([ 0.044, 0.252, 0.00], [ 0.048, 0.032, 0.00], 0.029, 0.023, 10, '#1e293b', 0.34, 0, 0);
+        cb.addTube([-0.044, 0.252, 0.00], [-0.048, 0.032, 0.00], 0.029, 0.023, 10, '#1e293b', 0.34, 0, 0);
+        cb.addBox( 0.048, 0.018, 0.022, 0.046, 0.032, 0.088, '#0b1120', 0.65, 0, 0);
+        cb.addBox(-0.048, 0.018, 0.022, 0.046, 0.032, 0.088, '#0b1120', 0.65, 0, 0);
+        // Suit lower hem & tailored charcoal-navy blazer
+        cb.addBox(0, 0.262, 0, 0.150, 0.068, 0.086, '#1e293b', 0.38, 0, 0);
+        cb.addBox(0, 0.366, 0, 0.168, 0.164, 0.092, '#1e293b', 0.42, 0, 0);
+        cb.addBox(0, 0.444, 0, 0.174, 0.028, 0.088, '#1e293b', 0.42, 0, 0);
+        // Crisp white dress shirt V-front + lapels + crimson silk tie
+        cb.addBox(0, 0.402, 0.046, 0.056, 0.096, 0.012, '#f8fafc', 0.55, 0.10, 0);
+        cb.addBox(-0.038, 0.398, 0.046, 0.024, 0.098, 0.014, '#334155', 0.42, 0, 0);
+        cb.addBox( 0.038, 0.398, 0.046, 0.024, 0.098, 0.014, '#334155', 0.42, 0, 0);
+        cb.addBox(0, 0.436, 0.053, 0.022, 0.018, 0.010, '#e11d48', 0.62, 0.18, 0);
+        cb.addBox(0, 0.378, 0.052, 0.018, 0.102, 0.009, '#e11d48', 0.62, 0.18, 0);
+        // White pocket square & golden lapel pin
+        cb.addBox( 0.056, 0.406, 0.048, 0.022, 0.010, 0.008, '#f8fafc', 0.60, 0.12, 0);
+        cb.addBox(-0.040, 0.414, 0.050, 0.010, 0.010, 0.008, '#fbbf24', 0.85, 0.30, 0);
+        // Left arm holding executive leather briefcase
+        cb.addTube([0.094, 0.424, 0.00], [0.110, 0.272, 0.010], 0.024, 0.020, 10, '#1e293b', 0.38, 0, 0);
+        cb.addCylinder(0.110, 0.264, 0.010, 0.020, 0.020, 0.014, 10, 'y', '#f8fafc', 0.55, 0.08, 0, true);
+        cb.addEllipsoid(0.112, 0.244, 0.012, 0.022, 0.024, 0.020, 8, 10, '#f3c69f', 0.30, 0, 0);
+        cb.addBox(0.132, 0.166, 0.014, 0.034, 0.116, 0.162, '#0f172a', 0.58, 0, 0);
+        cb.addBox(0.148, 0.194, 0.014, 0.008, 0.016, 0.032, '#fbbf24', 0.85, 0.28, 0);
+        cb.addBox(0.124, 0.230, 0.014, 0.012, 0.018, 0.056, '#334155', 0.50, 0, 0);
+        const custBodyMesh = cb.upload();
+
+        // Customer articulated head (pivots at neck y = 0.458) — neat executive hair, no helmet
+        const ch = createMeshBuilder();
+        ch.addCylinder(0, 0.006, 0, 0.028, 0.030, 0.018, 10, 'y', '#f8fafc', 0.55, 0.08, 0, true);
+        ch.addCylinder(0, 0.020, 0, 0.023, 0.025, 0.028, 10, 'y', '#eab88f', 0.25, 0, 0, true);
+        ch.addEllipsoid(0, 0.060, 0.005, 0.055, 0.062, 0.058, 10, 14, '#f3c69f', 0.28, 0, 0);
+        ch.addEllipsoid(0, 0.092, -0.004, 0.059, 0.042, 0.062, 10, 14, '#1c1917', 0.36, 0, 0);
+        ch.addBox(0, 0.066, 0.054, 0.072, 0.014, 0.014, '#0f172a', 0.72, 0.08, 0);
+        const custHeadMesh = ch.upload();
+
+        // Customer articulated right pointing arm (pivots at right shoulder [-0.094, 0.424, 0])
+        const ca = createMeshBuilder();
+        ca.addTube([0, 0, 0], [-0.012, -0.150, 0.016], 0.024, 0.020, 10, '#1e293b', 0.38, 0, 0);
+        ca.addCylinder(-0.012, -0.156, 0.017, 0.020, 0.020, 0.014, 10, 'y', '#f8fafc', 0.55, 0.08, 0, true);
+        ca.addEllipsoid(-0.014, -0.178, 0.022, 0.024, 0.026, 0.020, 8, 10, '#f3c69f', 0.30, 0.05, 0);
+        const custArmRMesh = ca.upload();
+
+        // --- 2. Aerospace Engineer in Steel-Blue Technical Jacket, ID Badge & Glowing CAD Tablet ---
+        const eb = createMeshBuilder();
+        eb.addTube([ 0.044, 0.248, 0.00], [ 0.046, 0.032, 0.00], 0.029, 0.024, 10, '#334155', 0.32, 0, 0);
+        eb.addTube([-0.044, 0.248, 0.00], [-0.046, 0.032, 0.00], 0.029, 0.024, 10, '#334155', 0.32, 0, 0);
+        eb.addBox( 0.046, 0.018, 0.020, 0.048, 0.034, 0.088, '#1e293b', 0.45, 0, 0);
+        eb.addBox(-0.046, 0.018, 0.020, 0.048, 0.034, 0.088, '#1e293b', 0.45, 0, 0);
+        // Belt & aerospace blue technical jacket
+        eb.addBox(0, 0.256, 0, 0.146, 0.056, 0.084, '#1e293b', 0.35, 0, 0);
+        eb.addBox(0, 0.356, 0, 0.162, 0.156, 0.094, '#0369a1', 0.46, 0.08, 0);
+        eb.addBox(0, 0.436, 0, 0.158, 0.028, 0.084, '#0c4a6e', 0.44, 0.06, 0);
+        // Cyan lanyard + white ID badge on chest
+        eb.addBox(0, 0.414, 0.049, 0.036, 0.056, 0.008, '#38bdf8', 0.72, 0.26, 0);
+        eb.addBox(0, 0.372, 0.051, 0.034, 0.040, 0.009, '#f8fafc', 0.62, 0.16, 0);
+        // Left arm holding glowing cyan CAD blueprint tablet in front (+Z)
+        eb.addTube([0.092, 0.415, 0.00], [0.104, 0.346, 0.048], 0.023, 0.021, 10, '#0369a1', 0.42, 0, 0);
+        eb.addTube([0.104, 0.346, 0.048], [0.068, 0.340, 0.132], 0.020, 0.018, 10, '#0284c7', 0.42, 0, 0);
+        eb.addBox(0.052, 0.358, 0.162, 0.104, 0.082, 0.014, '#0f172a', 0.65, 0, 0);
+        eb.addBox(0.052, 0.358, 0.170, 0.088, 0.066, 0.006, '#38bdf8', 0.90, 0.78, 0);
+        const engBodyMesh = eb.upload();
+
+        // Engineer articulated head (pivots at neck y = 0.450)
+        const eh = createMeshBuilder();
+        eh.addCylinder(0, 0.008, 0, 0.024, 0.026, 0.034, 10, 'y', '#eab88f', 0.25, 0, 0, true);
+        eh.addEllipsoid(0, 0.052, 0.005, 0.055, 0.061, 0.057, 10, 14, '#f3c69f', 0.28, 0, 0);
+        eh.addEllipsoid(0, 0.084, -0.005, 0.058, 0.040, 0.061, 10, 14, '#292524', 0.32, 0, 0);
+        eh.addBox(0, 0.058, 0.054, 0.074, 0.014, 0.012, '#38bdf8', 0.85, 0.42, 0);
+        const engHeadMesh = eh.upload();
+
+        // Engineer articulated right arm (pivots at right shoulder [-0.092, 0.415, 0])
+        const ea = createMeshBuilder();
+        ea.addTube([0, 0, 0], [-0.012, -0.156, 0.018], 0.023, 0.020, 10, '#0369a1', 0.42, 0, 0);
+        ea.addEllipsoid(-0.014, -0.176, 0.022, 0.025, 0.027, 0.021, 8, 10, '#f3c69f', 0.32, 0.05, 0);
+        const engArmRMesh = ea.upload();
+
+        // Concentric ground ring mesh (reused for Customer amber ring & Engineer cyan ring)
+        const ringB = createLineBuilder();
+        for (const r of [0.14, 0.19]) {
+          const pts = [];
+          for (let i = 0; i < 28; i++) {
+            const a = (i / 28) * Math.PI * 2;
+            pts.push([Math.cos(a) * r, 0.004, Math.sin(a) * r]);
+          }
+          ringB.addPolyline(pts, true);
+        }
+        const ringMesh = ringB.upload();
+
+        // Dynamic 3D CAD projection ray buffer (2 vertices: Engineer tablet -> KAAN feature)
+        const rayBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, rayBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(6), gl.DYNAMIC_DRAW);
+
+        return { custBodyMesh, custHeadMesh, custArmRMesh, engBodyMesh, engHeadMesh, engArmRMesh, ringMesh, rayBuf };
+      })();
+
       // =========================================================================
       // 1B. SELF-CONTAINED WEBGL 3D FLIGHT SIMULATOR (6-DOF + ANIMATED PILOT + DOME)
       // Same textureless aerospace CAD cutaway style as KAAN!
@@ -8206,6 +8562,9 @@
 
       function setCertCardOpen(open) {
         certDrawerOpen = !!open;
+        if (certDrawerOpen && typeof setAvrdCardOpen === 'function' && avrdOpen) {
+          setAvrdCardOpen(false);
+        }
         if (certFloatCard) certFloatCard.classList.toggle('collapsed', !certDrawerOpen);
         if (certFloatHead) certFloatHead.setAttribute('aria-expanded', String(certDrawerOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('cert-open', certDrawerOpen);
@@ -8414,6 +8773,342 @@
       refreshCertUI();
 
       // =========================================================================
+      // 5C. FLOATING AIRVEHICLE REQUIREMENTS BOX + 3D CUSTOMER & ENGINEER DESIGN SESSION
+      // =========================================================================
+      const avrdFloatCard = document.getElementById('avrdFloatCard');
+      const avrdFloatHead = document.getElementById('avrdFloatHead');
+      const avrdProgPill = document.getElementById('avrdProgPill');
+      const btnAvrdAnimPlay = document.getElementById('btnAvrdAnimPlay');
+      const btnAvrdAnimReset = document.getElementById('btnAvrdAnimReset');
+      const avrd3dOverlay = document.getElementById('avrd3dOverlay');
+      const sideAvrdReqEls = Array.from(document.querySelectorAll('#avrdFloatCard .dx-req-obj'));
+
+      // Standing coordinates on hangar floor (clear of KAAN wing/nose & Dual-Mode simulator, optimal from isoFront)
+      const CUST_POS = [1.14, Y_GROUND, 1.04];
+      const ENG_POS  = [1.46, Y_GROUND, 0.56];
+
+      const AVRD_STEPS = [
+        {
+          idx: 0, reqId: 'TF-Req-0005193', group: 4,
+          anchor3d: [0.00, 0.18, 0.42],
+          tagLabel: 'STEALTH GÖVDE ✓',
+          tagPending: 'GÖVDE FORMU...',
+          custLine: 'Kırık hatlı, düşük görünürlüklü stealth gövde olsun!',
+          engLine: 'Anlaşıldı · Stealth gövde formu işlendi ✓'
+        },
+        {
+          idx: 1, reqId: 'TF-Req-0009046', group: 5,
+          anchor3d: [0.00, 0.06, 1.50],
+          tagLabel: 'AESA RADAR + IRST ✓',
+          tagPending: 'BURUN & RADAR...',
+          custLine: 'Burunda uzun menzilli AESA radar ve IRST sensör olsun!',
+          engLine: 'Tamam · AESA Radar & BIT beslemesi eklendi ✓'
+        },
+        {
+          idx: 2, reqId: 'TF-Req-0006452', group: 3,
+          anchor3d: [0.92, 0.06, -0.68],
+          tagLabel: 'YAMUK KANAT · EHA ✓',
+          tagPending: 'KANAT GEOMETRİSİ...',
+          custLine: 'Kanatlar yamuk formda, akıllı SSPC/EHA kontrollü olsun!',
+          engLine: 'Onaylandı · Yamuk kanat & yük yönetimi eklendi ✓'
+        },
+        {
+          idx: 3, reqId: 'TF-Req-0005193', group: 1,
+          anchor3d: [0.00, 0.10, -1.36],
+          tagLabel: 'ÇİFT MOTOR · GEN-1/2 ✓',
+          tagPending: 'MOTOR SAYISI...',
+          custLine: 'Tek motor riskli — çift motor ve çift jeneratör olsun!',
+          engLine: 'Kesinlikle · Çift Motor + GEN-1/2 onaylandı ✓'
+        },
+        {
+          idx: 4, reqId: 'TF-Req-0001837', group: 6,
+          anchor3d: [0.00, 0.25, 0.85],
+          tagLabel: 'OTONOM START · KOKPİT ✓',
+          tagPending: 'KOKPİT & START...',
+          custLine: 'Yer desteksiz otonom başlasın, tam dijital kokpit!',
+          engLine: 'Hazır · Otonom APU/Batarya + MFD Kokpit OK ✓'
+        }
+      ];
+
+      // Floating design feature stamps projected onto KAAN during the Customer & Engineer meeting
+      const avrd3dTagEls = AVRD_STEPS.map((s) => {
+        const el = document.createElement('div');
+        el.className = 'avrd-3d-tag';
+        el.textContent = s.tagLabel;
+        if (avrd3dOverlay) avrd3dOverlay.appendChild(el);
+        return el;
+      });
+
+      // Speech bubbles above the 3D Suit Customer and 3D Aerospace Engineer
+      const avrdCustBubbleEl = document.createElement('div');
+      avrdCustBubbleEl.className = 'avrd-3d-bubble customer';
+      avrdCustBubbleEl.innerHTML = '<span class="avrd-speaker-role">Müşteri</span><span class="avrd-speaker-text"></span>';
+      if (avrd3dOverlay) avrd3dOverlay.appendChild(avrdCustBubbleEl);
+      const avrdCustTextEl = avrdCustBubbleEl.querySelector('.avrd-speaker-text');
+
+      const avrdEngBubbleEl = document.createElement('div');
+      avrdEngBubbleEl.className = 'avrd-3d-bubble engineer';
+      avrdEngBubbleEl.innerHTML = '<span class="avrd-speaker-role">Mühendis</span><span class="avrd-speaker-text"></span>';
+      if (avrd3dOverlay) avrd3dOverlay.appendChild(avrdEngBubbleEl);
+      const avrdEngTextEl = avrdEngBubbleEl.querySelector('.avrd-speaker-text');
+
+      let avrdOpen = false;
+      let avrdAnimPaused = false;
+      let avrdStepIdx = 0;
+      let avrdPhase = 'customer'; // 'customer' | 'engineer' | 'complete'
+      let avrdPhaseTime = 0;
+      let avrdDecided = AVRD_STEPS.map(() => false);
+      let avrdActiveGroup = 0;
+      let avrdPulse = 0;
+
+      // 3D Suit Customer & Aerospace Engineer Kinematic State
+      let custYaw = Math.atan2(AVRD_STEPS[0].anchor3d[0] - CUST_POS[0], AVRD_STEPS[0].anchor3d[2] - CUST_POS[2]);
+      let custArmAngle = -0.20;
+      let custArmSweepY = 0;
+      let custHeadYaw = 0;
+      let engYaw = Math.atan2(CUST_POS[0] - ENG_POS[0], CUST_POS[2] - ENG_POS[2]);
+      let engArmAngle = -0.25;
+      let engHeadPitch = 0;
+
+      const AVRD_CUST_DUR = 2.25;
+      const AVRD_ENG_DUR = 2.15;
+      const AVRD_COMPLETE_HOLD = 3.00;
+
+      function refreshAvrdUI() {
+        const doneCount = avrdDecided.filter(Boolean).length;
+        if (avrdProgPill) {
+          avrdProgPill.textContent = `${doneCount}/${AVRD_STEPS.length} KARAR`;
+        }
+        const cur = AVRD_STEPS[Math.min(avrdStepIdx, AVRD_STEPS.length - 1)];
+
+        sideAvrdReqEls.forEach((reqEl) => {
+          const rId = reqEl.dataset.avrdReq;
+          const badge = document.getElementById(`sideAvrdStatus_${rId}`);
+          const related = AVRD_STEPS.filter(s => s.reqId === rId);
+          const isActive = avrdOpen && avrdPhase !== 'complete' && related.some(s => s.idx === avrdStepIdx);
+          const allDone = related.length > 0 && related.every(s => avrdDecided[s.idx]);
+          reqEl.classList.toggle('cert-scanning', isActive);
+          reqEl.classList.toggle('cert-passed', allDone && !isActive);
+          if (badge) {
+            badge.classList.toggle('scanning', isActive);
+            badge.classList.toggle('ok', allDone && !isActive);
+            badge.textContent = (allDone && !isActive) ? 'ONAYLANDI ✓' : (isActive ? (avrdPhase === 'customer' ? 'TALEP...' : 'İŞLENİYOR...') : 'BEKLİYOR');
+          }
+        });
+
+        if (!avrdOpen || avrdPhase === 'complete') {
+          avrdActiveGroup = 0;
+        } else if (cur) {
+          avrdActiveGroup = cur.group;
+        }
+      }
+
+      function resetAvrdDesign() {
+        avrdStepIdx = 0;
+        avrdPhase = 'customer';
+        avrdPhaseTime = 0;
+        avrdDecided = AVRD_STEPS.map(() => false);
+        avrdPulse = 0.85;
+        custYaw = Math.atan2(AVRD_STEPS[0].anchor3d[0] - CUST_POS[0], AVRD_STEPS[0].anchor3d[2] - CUST_POS[2]);
+        engYaw = Math.atan2(CUST_POS[0] - ENG_POS[0], CUST_POS[2] - ENG_POS[2]);
+        custArmAngle = -0.20;
+        custArmSweepY = 0;
+        custHeadYaw = 0;
+        engArmAngle = -0.25;
+        engHeadPitch = 0;
+        refreshAvrdUI();
+      }
+
+      function jumpAvrdToStep(idx) {
+        avrdStepIdx = Math.max(0, Math.min(AVRD_STEPS.length - 1, idx));
+        avrdPhase = 'customer';
+        avrdPhaseTime = 0;
+        avrdDecided[avrdStepIdx] = false;
+        avrdPulse = 0.85;
+        refreshAvrdUI();
+      }
+
+      function setAvrdCardOpen(open) {
+        avrdOpen = !!open;
+        if (avrdOpen && certDrawerOpen) {
+          setCertCardOpen(false);
+        }
+        if (avrdFloatCard) avrdFloatCard.classList.toggle('collapsed', !avrdOpen);
+        if (avrdFloatHead) avrdFloatHead.setAttribute('aria-expanded', String(avrdOpen));
+        if (avrd3dOverlay) avrd3dOverlay.classList.toggle('active', avrdOpen && showAircraft);
+        if (avrdOpen) {
+          avrdAnimPaused = false;
+          if (btnAvrdAnimPlay) btnAvrdAnimPlay.textContent = '❚❚';
+          resetAvrdDesign();
+        } else {
+          avrdActiveGroup = 0;
+        }
+      }
+
+      if (avrdFloatHead) {
+        avrdFloatHead.addEventListener('click', (e) => {
+          if (e.target.closest('.cert-mini-btn')) return;
+          setAvrdCardOpen(!avrdOpen);
+        });
+        avrdFloatHead.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setAvrdCardOpen(!avrdOpen); }
+        });
+      }
+      if (btnAvrdAnimPlay) {
+        btnAvrdAnimPlay.addEventListener('click', (e) => {
+          e.stopPropagation();
+          avrdAnimPaused = !avrdAnimPaused;
+          btnAvrdAnimPlay.textContent = avrdAnimPaused ? '▶' : '❚❚';
+        });
+      }
+      if (btnAvrdAnimReset) {
+        btnAvrdAnimReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          resetAvrdDesign();
+        });
+      }
+
+      sideAvrdReqEls.forEach((reqEl) => {
+        reqEl.addEventListener('click', () => jumpAvrdToStep(parseInt(reqEl.dataset.avrdIdx, 10) || 0));
+      });
+
+      function updateAvrdDesign(dt) {
+        avrdPulse = Math.max(0, avrdPulse - dt * 1.3);
+        if (!avrdOpen || avrdAnimPaused || dt <= 0) return;
+
+        const cur = AVRD_STEPS[Math.min(avrdStepIdx, AVRD_STEPS.length - 1)];
+        avrdPhaseTime += dt;
+
+        const yawCustToPlane = cur ? Math.atan2(cur.anchor3d[0] - CUST_POS[0], cur.anchor3d[2] - CUST_POS[2]) : -2.1;
+        const yawCustToEng   = Math.atan2(ENG_POS[0] - CUST_POS[0], ENG_POS[2] - CUST_POS[2]);
+        const yawEngToPlane  = cur ? Math.atan2(cur.anchor3d[0] - ENG_POS[0], cur.anchor3d[2] - ENG_POS[2]) : -2.0;
+        const yawEngToCust   = Math.atan2(CUST_POS[0] - ENG_POS[0], CUST_POS[2] - ENG_POS[2]);
+
+        if (avrdPhase === 'customer') {
+          // Customer faces KAAN feature & points expressively; Engineer turns to listen & takes notes on CAD tablet
+          custYaw = turnToward(custYaw, yawCustToPlane, dt * 7.5);
+          engYaw  = turnToward(engYaw, yawEngToCust, dt * 7.0);
+          custArmAngle += ((-1.58 + Math.sin(avrdPhaseTime * 6.5) * 0.14) - custArmAngle) * Math.min(1, dt * 10);
+          custArmSweepY = Math.sin(avrdPhaseTime * 4.2) * 0.18;
+          custHeadYaw   = Math.sin(avrdPhaseTime * 3.1) * 0.14;
+          engArmAngle  += (-0.82 - engArmAngle) * Math.min(1, dt * 9);
+          engHeadPitch  = Math.sin(avrdPhaseTime * 5.2) * 0.08;
+          avrdPulse = 0.35 + 0.25 * Math.sin(elapsed * 6.0);
+
+          if (avrdPhaseTime >= AVRD_CUST_DUR) {
+            avrdPhase = 'engineer';
+            avrdPhaseTime = 0;
+            avrdDecided[avrdStepIdx] = true;
+            avrdPulse = 1.0;
+            refreshAvrdUI();
+          }
+        } else if (avrdPhase === 'engineer') {
+          // Engineer turns to KAAN, projects glowing CAD ray from tablet, nods & raises confirming arm; Customer watches
+          const watchYaw = turnToward(yawCustToPlane, yawCustToEng, 0.28);
+          custYaw = turnToward(custYaw, watchYaw, dt * 6.0);
+          engYaw  = turnToward(engYaw, yawEngToPlane, dt * 8.5);
+          custArmAngle += (-0.22 - custArmAngle) * Math.min(1, dt * 9);
+          custArmSweepY += (0 - custArmSweepY) * Math.min(1, dt * 10);
+          custHeadYaw   += (0 - custHeadYaw) * Math.min(1, dt * 10);
+          engArmAngle  += (-2.05 - engArmAngle) * Math.min(1, dt * 9.5);
+          engHeadPitch  = Math.sin(avrdPhaseTime * 9.5) * 0.18;
+          avrdPulse = 0.55 + 0.35 * Math.sin(elapsed * 7.5);
+
+          if (avrdPhaseTime >= AVRD_ENG_DUR) {
+            if (avrdStepIdx + 1 < AVRD_STEPS.length) {
+              avrdStepIdx += 1;
+              avrdPhase = 'customer';
+              avrdPhaseTime = 0;
+              avrdPulse = 0.85;
+              refreshAvrdUI();
+            } else {
+              avrdPhase = 'complete';
+              avrdPhaseTime = 0;
+              refreshAvrdUI();
+            }
+          }
+        } else if (avrdPhase === 'complete') {
+          // Both face each other with approving gestures
+          custYaw = turnToward(custYaw, yawCustToEng, dt * 6.5);
+          engYaw  = turnToward(engYaw, yawEngToCust, dt * 6.5);
+          custArmAngle += (-2.20 - custArmAngle) * Math.min(1, dt * 8);
+          custArmSweepY += (0 - custArmSweepY) * Math.min(1, dt * 10);
+          custHeadYaw   += (0 - custHeadYaw) * Math.min(1, dt * 10);
+          engArmAngle  += (-2.25 - engArmAngle) * Math.min(1, dt * 8);
+          engHeadPitch  = Math.sin(avrdPhaseTime * 6.0) * 0.12;
+
+          if (avrdPhaseTime >= AVRD_COMPLETE_HOLD) {
+            resetAvrdDesign();
+          }
+        }
+      }
+
+      function syncAvrd3DOverlay() {
+        if (!avrd3dOverlay) return;
+        const active = avrdOpen && showAircraft && !traceMode && !!latestMVP;
+        avrd3dOverlay.classList.toggle('active', active);
+        if (!active) return;
+
+        const vwO = Math.max(1, viewport.clientWidth);
+        const vhO = Math.max(1, viewport.clientHeight);
+
+        AVRD_STEPS.forEach((s, idx) => {
+          const el = avrd3dTagEls[idx];
+          if (!el) return;
+          const p = project3D(s.anchor3d, latestMVP, vwO, vhO);
+          const isDiscussing = (avrdPhase === 'customer' && avrdStepIdx === idx);
+          const isLocked = avrdDecided[idx];
+          if (!p || (!isDiscussing && !isLocked)) {
+            el.classList.remove('visible');
+            return;
+          }
+          el.style.left = `${p.x.toFixed(1)}px`;
+          el.style.top = `${p.y.toFixed(1)}px`;
+          el.classList.add('visible');
+          el.classList.toggle('discussing', isDiscussing && !isLocked);
+          el.classList.toggle('locked', isLocked);
+          el.textContent = isLocked ? s.tagLabel : s.tagPending;
+        });
+
+        const cur = AVRD_STEPS[Math.min(avrdStepIdx, AVRD_STEPS.length - 1)];
+
+        // Customer speech bubble above Suit Customer's head
+        const pCust = project3D([CUST_POS[0], Y_GROUND + 0.67, CUST_POS[2]], latestMVP, vwO, vhO);
+        const showCust = pCust && (avrdPhase === 'customer' || avrdPhase === 'complete');
+        if (showCust && cur) {
+          avrdCustBubbleEl.style.left = `${pCust.x.toFixed(1)}px`;
+          avrdCustBubbleEl.style.top = `${pCust.y.toFixed(1)}px`;
+          avrdCustBubbleEl.classList.add('visible');
+          if (avrdCustTextEl) {
+            avrdCustTextEl.textContent = avrdPhase === 'complete'
+              ? 'Harika! KAAN konfigürasyonu onaylandı ✓'
+              : cur.custLine;
+          }
+        } else {
+          avrdCustBubbleEl.classList.remove('visible');
+        }
+
+        // Engineer speech bubble above Engineer's head
+        const pEng = project3D([ENG_POS[0], Y_GROUND + 0.67, ENG_POS[2]], latestMVP, vwO, vhO);
+        const showEng = pEng && (avrdPhase === 'engineer' || avrdPhase === 'complete');
+        if (showEng && cur) {
+          avrdEngBubbleEl.style.left = `${pEng.x.toFixed(1)}px`;
+          avrdEngBubbleEl.style.top = `${pEng.y.toFixed(1)}px`;
+          avrdEngBubbleEl.classList.add('visible');
+          avrdEngBubbleEl.classList.toggle('confirmed', avrdPhase === 'complete');
+          if (avrdEngTextEl) {
+            avrdEngTextEl.textContent = avrdPhase === 'complete'
+              ? 'AVRD donduruldu · 5/5 tasarım kararı işlendi ✓'
+              : cur.engLine;
+          }
+        } else {
+          avrdEngBubbleEl.classList.remove('visible');
+        }
+      }
+
+      refreshAvrdUI();
+
+      // =========================================================================
       // 6. MAIN RENDER & SIMULATION LOOP
       // =========================================================================
       let lastTime = performance.now(), elapsed = 0;
@@ -8433,6 +9128,7 @@
         simGroundPulse = Math.max(0, simGroundPulse - simDt * 2.2);
         simGroundTime += simDt;
         updateCertInspection(simDt);
+        updateAvrdDesign(simDt);
         if (autoRotate && !isDragging && !globalPaused) targetYaw += simDt * 0.28;
 
         const k = Math.min(1, dt * 8.5);
@@ -8450,8 +9146,12 @@
         let targetOcc = 0;
         let targetLeftOcc = 0;
         let targetExtraDist = 0;
+        const leftBoxOpen = certDrawerOpen || avrdOpen;
         if (certDrawerOpen && certFloatCard) {
-          targetLeftOcc = Math.min(vw * 0.40, (certFloatCard.offsetWidth || 344) + 20);
+          targetLeftOcc = Math.min(vw * 0.40, (certFloatCard.offsetWidth || 336) + 20);
+        } else if (avrdOpen && avrdFloatCard) {
+          const avrdRightEdge = (avrdFloatCard.offsetLeft || 254) + (avrdFloatCard.offsetWidth || 336) + 24;
+          targetLeftOcc = Math.min(vw * 0.45, avrdRightEdge);
         }
         if (dispatchOpen) {
           const nomDispW = (showAircraft ? dispatchBox.offsetWidth : dispatchRehostedBox.offsetWidth) || 260;
@@ -8460,12 +9160,12 @@
           const nomOcc = managerOpen ? (nomDispW + gapPx + nomMgrW + 24) : (nomDispW + 28);
           targetOcc = Math.min(vw * 0.64, nomOcc);
         }
-        if (dispatchOpen || certDrawerOpen) {
+        if (dispatchOpen || leftBoxOpen) {
           const availW = Math.max(220, vw - targetOcc - targetLeftOcc);
           const nomSceneW = dual ? 780 : 620;
           const fitRatio = Math.max(1.0, nomSceneW / availW);
           if (dispatchOpen) {
-            targetExtraDist = managerOpen ? (0.75 + (fitRatio - 1.0) * 3.2) : (0.20 + (dual || certDrawerOpen ? (fitRatio - 1.0) * 2.4 : 0));
+            targetExtraDist = managerOpen ? (0.75 + (fitRatio - 1.0) * 3.2) : (0.20 + (dual || leftBoxOpen ? (fitRatio - 1.0) * 2.4 : 0));
           } else {
             targetExtraDist = 0.25 + (fitRatio - 1.0) * 2.2;
           }
@@ -8481,7 +9181,7 @@
           sim3D.render(dt, (leftOccupiedPx - occupiedPx) / vw, globalPaused);
         }
 
-        // Render 3D KAAN Aircraft (+ Ground-Mounted 3D Simulator + Walking 3D Certification Inspector)
+        // Render 3D KAAN Aircraft (+ Ground-Mounted 3D Simulator + Walking 3D Inspector / Design Team)
         if (showAircraft) {
           gl.viewport(0, 0, canvas.width, canvas.height);
           gl.clearColor(0, 0, 0, 0);
@@ -8551,12 +9251,32 @@
             inspArmRMV = mat4Multiply(inspArmRMV, mat4RotateX(inspArmAngle));
           }
 
-          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : 0);
-          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : 0);
-          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : 0);
+          // Precompute 3D Suit Customer & Aerospace Engineer transforms when Airvehicle Requirements box is open
+          let custGroundMV = null, custRootMV = null, custHeadMV = null, custArmRMV = null;
+          let engGroundMV = null, engRootMV = null, engHeadMV = null, engArmRMV = null;
+          if (avrdOpen) {
+            custGroundMV = mat4Multiply(mv, mat4Translate(CUST_POS[0], Y_GROUND, CUST_POS[2]));
+            custRootMV   = mat4Multiply(custGroundMV, mat4RotateY(custYaw));
+            custHeadMV   = mat4Multiply(custRootMV, mat4Translate(0, 0.458, 0));
+            if (Math.abs(custHeadYaw) > 0.001) custHeadMV = mat4Multiply(custHeadMV, mat4RotateY(custHeadYaw));
+            custArmRMV   = mat4Multiply(custRootMV, mat4Translate(-0.094, 0.424, 0));
+            if (Math.abs(custArmSweepY) > 0.001) custArmRMV = mat4Multiply(custArmRMV, mat4RotateY(custArmSweepY));
+            custArmRMV   = mat4Multiply(custArmRMV, mat4RotateX(custArmAngle));
+
+            engGroundMV  = mat4Multiply(mv, mat4Translate(ENG_POS[0], Y_GROUND, ENG_POS[2]));
+            engRootMV    = mat4Multiply(engGroundMV, mat4RotateY(engYaw));
+            engHeadMV    = mat4Multiply(engRootMV, mat4Translate(0, 0.450, 0));
+            if (Math.abs(engHeadPitch) > 0.001) engHeadMV = mat4Multiply(engHeadMV, mat4RotateX(engHeadPitch));
+            engArmRMV    = mat4Multiply(engRootMV, mat4Translate(-0.092, 0.415, 0));
+            engArmRMV    = mat4Multiply(engArmRMV, mat4RotateX(engArmAngle));
+          }
+
+          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : 0));
+          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : 0));
+          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : 0));
           gl.enable(gl.DEPTH_TEST);
 
-          // Pass 0: Ground Grid & Contact Rings (+ Inspector Ground Ring)
+          // Pass 0: Ground Grid & Contact Rings (+ Inspector / Design Team Ground Rings)
           gl.useProgram(lineProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
           gl.uniformMatrix4fv(lLoc.uProj, false, proj); gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
@@ -8576,9 +9296,19 @@
               drawLines(certInspector3D.ringMesh, 0.98, 0.75, 0.16, 0.78);
             }
           }
+          if (avrdOpen && custGroundMV && engGroundMV) {
+            gl.uniformMatrix4fv(lLoc.uModelView, false, custGroundMV);
+            drawLines(avrdTeam3D.ringMesh, 0.98, 0.75, 0.18, avrdPhase === 'customer' ? 0.92 : 0.48);
+            gl.uniformMatrix4fv(lLoc.uModelView, false, engGroundMV);
+            if (avrdPhase === 'complete') {
+              drawLines(avrdTeam3D.ringMesh, 0.20, 0.88, 0.62, 0.88);
+            } else {
+              drawLines(avrdTeam3D.ringMesh, 0.22, 0.78, 0.98, avrdPhase === 'engineer' ? 0.92 : 0.48);
+            }
+          }
           gl.depthMask(true);
 
-          // Pass 1: Opaque Equipment + Harnesses + Landing Gear (+ Ground Simulator + 3D Walking Inspector)
+          // Pass 1: Opaque Equipment + Harnesses + Landing Gear (+ Ground Simulator + 3D Inspector / Design Team)
           gl.useProgram(solidProg);
           gl.disable(gl.BLEND); gl.depthMask(true);
           gl.uniformMatrix4fv(sLoc.uProj, false, proj); gl.uniformMatrix4fv(sLoc.uModelView, false, mv);
@@ -8635,6 +9365,31 @@
             bindSolid(certInspector3D.armRMesh); gl.drawArrays(gl.TRIANGLES, 0, certInspector3D.armRMesh.count);
           }
 
+          if (avrdOpen && custRootMV && engRootMV) {
+            gl.uniform1f(sLoc.uRimWeight, 0.22);
+            gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
+
+            // Render Suit Customer
+            gl.uniformMatrix4fv(sLoc.uModelView, false, custRootMV);
+            bindSolid(avrdTeam3D.custBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdTeam3D.custBodyMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, custHeadMV);
+            bindSolid(avrdTeam3D.custHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdTeam3D.custHeadMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, custArmRMV);
+            bindSolid(avrdTeam3D.custArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdTeam3D.custArmRMesh.count);
+
+            // Render Aerospace Engineer
+            gl.uniformMatrix4fv(sLoc.uModelView, false, engRootMV);
+            bindSolid(avrdTeam3D.engBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdTeam3D.engBodyMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, engHeadMV);
+            bindSolid(avrdTeam3D.engHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdTeam3D.engHeadMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, engArmRMV);
+            bindSolid(avrdTeam3D.engArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdTeam3D.engArmRMesh.count);
+          }
+
           // Pass 2: Translucent CAD Shell (+ Simulator Projection Dome)
           gl.useProgram(solidProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
@@ -8651,7 +9406,7 @@
             bindSolid(simGround.domeMesh); gl.drawArrays(gl.TRIANGLES, 0, simGround.domeMesh.count);
           }
 
-          // Pass 3: Crisp CAD Wireframe Lines (+ Simulator Dome Ribs & Inspector 3D Scan Beam)
+          // Pass 3: Crisp CAD Wireframe Lines (+ Simulator Dome Ribs & Inspector / Design Rays)
           gl.useProgram(lineProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
           gl.uniformMatrix4fv(lLoc.uProj, false, proj); gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
@@ -8685,6 +9440,26 @@
               gl.drawArrays(gl.LINES, 0, 2);
             }
           }
+          if (avrdOpen && (avrdPhase === 'customer' || avrdPhase === 'engineer')) {
+            const curStep = AVRD_STEPS[Math.min(avrdStepIdx, AVRD_STEPS.length - 1)];
+            if (curStep) {
+              const isEng = avrdPhase === 'engineer';
+              const srcX = isEng ? (ENG_POS[0] + Math.sin(engYaw) * 0.16) : (CUST_POS[0] + Math.sin(custYaw) * 0.18);
+              const srcY = Y_GROUND + (isEng ? 0.36 : 0.42);
+              const srcZ = isEng ? (ENG_POS[2] + Math.cos(engYaw) * 0.16) : (CUST_POS[2] + Math.cos(custYaw) * 0.18);
+              gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
+              gl.bindBuffer(gl.ARRAY_BUFFER, avrdTeam3D.rayBuf);
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([srcX, srcY, srcZ, curStep.anchor3d[0], curStep.anchor3d[1], curStep.anchor3d[2]]));
+              gl.enableVertexAttribArray(lLoc.aPos);
+              gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+              if (isEng) {
+                gl.uniform4f(lLoc.uLineColor, 0.22, 0.84, 0.98, 0.92);
+              } else {
+                gl.uniform4f(lLoc.uLineColor, 0.98, 0.76, 0.20, 0.80);
+              }
+              gl.drawArrays(gl.LINES, 0, 2);
+            }
+          }
           gl.depthMask(true); gl.disable(gl.BLEND);
 
           // Pass 4: Project 3D Anchors (KAAN EPS Units + Ground Simulator Cockpit)
@@ -8696,6 +9471,7 @@
         }
 
         syncCert3DOverlay();
+        syncAvrd3DOverlay();
 
         calloutSvg.style.display = (showAircraft && showLabels) ? 'block' : 'none';
         if (showAircraft && showLabels && latestMVP) {
