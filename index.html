@@ -5011,15 +5011,15 @@
           desc: 'Simülatör Elektrik Güç & Kokpit Modeli',
           color: '#2dd4bf',
           glow: 'rgba(45, 212, 191, 0.45)',
-          anchor: [-1.84, 0.14, -0.05],
+          anchor: [-1.88, 0.14, -0.05],
           hitPoints: [
-            [-2.02, -0.34, -0.05],
-            [-2.02,  0.10, -0.05],
-            [-2.02,  0.52, -0.05],
-            [-2.40,  0.10, -0.05],
-            [-1.64,  0.10, -0.05],
-            [-2.02,  0.10,  0.33],
-            [-2.02,  0.10, -0.43]
+            [-2.08, -0.34, -0.05],
+            [-2.08,  0.10, -0.05],
+            [-2.08,  0.56, -0.05],
+            [-2.48,  0.10, -0.05],
+            [-1.68,  0.10, -0.05],
+            [-2.08,  0.10,  0.35],
+            [-2.08,  0.10, -0.45]
           ],
           labelOffset: [-48, -36],
           signals: [
@@ -5655,7 +5655,7 @@
       const contactMesh = contactB.upload();
 
       // Extended Hangar/Apron Grid + Ground-Mounted 3D Flight Simulator (Dual Mode: beside KAAN on Y_GROUND!)
-      const SIM_GROUND_X = -2.02;
+      const SIM_GROUND_X = -2.08;
       const SIM_GROUND_Z = -0.05;
       const SIM_GROUND_SCALE = 0.62;
       const SIM_GROUND_Y = Y_GROUND + 0.86 * SIM_GROUND_SCALE;
@@ -5672,13 +5672,13 @@
         for (let i = 0; i < segs; i++) { const a = (i / segs) * Math.PI * 2; pts.push([cx + Math.cos(a) * r, Y_GROUND + 0.002, cz + Math.sin(a) * r]); }
         simContactB.addPolyline(pts, true);
       }
-      addSimPadRing(SIM_GROUND_X, SIM_GROUND_Z, 0.63, 36);
-      addSimPadRing(SIM_GROUND_X, SIM_GROUND_Z, 0.72, 36);
+      addSimPadRing(SIM_GROUND_X, SIM_GROUND_Z, 0.66, 36);
+      addSimPadRing(SIM_GROUND_X, SIM_GROUND_Z, 0.77, 36);
       for (let k = 0; k < 4; k++) {
         const a = (k / 4) * Math.PI * 2;
         simContactB.addLine(
-          [SIM_GROUND_X + Math.cos(a) * 0.72, Y_GROUND + 0.002, SIM_GROUND_Z + Math.sin(a) * 0.72],
-          [SIM_GROUND_X + Math.cos(a) * 0.80, Y_GROUND + 0.002, SIM_GROUND_Z + Math.sin(a) * 0.80]
+          [SIM_GROUND_X + Math.cos(a) * 0.77, Y_GROUND + 0.002, SIM_GROUND_Z + Math.sin(a) * 0.77],
+          [SIM_GROUND_X + Math.cos(a) * 0.84, Y_GROUND + 0.002, SIM_GROUND_Z + Math.sin(a) * 0.84]
         );
       }
       const simContactMesh = simContactB.upload();
@@ -5750,16 +5750,19 @@
         // Translucent Cutaway Projection Dome + CAD Wireframe Ribs + Artificial Horizon
         const dm = createMeshBuilder();
         const domeW = createLineBuilder();
-        const domeR = 1.15;
+        const domeR = 1.24;
         const dPt = (el, az) => [domeR * Math.cos(el) * Math.cos(az), domeR * Math.sin(el) + 0.05, domeR * Math.cos(el) * Math.sin(az)];
-        for (let i = 0; i < 7; i++) {
-          const e0 = -0.32 + (i / 7) * 1.50, e1 = -0.32 + ((i + 1) / 7) * 1.50;
-          for (let j = 0; j < 12; j++) {
-            const a0 = -0.55 + (j / 12) * 3.13, a1 = -0.55 + ((j + 1) / 12) * 3.13;
+        const segEl = 9, segAz = 16;
+        for (let i = 0; i < segEl; i++) {
+          const e0 = -0.36 + (i / segEl) * 1.88, e1 = -0.36 + ((i + 1) / segEl) * 1.88;
+          for (let j = 0; j < segAz; j++) {
+            const a0 = -0.78 + (j / segAz) * 4.15, a1 = -0.78 + ((j + 1) / segAz) * 4.15;
             const p00 = dPt(e0, a0), p10 = dPt(e0, a1), p11 = dPt(e1, a1), p01 = dPt(e1, a0);
             dm.addFaceQuad(p00, p10, p11, p01, '#475569', 0.35, 0, 0);
             domeW.addLine(p00, p10);
             domeW.addLine(p00, p01);
+            if (j === segAz - 1) domeW.addLine(p10, p11);
+            if (i === segEl - 1) domeW.addLine(p01, p11);
           }
         }
         const domeMesh = dm.upload();
@@ -5960,15 +5963,18 @@
 
         // Translucent Cutaway Projection Dome + CAD Ribs + Artificial Horizon
         const dm = sb();
-        const domeLines = [], domeR = 1.15;
+        const domeLines = [], domeR = 1.24;
         const dPt = (el, az) => [domeR * Math.cos(el) * Math.cos(az), domeR * Math.sin(el) + 0.05, domeR * Math.cos(el) * Math.sin(az)];
-        for (let i = 0; i < 7; i++) {
-          const e0 = -0.32 + (i / 7) * 1.50, e1 = -0.32 + ((i + 1) / 7) * 1.50;
-          for (let j = 0; j < 12; j++) {
-            const a0 = -0.55 + (j / 12) * 3.13, a1 = -0.55 + ((j + 1) / 12) * 3.13;
+        const segEl = 9, segAz = 16;
+        for (let i = 0; i < segEl; i++) {
+          const e0 = -0.36 + (i / segEl) * 1.88, e1 = -0.36 + ((i + 1) / segEl) * 1.88;
+          for (let j = 0; j < segAz; j++) {
+            const a0 = -0.78 + (j / segAz) * 4.15, a1 = -0.78 + ((j + 1) / segAz) * 4.15;
             const p00 = dPt(e0, a0), p10 = dPt(e0, a1), p11 = dPt(e1, a1), p01 = dPt(e1, a0);
             dm.rquad(p00, p10, p11, p01, '#475569', 0.35);
             domeLines.push(p00[0], p00[1], p00[2], p10[0], p10[1], p10[2], p00[0], p00[1], p00[2], p01[0], p01[1], p01[2]);
+            if (j === segAz - 1) domeLines.push(p10[0], p10[1], p10[2], p11[0], p11[1], p11[2]);
+            if (i === segEl - 1) domeLines.push(p01[0], p01[1], p01[2], p11[0], p11[1], p11[2]);
           }
         }
         const domeMesh = dm.upload();
@@ -6087,7 +6093,7 @@
           sgl.enableVertexAttribArray(ll.aPos); sgl.vertexAttribPointer(ll.aPos, 3, sgl.FLOAT, false, 0, 0);
           sgl.drawArrays(sgl.LINES, 0, domeLines.length / 3);
 
-          let hzMV = mat4Multiply(platMV, mat4Translate(1.04, 0.24 - stickPitch * 0.28, 0));
+          let hzMV = mat4Multiply(platMV, mat4Translate(1.12, 0.24 - stickPitch * 0.28, 0));
           hzMV = mat4Multiply(hzMV, mat4RotateX(-stickRoll * 1.45));
           sgl.uniformMatrix4fv(ll.uModelView, false, hzMV);
           sgl.uniform4f(ll.uLineColor, 0.18, 0.83, 0.75, 0.78 + sPulse * 0.22);
@@ -7633,7 +7639,7 @@
 
             simThrotMV = mat4Multiply(simPlatMV, mat4Translate(throtSlide, 0, 0));
 
-            simHzMV = mat4Multiply(simPlatMV, mat4Translate(1.04, 0.24 - stickPitch * 0.28, 0));
+            simHzMV = mat4Multiply(simPlatMV, mat4Translate(1.12, 0.24 - stickPitch * 0.28, 0));
             simHzMV = mat4Multiply(simHzMV, mat4RotateX(-stickRoll * 1.45));
           }
 
