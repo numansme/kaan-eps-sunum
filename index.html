@@ -4075,7 +4075,7 @@
             </defs>
             <path id="floatArrowToCert" class="l1-trace-path" marker-end="url(#floatTraceArrow)"/>
             <path id="floatArrowToAvrd" class="l1-trace-path" marker-end="url(#floatTraceArrow)"/>
-            <path id="floatArrowTsToSys" class="l1-trace-path ts-arrow" marker-end="url(#floatTraceArrowTs)"/>
+            <path id="floatArrowTsToSys" class="l1-trace-path" marker-end="url(#floatTraceArrow)"/>
             <path id="floatArrowFrsToSys" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
             <path id="floatArrowIcdToFrs" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
           </svg>
@@ -4454,8 +4454,8 @@
               </div>
             </article>
 
-            <!-- Green Subcontractor Technical Requirements (TS) Box — Right of System Requirements (Clicking Starts TUSAŞ + 2 Subcontractors Battery Briefing & Ruler Measurement!) -->
-            <article class="dx-spec-card ts-spec cert-float-card collapsed" id="tsFloatCard" aria-label="Technical Requirements">
+            <!-- Subcontractor Technical Requirements (TS) Box — Right of System Requirements, matching System Requirements blue theme! -->
+            <article class="dx-spec-card sys-spec cert-float-card collapsed" id="tsFloatCard" aria-label="Technical Requirements">
               <div class="dx-spec-head" id="tsFloatHead" role="button" tabindex="0" aria-expanded="false">
                 <div class="dx-spec-left">
                   <div class="dx-spec-icon" aria-hidden="true">
@@ -4473,7 +4473,7 @@
                   </div>
                   <div class="dx-spec-titles">
                     <div class="dx-meta-row">
-                      <span class="dx-state-pill ts-pill">TS</span>
+                      <span class="dx-state-pill">TS</span>
                     </div>
                     <div class="dx-spec-name">Technical Requirements</div>
                   </div>
@@ -4594,7 +4594,7 @@
                 </div>
                 <div class="cert-float-head-right">
                   <div class="cert-head-ctrls">
-                    <span class="cert-prog-pill" id="icdProgPill">0/4 ICD</span>
+                    <span class="cert-prog-pill" id="icdProgPill">0/3 ICD</span>
                     <button type="button" class="cert-mini-btn" id="btnIcdAnimPlay" title="Duraklat / Devam Et" aria-label="ICD arayüz teslimat animasyonunu duraklat veya devam ettir">❚❚</button>
                     <button type="button" class="cert-mini-btn" id="btnIcdAnimReset" title="Baştan Başlat" aria-label="ICD arayüz teslimat animasyonunu baştan başlat">↻</button>
                   </div>
@@ -4657,24 +4657,6 @@
                       <span><b class="ik">Bus:</b> <b class="iv">1553B RT-15</b></span>
                       <span><b class="ik">Type:</b> <b class="iv">float (32-bit)</b></span>
                       <span><b class="ik">Range:</b> <b class="iv" id="icdSpec_KAAN_ICD_196">22.0 – 32.0 V</b></span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="dx-req-obj" data-icd-req="KAAN_ICD_784" data-icd-idx="3">
-                  <div class="dx-req-content">
-                    <div class="dx-req-top">
-                      <span class="dx-req-id-wrap"><span class="dx-req-id">KAAN_ICD_784</span></span>
-                      <span class="cert-req-badge" id="sideIcdStatus_KAAN_ICD_784">BEKLİYOR</span>
-                    </div>
-                    <div class="dx-req-title">SPDU_CH_CURR — SSPC Channel Current</div>
-                    <div class="dx-icd-grid">
-                      <span><b class="ik">TX:</b> <b class="iv">SPDU / SSPC</b></span>
-                      <span><b class="ik">RX:</b> <b class="iv">DISPATCH</b></span>
-                      <span><b class="ik">Rate:</b> <b class="ir" id="icdRate_KAAN_ICD_784">100 Hz (10 ms)</b></span>
-                      <span><b class="ik">Bus:</b> <b class="iv">CAN-Aero</b></span>
-                      <span><b class="ik">Type:</b> <b class="iv">float (32-bit)</b></span>
-                      <span><b class="ik">Range:</b> <b class="iv" id="icdSpec_KAAN_ICD_784">0.0 – 45.0 A</b></span>
                     </div>
                   </div>
                 </div>
@@ -10432,7 +10414,7 @@
           tsArrowEl.setAttribute('d', `M ${tsStartX.toFixed(1)},${arrowY.toFixed(1)} L ${sysEndX.toFixed(1)},${arrowY.toFixed(1)}`);
           const tsLit = (typeof tsOpen !== 'undefined') && tsOpen;
           tsArrowEl.classList.toggle('lit', tsLit);
-          tsArrowEl.setAttribute('marker-end', tsLit ? 'url(#floatTraceArrowTsLit)' : 'url(#floatTraceArrowTs)');
+          tsArrowEl.setAttribute('marker-end', tsLit ? 'url(#floatTraceArrowLit)' : 'url(#floatTraceArrow)');
         }
 
         // Violet upward arrow: Functional Requirements (bottom) -> System Requirements (middle)
@@ -11556,22 +11538,19 @@
 
       const ICD_STEPS = [
         {
-          idx: 0, reqId: 'KAAN_ICD_318', group: 6,
+          idx: 0, reqId: 'KAAN_ICD_318', group: 6, hasRev: false,
           anchor3d: [0.10, 0.10, 0.54],   // BAT-1/2
           engBayPos: [0.56, Y_GROUND, 0.54],
-          rateA: '20 Hz (50 ms)',   rateB: '50 Hz · Rev B',
-          specA: '0.0 – 32.0 V',    specB: 'Pinout Rev B',
+          rateA: '20 Hz (50 ms)',   rateB: '20 Hz (50 ms)',
+          specA: '0.0 – 32.0 V',    specB: '0.0 – 32.0 V',
           streamA: ['BAT_VOLT_28V ↑', '20 Hz · 1553B ↑', '0.0 – 32.0 V ↑'],
-          streamB: ['BAT_VOLT_28V · REV B ↑', '50 Hz · 1553B ↑', 'Pinout Rev B ↑'],
+          streamB: ['BAT_VOLT_28V ↑', '20 Hz · 1553B ↑', '0.0 – 32.0 V ↑'],
           deliverSub: 'Bunun içinde ürettiğim bataryanın mekanik ve yazılım arayüzleri var. Ben ekipmanı yaparken sen de bu arayüzlerle tasarımına devam et!',
           insertEng: 'Dokümanı aldım! Şimdi mekanik & yazılım arayüzlerini doğrudan uçaktaki BAT-1/2 ekipmanının içine ekliyorum...',
-          streamEng: 'Harika! Arayüz eklendi — BAT-1/2 ekipmanından 1553B verileri yukarı doğru çıkmaya başladı ↑',
-          revSub: 'Kusura bakma, benim arayüzler değişti (20 Hz → 50 Hz + Pinout), sen bi tekrar bak istersen!',
-          revInsertEng: 'Tamam, Rev B dokümanını alıp BAT-1/2 ekipmanına hemen tekrar ekliyorum...',
-          revStreamEng: 'Rev B eklendi ✓ Güncel 50 Hz batarya verileri ekipmandan yukarı akıyor ↑'
+          streamEng: 'Harika! Arayüz eklendi — BAT-1/2 ekipmanından 1553B verileri yukarı doğru çıkmaya başladı ↑'
         },
         {
-          idx: 1, reqId: 'KAAN_ICD_542', group: 1,
+          idx: 1, reqId: 'KAAN_ICD_542', group: 1, hasRev: true,
           anchor3d: [0.00, 0.10, -1.32],  // GEN-1/2
           engBayPos: [0.64, Y_GROUND, -1.04],
           rateA: '50 Hz (20 ms)',   rateB: '100 Hz · Rev B',
@@ -11581,39 +11560,21 @@
           deliverSub: 'İşte IDG jeneratörün mekanik flanş ve 1553B RT-12 yazılım arayüz dosyası. Ben üretirken sen bu ICD ile devam et!',
           insertEng: 'Dokümanı aldım! Şimdi jeneratör arayüzünü uçaktaki GEN-1/2 ekipmanının içine ekliyorum...',
           streamEng: 'Süper! GEN-1/2 ekipmanından 50 Hz RT-12 durum verileri yukarı doğru çıkmaya başladı ↑',
-          revSub: 'Tekrar geldim, benim IDG arayüzler değişti (50 → 100 Hz & 16-bit CRC), sen bi tekrar bak istersen!',
-          revInsertEng: 'Anlaşıldı, Rev B dokümanını GEN-1/2 ekipmanına yeniden ekliyorum...',
+          revSub: 'Revizyon alındı, benim IDG arayüzler değişti (50 → 100 Hz & 16-bit CRC), sen bi tekrar bak istersen!',
+          revInsertEng: 'Anlaşıldı, Rev B dokümanını alıp GEN-1/2 ekipmanının içine yeniden ekliyorum...',
           revStreamEng: 'Rev B eklendi ✓ Güncel 100 Hz jeneratör verileri ekipmandan yukarı akıyor ↑'
         },
         {
-          idx: 2, reqId: 'KAAN_ICD_196', group: 4,
+          idx: 2, reqId: 'KAAN_ICD_196', group: 4, hasRev: false,
           anchor3d: [0.00, 0.14, 0.08],   // TRU-1/2
           engBayPos: [0.56, Y_GROUND, 0.08],
-          rateA: '25 Hz (40 ms)',   rateB: '40 Hz · Rev B',
-          specA: '22.0 – 32.0 V',   specB: 'Braket +4mm',
+          rateA: '25 Hz (40 ms)',   rateB: '25 Hz (40 ms)',
+          specA: '22.0 – 32.0 V',   specB: '22.0 – 32.0 V',
           streamA: ['TRU_OUT_VOLT ↑', '25 Hz · RT-15 ↑', '22.0 – 32.0 V ↑'],
-          streamB: ['TRU_OUT_VOLT · REV B ↑', '40 Hz · RT-15 ↑', 'Braket +4mm ↑'],
+          streamB: ['TRU_OUT_VOLT ↑', '25 Hz · RT-15 ↑', '22.0 – 32.0 V ↑'],
           deliverSub: 'TRU doğrultucunun montaj mekanik arayüzü ile RT-15 yazılım arayüzü bu dosyada. Sen tasarımına devam et!',
           insertEng: 'Dokümanı aldım! Şimdi doğrultucu arayüzünü uçaktaki TRU-1/2 ekipmanının içine ekliyorum...',
-          streamEng: 'Mükemmel! TRU-1/2 ekipmanından 25 Hz DC bara verileri yukarı doğru akmaya başladı ↑',
-          revSub: 'Pardon, benim TRU arayüzler değişti (25 → 40 Hz & braket +4 mm), sen bi tekrar bak istersen!',
-          revInsertEng: 'Tamamdır, Rev B dokümanını TRU-1/2 ekipmanına tekrar ekleyip güncelliyorum...',
-          revStreamEng: 'Rev B eklendi ✓ Güncel 40 Hz TRU verileri ekipmandan yukarı akıyor ↑'
-        },
-        {
-          idx: 3, reqId: 'KAAN_ICD_784', group: 3,
-          anchor3d: [0.84, 0.06, -0.68],  // SPDU/SSPC
-          engBayPos: [1.14, Y_GROUND, -0.46],
-          rateA: '100 Hz (10 ms)',  rateB: '200 Hz · Rev B',
-          specA: '0.0 – 45.0 A',    specB: '0.0 – 60.0 A',
-          streamA: ['SPDU_CH_CURR ↑', '100 Hz · CAN-Aero ↑', '0.0 – 45.0 A ↑'],
-          streamB: ['SPDU_CH_CURR · REV B ↑', '200 Hz · CAN-FD ↑', '0.0 – 60.0 A ↑'],
-          deliverSub: 'Kanat içi SPDU kutusunun mekanik arayüzü ve 100 Hz CAN-Aero yazılım arayüzü burada. Ben üretirken sen devam et!',
-          insertEng: 'Dokümanı aldım! Şimdi CAN-Aero arayüzünü kanattaki SPDU/SSPC ekipmanının içine ekliyorum...',
-          streamEng: 'Tamamdır! SPDU/SSPC ekipmanından 100 Hz kanal akım verileri yukarı doğru çıkmaya başladı ↑',
-          revSub: 'Son bir değişiklik! Benim SPDU arayüzler değişti (0–60A & 200 Hz oldu), sen bi tekrar bak istersen!',
-          revInsertEng: 'İyi ki söyledin! Rev B dokümanını hemen SPDU/SSPC ekipmanına yeniden ekliyorum...',
-          revStreamEng: 'Rev B eklendi ✓ Güncel 200 Hz SPDU verileri ekipmandan yukarı akıyor ↑'
+          streamEng: 'Mükemmel! TRU-1/2 ekipmanından 25 Hz DC bara verileri yukarı doğru akmaya başladı ↑'
         }
       ];
 
@@ -11641,10 +11602,10 @@
       let icdOpen = false;
       let icdAnimPaused = false;
       let icdStepIdx = 0;
-      // Phases: 'arrive' -> 'deliver' -> 'insert' -> 'stream' -> 'rev_walk' -> 'revise_sub' -> 'revise_insert' -> 'revise_stream' -> 'complete'
+      // Phases: 'arrive' -> 'deliver' -> 'insert' -> 'stream' -> (if hasRev: 'rev_walk' -> 'revise_sub' -> 'revise_insert' -> 'revise_stream') -> 'complete'
       let icdPhase = 'arrive';
       let icdPhaseTime = 0;
-      let icdStatus = ICD_STEPS.map(() => 'wait'); // 'wait' | 'revA' | 'revB' | 'done'
+      let icdStatus = ICD_STEPS.map(() => 'wait'); // 'wait' | 'revA' | 'revB' | 'doneA' | 'doneB'
       let icdActiveGroup = 0;
       let icdPulse = 0;
 
@@ -11675,7 +11636,7 @@
       const ICD_REVISE_STREAM_DUR = 2.15;
 
       function refreshIcdUI() {
-        const doneCount = icdStatus.filter(s => s === 'done' || s === 'revB').length;
+        const doneCount = icdStatus.filter(s => s === 'doneA' || s === 'doneB' || s === 'revB').length;
         if (icdProgPill) {
           icdProgPill.textContent = `${doneCount}/${ICD_STEPS.length} ICD`;
         }
@@ -11686,18 +11647,20 @@
           if (!stepObj) return;
           const st = icdStatus[stepObj.idx];
           const isCur = icdOpen && cur && cur.reqId === rId && icdPhase !== 'complete';
-          const isRevNow = isCur && (icdPhase === 'rev_walk' || icdPhase === 'revise_sub' || icdPhase === 'revise_insert' || icdPhase === 'revise_stream');
+          const isRevNow = isCur && stepObj.hasRev && (icdPhase === 'rev_walk' || icdPhase === 'revise_sub' || icdPhase === 'revise_insert' || icdPhase === 'revise_stream');
           el.classList.toggle('cert-scanning', isCur && !isRevNow);
           el.classList.toggle('icd-revised', isRevNow);
-          el.classList.toggle('cert-verified', st === 'done' && !isCur);
+          el.classList.toggle('cert-verified', (st === 'doneA' || st === 'doneB') && !isCur);
 
           const badge = document.getElementById(`sideIcdStatus_${rId}`);
           if (badge) {
             badge.classList.toggle('rev-alert', isRevNow);
             if (isRevNow) {
-              badge.textContent = 'REV B ↻';
-            } else if (st === 'done') {
+              badge.textContent = 'REVİZYON ↻';
+            } else if (st === 'doneB') {
               badge.textContent = 'REV B ✓';
+            } else if (st === 'doneA') {
+              badge.textContent = 'REV A ✓';
             } else if (st === 'revA') {
               badge.textContent = 'EKİPMANDA ✓';
             } else if (isCur) {
@@ -11709,7 +11672,7 @@
 
           const rateEl = document.getElementById(`icdRate_${rId}`);
           const specEl = document.getElementById(`icdSpec_${rId}`);
-          const useB = (st === 'revB' || st === 'done' || isRevNow);
+          const useB = stepObj.hasRev && (st === 'revB' || st === 'doneB' || isRevNow);
           if (rateEl) {
             rateEl.textContent = useB ? stepObj.rateB : stepObj.rateA;
             rateEl.classList.toggle('iv-changed', useB);
@@ -12005,9 +11968,33 @@
           icdPulse = 0.72 + 0.25 * Math.sin(icdPhaseTime * 7.5);
 
           if (icdPhaseTime >= ICD_STREAM_DUR) {
-            icdPhase = 'rev_walk';
-            icdPhaseTime = 0;
-            if (cur) icdStatus[cur.idx] = 'revB';
+            if (cur && cur.hasRev) {
+              icdPhase = 'rev_walk';
+              icdPhaseTime = 0;
+              icdStatus[cur.idx] = 'revB';
+            } else {
+              if (cur) icdStatus[cur.idx] = 'doneA';
+              if (icdStepIdx + 1 < ICD_STEPS.length) {
+                icdStepIdx += 1;
+                icdPhase = 'arrive';
+                icdPhaseTime = 0;
+                icdSubX = ICD_SUB_WORKSHOP_POS[0];
+                icdSubZ = ICD_SUB_WORKSHOP_POS[2];
+                icdEngX = ICD_ENG_HANDOFF_POS[0];
+                icdEngZ = ICD_ENG_HANDOFF_POS[2];
+                icdDocVisible = true;
+                icdDocRevMode = false;
+                icdStreamActive = false;
+                icdStreamIsRevB = false;
+              } else {
+                icdPhase = 'complete';
+                icdPhaseTime = 0;
+                icdDocVisible = false;
+                icdStreamActive = true;
+                icdStreamIsRevB = false;
+                if (btnIcdAnimPlay) btnIcdAnimPlay.textContent = '▶';
+              }
+            }
             refreshIcdUI();
           }
         } else if (icdPhase === 'rev_walk') {
@@ -12128,7 +12115,7 @@
             icdDocVisible = false;
             icdStreamActive = true;
             icdStreamIsRevB = true;
-            if (cur) icdStatus[cur.idx] = 'done';
+            if (cur) icdStatus[cur.idx] = 'doneB';
             refreshIcdUI();
           }
         } else if (icdPhase === 'revise_stream') {
@@ -12239,7 +12226,7 @@
               } else if (icdPhase === 'deliver') {
                 icdSubTextEl.textContent = cur.deliverSub;
               } else if (icdPhase === 'rev_walk') {
-                icdSubTextEl.textContent = '⚠️ Pardon! Bir saniye, tekrar geldim...';
+                icdSubTextEl.textContent = '⚠️ Revizyon alındı! Bir saniye, tekrar geldim...';
               } else {
                 icdSubTextEl.textContent = cur.revSub;
               }
@@ -12262,7 +12249,7 @@
             icdEngBubbleEl.classList.toggle('confirmed', icdPhase === 'complete');
             if (icdEngTextEl) {
               if (icdPhase === 'complete') {
-                icdEngTextEl.textContent = 'Tüm ICD arayüzleri ekipmanlara eklendi, canlı veriler yukarı akıyor ✓ (4/4)';
+                icdEngTextEl.textContent = 'Tüm ICD arayüzleri ekipmanlara eklendi (1 revizyon güncellendi), veriler yukarı akıyor ✓ (3/3)';
               } else if (icdPhase === 'insert') {
                 icdEngTextEl.textContent = cur.insertEng;
               } else if (icdPhase === 'stream') {
