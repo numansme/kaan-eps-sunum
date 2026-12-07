@@ -3178,6 +3178,19 @@
 
     .l3-float-row {
       padding-left: 0;
+      gap: 24px;
+    }
+
+    .l1-float-stack .l3-float-row .cert-float-card.dx-spec-card.collapsed {
+      width: 192px;
+    }
+
+    .l1-float-stack.sil-active .l3-float-row {
+      gap: 16px;
+    }
+
+    .l1-float-stack.sil-active .l3-float-row .cert-float-card.dx-spec-card.collapsed {
+      width: 170px;
     }
 
     .l1-float-stack.ts-active .l2-float-row {
@@ -3207,7 +3220,7 @@
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56), 0 0 26px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    /* IBM DOORS Floating Module Theme (Functional Requirements & ICD — matches İzlenebilirlik violet theme!) */
+    /* IBM DOORS Floating Module Theme (ICD, Functional Requirements & SIL Tests — matches İzlenebilirlik violet theme!) */
     .l1-float-stack .dx-spec-card.doors-spec {
       --spec-accent: #a78bfa;
       --spec-border: rgba(167, 139, 250, 0.58);
@@ -3268,12 +3281,17 @@
       box-shadow: 0 0 16px rgba(245, 158, 11, 0.44);
     }
 
-    .doors-spec .dx-pseudo {
-      font-size: 0.62rem;
-      line-height: 1.45;
+    .doors-spec .dx-pseudo,
+    .doors-spec .dx-tp-steps {
+      font-size: 0.61rem;
+      line-height: 1.44;
       padding: 6px 8px;
       border-color: rgba(167, 139, 250, 0.28);
       background: rgba(9, 6, 20, 0.90);
+    }
+
+    .doors-spec .dx-tp-steps .tp-k {
+      min-width: 52px;
     }
 
     .doors-spec .dx-icd-grid {
@@ -3559,7 +3577,8 @@
     #sys3dOverlay,
     #ts3dOverlay,
     #frs3dOverlay,
-    #icd3dOverlay {
+    #icd3dOverlay,
+    #sil3dOverlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -3573,7 +3592,8 @@
     #sys3dOverlay.active,
     #ts3dOverlay.active,
     #frs3dOverlay.active,
-    #icd3dOverlay.active {
+    #icd3dOverlay.active,
+    #sil3dOverlay.active {
       display: block;
     }
 
@@ -3899,12 +3919,25 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48), 0 0 18px rgba(245, 158, 11, 0.55);
     }
 
+    .avrd-3d-bubble.sil-sw {
+      background: rgba(54, 30, 8, 0.96);
+      border: 1.6px solid rgba(251, 146, 60, 0.96);
+      color: #ffedd5;
+      max-width: 268px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.56), 0 0 20px rgba(249, 115, 22, 0.42);
+    }
+
+    .avrd-3d-bubble.sil-sw .avrd-speaker-role {
+      color: #fdba74;
+    }
+
     .avrd-3d-bubble.engineer.confirmed,
     .avrd-3d-bubble.eps-eng.confirmed,
     .avrd-3d-bubble.sub-lead.confirmed,
     .avrd-3d-bubble.sub-meas.confirmed,
     .avrd-3d-bubble.frs-eng.confirmed,
-    .avrd-3d-bubble.icd-sub.confirmed {
+    .avrd-3d-bubble.icd-sub.confirmed,
+    .avrd-3d-bubble.sil-sw.confirmed {
       background: rgba(6, 52, 42, 0.96);
       border-color: rgba(52, 211, 153, 0.96);
       color: #ecfdf5;
@@ -3916,7 +3949,8 @@
     .avrd-3d-bubble.sub-lead.confirmed .avrd-speaker-role,
     .avrd-3d-bubble.sub-meas.confirmed .avrd-speaker-role,
     .avrd-3d-bubble.frs-eng.confirmed .avrd-speaker-role,
-    .avrd-3d-bubble.icd-sub.confirmed .avrd-speaker-role {
+    .avrd-3d-bubble.icd-sub.confirmed .avrd-speaker-role,
+    .avrd-3d-bubble.sil-sw.confirmed .avrd-speaker-role {
       color: #6ee7b7;
     }
 
@@ -3937,7 +3971,11 @@
     }
 
     .unified-frame.frs-open .hud-bl {
-      left: 650px;
+      left: 604px;
+    }
+
+    .unified-frame.sil-open .hud-bl {
+      left: 716px;
     }
 
     @media (max-width: 820px) {
@@ -3958,11 +3996,13 @@
         gap: 8px;
       }
       .l1-float-stack .cert-float-card.dx-spec-card,
+      .l1-float-stack .l3-float-row .cert-float-card.dx-spec-card.collapsed,
       .l1-float-stack .cert-float-card:not(.collapsed).dx-spec-card { width: min(320px, calc(100vw - 24px)); }
       .unified-frame.cert-open .hud-bl,
       .unified-frame.sys-open .hud-bl,
       .unified-frame.icd-open .hud-bl,
-      .unified-frame.frs-open .hud-bl { left: 16px; }
+      .unified-frame.frs-open .hud-bl,
+      .unified-frame.sil-open .hud-bl { left: 16px; }
     }
   </style>
 </head>
@@ -4056,8 +4096,9 @@
         <div id="ts3dOverlay" aria-hidden="true"></div>
         <div id="frs3dOverlay" aria-hidden="true"></div>
         <div id="icd3dOverlay" aria-hidden="true"></div>
+        <div id="sil3dOverlay" aria-hidden="true"></div>
 
-        <!-- Floating 3DEXPERIENCE + DOORS Traceability Hierarchy (Cert + AVRD -> System + TS -> ICD -> Functional Requirements) -->
+        <!-- Floating 3DEXPERIENCE + DOORS Traceability Hierarchy (Cert + AVRD -> System + TS -> ICD -> FRS <- SIL Tests) -->
         <div class="l1-float-stack" id="l1FloatStack">
           <svg id="l1TraceSvg" aria-hidden="true">
             <defs>
@@ -4085,6 +4126,7 @@
             <path id="floatArrowTsToSys" class="l1-trace-path" marker-end="url(#floatTraceArrow)"/>
             <path id="floatArrowFrsToSys" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
             <path id="floatArrowIcdToFrs" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
+            <path id="floatArrowSilToFrs" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
           </svg>
 
           <!-- Top Row: Level 1 Certification Requirements + Airvehicle Requirements -->
@@ -4760,6 +4802,86 @@
     <span class="pk">THEN SET</span> <span class="ps">SSPC_CH_STATE</span> = <span class="pv">TRIPPED</span>
     <span class="pk">AND  INCREMENT</span> <span class="ps">FAULT_COUNTER</span>
     <span class="pk">AND  LOG_FDR</span>(<span class="pv">SPDU_OC_EVENT</span>)</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="dx-spec-card sys-spec doors-spec cert-float-card collapsed" id="silFloatCard" aria-label="SIL Tests">
+              <div class="dx-spec-head" id="silFloatHead" role="button" tabindex="0" aria-expanded="false">
+                <div class="dx-spec-left">
+                  <div class="dx-spec-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="11" fill="#0062a8"/>
+                      <path d="M12.6 7.0H16.2V17.4H12.6V16.1H14.9V8.3H12.6Z" fill="#ffffff"/>
+                      <path d="M7.6 7.0L12.9 6.0V18.3L7.6 17.3Z" fill="#ffffff"/>
+                      <path d="M12.0 11.2C12.5 11.2 12.6 11.6 12.6 12.2C12.6 12.8 12.5 13.2 12.0 13.2V11.2Z" fill="#0062a8"/>
+                    </svg>
+                  </div>
+                  <div class="dx-spec-titles">
+                    <div class="dx-meta-row">
+                      <span class="dx-state-pill frs-pill">SIL TP</span>
+                    </div>
+                    <div class="dx-spec-name">SIL Tests</div>
+                  </div>
+                </div>
+                <div class="cert-float-head-right">
+                  <div class="cert-head-ctrls">
+                    <span class="cert-prog-pill" id="silProgPill">0/3 TP</span>
+                    <button type="button" class="cert-mini-btn" id="btnSilAnimPlay" title="Duraklat / Devam Et" aria-label="SIL test prosedürü animasyonunu duraklat veya devam ettir">❚❚</button>
+                    <button type="button" class="cert-mini-btn" id="btnSilAnimReset" title="Baştan Başlat" aria-label="SIL test prosedürü animasyonunu baştan başlat">↻</button>
+                  </div>
+                  <span class="cert-spec-chevron" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="cert-float-body">
+                <div class="dx-req-obj" data-sil-req="KAAN_SIL_TP_104" data-sil-idx="0">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">KAAN_SIL_TP_104</span></span>
+                      <span class="cert-req-badge" id="sideSilStatus_KAAN_SIL_TP_104">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">Battery Low-Voltage Caution Verification (FRS_412)</div>
+                    <div class="dx-tp-steps">
+                      <div class="tp-row"><span class="tp-k pre">PRECOND</span><span class="tp-v">BAT_SW_STATE = TRUE, BAT_VOLT_28V = 28.0 V</span></div>
+                      <div class="tp-row"><span class="tp-k inj">INJECT</span><span class="tp-v">BAT_VOLT_28V → 21.2 V (&lt; 22.0 V) sinyali ver</span></div>
+                      <div class="tp-row"><span class="tp-k exp">EXPECT</span><span class="tp-v">BATTERY_MODE == TRUE &amp; CAS_BAT_CAUTION == ACTIVE</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-sil-req="KAAN_SIL_TP_267" data-sil-idx="1">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">KAAN_SIL_TP_267</span></span>
+                      <span class="cert-req-badge" id="sideSilStatus_KAAN_SIL_TP_267">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">Dual Generator Loss Emergency Transfer (FRS_735)</div>
+                    <div class="dx-tp-steps">
+                      <div class="tp-row"><span class="tp-k pre">PRECOND</span><span class="tp-v">GEN1/GEN2 = NORMAL, BUS_LOAD &gt; EMERG_LIMIT</span></div>
+                      <div class="tp-row"><span class="tp-k inj">INJECT</span><span class="tp-v">GEN1_STATUS = FAULT &amp; GEN2_STATUS = FAULT gönder</span></div>
+                      <div class="tp-row"><span class="tp-k exp">EXPECT</span><span class="tp-v">EMERG_BAT_BUS == ENGAGED &amp; EmergLoad_Shed ACTIVE</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dx-req-obj" data-sil-req="KAAN_SIL_TP_519" data-sil-idx="2">
+                  <div class="dx-req-content">
+                    <div class="dx-req-top">
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">KAAN_SIL_TP_519</span></span>
+                      <span class="cert-req-badge" id="sideSilStatus_KAAN_SIL_TP_519">BEKLİYOR</span>
+                    </div>
+                    <div class="dx-req-title">TRU Over-Voltage Contactor Isolation (FRS_289)</div>
+                    <div class="dx-tp-steps">
+                      <div class="tp-row"><span class="tp-k pre">PRECOND</span><span class="tp-v">TRU_HEALTH = OK, TRU_OUT_VOLT = 28.0 V</span></div>
+                      <div class="tp-row"><span class="tp-k inj">INJECT</span><span class="tp-v">TRU_OUT_VOLT → 32.4 V (&gt; 31.5 V) sinyali ver</span></div>
+                      <div class="tp-row"><span class="tp-k exp">EXPECT</span><span class="tp-v">TRU_CONT_CMD == OPEN &amp; TRU_HEALTH == DEGRADED</span></div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -7765,6 +7887,111 @@
         return { subBodyMesh, subArmRMesh, engBodyMesh, engArmRMesh, docMesh, docRevMesh, handoffBuf, dataStreamBuf };
       })();
 
+      // 3D SIL Test Lab Workstation (Desk + Monitor + Keyboard + Chair + Seated Typing Test Engineer + Walking Software Engineer!)
+      const silTeam3D = (() => {
+        // 1) Lab Workstation Desk + Computer Monitor + Keyboard + Mouse + PC Tower + Swivel Chair
+        const d = createMeshBuilder();
+        // Desk tabletop & steel legs (centered at z = +0.21, facing seated engineer at z = -0.02)
+        d.addBox(0, 0.255, 0.21, 0.40, 0.022, 0.22, '#334155', 0.52, 0.05, 0);
+        d.addBox(0, 0.267, 0.21, 0.39, 0.004, 0.21, '#475569', 0.58, 0.06, 0);
+        for (const lx of [-0.175, 0.175]) {
+          for (const lz of [0.125, 0.295]) {
+            d.addBox(lx, 0.126, lz, 0.020, 0.252, 0.020, '#1e293b', 0.60, 0, 0);
+          }
+        }
+        // PC Workstation Tower under right side of desk + glowing cyan LED
+        d.addBox(0.125, 0.095, 0.22, 0.072, 0.175, 0.155, '#0f172a', 0.55, 0.04, 0);
+        d.addBox(0.125, 0.145, 0.141, 0.044, 0.010, 0.006, '#38bdf8', 0.96, 0.90, 0);
+        // Monitor stand + widescreen bezel + glowing violet/cyan SIL test code screen (facing -Z toward engineer!)
+        d.addBox(0, 0.272, 0.255, 0.085, 0.010, 0.065, '#1e293b', 0.62, 0, 0);
+        d.addBox(0, 0.312, 0.265, 0.024, 0.075, 0.018, '#334155', 0.62, 0, 0);
+        d.addBox(0, 0.376, 0.258, 0.245, 0.148, 0.016, '#0f172a', 0.68, 0.04, 0);
+        d.addBox(0, 0.376, 0.248, 0.224, 0.128, 0.006, '#312e81', 0.90, 0.55, 0);
+        // Live glowing PRECOND / INJECT / EXPECT lines on monitor screen!
+        d.addBox(-0.015, 0.412, 0.244, 0.165, 0.012, 0.004, '#38bdf8', 0.98, 0.92, 0);
+        d.addBox(-0.005, 0.382, 0.244, 0.180, 0.012, 0.004, '#fbbf24', 0.98, 0.92, 0);
+        d.addBox(-0.010, 0.352, 0.244, 0.172, 0.012, 0.004, '#34d399', 0.98, 0.92, 0);
+        // Backlit keyboard & mouse on desk
+        d.addBox(-0.020, 0.271, 0.155, 0.155, 0.010, 0.056, '#0f172a', 0.64, 0, 0);
+        d.addBox(-0.020, 0.277, 0.155, 0.136, 0.004, 0.040, '#38bdf8', 0.92, 0.65, 0);
+        d.addBox(0.105, 0.272, 0.155, 0.028, 0.012, 0.042, '#1e293b', 0.68, 0.12, 0);
+        // Swivel Lab Chair at z = -0.02
+        d.addBox(0, 0.012, -0.02, 0.19, 0.016, 0.022, '#334155', 0.60, 0, 0);
+        d.addBox(0, 0.012, -0.02, 0.022, 0.016, 0.19, '#334155', 0.60, 0, 0);
+        d.addBox(0, 0.088, -0.02, 0.028, 0.145, 0.028, '#475569', 0.66, 0, 0);
+        d.addBox(0, 0.165, -0.02, 0.168, 0.024, 0.168, '#1e293b', 0.45, 0, 0);
+        d.addBox(0, 0.275, -0.105, 0.156, 0.172, 0.022, '#334155', 0.46, 0.04, 0);
+        const deskMesh = d.upload();
+
+        // 2) Seated Test Engineer (hips on chair, horizontal thighs, vertical shins + royal-violet SIL Test Engineer jacket!)
+        const t = createMeshBuilder();
+        // Seated hips & trousers
+        t.addBox(0, 0.205, -0.02, 0.148, 0.058, 0.112, '#1e1b4b', 0.34, 0, 0);
+        for (const sx of [-0.045, 0.045]) {
+          // Horizontal thighs forward toward desk
+          t.addTube([sx, 0.198, -0.01], [sx, 0.190, 0.105], 0.031, 0.027, 10, '#1e293b', 0.34, 0, 0);
+          // Vertical shins down to floor
+          t.addTube([sx, 0.190, 0.105], [sx, 0.026, 0.112], 0.026, 0.022, 10, '#1e293b', 0.34, 0, 0);
+          // Boots resting flat on Y_GROUND
+          t.addBox(sx, 0.016, 0.128, 0.046, 0.032, 0.076, '#0f172a', 0.50, 0, 0);
+        }
+        // Royal-violet Test Engineer torso jacket + ID badge
+        t.addBox(0, 0.308, -0.02, 0.162, 0.156, 0.094, '#6d28d9', 0.48, 0.12, 0);
+        t.addBox(0, 0.388, -0.02, 0.158, 0.028, 0.084, '#4c1d95', 0.44, 0.08, 0);
+        t.addBox(0, 0.366, 0.029, 0.032, 0.052, 0.008, '#c4b5fd', 0.72, 0.28, 0);
+        t.addBox(0, 0.326, 0.031, 0.030, 0.036, 0.009, '#f8fafc', 0.62, 0.16, 0);
+        const testBodyMesh = t.upload();
+
+        // Seated Test Engineer Left & Right Typing Arms (pivot at shoulders [±0.088, 0.368, -0.02], reaching onto keyboard!)
+        const tl = createMeshBuilder();
+        tl.addTube([0, 0, 0], [0.008, -0.082, 0.056], 0.022, 0.020, 10, '#6d28d9', 0.44, 0, 0);
+        tl.addTube([0.008, -0.082, 0.056], [-0.038, -0.088, 0.158], 0.019, 0.017, 10, '#7c3aed', 0.44, 0, 0);
+        tl.addEllipsoid(-0.042, -0.089, 0.172, 0.022, 0.018, 0.024, 8, 10, '#f3c69f', 0.32, 0.05, 0);
+        const testArmLMesh = tl.upload();
+
+        const tr = createMeshBuilder();
+        tr.addTube([0, 0, 0], [-0.008, -0.082, 0.056], 0.022, 0.020, 10, '#6d28d9', 0.44, 0, 0);
+        tr.addTube([-0.008, -0.082, 0.056], [0.038, -0.088, 0.158], 0.019, 0.017, 10, '#7c3aed', 0.44, 0, 0);
+        tr.addEllipsoid(0.042, -0.089, 0.172, 0.022, 0.018, 0.024, 8, 10, '#f3c69f', 0.32, 0.05, 0);
+        const testArmRMesh = tr.upload();
+
+        // 3) Walking Software Engineer (Amber-Orange SW Jacket + Glowing Code Laptop/Tablet, walks with certInspector3D.legMesh!)
+        const sw = createMeshBuilder();
+        sw.addBox(0, 0.256, 0, 0.146, 0.056, 0.084, '#1e293b', 0.35, 0, 0);
+        sw.addBox(0, 0.356, 0, 0.162, 0.156, 0.094, '#ea580c', 0.46, 0.10, 0);
+        sw.addBox(0, 0.436, 0, 0.158, 0.028, 0.084, '#9a3412', 0.44, 0.08, 0);
+        sw.addBox(0, 0.414, 0.049, 0.034, 0.054, 0.008, '#fed7aa', 0.72, 0.24, 0);
+        sw.addBox(0, 0.372, 0.051, 0.032, 0.038, 0.009, '#f8fafc', 0.62, 0.16, 0);
+        // Left arm holding glowing Software Code Tablet
+        sw.addTube([0.092, 0.415, 0.00], [0.104, 0.346, 0.048], 0.023, 0.021, 10, '#ea580c', 0.42, 0, 0);
+        sw.addTube([0.104, 0.346, 0.048], [0.068, 0.340, 0.130], 0.020, 0.018, 10, '#f97316', 0.42, 0, 0);
+        sw.addBox(0.052, 0.356, 0.160, 0.104, 0.078, 0.014, '#0f172a', 0.65, 0, 0);
+        sw.addBox(0.052, 0.356, 0.168, 0.088, 0.062, 0.006, '#fb923c', 0.94, 0.80, 0);
+        const swBodyMesh = sw.upload();
+
+        // Software Engineer right gesturing arm
+        const swa = createMeshBuilder();
+        swa.addTube([0, 0, 0], [-0.012, -0.154, 0.022], 0.023, 0.020, 10, '#ea580c', 0.42, 0, 0);
+        swa.addEllipsoid(-0.014, -0.172, 0.028, 0.025, 0.026, 0.021, 8, 10, '#f3c69f', 0.32, 0.05, 0);
+        const swArmRMesh = swa.upload();
+
+        // Software Engineer Head (glasses + dark brown hair)
+        const swh = createMeshBuilder();
+        swh.addEllipsoid(0, 0.062, 0, 0.058, 0.068, 0.060, 12, 14, '#f3c69f', 0.30, 0.04, 0);
+        swh.addEllipsoid(0, 0.095, -0.008, 0.060, 0.044, 0.060, 10, 14, '#292524', 0.32, 0, 0);
+        swh.addBox(-0.022, 0.066, 0.056, 0.028, 0.018, 0.008, '#0f172a', 0.78, 0.12, 0);
+        swh.addBox( 0.022, 0.066, 0.056, 0.028, 0.018, 0.008, '#0f172a', 0.78, 0.12, 0);
+        swh.addBox(0, 0.068, 0.056, 0.018, 0.005, 0.006, '#475569', 0.78, 0, 0);
+        const swHeadMesh = swh.upload();
+
+        // Dynamic Monitor -> KAAN Equipment FRS-to-SIL test ray (2 verts)
+        const scanBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, scanBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(6), gl.DYNAMIC_DRAW);
+
+        return { deskMesh, testBodyMesh, testArmLMesh, testArmRMesh, swBodyMesh, swArmRMesh, swHeadMesh, scanBuf };
+      })();
+
       // =========================================================================
       // 1B. SELF-CONTAINED WEBGL 3D FLIGHT SIMULATOR (6-DOF + ANIMATED PILOT + DOME)
       // Same textureless aerospace CAD cutaway style as KAAN!
@@ -9693,6 +9920,9 @@
         if (certDrawerOpen && typeof setIcdCardOpen === 'function' && icdOpen) {
           setIcdCardOpen(false);
         }
+        if (certDrawerOpen && typeof setSilCardOpen === 'function' && silOpen) {
+          setSilCardOpen(false);
+        }
         if (certFloatCard) certFloatCard.classList.toggle('collapsed', !certDrawerOpen);
         if (certFloatHead) certFloatHead.setAttribute('aria-expanded', String(certDrawerOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('cert-open', certDrawerOpen);
@@ -10090,6 +10320,9 @@
         if (avrdOpen && typeof setIcdCardOpen === 'function' && icdOpen) {
           setIcdCardOpen(false);
         }
+        if (avrdOpen && typeof setSilCardOpen === 'function' && silOpen) {
+          setSilCardOpen(false);
+        }
         if (avrdFloatCard) avrdFloatCard.classList.toggle('collapsed', !avrdOpen);
         if (avrdFloatHead) avrdFloatHead.setAttribute('aria-expanded', String(avrdOpen));
         if (avrd3dOverlay) avrd3dOverlay.classList.toggle('active', avrdOpen && showAircraft);
@@ -10454,6 +10687,21 @@
           icdArrowEl.classList.toggle('lit', icdLit);
           icdArrowEl.setAttribute('marker-end', icdLit ? 'url(#floatTraceArrowFrsLit)' : 'url(#floatTraceArrowFrs)');
         }
+
+        // Violet horizontal arrow: SIL Tests (right) -> Functional Requirements (center, same row!)
+        const silCardEl = document.getElementById('silFloatCard');
+        const silArrowEl = document.getElementById('floatArrowSilToFrs');
+        if (silCardEl && frsCardEl && silArrowEl) {
+          const silR = silCardEl.getBoundingClientRect();
+          const frsR = frsCardEl.getBoundingClientRect();
+          const silStartX = silR.left - sr.left;
+          const frsEndX = (frsR.right - sr.left) + 3;
+          const arrowY = (frsR.top - sr.top) + Math.min(28, frsR.height * 0.5);
+          silArrowEl.setAttribute('d', `M ${silStartX.toFixed(1)},${arrowY.toFixed(1)} L ${frsEndX.toFixed(1)},${arrowY.toFixed(1)}`);
+          const silLit = ((typeof silOpen !== 'undefined') && silOpen) || ((typeof frsOpen !== 'undefined') && frsOpen);
+          silArrowEl.classList.toggle('lit', silLit);
+          silArrowEl.setAttribute('marker-end', silLit ? 'url(#floatTraceArrowFrsLit)' : 'url(#floatTraceArrowFrs)');
+        }
       }
 
       let floatArrowRaf = 0;
@@ -10543,6 +10791,9 @@
         }
         if (sysOpen && typeof setIcdCardOpen === 'function' && icdOpen) {
           setIcdCardOpen(false);
+        }
+        if (sysOpen && typeof setSilCardOpen === 'function' && silOpen) {
+          setSilCardOpen(false);
         }
         if (sysFloatCard) sysFloatCard.classList.toggle('collapsed', !sysOpen);
         if (sysFloatHead) sysFloatHead.setAttribute('aria-expanded', String(sysOpen));
@@ -10910,6 +11161,7 @@
         if (tsOpen && sysOpen) setSysCardOpen(false);
         if (tsOpen && typeof setFrsCardOpen === 'function' && frsOpen) setFrsCardOpen(false);
         if (tsOpen && typeof setIcdCardOpen === 'function' && icdOpen) setIcdCardOpen(false);
+        if (tsOpen && typeof setSilCardOpen === 'function' && silOpen) setSilCardOpen(false);
         if (tsFloatCard) tsFloatCard.classList.toggle('collapsed', !tsOpen);
         if (tsFloatHead) tsFloatHead.setAttribute('aria-expanded', String(tsOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('ts-active', tsOpen);
@@ -11319,6 +11571,7 @@
         if (frsOpen && sysOpen) setSysCardOpen(false);
         if (frsOpen && tsOpen) setTsCardOpen(false);
         if (frsOpen && typeof setIcdCardOpen === 'function' && icdOpen) setIcdCardOpen(false);
+        if (frsOpen && typeof setSilCardOpen === 'function' && silOpen) setSilCardOpen(false);
         if (frsFloatCard) frsFloatCard.classList.toggle('collapsed', !frsOpen);
         if (frsFloatHead) frsFloatHead.setAttribute('aria-expanded', String(frsOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('frs-open', frsOpen);
@@ -11742,6 +11995,7 @@
         if (icdOpen && sysOpen) setSysCardOpen(false);
         if (icdOpen && tsOpen) setTsCardOpen(false);
         if (icdOpen && frsOpen) setFrsCardOpen(false);
+        if (icdOpen && typeof setSilCardOpen === 'function' && silOpen) setSilCardOpen(false);
         if (icdFloatCard) icdFloatCard.classList.toggle('collapsed', !icdOpen);
         if (icdFloatHead) icdFloatHead.setAttribute('aria-expanded', String(icdOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('icd-open', icdOpen);
@@ -12279,6 +12533,434 @@
       requestAnimationFrame(updateFloatTraceArrows);
 
       // =========================================================================
+      // 5H. SIL TESTS + 3D LAB WORKSTATION (SEATED TEST ENGINEER + SYSTEMS & SW ENGINEERS)
+      // =========================================================================
+      const silFloatCard = document.getElementById('silFloatCard');
+      const silFloatHead = document.getElementById('silFloatHead');
+      const silProgPill = document.getElementById('silProgPill');
+      const btnSilAnimPlay = document.getElementById('btnSilAnimPlay');
+      const btnSilAnimReset = document.getElementById('btnSilAnimReset');
+      const sil3dOverlay = document.getElementById('sil3dOverlay');
+      const sideSilReqEls = Array.from(document.querySelectorAll('#silFloatCard .dx-req-obj'));
+
+      // Computer workstation beside KAAN + arrival paths for Systems Engineer & Software Engineer
+      const SIL_DESK_POS  = [0.92, Y_GROUND, 0.56];
+      const SIL_DESK_YAW  = -1.25; // angled toward KAAN so both monitor & seated test engineer face aircraft cleanly!
+      const SIL_SYS_START = [1.82, Y_GROUND, 0.14];
+      const SIL_SYS_STAND = [1.24, Y_GROUND, 0.24];
+      const SIL_SW_START  = [1.86, Y_GROUND, 0.96];
+      const SIL_SW_STAND  = [1.32, Y_GROUND, 0.88];
+
+      const SIL_STEPS = [
+        {
+          idx: 0, reqId: 'KAAN_SIL_TP_104', group: 6,
+          anchor3d: [0.10, 0.10, 0.54],   // BAT-1/2
+          eqTag: 'KAAN_FRS_412 → SIL_TP_104',
+          testLine: '💻 KAAN_FRS_412’ye göre test prosedürünü yazıyorum: BAT_VOLT_28V → 21.2V gelince CAS_BAT_CAUTION = ACTIVE çıkmalı!'
+        },
+        {
+          idx: 1, reqId: 'KAAN_SIL_TP_267', group: 1,
+          anchor3d: [0.00, 0.10, -1.32],  // GEN-1/2
+          eqTag: 'KAAN_FRS_735 → SIL_TP_267',
+          testLine: '💻 KAAN_FRS_735 prosedürü: GEN1 & GEN2 = FAULT sinyali gelince EMERG_BAT_BUS = ENGAGED ve yük atma oluşmalı!'
+        },
+        {
+          idx: 2, reqId: 'KAAN_SIL_TP_519', group: 4,
+          anchor3d: [0.00, 0.14, 0.08],   // TRU-1/2
+          eqTag: 'KAAN_FRS_289 → SIL_TP_519',
+          testLine: '💻 KAAN_FRS_289 prosedürü: TRU_OUT_VOLT → 32.4V sinyali gelince TRU_CONT_CMD = OPEN ve DEGRADED çıktısı oluşmalı!'
+        }
+      ];
+
+      // Floating 3D FRS -> SIL Test tag on KAAN equipment while writing procedures
+      const silEqTagEl = document.createElement('div');
+      silEqTagEl.className = 'avrd-3d-tag frs-dst';
+      if (sil3dOverlay) sil3dOverlay.appendChild(silEqTagEl);
+
+      // Strict single-speaker speech bubbles (NEVER overlap!)
+      const silTestBubbleEl = document.createElement('div');
+      silTestBubbleEl.className = 'avrd-3d-bubble frs-eng';
+      silTestBubbleEl.innerHTML = '<span class="avrd-speaker-role">Test Mühendisi · SIL Lab</span><span class="avrd-speaker-text"></span>';
+      if (sil3dOverlay) sil3dOverlay.appendChild(silTestBubbleEl);
+      const silTestTextEl = silTestBubbleEl.querySelector('.avrd-speaker-text');
+
+      const silSysBubbleEl = document.createElement('div');
+      silSysBubbleEl.className = 'avrd-3d-bubble eps-eng';
+      silSysBubbleEl.innerHTML = '<span class="avrd-speaker-role">Sistem Mühendisi</span><span class="avrd-speaker-text"></span>';
+      if (sil3dOverlay) sil3dOverlay.appendChild(silSysBubbleEl);
+      const silSysTextEl = silSysBubbleEl.querySelector('.avrd-speaker-text');
+
+      const silSwBubbleEl = document.createElement('div');
+      silSwBubbleEl.className = 'avrd-3d-bubble sil-sw';
+      silSwBubbleEl.innerHTML = '<span class="avrd-speaker-role">Yazılım Mühendisi</span><span class="avrd-speaker-text"></span>';
+      if (sil3dOverlay) sil3dOverlay.appendChild(silSwBubbleEl);
+      const silSwTextEl = silSwBubbleEl.querySelector('.avrd-speaker-text');
+
+      let silOpen = false;
+      let silAnimPaused = false;
+      let silStepIdx = 0;
+      // Phases: 'write' (for steps 0..2) -> 'visitors_walk' -> 'sys_talk' -> 'sw_talk' -> 'complete' (STOPS!)
+      let silPhase = 'write';
+      let silPhaseTime = 0;
+      let silWritten = SIL_STEPS.map(() => false);
+      let silActiveGroup = 0;
+      let silPulse = 0;
+
+      // 3D poses for Seated Test Engineer + Arriving Systems & Software Engineers
+      let silTestHeadYaw = 0, silTestHeadPitch = -0.10;
+      let silTestArmLAngle = 0, silTestArmRAngle = 0;
+
+      let silVisitorsVisible = false;
+      let silSysX = SIL_SYS_START[0], silSysZ = SIL_SYS_START[2];
+      let silSysYaw = Math.atan2(SIL_DESK_POS[0] - silSysX, SIL_DESK_POS[2] - silSysZ);
+      let silSysLegSwing = 0, silSysBobY = 0, silSysArmAngle = -0.35, silSysHeadPitch = 0;
+
+      let silSwX = SIL_SW_START[0], silSwZ = SIL_SW_START[2];
+      let silSwYaw = Math.atan2(SIL_DESK_POS[0] - silSwX, SIL_DESK_POS[2] - silSwZ);
+      let silSwLegSwing = 0, silSwBobY = 0, silSwArmAngle = -0.35, silSwHeadPitch = 0;
+
+      const SIL_WRITE_DUR    = 2.65;
+      const SIL_WALK_DUR     = 1.25;
+      const SIL_SYS_TALK_DUR = 2.95;
+      const SIL_SW_TALK_DUR  = 2.95;
+
+      function refreshSilUI() {
+        const doneCount = silWritten.filter(Boolean).length;
+        if (silProgPill) {
+          silProgPill.textContent = `${doneCount}/${SIL_STEPS.length} TP`;
+        }
+        const cur = SIL_STEPS[Math.min(silStepIdx, SIL_STEPS.length - 1)];
+        sideSilReqEls.forEach((el) => {
+          const rId = el.dataset.silReq;
+          const stepObj = SIL_STEPS.find(s => s.reqId === rId);
+          if (!stepObj) return;
+          const isCur = silOpen && silPhase === 'write' && cur && cur.reqId === rId;
+          const isDone = silWritten[stepObj.idx];
+          el.classList.toggle('cert-scanning', isCur);
+          el.classList.toggle('cert-verified', isDone && !isCur);
+
+          const badge = document.getElementById(`sideSilStatus_${rId}`);
+          if (badge) {
+            if (isCur) {
+              badge.textContent = 'YAZILIYOR...';
+            } else if (isDone) {
+              badge.textContent = 'HAZIR ✓';
+            } else {
+              badge.textContent = 'BEKLİYOR';
+            }
+          }
+        });
+      }
+
+      function resetSilScene() {
+        silStepIdx = 0;
+        silPhase = 'write';
+        silPhaseTime = 0;
+        silWritten = SIL_STEPS.map(() => false);
+        silActiveGroup = SIL_STEPS[0].group;
+        silPulse = 0.55;
+        silTestHeadYaw = 0; silTestHeadPitch = -0.10;
+        silTestArmLAngle = 0; silTestArmRAngle = 0;
+        silVisitorsVisible = false;
+        silSysX = SIL_SYS_START[0]; silSysZ = SIL_SYS_START[2];
+        silSysYaw = Math.atan2(SIL_SYS_STAND[0] - SIL_SYS_START[0], SIL_SYS_STAND[2] - SIL_SYS_START[2]);
+        silSysLegSwing = 0; silSysBobY = 0; silSysArmAngle = -0.35; silSysHeadPitch = 0;
+        silSwX = SIL_SW_START[0]; silSwZ = SIL_SW_START[2];
+        silSwYaw = Math.atan2(SIL_SW_STAND[0] - SIL_SW_START[0], SIL_SW_STAND[2] - SIL_SW_START[2]);
+        silSwLegSwing = 0; silSwBobY = 0; silSwArmAngle = -0.35; silSwHeadPitch = 0;
+        refreshSilUI();
+      }
+
+      function jumpToSilStep(idx) {
+        const nextIdx = Math.max(0, Math.min(SIL_STEPS.length - 1, idx));
+        silStepIdx = nextIdx;
+        silPhase = 'write';
+        silPhaseTime = 0;
+        silWritten[nextIdx] = false;
+        silActiveGroup = SIL_STEPS[nextIdx].group;
+        silPulse = 0.70;
+        silVisitorsVisible = false;
+        refreshSilUI();
+      }
+
+      function setSilCardOpen(open) {
+        silOpen = !!open;
+        if (silOpen && certDrawerOpen) setCertCardOpen(false);
+        if (silOpen && avrdOpen) setAvrdCardOpen(false);
+        if (silOpen && sysOpen) setSysCardOpen(false);
+        if (silOpen && tsOpen) setTsCardOpen(false);
+        if (silOpen && frsOpen) setFrsCardOpen(false);
+        if (silOpen && icdOpen) setIcdCardOpen(false);
+        if (silFloatCard) silFloatCard.classList.toggle('collapsed', !silOpen);
+        if (silFloatHead) silFloatHead.setAttribute('aria-expanded', String(silOpen));
+        if (l1FloatStack) l1FloatStack.classList.toggle('sil-active', silOpen);
+        if (unifiedFrameEl) unifiedFrameEl.classList.toggle('sil-open', silOpen);
+        if (sil3dOverlay) sil3dOverlay.classList.toggle('active', silOpen && showAircraft);
+        if (silOpen) {
+          silAnimPaused = false;
+          if (btnSilAnimPlay) btnSilAnimPlay.textContent = '❚❚';
+          resetSilScene();
+        } else {
+          silActiveGroup = 0;
+        }
+        scheduleFloatTraceArrows();
+      }
+
+      if (silFloatHead) {
+        silFloatHead.addEventListener('click', (e) => {
+          if (e.target.closest('.cert-mini-btn')) return;
+          if (silOpen && silPhase === 'complete' && !e.target.closest('.cert-spec-chevron')) {
+            silAnimPaused = false;
+            if (btnSilAnimPlay) btnSilAnimPlay.textContent = '❚❚';
+            resetSilScene();
+            return;
+          }
+          setSilCardOpen(!silOpen);
+        });
+        silFloatHead.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSilCardOpen(!silOpen); }
+        });
+      }
+      if (btnSilAnimPlay) {
+        btnSilAnimPlay.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (silPhase === 'complete') {
+            silAnimPaused = false;
+            btnSilAnimPlay.textContent = '❚❚';
+            resetSilScene();
+            return;
+          }
+          silAnimPaused = !silAnimPaused;
+          btnSilAnimPlay.textContent = silAnimPaused ? '▶' : '❚❚';
+        });
+      }
+      if (btnSilAnimReset) {
+        btnSilAnimReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          silAnimPaused = false;
+          if (btnSilAnimPlay) btnSilAnimPlay.textContent = '❚❚';
+          resetSilScene();
+        });
+      }
+      sideSilReqEls.forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = Number(el.dataset.silIdx);
+          if (!Number.isNaN(idx)) {
+            if (!silOpen) setSilCardOpen(true);
+            silAnimPaused = false;
+            if (btnSilAnimPlay) btnSilAnimPlay.textContent = '❚❚';
+            jumpToSilStep(idx);
+          }
+        });
+      });
+
+      function updateSilScene(dt) {
+        if (!silOpen || !showAircraft || traceMode || silAnimPaused) return;
+        silPhaseTime += dt;
+        const cur = SIL_STEPS[Math.min(silStepIdx, SIL_STEPS.length - 1)];
+        const smoothstep = (u) => { const c = Math.max(0, Math.min(1, u)); return c * c * (3 - 2 * c); };
+
+        if (silPhase === 'write') {
+          silVisitorsVisible = false;
+          // Seated Test Engineer actively typing on keyboard + glancing between monitor and KAAN!
+          silTestArmLAngle = Math.sin(silPhaseTime * 15.5) * 0.10;
+          silTestArmRAngle = Math.sin(silPhaseTime * 15.5 + Math.PI) * 0.10;
+          silTestHeadYaw   = Math.sin(silPhaseTime * 2.2) * 0.16;
+          silTestHeadPitch = -0.10 + Math.sin(silPhaseTime * 4.4) * 0.05;
+          silActiveGroup = cur ? cur.group : 0;
+          silPulse = 0.55 + 0.30 * Math.sin(silPhaseTime * 6.5);
+
+          if (silPhaseTime >= SIL_WRITE_DUR) {
+            if (cur) silWritten[cur.idx] = true;
+            if (silStepIdx + 1 < SIL_STEPS.length) {
+              silStepIdx += 1;
+              silPhaseTime = 0;
+            } else {
+              // All 3 procedures written -> Systems Engineer & Software Engineer walk in!
+              silPhase = 'visitors_walk';
+              silPhaseTime = 0;
+              silVisitorsVisible = true;
+              silSysX = SIL_SYS_START[0]; silSysZ = SIL_SYS_START[2];
+              silSwX  = SIL_SW_START[0];  silSwZ  = SIL_SW_START[2];
+            }
+            refreshSilUI();
+          }
+        } else if (silPhase === 'visitors_walk') {
+          silVisitorsVisible = true;
+          const e = smoothstep(silPhaseTime / SIL_WALK_DUR);
+
+          silSysX = SIL_SYS_START[0] + (SIL_SYS_STAND[0] - SIL_SYS_START[0]) * e;
+          silSysZ = SIL_SYS_START[2] + (SIL_SYS_STAND[2] - SIL_SYS_START[2]) * e;
+          silSysYaw = turnToward(silSysYaw, Math.atan2(SIL_DESK_POS[0] - silSysX, SIL_DESK_POS[2] - silSysZ), dt * 10);
+          silSysLegSwing = Math.sin(silPhaseTime * 11.5) * 0.52;
+          silSysBobY = Math.abs(Math.sin(silPhaseTime * 11.5)) * 0.014;
+          silSysArmAngle = -0.55;
+
+          silSwX = SIL_SW_START[0] + (SIL_SW_STAND[0] - SIL_SW_START[0]) * e;
+          silSwZ = SIL_SW_START[2] + (SIL_SW_STAND[2] - SIL_SW_START[2]) * e;
+          silSwYaw = turnToward(silSwYaw, Math.atan2(SIL_DESK_POS[0] - silSwX, SIL_DESK_POS[2] - silSwZ), dt * 10);
+          silSwLegSwing = Math.sin(silPhaseTime * 11.5 + 1.4) * 0.52;
+          silSwBobY = Math.abs(Math.sin(silPhaseTime * 11.5 + 1.4)) * 0.014;
+          silSwArmAngle = -0.45;
+
+          // Seated Test Engineer slows typing and looks over shoulder at arriving colleagues
+          silTestArmLAngle *= Math.max(0, 1 - dt * 10);
+          silTestArmRAngle *= Math.max(0, 1 - dt * 10);
+          silTestHeadYaw += (0.85 - silTestHeadYaw) * Math.min(1, dt * 6);
+          silTestHeadPitch += (-0.02 - silTestHeadPitch) * Math.min(1, dt * 6);
+          silActiveGroup = 0;
+          silPulse = 0.25;
+
+          if (silPhaseTime >= SIL_WALK_DUR) {
+            silPhase = 'sys_talk';
+            silPhaseTime = 0;
+          }
+        } else if (silPhase === 'sys_talk') {
+          silVisitorsVisible = true;
+          silSysX = SIL_SYS_STAND[0]; silSysZ = SIL_SYS_STAND[2];
+          silSysYaw = turnToward(silSysYaw, Math.atan2(SIL_DESK_POS[0] - silSysX, SIL_DESK_POS[2] - silSysZ), dt * 10);
+          silSysLegSwing *= Math.max(0, 1 - dt * 12); silSysBobY = 0;
+          silSysArmAngle = -1.28 + Math.sin(silPhaseTime * 5.2) * 0.14;
+          silSysHeadPitch = Math.sin(silPhaseTime * 4.8) * 0.08;
+
+          silSwX = SIL_SW_STAND[0]; silSwZ = SIL_SW_STAND[2];
+          silSwYaw = turnToward(silSwYaw, Math.atan2(SIL_DESK_POS[0] - silSwX, SIL_DESK_POS[2] - silSwZ), dt * 10);
+          silSwLegSwing *= Math.max(0, 1 - dt * 12); silSwBobY = 0;
+          silSwArmAngle = -0.55;
+          silSwHeadPitch = Math.sin(silPhaseTime * 4.0) * 0.06;
+
+          silTestHeadYaw += (0.92 - silTestHeadYaw) * Math.min(1, dt * 8);
+          silTestHeadPitch = Math.sin(silPhaseTime * 5.5) * 0.09; // nodding in agreement!
+
+          if (silPhaseTime >= SIL_SYS_TALK_DUR) {
+            silPhase = 'sw_talk';
+            silPhaseTime = 0;
+          }
+        } else if (silPhase === 'sw_talk') {
+          silVisitorsVisible = true;
+          silSysLegSwing *= Math.max(0, 1 - dt * 12); silSysBobY = 0;
+          silSysArmAngle = -0.60;
+          silSysHeadPitch = Math.sin(silPhaseTime * 4.2) * 0.06;
+
+          silSwLegSwing *= Math.max(0, 1 - dt * 12); silSwBobY = 0;
+          silSwArmAngle = -1.36 + Math.sin(silPhaseTime * 5.6) * 0.16;
+          silSwHeadPitch = Math.sin(silPhaseTime * 5.0) * 0.09;
+
+          silTestHeadYaw += (-0.75 - silTestHeadYaw) * Math.min(1, dt * 7);
+          silTestHeadPitch = Math.sin(silPhaseTime * 5.5) * 0.09;
+
+          if (silPhaseTime >= SIL_SW_TALK_DUR) {
+            silPhase = 'complete';
+            silPhaseTime = 0;
+            if (btnSilAnimPlay) btnSilAnimPlay.textContent = '▶';
+            refreshSilUI();
+          }
+        } else {
+          // 'complete': STOP cleanly at end (NO auto-loop! Replays when user clicks SIL Tests box or Play/Reset.)
+          silVisitorsVisible = true;
+          silSysLegSwing *= Math.max(0, 1 - dt * 12); silSysBobY = 0;
+          silSwLegSwing *= Math.max(0, 1 - dt * 12); silSwBobY = 0;
+          silSysArmAngle += (-1.95 - silSysArmAngle) * Math.min(1, dt * 8);
+          silSwArmAngle  += (-1.95 - silSwArmAngle) * Math.min(1, dt * 8);
+          silTestHeadYaw += (0.25 - silTestHeadYaw) * Math.min(1, dt * 6);
+          silTestHeadPitch = -0.04;
+          silTestArmLAngle = Math.sin(elapsed * 8.0) * 0.04;
+          silTestArmRAngle = Math.sin(elapsed * 8.0 + Math.PI) * 0.04;
+        }
+      }
+
+      function syncSil3DOverlay() {
+        if (!sil3dOverlay) return;
+        const active = silOpen && showAircraft && !traceMode && !!latestMVP;
+        sil3dOverlay.classList.toggle('active', active);
+        if (!active) return;
+
+        const vwO = Math.max(1, viewport.clientWidth);
+        const vhO = Math.max(1, viewport.clientHeight);
+        const cur = SIL_STEPS[Math.min(silStepIdx, SIL_STEPS.length - 1)];
+
+        // Equipment FRS -> SIL tag while Test Engineer is writing procedures
+        const showEq = cur && silPhase === 'write';
+        const pEq = showEq ? project3D([cur.anchor3d[0], cur.anchor3d[1] + 0.14, cur.anchor3d[2]], latestMVP, vwO, vhO) : null;
+        if (pEq) {
+          silEqTagEl.style.left = `${pEq.x.toFixed(1)}px`;
+          silEqTagEl.style.top = `${pEq.y.toFixed(1)}px`;
+          silEqTagEl.textContent = cur.eqTag;
+          silEqTagEl.classList.add('visible');
+        } else {
+          silEqTagEl.classList.remove('visible');
+        }
+
+        // Strict single-speaker speech bubble (ZERO overlap!)
+        const testSpeaking = silPhase === 'write' || silPhase === 'complete';
+        const sysSpeaking  = silPhase === 'visitors_walk' || silPhase === 'sys_talk';
+        const swSpeaking   = silPhase === 'sw_talk';
+
+        if (testSpeaking) {
+          const pT = project3D([SIL_DESK_POS[0], Y_GROUND + 0.64, SIL_DESK_POS[2]], latestMVP, vwO, vhO);
+          if (pT && cur) {
+            const cx = Math.max(410, Math.min(vwO - 155, pT.x));
+            const cy = Math.max(92, Math.min(vhO - 70, pT.y));
+            silTestBubbleEl.style.left = `${cx.toFixed(1)}px`;
+            silTestBubbleEl.style.top = `${cy.toFixed(1)}px`;
+            silTestBubbleEl.classList.add('visible');
+            silTestBubbleEl.classList.toggle('confirmed', silPhase === 'complete');
+            if (silTestTextEl) {
+              silTestTextEl.textContent = silPhase === 'complete'
+                ? 'Harika! 3/3 SIL test prosedürü hazır, laboratuvar testinde birlikte koştururuz ✓'
+                : cur.testLine;
+            }
+          } else {
+            silTestBubbleEl.classList.remove('visible');
+          }
+        } else {
+          silTestBubbleEl.classList.remove('visible');
+        }
+
+        if (sysSpeaking) {
+          const pS = project3D([silSysX, Y_GROUND + 0.69 + silSysBobY, silSysZ], latestMVP, vwO, vhO);
+          if (pS) {
+            const cx = Math.max(410, Math.min(vwO - 155, pS.x));
+            const cy = Math.max(92, Math.min(vhO - 70, pS.y));
+            silSysBubbleEl.style.left = `${cx.toFixed(1)}px`;
+            silSysBubbleEl.style.top = `${cy.toFixed(1)}px`;
+            silSysBubbleEl.classList.add('visible');
+            if (silSysTextEl) {
+              silSysTextEl.textContent = silPhase === 'visitors_walk'
+                ? '👋 Merhaba, SIL test prosedürlerini kontrol etmeye geldik...'
+                : 'Sen ilgili FRS’lere göre test prosedürlerini yaz; test yapacağımız zaman biz de teste katılırız!';
+            }
+          } else {
+            silSysBubbleEl.classList.remove('visible');
+          }
+        } else {
+          silSysBubbleEl.classList.remove('visible');
+        }
+
+        if (swSpeaking) {
+          const pW = project3D([silSwX, Y_GROUND + 0.69 + silSwBobY, silSwZ], latestMVP, vwO, vhO);
+          if (pW) {
+            const cx = Math.max(410, Math.min(vwO - 155, pW.x));
+            const cy = Math.max(92, Math.min(vhO - 70, pW.y));
+            silSwBubbleEl.style.left = `${cx.toFixed(1)}px`;
+            silSwBubbleEl.style.top = `${cy.toFixed(1)}px`;
+            silSwBubbleEl.classList.add('visible');
+            if (silSwTextEl) {
+              silSwTextEl.textContent = 'Aynen! Yazılımda sinyal ve output eşleşmesini birlikte doğrulayacağız; test yapacağımız zaman biz de teste katılırız!';
+            }
+          } else {
+            silSwBubbleEl.classList.remove('visible');
+          }
+        } else {
+          silSwBubbleEl.classList.remove('visible');
+        }
+      }
+
+      refreshSilUI();
+      requestAnimationFrame(updateFloatTraceArrows);
+
+      // =========================================================================
       // 6. MAIN RENDER & SIMULATION LOOP
       // =========================================================================
       let lastTime = performance.now(), elapsed = 0;
@@ -12303,6 +12985,7 @@
         updateTsBriefing(simDt);
         updateFrsWalk(simDt);
         updateIcdScene(simDt);
+        updateSilScene(simDt);
         if (autoRotate && !isDragging && !globalPaused) targetYaw += simDt * 0.28;
 
         const k = Math.min(1, dt * 8.5);
@@ -12320,7 +13003,7 @@
         let targetOcc = 0;
         let targetLeftOcc = 0;
         let targetExtraDist = 0;
-        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen || tsOpen || frsOpen || icdOpen;
+        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen || tsOpen || frsOpen || icdOpen || silOpen;
         if (certDrawerOpen && certFloatCard) {
           targetLeftOcc = Math.min(vw * 0.40, (certFloatCard.offsetWidth || 336) + 20);
         } else if (avrdOpen && avrdFloatCard) {
@@ -12336,8 +13019,11 @@
           const icdRightEdge = (icdFloatCard.offsetLeft || 0) + (icdFloatCard.offsetWidth || 358) + 24;
           targetLeftOcc = Math.min(vw * 0.44, icdRightEdge);
         } else if (frsOpen && frsFloatCard) {
-          const frsRightEdge = (frsFloatCard.offsetLeft || 268) + (frsFloatCard.offsetWidth || 358) + 24;
-          targetLeftOcc = Math.min(vw * 0.48, frsRightEdge);
+          const frsRightEdge = (frsFloatCard.offsetLeft || 216) + (frsFloatCard.offsetWidth || 358) + 24;
+          targetLeftOcc = Math.min(vw * 0.46, frsRightEdge);
+        } else if (silOpen && silFloatCard) {
+          const silRightEdge = (silFloatCard.offsetLeft || 340) + (silFloatCard.offsetWidth || 358) + 24;
+          targetLeftOcc = Math.min(vw * 0.50, silRightEdge);
         }
         if (dispatchOpen) {
           const nomDispW = (showAircraft ? dispatchBox.offsetWidth : dispatchRehostedBox.offsetWidth) || 260;
@@ -12561,9 +13247,51 @@
             }
           }
 
-          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : 0))))));
-          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : 0))))));
-          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : (sysOpen ? sysPulse : (tsOpen ? tsPulse : (frsOpen ? frsPulse : (icdOpen ? icdPulse : 0))))));
+          // Precompute 3D SIL Lab Workstation + Seated Typing Test Engineer + Arriving Systems & Software Engineers
+          let silDeskGroundMV = null, silDeskRootMV = null, silTestHeadMV = null, silTestArmLMV = null, silTestArmRMV = null;
+          let silSysGroundMV = null, silSysRootMV = null, silSysHeadMV = null, silSysLegLMV = null, silSysLegRMV = null, silSysArmRMV = null;
+          let silSwGroundMV = null, silSwRootMV = null, silSwHeadMV = null, silSwLegLMV = null, silSwLegRMV = null, silSwArmRMV = null;
+          if (silOpen) {
+            silDeskGroundMV = mat4Multiply(mv, mat4Translate(SIL_DESK_POS[0], Y_GROUND, SIL_DESK_POS[2]));
+            silDeskRootMV   = mat4Multiply(silDeskGroundMV, mat4RotateY(SIL_DESK_YAW));
+            silTestHeadMV   = mat4Multiply(silDeskRootMV, mat4Translate(0, 0.402, -0.02));
+            if (Math.abs(silTestHeadYaw) > 0.001) silTestHeadMV = mat4Multiply(silTestHeadMV, mat4RotateY(silTestHeadYaw));
+            if (Math.abs(silTestHeadPitch) > 0.001) silTestHeadMV = mat4Multiply(silTestHeadMV, mat4RotateX(silTestHeadPitch));
+            silTestArmLMV   = mat4Multiply(silDeskRootMV, mat4Translate( 0.088, 0.368, -0.02));
+            silTestArmLMV   = mat4Multiply(silTestArmLMV, mat4RotateX(silTestArmLAngle));
+            silTestArmRMV   = mat4Multiply(silDeskRootMV, mat4Translate(-0.088, 0.368, -0.02));
+            silTestArmRMV   = mat4Multiply(silTestArmRMV, mat4RotateX(silTestArmRAngle));
+
+            if (silVisitorsVisible) {
+              silSysGroundMV = mat4Multiply(mv, mat4Translate(silSysX, Y_GROUND, silSysZ));
+              silSysRootMV   = mat4Multiply(mv, mat4Translate(silSysX, Y_GROUND + silSysBobY, silSysZ));
+              silSysRootMV   = mat4Multiply(silSysRootMV, mat4RotateY(silSysYaw));
+              silSysHeadMV   = mat4Multiply(silSysRootMV, mat4Translate(0, 0.450, 0));
+              if (Math.abs(silSysHeadPitch) > 0.001) silSysHeadMV = mat4Multiply(silSysHeadMV, mat4RotateX(silSysHeadPitch));
+              silSysLegLMV   = mat4Multiply(silSysRootMV, mat4Translate( 0.044, 0.24, 0));
+              silSysLegLMV   = mat4Multiply(silSysLegLMV, mat4RotateX(silSysLegSwing));
+              silSysLegRMV   = mat4Multiply(silSysRootMV, mat4Translate(-0.044, 0.24, 0));
+              silSysLegRMV   = mat4Multiply(silSysLegRMV, mat4RotateX(-silSysLegSwing));
+              silSysArmRMV   = mat4Multiply(silSysRootMV, mat4Translate(-0.092, 0.415, 0));
+              silSysArmRMV   = mat4Multiply(silSysArmRMV, mat4RotateX(silSysArmAngle));
+
+              silSwGroundMV  = mat4Multiply(mv, mat4Translate(silSwX, Y_GROUND, silSwZ));
+              silSwRootMV    = mat4Multiply(mv, mat4Translate(silSwX, Y_GROUND + silSwBobY, silSwZ));
+              silSwRootMV    = mat4Multiply(silSwRootMV, mat4RotateY(silSwYaw));
+              silSwHeadMV    = mat4Multiply(silSwRootMV, mat4Translate(0, 0.450, 0));
+              if (Math.abs(silSwHeadPitch) > 0.001) silSwHeadMV = mat4Multiply(silSwHeadMV, mat4RotateX(silSwHeadPitch));
+              silSwLegLMV    = mat4Multiply(silSwRootMV, mat4Translate( 0.044, 0.24, 0));
+              silSwLegLMV    = mat4Multiply(silSwLegLMV, mat4RotateX(silSwLegSwing));
+              silSwLegRMV    = mat4Multiply(silSwRootMV, mat4Translate(-0.044, 0.24, 0));
+              silSwLegRMV    = mat4Multiply(silSwLegRMV, mat4RotateX(-silSwLegSwing));
+              silSwArmRMV    = mat4Multiply(silSwRootMV, mat4Translate(-0.092, 0.415, 0));
+              silSwArmRMV    = mat4Multiply(silSwArmRMV, mat4RotateX(silSwArmAngle));
+            }
+          }
+
+          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : (silOpen ? silActiveGroup : 0)))))));
+          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : (silOpen ? silActiveGroup : 0)))))));
+          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : (sysOpen ? sysPulse : (tsOpen ? tsPulse : (frsOpen ? frsPulse : (icdOpen ? icdPulse : (silOpen ? silPulse : 0)))))));
           gl.enable(gl.DEPTH_TEST);
 
           // Pass 0: Ground Grid & Contact Rings (+ Inspector / Design Team Ground Rings)
@@ -12630,6 +13358,16 @@
               drawLines(avrdTeam3D.ringMesh, 0.20, 0.88, 0.62, 0.92);
             } else {
               drawLines(avrdTeam3D.ringMesh, 0.18, 0.86, 0.44, 0.88);
+            }
+          }
+          if (silOpen && silDeskGroundMV) {
+            gl.uniformMatrix4fv(lLoc.uModelView, false, silDeskGroundMV);
+            drawLines(avrdTeam3D.ringMesh, 0.72, 0.54, 0.98, (silPhase === 'write' || silPhase === 'complete') ? 0.94 : 0.60);
+            if (silVisitorsVisible && silSysGroundMV && silSwGroundMV) {
+              gl.uniformMatrix4fv(lLoc.uModelView, false, silSysGroundMV);
+              drawLines(avrdTeam3D.ringMesh, 0.18, 0.88, 0.76, silPhase === 'sys_talk' ? 0.95 : 0.62);
+              gl.uniformMatrix4fv(lLoc.uModelView, false, silSwGroundMV);
+              drawLines(avrdTeam3D.ringMesh, 0.98, 0.58, 0.22, silPhase === 'sw_talk' ? 0.95 : 0.62);
             }
           }
           gl.depthMask(true);
@@ -12838,6 +13576,52 @@
               const docObj = icdDocRevMode ? icdTeam3D.docRevMesh : icdTeam3D.docMesh;
               gl.uniformMatrix4fv(sLoc.uModelView, false, icdDocMV);
               bindSolid(docObj); gl.drawArrays(gl.TRIANGLES, 0, docObj.count);
+            }
+          }
+
+          if (silOpen && silDeskRootMV) {
+            gl.uniform1f(sLoc.uRimWeight, 0.22);
+            gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
+
+            // 1) Render 3D Lab Workstation Desk + Computer Monitor + Keyboard + Chair + Seated Typing Test Engineer
+            gl.uniformMatrix4fv(sLoc.uModelView, false, silDeskRootMV);
+            bindSolid(silTeam3D.deskMesh); gl.drawArrays(gl.TRIANGLES, 0, silTeam3D.deskMesh.count);
+            bindSolid(silTeam3D.testBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, silTeam3D.testBodyMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, silTestHeadMV);
+            bindSolid(avrdTeam3D.engHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdTeam3D.engHeadMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, silTestArmLMV);
+            bindSolid(silTeam3D.testArmLMesh); gl.drawArrays(gl.TRIANGLES, 0, silTeam3D.testArmLMesh.count);
+
+            gl.uniformMatrix4fv(sLoc.uModelView, false, silTestArmRMV);
+            bindSolid(silTeam3D.testArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, silTeam3D.testArmRMesh.count);
+
+            // 2) Render Arriving Systems Engineer & Software Engineer joining the Test Engineer!
+            if (silVisitorsVisible && silSysRootMV && silSwRootMV) {
+              // Systems Engineer (Emerald-Teal EPS Jacket)
+              gl.uniformMatrix4fv(sLoc.uModelView, false, silSysRootMV);
+              bindSolid(icdTeam3D.engBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, icdTeam3D.engBodyMesh.count);
+              gl.uniformMatrix4fv(sLoc.uModelView, false, silSysHeadMV);
+              bindSolid(sysTeam3D.epsHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsHeadMesh.count);
+              gl.uniformMatrix4fv(sLoc.uModelView, false, silSysLegLMV);
+              bindSolid(certInspector3D.legMesh); gl.drawArrays(gl.TRIANGLES, 0, certInspector3D.legMesh.count);
+              gl.uniformMatrix4fv(sLoc.uModelView, false, silSysLegRMV);
+              bindSolid(certInspector3D.legMesh); gl.drawArrays(gl.TRIANGLES, 0, certInspector3D.legMesh.count);
+              gl.uniformMatrix4fv(sLoc.uModelView, false, silSysArmRMV);
+              bindSolid(icdTeam3D.engArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, icdTeam3D.engArmRMesh.count);
+
+              // Software Engineer (Amber-Orange SW Jacket + Code Tablet + Glasses)
+              gl.uniformMatrix4fv(sLoc.uModelView, false, silSwRootMV);
+              bindSolid(silTeam3D.swBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, silTeam3D.swBodyMesh.count);
+              gl.uniformMatrix4fv(sLoc.uModelView, false, silSwHeadMV);
+              bindSolid(silTeam3D.swHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, silTeam3D.swHeadMesh.count);
+              gl.uniformMatrix4fv(sLoc.uModelView, false, silSwLegLMV);
+              bindSolid(certInspector3D.legMesh); gl.drawArrays(gl.TRIANGLES, 0, certInspector3D.legMesh.count);
+              gl.uniformMatrix4fv(sLoc.uModelView, false, silSwLegRMV);
+              bindSolid(certInspector3D.legMesh); gl.drawArrays(gl.TRIANGLES, 0, certInspector3D.legMesh.count);
+              gl.uniformMatrix4fv(sLoc.uModelView, false, silSwArmRMV);
+              bindSolid(silTeam3D.swArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, silTeam3D.swArmRMesh.count);
             }
           }
 
@@ -13069,6 +13853,22 @@
               gl.drawArrays(gl.LINES, 0, 12);
             }
           }
+          if (silOpen && silPhase === 'write') {
+            const curSil = SIL_STEPS[Math.min(silStepIdx, SIL_STEPS.length - 1)];
+            if (curSil) {
+              // Glowing violet-cyan link beam from SIL Lab Monitor -> KAAN Equipment whose FRS procedure is being written!
+              const mx = SIL_DESK_POS[0] + Math.sin(SIL_DESK_YAW) * 0.25;
+              const my = Y_GROUND + 0.376;
+              const mz = SIL_DESK_POS[2] + Math.cos(SIL_DESK_YAW) * 0.25;
+              gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
+              gl.bindBuffer(gl.ARRAY_BUFFER, silTeam3D.scanBuf);
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([mx, my, mz, curSil.anchor3d[0], curSil.anchor3d[1], curSil.anchor3d[2]]));
+              gl.enableVertexAttribArray(lLoc.aPos);
+              gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+              gl.uniform4f(lLoc.uLineColor, 0.72, 0.56, 0.99, 0.92);
+              gl.drawArrays(gl.LINES, 0, 2);
+            }
+          }
           gl.depthMask(true); gl.disable(gl.BLEND);
 
           // Pass 4: Project 3D Anchors (KAAN EPS Units + Ground Simulator Cockpit)
@@ -13085,6 +13885,7 @@
         syncTs3DOverlay();
         syncFrs3DOverlay();
         syncIcd3DOverlay();
+        syncSil3DOverlay();
 
         calloutSvg.style.display = (showAircraft && showLabels) ? 'block' : 'none';
         if (showAircraft && showLabels && latestMVP) {
