@@ -8049,11 +8049,11 @@
       ];
 
       const CERT_CHECKS = [
-        { idx: 0, std: 'MIL-STD-1797',  reqKey: 'MIL-STD-1797',  group: 5, trackIdx: 0, anchor3d: [ 0.00, 0.24,  1.08] },
-        { idx: 1, std: 'MIL-STD-1568',  reqKey: 'MIL-STD-1568',  group: 6, trackIdx: 2, anchor3d: [ 0.18, 0.12,  0.56] },
-        { idx: 2, std: 'MIL-STD-704F',  reqKey: 'MIL-STD-704F',  group: 4, trackIdx: 3, anchor3d: [ 0.00, 0.15,  0.08] },
-        { idx: 3, std: 'DO-178C',       reqKey: 'DO-178C',       group: 3, trackIdx: 4, anchor3d: [ 0.88, 0.06, -0.74] },
-        { idx: 4, std: 'MIL-HDBK-516C', reqKey: 'MIL-HDBK-516C', group: 1, trackIdx: 6, anchor3d: [ 0.00, 0.10, -1.32] }
+        { idx: 0, reqId: 'TF-Req-0002641', std: 'MIL-STD-1797',  reqKey: 'MIL-STD-1797',  group: 5, trackIdx: 0, anchor3d: [ 0.00, 0.24,  1.08] },
+        { idx: 1, reqId: 'TF-Req-0005168', std: 'MIL-STD-1568',  reqKey: 'MIL-STD-1568',  group: 6, trackIdx: 2, anchor3d: [ 0.18, 0.12,  0.56] },
+        { idx: 2, reqId: 'TF-Req-0008924', std: 'MIL-STD-704F',  reqKey: 'MIL-STD-704F',  group: 4, trackIdx: 3, anchor3d: [ 0.00, 0.15,  0.08] },
+        { idx: 3, reqId: 'TF-Req-0007385', std: 'DO-178C',       reqKey: 'DO-178C',       group: 3, trackIdx: 4, anchor3d: [ 0.88, 0.06, -0.74] },
+        { idx: 4, reqId: 'TF-Req-0004178', std: 'MIL-HDBK-516C', reqKey: 'MIL-HDBK-516C', group: 1, trackIdx: 6, anchor3d: [ 0.00, 0.10, -1.32] }
       ];
 
       const sideCertReqEls = Array.from(document.querySelectorAll('#certFloatCard .dx-req-obj'));
@@ -8330,11 +8330,11 @@
           if (certPhase === 'complete') {
             cert3dBubbleEl.textContent = 'TÜMÜ OK ✓ (5/5)';
           } else if (certPhase === 'ok') {
-            cert3dBubbleEl.textContent = `${cur.std} OK ✓`;
+            cert3dBubbleEl.textContent = `${cur.reqId} OK ✓`;
           } else if (certPhase === 'walk') {
-            cert3dBubbleEl.textContent = `Denetçi → ${cur.std}`;
+            cert3dBubbleEl.textContent = `${cur.reqId}`;
           } else {
-            cert3dBubbleEl.textContent = 'Denetçi · Kontrol...';
+            cert3dBubbleEl.textContent = `${cur.reqId} · Kontrol...`;
           }
         } else {
           cert3dBubbleEl.classList.remove('visible');
