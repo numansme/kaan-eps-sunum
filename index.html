@@ -4140,22 +4140,22 @@
     }
 
     .mto-digital-board.slx-wide {
-      width: 650px;
-      max-width: calc(100vw - 710px);
+      width: 454px;
+      max-width: calc(100vw - 890px);
     }
 
     .mto-digital-board.slx-wide .mto-board-bezel {
-      padding: 9px 14px;
-      font-size: 0.74rem;
+      padding: 7px 11px;
+      font-size: 0.67rem;
     }
 
     .mto-digital-board.slx-wide .mto-board-svg-wrap {
-      padding: 12px 14px 10px;
+      padding: 8px 10px 6px;
     }
 
     .mto-digital-board.slx-wide .mto-board-foot {
-      padding: 8px 14px;
-      font-size: 0.68rem;
+      padding: 6px 11px;
+      font-size: 0.61rem;
     }
 
     .slx-stage-grp {
@@ -14711,9 +14711,9 @@
       const slx3dOverlay   = document.getElementById('slx3dOverlay');
       const sideSlxStageEls= Array.from(document.querySelectorAll('#slxFloatCard .dx-req-obj[data-slx-stage]'));
 
-      // Seated shawl-wearing female engineer at 3D computer workstation beside 3D Flight Simulator
-      const SLX_ENG_POS = [0.48, Y_GROUND, 0.96];
-      const SLX_ENG_YAW = 2.68;
+      // 3D Flight Simulator placement beside the right-side Simulink Model board (no engineer or computer)
+      const SLX_SIM_SCALE = 0.54;
+      const SLX_SIM_POS   = [-0.82, Y_GROUND + 0.86 * SLX_SIM_SCALE, 0.20];
 
       const SLX_STAGES = [
         { idx: 0, blocks: 8,  label: '1/4 · Giriş Portları & Sabitler (8/24)' },
@@ -14727,8 +14727,8 @@
       slxBoardEl.className = 'mto-digital-board slx-wide';
       slxBoardEl.innerHTML = `
         <div class="mto-board-bezel">
-          <span class="mto-board-bezel-left"><span class="mto-pulse-dot"></span>SIMULINK MODEL · EPS_FCN_P1.slx (TAM MODEL)</span>
-          <span class="mto-board-status" id="slxBoardStatus">0/24 BLOK</span>
+          <span class="mto-board-bezel-left"><span class="mto-pulse-dot"></span>SIMULINK MODEL · EPS_FCN_P1.slx</span>
+          <span class="mto-board-status" id="slxBoardStatus" style="white-space:nowrap;">0/24 BLOK</span>
         </div>
         <div class="mto-board-svg-wrap">
           <svg viewBox="0 0 360 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EPS_FCN_P1 Complete 24-Block 3-Subsystem Simulink Model Build">
@@ -15014,7 +15014,7 @@
           if (btnSlxAnimPlay) btnSlxAnimPlay.textContent = '❚❚';
           if (canvas) canvas.style.display = 'block';
           if (simStage) { simStage.classList.remove('visible', 'solo'); }
-          if (stageModeBadge) stageModeBadge.innerHTML = '<b>SIMULINK</b> · EPS_FCN_P1.slx';
+          if (stageModeBadge) stageModeBadge.innerHTML = '<b>SİMÜLATÖR</b> · SIMULINK MODEL';
           resetSlxScene();
         } else {
           syncSourceAndDispatchLayout();
@@ -15137,16 +15137,12 @@
           }
         }
 
-        // Center the large, vertically expanded Simulink Model board across the right side of the stage
-        const boardW = slxBoardEl.offsetWidth || 650;
-        const boardH = slxBoardEl.offsetHeight || 680;
-        const leftBound = slxFloatCard
-          ? Math.max(700, slxFloatCard.getBoundingClientRect().right - viewport.getBoundingClientRect().left + 22)
-          : 700;
-        const rightBound = vwO - 20;
-        const bx = Math.max(leftBound + boardW * 0.5, (leftBound + rightBound) * 0.5);
-        const by = Math.max(24 + boardH * 0.5, Math.min(vhO - 20 - boardH * 0.5, vhO * 0.505));
-        slxBoardEl.style.left = `${Math.min(vwO - boardW * 0.5 - 16, bx).toFixed(1)}px`;
+        // Anchor resized Simulink Model board cleanly to the right edge so 3D Flight Simulator sits unobstructed beside it
+        const boardW = slxBoardEl.offsetWidth || 468;
+        const boardH = slxBoardEl.offsetHeight || 520;
+        const bx = vwO - boardW * 0.5 - 18;
+        const by = Math.max(24 + boardH * 0.5, Math.min(vhO - 20 - boardH * 0.5, vhO * 0.51));
+        slxBoardEl.style.left = `${bx.toFixed(1)}px`;
         slxBoardEl.style.top = `${by.toFixed(1)}px`;
         slxBoardEl.classList.add('visible');
       }
@@ -15280,18 +15276,20 @@
           }
           latestMVP = mat4Multiply(proj, mv);
 
-          // Precompute ground-mounted 3D Simulator transforms (for Dual Mode OR mToFRS Scene)
+          // Precompute ground-mounted 3D Simulator transforms (for Dual Mode, mToFRS, or Simulink Model Scene)
           let simWorldMV = null, simPlatMV = null, simHelmMV = null, simStickMV = null, simThrotMV = null, simHzMV = null;
-          if (dual || mtoOpen) {
+          if (dual || simReplaceOpen) {
             const stickRoll = Math.sin(simGroundTime * 1.15) * 0.24;
             const stickPitch = Math.cos(simGroundTime * 0.85) * 0.18;
             const throtSlide = Math.sin(simGroundTime * 0.72) * 0.055;
 
-            const sx = mtoOpen ? MTO_SIM_POS[0] : SIM_GROUND_X;
-            const sy = mtoOpen ? MTO_SIM_POS[1] : SIM_GROUND_Y;
-            const sz = mtoOpen ? MTO_SIM_POS[2] : SIM_GROUND_Z;
-            const sRot = mtoOpen ? MTO_SIM_YAW : SIM_GROUND_ROT_Y;
-            const sScale = mtoOpen ? MTO_SIM_SCALE : SIM_GROUND_SCALE;
+            const activeSimPos = slxOpen ? SLX_SIM_POS : MTO_SIM_POS;
+            const activeSimScale = slxOpen ? SLX_SIM_SCALE : MTO_SIM_SCALE;
+            const sx = simReplaceOpen ? activeSimPos[0] : SIM_GROUND_X;
+            const sy = simReplaceOpen ? activeSimPos[1] : SIM_GROUND_Y;
+            const sz = simReplaceOpen ? activeSimPos[2] : SIM_GROUND_Z;
+            const sRot = simReplaceOpen ? MTO_SIM_YAW : SIM_GROUND_ROT_Y;
+            const sScale = simReplaceOpen ? activeSimScale : SIM_GROUND_SCALE;
 
             simWorldMV = mat4Multiply(mv, mat4Translate(sx, sy, sz));
             if (sRot) simWorldMV = mat4Multiply(simWorldMV, mat4RotateY(sRot));
@@ -15538,10 +15536,14 @@
             srsDev3ArmRMV   = mat4Multiply(srsDev3ArmRMV, mat4RotateX(srsDev3ArmRAngle));
           }
 
-          // Precompute 3D mToFRS Scene (Simulator Pad + Seated Engineer at Computer Desk)
+          // Precompute 3D mToFRS & Simulink Model Scene (Simulator Pad + mToFRS Seated Engineer)
           let mtoSimGroundMV = null, mtoEngGroundMV = null, mtoEngRootMV = null, mtoEngHeadMV = null, mtoEngArmLMV = null, mtoEngArmRMV = null;
+          if (simReplaceOpen) {
+            const padPos = slxOpen ? SLX_SIM_POS : MTO_SIM_POS;
+            mtoSimGroundMV = mat4Multiply(mv, mat4Translate(padPos[0], Y_GROUND, padPos[2]));
+            if (slxOpen) mtoSimGroundMV = mat4Multiply(mtoSimGroundMV, mat4Scale(SLX_SIM_SCALE / MTO_SIM_SCALE));
+          }
           if (mtoOpen) {
-            mtoSimGroundMV   = mat4Multiply(mv, mat4Translate(MTO_SIM_POS[0], Y_GROUND, MTO_SIM_POS[2]));
             mtoEngGroundMV   = mat4Multiply(mv, mat4Translate(MTO_ENG_POS[0], Y_GROUND, MTO_ENG_POS[2]));
             mtoEngRootMV     = mat4Multiply(mtoEngGroundMV, mat4RotateY(MTO_ENG_YAW));
             mtoEngHeadMV     = mat4Multiply(mtoEngRootMV, mat4Translate(0, 0.402, -0.02));
@@ -15648,7 +15650,7 @@
             gl.uniformMatrix4fv(lLoc.uModelView, false, srsDev3GroundMV);
             drawLines(avrdTeam3D.ringMesh, 0.98, 0.58, 0.22, 0.76);
           }
-          if (mtoOpen && mtoSimGroundMV) {
+          if (simReplaceOpen && mtoSimGroundMV) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, mtoSimGroundMV);
             drawLines(mtoScene3D.simRingMesh, 0.18, 0.86, 0.78, Math.min(1.0, 0.54 + simGroundPulse * 0.42));
           }
@@ -15976,7 +15978,7 @@
             gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0);
             bindSolid(shellMesh); gl.drawArrays(gl.TRIANGLES, 0, shellMesh.count);
           }
-          if ((dual || mtoOpen) && simPlatMV) {
+          if ((dual || simReplaceOpen) && simPlatMV) {
             gl.uniformMatrix4fv(sLoc.uModelView, false, simPlatMV);
             gl.uniform1f(sLoc.uAlpha, 0.17); gl.uniform1f(sLoc.uRimWeight, 0.36);
             gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0);
@@ -15992,7 +15994,7 @@
             drawLines(accentWireMesh, 0.48, 0.82, 0.98, Math.min(1.0, lineOpacity * 1.08));
             drawLines(gearWireMesh, 0.74, 0.86, 0.98, Math.min(1.0, lineOpacity * 0.96));
           }
-          if ((dual || mtoOpen) && simPlatMV && simHzMV) {
+          if ((dual || simReplaceOpen) && simPlatMV && simHzMV) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, simPlatMV);
             drawLines(simGround.domeWireMesh, 0.56, 0.68, 0.80, 0.34);
             gl.uniformMatrix4fv(lLoc.uModelView, false, simHzMV);
@@ -16229,12 +16231,11 @@
               gl.drawArrays(gl.LINES, 0, 2);
             }
           }
-          if (mtoOpen) {
+          if (mtoOpen || slxOpen) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
-            const activeBuild = (mtoPhase === 'gen');
-            const isComp = (mtoPhase === 'complete');
-            // 1) Seated engineer's computer monitor -> Digital Board live synthesis beam
-            if (activeBuild) {
+            const isComp = mtoOpen ? (mtoPhase === 'complete') : (slxPhase === 'complete');
+            // 1) Seated engineer's computer monitor -> Digital Board live synthesis beam (mToFRS only)
+            if (mtoOpen && mtoPhase === 'gen') {
               const ex = MTO_ENG_POS[0] + Math.sin(MTO_ENG_YAW) * 0.25;
               const ey = Y_GROUND + 0.376;
               const ez = MTO_ENG_POS[2] + Math.cos(MTO_ENG_YAW) * 0.25;
@@ -16246,12 +16247,13 @@
               gl.drawArrays(gl.LINES, 0, 2);
             }
             // 2) Live emerald-teal Simulink model upload beam from Digital Board -> 3D Flight Simulator cockpit!
-            const bx = MTO_BOARD_POS[0] - 0.48;
-            const by = Y_GROUND + 0.66;
+            const simTarget = slxOpen ? SLX_SIM_POS : MTO_SIM_POS;
+            const bx = MTO_BOARD_POS[0] - (slxOpen ? 0.34 : 0.48);
+            const by = Y_GROUND + (slxOpen ? 0.56 : 0.66);
             const bz = MTO_BOARD_POS[2] + 0.02;
-            const tx = MTO_SIM_POS[0] + 0.20;
-            const tyT = MTO_SIM_POS[1] + 0.05;
-            const tz = MTO_SIM_POS[2];
+            const tx = simTarget[0] + 0.18;
+            const tyT = simTarget[1] + 0.04;
+            const tz = simTarget[2];
             gl.bindBuffer(gl.ARRAY_BUFFER, mtoScene3D.beamBuf);
             gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([bx, by, bz, tx, tyT, tz]));
             gl.enableVertexAttribArray(lLoc.aPos);
