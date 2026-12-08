@@ -3192,29 +3192,83 @@
     }
 
     .l3-float-row,
-    .l4-float-row,
-    .l5-float-row {
+    .l4-float-row {
       padding-left: 0;
       gap: 24px;
     }
 
     .l5-float-row {
-      gap: 240px;
+      padding-left: 0;
+      gap: 18px;
       transition: gap 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .l1-float-stack.code-active .l5-float-row {
-      gap: 58px;
-    }
-
-    .l1-float-stack.simcode-active .l5-float-row {
-      gap: 158px;
-    }
-
     .l1-float-stack .l3-float-row .cert-float-card.dx-spec-card.collapsed,
-    .l1-float-stack .l4-float-row .cert-float-card.dx-spec-card.collapsed,
-    .l1-float-stack .l5-float-row .cert-float-card.dx-spec-card.collapsed {
+    .l1-float-stack .l4-float-row .cert-float-card.dx-spec-card.collapsed {
       width: 192px;
+    }
+
+    .l1-float-stack .l5-float-row .cert-float-card.dx-spec-card.collapsed {
+      width: 158px;
+      min-height: 62px;
+      justify-content: center;
+    }
+
+    .l1-float-stack .l5-float-row .cert-float-card.dx-spec-card.collapsed .dx-spec-head {
+      padding: 8px 8px;
+      gap: 4px;
+    }
+
+    .l1-float-stack .l5-float-row .cert-float-card.dx-spec-card.collapsed .dx-spec-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .l1-float-stack .l5-float-row .cert-float-card.dx-spec-card.collapsed .dx-spec-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .l1-float-stack .l5-float-row .cert-float-card.dx-spec-card.collapsed .dx-spec-name {
+      font-size: 0.70rem;
+      line-height: 1.18;
+    }
+
+    .l1-float-stack.code-active .l5-float-row,
+    .l1-float-stack.disp-active .l5-float-row,
+    .l1-float-stack.rehost-active .l5-float-row,
+    .l1-float-stack.simcode-active .l5-float-row {
+      gap: 12px;
+    }
+
+    .l1-float-stack.code-active .l5-float-row .cert-float-card.dx-spec-card.collapsed,
+    .l1-float-stack.disp-active .l5-float-row .cert-float-card.dx-spec-card.collapsed,
+    .l1-float-stack.rehost-active .l5-float-row .cert-float-card.dx-spec-card.collapsed,
+    .l1-float-stack.simcode-active .l5-float-row .cert-float-card.dx-spec-card.collapsed {
+      width: 122px;
+    }
+
+    .l1-float-stack.code-active .l5-float-row .cert-float-card.dx-spec-card.collapsed .dx-spec-icon,
+    .l1-float-stack.disp-active .l5-float-row .cert-float-card.dx-spec-card.collapsed .dx-spec-icon,
+    .l1-float-stack.rehost-active .l5-float-row .cert-float-card.dx-spec-card.collapsed .dx-spec-icon,
+    .l1-float-stack.simcode-active .l5-float-row .cert-float-card.dx-spec-card.collapsed .dx-spec-icon {
+      display: none;
+    }
+
+    .l1-trace-path.code-dashed {
+      stroke: rgba(251, 191, 36, 0.84);
+      stroke-width: 2.1;
+      stroke-dasharray: 4.5 4.5;
+      animation: none;
+      filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.44));
+    }
+
+    .l1-trace-path.code-dashed.lit {
+      stroke: #fde68a;
+      stroke-width: 2.5;
+      stroke-dasharray: 4.5 4.5;
+      animation: none;
+      filter: drop-shadow(0 0 9px rgba(251, 191, 36, 0.90));
     }
 
     .l1-float-stack.sil-active .l3-float-row {
@@ -4770,6 +4824,9 @@
             <path id="floatArrowSlxToMto" class="l1-trace-path ts-arrow" marker-end="url(#floatTraceArrowTs)"/>
             <path id="floatArrowCodeToSrs" class="l1-trace-path code-arrow" marker-end="url(#floatTraceArrowCode)"/>
             <path id="floatArrowSimCodeToSlx" class="l1-trace-path code-arrow" marker-end="url(#floatTraceArrowCode)"/>
+            <path id="floatArrowDispToCode" class="l1-trace-path code-arrow" marker-end="url(#floatTraceArrowCode)"/>
+            <path id="floatLineRehostToDisp" class="l1-trace-path code-dashed"/>
+            <path id="floatArrowRehostToSimCode" class="l1-trace-path code-arrow" marker-end="url(#floatTraceArrowCode)"/>
           </svg>
 
           <!-- Top Row: Level 1 Certification Requirements + Airvehicle Requirements -->
@@ -6011,6 +6068,146 @@
 <span class="ln">06</span>    <span class="fn">Cas_SetFlag</span>(<span class="nu">TRU_FAULT_FLAG</span>, <span class="nu">TRUE</span>);
 <span class="ln">07</span>  }
 <span class="ln">08</span>}</pre>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="dx-spec-card sys-spec sw-code-spec cert-float-card collapsed" id="dispFloatCard" aria-label="Dispatch">
+              <div class="dx-spec-head" id="dispFloatHead" role="button" tabindex="0" aria-expanded="false">
+                <div class="dx-spec-left">
+                  <div class="dx-spec-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                      <defs>
+                        <linearGradient id="dispFloatGrad" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#bae6fd"/>
+                          <stop offset="55%" stop-color="#38bdf8"/>
+                          <stop offset="100%" stop-color="#0284c7"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M5.2 2.0H14.6L19.4 6.8V19.6C19.4 20.9 18.3 22.0 17.0 22.0H5.2C3.9 22.0 2.8 20.9 2.8 19.6V4.4C2.8 3.1 3.9 2.0 5.2 2.0Z" fill="rgba(12, 28, 52, 0.94)" stroke="url(#dispFloatGrad)" stroke-width="1.65" stroke-linejoin="round"/>
+                      <path d="M14.4 2.1V5.6C14.4 6.4 15.0 7.0 15.8 7.0H19.3Z" fill="#38bdf8"/>
+                      <path d="M9.0 5.6C7.9 5.6 7.6 6.2 7.6 7.0V7.6C7.6 8.2 7.1 8.5 6.6 8.6C7.1 8.7 7.6 9.0 7.6 9.6V10.2C7.6 11.0 7.9 11.6 9.0 11.6" fill="none" stroke="#fbbf24" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M11.6 5.6C12.7 5.6 13.0 6.2 13.0 7.0V7.6C13.0 8.2 13.5 8.5 14.0 8.6C13.5 8.7 13.0 9.0 13.0 9.6V10.2C13.0 11.0 12.7 11.6 11.6 11.6" fill="none" stroke="#fbbf24" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+                      <line x1="6.4" y1="14.2" x2="11.0" y2="14.2" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="13.2" y1="14.2" x2="16.2" y2="14.2" stroke="#6ee7b7" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="8.2" y1="16.7" x2="12.6" y2="16.7" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="14.6" y1="16.7" x2="16.2" y2="16.7" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="6.4" y1="19.2" x2="9.8" y2="19.2" stroke="#6ee7b7" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="11.8" y1="19.2" x2="14.8" y2="19.2" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="dx-spec-titles">
+                    <div class="dx-meta-row">
+                      <span class="dx-state-pill">Code</span>
+                    </div>
+                    <div class="dx-spec-name">Dispatch</div>
+                  </div>
+                </div>
+                <div class="cert-float-head-right">
+                  <span class="cert-spec-chevron" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="cert-float-body">
+                <div class="dx-req-obj">
+                  <div class="c-code-box">
+                    <div class="c-code-bar">
+                      <span class="c-code-file">Dispatch.c</span>
+                      <span class="c-code-tag">I/O Layer · HW → System Code</span>
+                    </div>
+                    <pre class="c-code-pre"><span class="ln">01</span><span class="cm">/* Aircraft HW Bus -&gt; System Code */</span>
+<span class="ln">02</span><span class="kw">void</span> <span class="fn">Dispatch_ReadHwBus</span>(<span class="kw">void</span>) {
+<span class="ln">03</span>  <span class="ty">EpsCtx_t</span> ctx = {<span class="nu">0</span>};
+<span class="ln">04</span>  <span class="kw">float</span> vBat = (<span class="kw">float</span>)<span class="fn">Hal_AdcRead</span>(<span class="nu">CH_28V</span>) * <span class="nu">0.00805f</span>;
+<span class="ln">05</span>  <span class="kw">float</span> vTru = (<span class="kw">float</span>)<span class="fn">Hal_AdcRead</span>(<span class="nu">CH_TRU</span>) * <span class="nu">0.00805f</span>;
+<span class="ln">06</span>  <span class="ty">bool</span> g1Flt = <span class="fn">Hal_1553_GetBit</span>(<span class="nu">GEN1_FLT_BIT</span>);
+<span class="ln">07</span>  <span class="ty">bool</span> g2Flt = <span class="fn">Hal_1553_GetBit</span>(<span class="nu">GEN2_FLT_BIT</span>);
+<span class="ln">08</span>
+<span class="ln">09</span>  ctx.batteryInfo  = (vBat &lt; <span class="nu">22.0f</span>) ? <span class="nu">BAT_LOW</span> : <span class="nu">BAT_OK</span>;
+<span class="ln">10</span>  ctx.genDualFault = (g1Flt &amp;&amp; g2Flt);
+<span class="ln">11</span>  ctx.truHealth    = (vTru &lt; <span class="nu">24.0f</span> || vTru &gt; <span class="nu">31.5f</span>)
+<span class="ln">12</span>                   ? <span class="nu">TRU_DEGRADED</span> : <span class="nu">TRU_OK</span>;
+<span class="ln">13</span>
+<span class="ln">14</span>  <span class="cm">/* Dispatch validated inputs to System Code */</span>
+<span class="ln">15</span>  <span class="fn">EPS_BatLowVolt_Update</span>(&amp;ctx);
+<span class="ln">16</span>  <span class="fn">EPS_EmergBus_Update</span>(&amp;ctx);
+<span class="ln">17</span>  <span class="fn">EPS_TruIsol_Update</span>(&amp;ctx);
+<span class="ln">18</span>}</pre>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="dx-spec-card sys-spec sw-code-spec cert-float-card collapsed" id="rehostFloatCard" aria-label="Dispatch Rehosted">
+              <div class="dx-spec-head" id="rehostFloatHead" role="button" tabindex="0" aria-expanded="false">
+                <div class="dx-spec-left">
+                  <div class="dx-spec-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                      <defs>
+                        <linearGradient id="rehostFloatGrad" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#bae6fd"/>
+                          <stop offset="55%" stop-color="#38bdf8"/>
+                          <stop offset="100%" stop-color="#0284c7"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M5.2 2.0H14.6L19.4 6.8V19.6C19.4 20.9 18.3 22.0 17.0 22.0H5.2C3.9 22.0 2.8 20.9 2.8 19.6V4.4C2.8 3.1 3.9 2.0 5.2 2.0Z" fill="rgba(12, 28, 52, 0.94)" stroke="url(#rehostFloatGrad)" stroke-width="1.65" stroke-linejoin="round"/>
+                      <path d="M14.4 2.1V5.6C14.4 6.4 15.0 7.0 15.8 7.0H19.3Z" fill="#38bdf8"/>
+                      <path d="M9.0 5.6C7.9 5.6 7.6 6.2 7.6 7.0V7.6C7.6 8.2 7.1 8.5 6.6 8.6C7.1 8.7 7.6 9.0 7.6 9.6V10.2C7.6 11.0 7.9 11.6 9.0 11.6" fill="none" stroke="#fbbf24" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M11.6 5.6C12.7 5.6 13.0 6.2 13.0 7.0V7.6C13.0 8.2 13.5 8.5 14.0 8.6C13.5 8.7 13.0 9.0 13.0 9.6V10.2C13.0 11.0 12.7 11.6 11.6 11.6" fill="none" stroke="#fbbf24" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+                      <line x1="6.4" y1="14.2" x2="11.0" y2="14.2" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="13.2" y1="14.2" x2="16.2" y2="14.2" stroke="#6ee7b7" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="8.2" y1="16.7" x2="12.6" y2="16.7" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="14.6" y1="16.7" x2="16.2" y2="16.7" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="6.4" y1="19.2" x2="9.8" y2="19.2" stroke="#6ee7b7" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="11.8" y1="19.2" x2="14.8" y2="19.2" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="dx-spec-titles">
+                    <div class="dx-meta-row">
+                      <span class="dx-state-pill">Code</span>
+                    </div>
+                    <div class="dx-spec-name">Dispatch Rehosted</div>
+                  </div>
+                </div>
+                <div class="cert-float-head-right">
+                  <span class="cert-spec-chevron" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="cert-float-body">
+                <div class="dx-req-obj">
+                  <div class="c-code-box">
+                    <div class="c-code-bar">
+                      <span class="c-code-file">Rehosted_Dispatch.c</span>
+                      <span class="c-code-tag">I/O · SimData ↔ Simulator Code</span>
+                    </div>
+                    <pre class="c-code-pre"><span class="ln">01</span><span class="cm">/* Rehosted I/O: Simulator Code Inputs */</span>
+<span class="ln">02</span><span class="kw">void</span> <span class="fn">Rehosted_ReadSimBus</span>(<span class="kw">void</span>) {
+<span class="ln">03</span>  <span class="ty">EpsIn_t</span>  simIn  = <span class="fn">SimData_ReadInputs</span>();
+<span class="ln">04</span>  <span class="ty">EpsOut_t</span> simOut = {<span class="nu">0</span>};
+<span class="ln">05</span>  <span class="ty">EpsCtx_t</span> ctx    = {<span class="nu">0</span>};
+<span class="ln">06</span>
+<span class="ln">07</span>  <span class="cm">/* Fetch modeled states from Simulator Code */</span>
+<span class="ln">08</span>  <span class="fn">EPS_FCN_BatStep</span>(&amp;simIn, &amp;simOut);
+<span class="ln">09</span>  <span class="fn">EPS_FCN_BusTruStep</span>(&amp;simIn, &amp;simOut);
+<span class="ln">10</span>
+<span class="ln">11</span>  <span class="cm">/* Bind Simulink outputs to Rehosted Dispatch */</span>
+<span class="ln">12</span>  ctx.batteryInfo  = simOut.batInfo;
+<span class="ln">13</span>  ctx.genDualFault = simOut.emergBus;
+<span class="ln">14</span>  ctx.truHealth    = simOut.truOpen
+<span class="ln">15</span>                   ? <span class="nu">TRU_DEGRADED</span> : <span class="nu">TRU_OK</span>;
+<span class="ln">16</span>
+<span class="ln">17</span>  <span class="fn">Dispatch_InjectSim</span>(&amp;ctx);
+<span class="ln">18</span>}</pre>
                   </div>
                 </div>
               </div>
@@ -11383,6 +11580,8 @@
         if (certDrawerOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) {
           setSimCodeCardOpen(false);
         }
+        if (certDrawerOpen && typeof setDispCardOpen === 'function' && dispOpen) setDispCardOpen(false);
+        if (certDrawerOpen && typeof setRehostCardOpen === 'function' && rehostOpen) setRehostCardOpen(false);
         if (certFloatCard) certFloatCard.classList.toggle('collapsed', !certDrawerOpen);
         if (certFloatHead) certFloatHead.setAttribute('aria-expanded', String(certDrawerOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('cert-open', certDrawerOpen);
@@ -11798,6 +11997,8 @@
         if (avrdOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) {
           setSimCodeCardOpen(false);
         }
+        if (avrdOpen && typeof setDispCardOpen === 'function' && dispOpen) setDispCardOpen(false);
+        if (avrdOpen && typeof setRehostCardOpen === 'function' && rehostOpen) setRehostCardOpen(false);
         if (avrdFloatCard) avrdFloatCard.classList.toggle('collapsed', !avrdOpen);
         if (avrdFloatHead) avrdFloatHead.setAttribute('aria-expanded', String(avrdOpen));
         if (avrd3dOverlay) avrd3dOverlay.classList.toggle('active', avrdOpen && showAircraft);
@@ -12242,7 +12443,7 @@
           codeArrowEl.setAttribute('marker-end', codeLit ? 'url(#floatTraceArrowCodeLit)' : 'url(#floatTraceArrowCode)');
         }
 
-        // Emerald-teal upward arrow: Simulator Code (Row 5, right under Simulink Model) -> Simulink Model (Row 4, right)
+        // Warm amber upward arrow: Simulator Code (Row 5, right) -> Simulink Model (Row 4, right)
         const simCodeCardEl = document.getElementById('simCodeFloatCard');
         const simCodeArrowEl = document.getElementById('floatArrowSimCodeToSlx');
         if (simCodeCardEl && slxCardEl && simCodeArrowEl) {
@@ -12250,17 +12451,62 @@
           const slxR = slxCardEl.getBoundingClientRect();
           const scTopY = scR.top - sr.top;
           const slxBotY = (slxR.bottom - sr.top) + 3;
-          const slxMidX = (slxR.left - sr.left) + slxR.width * 0.50;
-          const scAnchorX = Math.max(scR.left - sr.left + 24, Math.min(scR.right - sr.left - 24, slxMidX));
-          if (Math.abs(scAnchorX - slxMidX) < 4) {
-            simCodeArrowEl.setAttribute('d', `M ${slxMidX.toFixed(1)},${scTopY.toFixed(1)} L ${slxMidX.toFixed(1)},${slxBotY.toFixed(1)}`);
+          const ovL = Math.max(scR.left, slxR.left) - sr.left;
+          const ovR = Math.min(scR.right, slxR.right) - sr.left;
+          if (ovR - ovL >= 28) {
+            const vx = (ovL + ovR) * 0.5;
+            simCodeArrowEl.setAttribute('d', `M ${vx.toFixed(1)},${scTopY.toFixed(1)} L ${vx.toFixed(1)},${slxBotY.toFixed(1)}`);
           } else {
+            const slxMidX = (slxR.left - sr.left) + slxR.width * 0.50;
+            const scMidX  = (scR.left - sr.left) + scR.width * 0.50;
             const midScY = slxBotY + (scTopY - slxBotY) * 0.50;
-            simCodeArrowEl.setAttribute('d', `M ${scAnchorX.toFixed(1)},${scTopY.toFixed(1)} C ${scAnchorX.toFixed(1)},${midScY.toFixed(1)} ${slxMidX.toFixed(1)},${midScY.toFixed(1)} ${slxMidX.toFixed(1)},${slxBotY.toFixed(1)}`);
+            simCodeArrowEl.setAttribute('d', `M ${scMidX.toFixed(1)},${scTopY.toFixed(1)} C ${scMidX.toFixed(1)},${midScY.toFixed(1)} ${slxMidX.toFixed(1)},${midScY.toFixed(1)} ${slxMidX.toFixed(1)},${slxBotY.toFixed(1)}`);
           }
           const scLit = ((typeof simCodeOpen !== 'undefined') && simCodeOpen) || ((typeof slxOpen !== 'undefined') && slxOpen);
           simCodeArrowEl.classList.toggle('lit', scLit);
           simCodeArrowEl.setAttribute('marker-end', scLit ? 'url(#floatTraceArrowCodeLit)' : 'url(#floatTraceArrowCode)');
+        }
+
+        // Row 5 Horizontal Connectors: System Code <- Dispatch - - - Dispatch Rehosted -> Simulator Code
+        const dispCardEl   = document.getElementById('dispFloatCard');
+        const rehostCardEl = document.getElementById('rehostFloatCard');
+        const dispArrowEl  = document.getElementById('floatArrowDispToCode');
+        const rehostDashEl = document.getElementById('floatLineRehostToDisp');
+        const rehostArrEl  = document.getElementById('floatArrowRehostToSimCode');
+
+        if (dispCardEl && codeCardEl && dispArrowEl) {
+          const dR = dispCardEl.getBoundingClientRect();
+          const cR = codeCardEl.getBoundingClientRect();
+          const y  = (cR.top - sr.top) + Math.min(27, cR.height * 0.5);
+          const x1 = dR.left - sr.left;
+          const x2 = (cR.right - sr.left) + 3;
+          dispArrowEl.setAttribute('d', `M ${x1.toFixed(1)},${y.toFixed(1)} L ${x2.toFixed(1)},${y.toFixed(1)}`);
+          const lit = ((typeof dispOpen !== 'undefined') && dispOpen) || ((typeof codeOpen !== 'undefined') && codeOpen);
+          dispArrowEl.classList.toggle('lit', lit);
+          dispArrowEl.setAttribute('marker-end', lit ? 'url(#floatTraceArrowCodeLit)' : 'url(#floatTraceArrowCode)');
+        }
+
+        if (dispCardEl && rehostCardEl && rehostDashEl) {
+          const dR = dispCardEl.getBoundingClientRect();
+          const rR = rehostCardEl.getBoundingClientRect();
+          const y  = (dR.top - sr.top) + Math.min(27, dR.height * 0.5);
+          const x1 = dR.right - sr.left + 1;
+          const x2 = rR.left - sr.left - 1;
+          rehostDashEl.setAttribute('d', `M ${x1.toFixed(1)},${y.toFixed(1)} L ${x2.toFixed(1)},${y.toFixed(1)}`);
+          const lit = ((typeof dispOpen !== 'undefined') && dispOpen) || ((typeof rehostOpen !== 'undefined') && rehostOpen);
+          rehostDashEl.classList.toggle('lit', lit);
+        }
+
+        if (rehostCardEl && simCodeCardEl && rehostArrEl) {
+          const rR  = rehostCardEl.getBoundingClientRect();
+          const scR = simCodeCardEl.getBoundingClientRect();
+          const y   = (rR.top - sr.top) + Math.min(27, rR.height * 0.5);
+          const x1  = rR.right - sr.left;
+          const x2  = (scR.left - sr.left) - 3;
+          rehostArrEl.setAttribute('d', `M ${x1.toFixed(1)},${y.toFixed(1)} L ${x2.toFixed(1)},${y.toFixed(1)}`);
+          const lit = ((typeof rehostOpen !== 'undefined') && rehostOpen) || ((typeof simCodeOpen !== 'undefined') && simCodeOpen);
+          rehostArrEl.classList.toggle('lit', lit);
+          rehostArrEl.setAttribute('marker-end', lit ? 'url(#floatTraceArrowCodeLit)' : 'url(#floatTraceArrowCode)');
         }
       }
 
@@ -12371,6 +12617,8 @@
         if (sysOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) {
           setSimCodeCardOpen(false);
         }
+        if (sysOpen && typeof setDispCardOpen === 'function' && dispOpen) setDispCardOpen(false);
+        if (sysOpen && typeof setRehostCardOpen === 'function' && rehostOpen) setRehostCardOpen(false);
         if (sysFloatCard) sysFloatCard.classList.toggle('collapsed', !sysOpen);
         if (sysFloatHead) sysFloatHead.setAttribute('aria-expanded', String(sysOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('sys-open', sysOpen);
@@ -12743,6 +12991,8 @@
         if (tsOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
         if (tsOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
         if (tsOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
+        if (tsOpen && typeof setDispCardOpen === 'function' && dispOpen) setDispCardOpen(false);
+        if (tsOpen && typeof setRehostCardOpen === 'function' && rehostOpen) setRehostCardOpen(false);
         if (tsFloatCard) tsFloatCard.classList.toggle('collapsed', !tsOpen);
         if (tsFloatHead) tsFloatHead.setAttribute('aria-expanded', String(tsOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('ts-active', tsOpen);
@@ -13158,6 +13408,8 @@
         if (frsOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
         if (frsOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
         if (frsOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
+        if (frsOpen && typeof setDispCardOpen === 'function' && dispOpen) setDispCardOpen(false);
+        if (frsOpen && typeof setRehostCardOpen === 'function' && rehostOpen) setRehostCardOpen(false);
         if (frsFloatCard) frsFloatCard.classList.toggle('collapsed', !frsOpen);
         if (frsFloatHead) frsFloatHead.setAttribute('aria-expanded', String(frsOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('frs-open', frsOpen);
@@ -13587,6 +13839,8 @@
         if (icdOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
         if (icdOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
         if (icdOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
+        if (icdOpen && typeof setDispCardOpen === 'function' && dispOpen) setDispCardOpen(false);
+        if (icdOpen && typeof setRehostCardOpen === 'function' && rehostOpen) setRehostCardOpen(false);
         if (icdFloatCard) icdFloatCard.classList.toggle('collapsed', !icdOpen);
         if (icdFloatHead) icdFloatHead.setAttribute('aria-expanded', String(icdOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('icd-open', icdOpen);
@@ -14287,6 +14541,8 @@
         if (silOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
         if (silOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
         if (silOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
+        if (silOpen && typeof setDispCardOpen === 'function' && dispOpen) setDispCardOpen(false);
+        if (silOpen && typeof setRehostCardOpen === 'function' && rehostOpen) setRehostCardOpen(false);
         if (silFloatCard) silFloatCard.classList.toggle('collapsed', !silOpen);
         if (silFloatHead) silFloatHead.setAttribute('aria-expanded', String(silOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('sil-active', silOpen);
@@ -14701,6 +14957,8 @@
         if (srsOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
         if (srsOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
         if (srsOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
+        if (srsOpen && typeof setDispCardOpen === 'function' && dispOpen) setDispCardOpen(false);
+        if (srsOpen && typeof setRehostCardOpen === 'function' && rehostOpen) setRehostCardOpen(false);
         if (srsFloatCard) srsFloatCard.classList.toggle('collapsed', !srsOpen);
         if (srsFloatHead) srsFloatHead.setAttribute('aria-expanded', String(srsOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('srs-open', srsOpen);
@@ -15142,6 +15400,8 @@
         if (mtoOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
         if (mtoOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
         if (mtoOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
+        if (mtoOpen && typeof setDispCardOpen === 'function' && dispOpen) setDispCardOpen(false);
+        if (mtoOpen && typeof setRehostCardOpen === 'function' && rehostOpen) setRehostCardOpen(false);
         if (mtoFloatCard) mtoFloatCard.classList.toggle('collapsed', !mtoOpen);
         if (mtoFloatHead) mtoFloatHead.setAttribute('aria-expanded', String(mtoOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('mto-active', mtoOpen);
@@ -15619,6 +15879,8 @@
         if (slxOpen && mtoOpen) setMtoCardOpen(false);
         if (slxOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
         if (slxOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
+        if (slxOpen && typeof setDispCardOpen === 'function' && dispOpen) setDispCardOpen(false);
+        if (slxOpen && typeof setRehostCardOpen === 'function' && rehostOpen) setRehostCardOpen(false);
         if (slxFloatCard) slxFloatCard.classList.toggle('collapsed', !slxOpen);
         if (slxFloatHead) slxFloatHead.setAttribute('aria-expanded', String(slxOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('slx-active', slxOpen);
@@ -15954,6 +16216,8 @@
         if (codeOpen && mtoOpen) setMtoCardOpen(false);
         if (codeOpen && slxOpen) setSlxCardOpen(false);
         if (codeOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
+        if (codeOpen && typeof setDispCardOpen === 'function' && dispOpen) setDispCardOpen(false);
+        if (codeOpen && typeof setRehostCardOpen === 'function' && rehostOpen) setRehostCardOpen(false);
         if (codeFloatCard) codeFloatCard.classList.toggle('collapsed', !codeOpen);
         if (codeFloatHead) codeFloatHead.setAttribute('aria-expanded', String(codeOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('code-active', codeOpen);
@@ -16318,6 +16582,8 @@
         if (simCodeOpen && mtoOpen) setMtoCardOpen(false);
         if (simCodeOpen && slxOpen) setSlxCardOpen(false);
         if (simCodeOpen && codeOpen) setCodeCardOpen(false);
+        if (simCodeOpen && typeof setDispCardOpen === 'function' && dispOpen) setDispCardOpen(false);
+        if (simCodeOpen && typeof setRehostCardOpen === 'function' && rehostOpen) setRehostCardOpen(false);
         if (simCodeFloatCard) simCodeFloatCard.classList.toggle('collapsed', !simCodeOpen);
         if (simCodeFloatHead) simCodeFloatHead.setAttribute('aria-expanded', String(simCodeOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('simcode-active', simCodeOpen);
@@ -16490,6 +16756,73 @@
       }
 
       refreshSimCodeUI();
+
+      // =========================================================================
+      // 5N. FLOATING DISPATCH & DISPATCH REHOSTED CARDS (Code Preview Only — No 3D Animation)
+      // =========================================================================
+      const dispFloatCard   = document.getElementById('dispFloatCard');
+      const dispFloatHead   = document.getElementById('dispFloatHead');
+      const rehostFloatCard = document.getElementById('rehostFloatCard');
+      const rehostFloatHead = document.getElementById('rehostFloatHead');
+
+      let dispOpen = false;
+      let rehostOpen = false;
+
+      function setDispCardOpen(open) {
+        dispOpen = !!open;
+        if (dispOpen && certDrawerOpen) setCertCardOpen(false);
+        if (dispOpen && avrdOpen) setAvrdCardOpen(false);
+        if (dispOpen && sysOpen) setSysCardOpen(false);
+        if (dispOpen && tsOpen) setTsCardOpen(false);
+        if (dispOpen && frsOpen) setFrsCardOpen(false);
+        if (dispOpen && icdOpen) setIcdCardOpen(false);
+        if (dispOpen && silOpen) setSilCardOpen(false);
+        if (dispOpen && srsOpen) setSrsCardOpen(false);
+        if (dispOpen && mtoOpen) setMtoCardOpen(false);
+        if (dispOpen && slxOpen) setSlxCardOpen(false);
+        if (dispOpen && codeOpen) setCodeCardOpen(false);
+        if (dispOpen && simCodeOpen) setSimCodeCardOpen(false);
+        if (dispOpen && rehostOpen) setRehostCardOpen(false);
+        if (dispFloatCard) dispFloatCard.classList.toggle('collapsed', !dispOpen);
+        if (dispFloatHead) dispFloatHead.setAttribute('aria-expanded', String(dispOpen));
+        if (l1FloatStack) l1FloatStack.classList.toggle('disp-active', dispOpen);
+        scheduleFloatTraceArrows();
+      }
+
+      function setRehostCardOpen(open) {
+        rehostOpen = !!open;
+        if (rehostOpen && certDrawerOpen) setCertCardOpen(false);
+        if (rehostOpen && avrdOpen) setAvrdCardOpen(false);
+        if (rehostOpen && sysOpen) setSysCardOpen(false);
+        if (rehostOpen && tsOpen) setTsCardOpen(false);
+        if (rehostOpen && frsOpen) setFrsCardOpen(false);
+        if (rehostOpen && icdOpen) setIcdCardOpen(false);
+        if (rehostOpen && silOpen) setSilCardOpen(false);
+        if (rehostOpen && srsOpen) setSrsCardOpen(false);
+        if (rehostOpen && mtoOpen) setMtoCardOpen(false);
+        if (rehostOpen && slxOpen) setSlxCardOpen(false);
+        if (rehostOpen && codeOpen) setCodeCardOpen(false);
+        if (rehostOpen && simCodeOpen) setSimCodeCardOpen(false);
+        if (rehostOpen && dispOpen) setDispCardOpen(false);
+        if (rehostFloatCard) rehostFloatCard.classList.toggle('collapsed', !rehostOpen);
+        if (rehostFloatHead) rehostFloatHead.setAttribute('aria-expanded', String(rehostOpen));
+        if (l1FloatStack) l1FloatStack.classList.toggle('rehost-active', rehostOpen);
+        scheduleFloatTraceArrows();
+      }
+
+      if (dispFloatHead) {
+        dispFloatHead.addEventListener('click', () => setDispCardOpen(!dispOpen));
+        dispFloatHead.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setDispCardOpen(!dispOpen); }
+        });
+      }
+      if (rehostFloatHead) {
+        rehostFloatHead.addEventListener('click', () => setRehostCardOpen(!rehostOpen));
+        rehostFloatHead.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setRehostCardOpen(!rehostOpen); }
+        });
+      }
+
       requestAnimationFrame(updateFloatTraceArrows);
 
       // =========================================================================
