@@ -4140,8 +4140,22 @@
     }
 
     .mto-digital-board.slx-wide {
-      width: 468px;
-      max-width: calc(100vw - 740px);
+      width: 650px;
+      max-width: calc(100vw - 710px);
+    }
+
+    .mto-digital-board.slx-wide .mto-board-bezel {
+      padding: 9px 14px;
+      font-size: 0.74rem;
+    }
+
+    .mto-digital-board.slx-wide .mto-board-svg-wrap {
+      padding: 12px 14px 10px;
+    }
+
+    .mto-digital-board.slx-wide .mto-board-foot {
+      padding: 8px 14px;
+      font-size: 0.68rem;
     }
 
     .slx-stage-grp {
@@ -5407,7 +5421,7 @@
                 </div>
                 <div class="cert-float-head-right">
                   <div class="cert-head-ctrls">
-                    <span class="cert-prog-pill" id="slxProgPill">0/15 Blok</span>
+                    <span class="cert-prog-pill" id="slxProgPill">0/24 Blok</span>
                     <button type="button" class="cert-mini-btn" id="btnSlxAnimPlay" title="Duraklat / Devam Et" aria-label="Simulink Model animasyonunu duraklat veya devam ettir">❚❚</button>
                     <button type="button" class="cert-mini-btn" id="btnSlxAnimReset" title="Baştan Başlat" aria-label="Simulink Model animasyonunu baştan başlat">↻</button>
                   </div>
@@ -5420,11 +5434,11 @@
               </div>
 
               <div class="cert-float-body">
-                <!-- Comprehensive 15-Block EPS_FCN_P1.slx Simulink Model -->
+                <!-- Comprehensive 24-Block EPS_FCN_P1.slx Simulink Model -->
                 <div class="slx-canvas">
                   <div class="slx-bar">
                     <span class="slx-bar-name"><span class="mto-pulse-dot"></span>EPS_FCN_P1.slx</span>
-                    <span class="slx-bar-rate">50 Hz · 15 Blok</span>
+                    <span class="slx-bar-rate">50 Hz · 24 Blok</span>
                   </div>
                   <svg class="slx-svg" viewBox="0 0 340 242" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EPS_FCN_P1 Comprehensive Simulink Model">
                     <defs>
@@ -5504,7 +5518,7 @@
                     <text x="298" y="218.5" text-anchor="middle" fill="#ddd6fe" font-family="var(--font-mono)" font-size="6.8" font-weight="700">FDR_LOG</text>
                   </svg>
                   <div class="slx-foot">
-                    <span>Alt Sistem: <b>Batarya + SPDU Koruma</b></span>
+                    <span>Alt Sistem: <b>Batarya + SPDU + Acil Bara/TRU</b></span>
                     <span>Solver: <b>Fixed-Step 50Hz</b></span>
                   </div>
                 </div>
@@ -5516,7 +5530,7 @@
                       <span class="dx-req-id-wrap"><span class="dx-req-id">1/4 · INPORTS &amp; CONSTANTS</span></span>
                       <span class="cert-req-badge" id="sideSlxStatus_0">BEKLİYOR</span>
                     </div>
-                    <div class="dx-req-title">BAT_V, 22.0 V, BAT_SW, CH_AMP, 45.0 A (5 Blok)</div>
+                    <div class="dx-req-title">BAT_V, 22V, BAT_SW, CH_AMP, 45A, GEN1/2_FLT, TRU_V (8 Blok)</div>
                   </div>
                 </div>
 
@@ -5526,17 +5540,17 @@
                       <span class="dx-req-id-wrap"><span class="dx-req-id">2/4 · COMPARE, GAIN &amp; LOGIC</span></span>
                       <span class="cert-req-badge" id="sideSlxStatus_1">BEKLİYOR</span>
                     </div>
-                    <div class="dx-req-title">Compare (&lt;), AND Gate, Gain (K), OverCurr (&gt;) (4 Blok)</div>
+                    <div class="dx-req-title">Compare (&lt;), AND, Gain (K), OverCurr (&gt;), DualGen AND, Window (6 Blok)</div>
                   </div>
                 </div>
 
                 <div class="dx-req-obj" data-slx-stage="2">
                   <div class="dx-req-content">
                     <div class="dx-req-top">
-                      <span class="dx-req-id-wrap"><span class="dx-req-id">3/4 · DEBOUNCE &amp; FAULT LATCH</span></span>
+                      <span class="dx-req-id-wrap"><span class="dx-req-id">3/4 · DEBOUNCE, LATCH &amp; SWITCH</span></span>
                       <span class="cert-req-badge" id="sideSlxStatus_2">BEKLİYOR</span>
                     </div>
-                    <div class="dx-req-title">Discrete 1/z (100 ms) &amp; S-R TripHold Latch (2 Blok)</div>
+                    <div class="dx-req-title">1/z Debounce (100ms), S-R Latch, Bus Shed Switch, TRU OR (4 Blok)</div>
                   </div>
                 </div>
 
@@ -5546,7 +5560,7 @@
                       <span class="dx-req-id-wrap"><span class="dx-req-id">4/4 · OUTPORTS &amp; FDR SCOPE</span></span>
                       <span class="cert-req-badge" id="sideSlxStatus_3">BEKLİYOR</span>
                     </div>
-                    <div class="dx-req-title">BAT_INFO, CAS_WARN, SSPC_TRIP, FDR_LOG (4 Blok)</div>
+                    <div class="dx-req-title">BAT_INFO, CAS_WARN, SSPC_TRIP, FDR_LOG, EMERG_BUS, TRU_OPEN (6 Blok)</div>
                   </div>
                 </div>
               </div>
@@ -14702,22 +14716,22 @@
       const SLX_ENG_YAW = 2.68;
 
       const SLX_STAGES = [
-        { idx: 0, blocks: 5,  label: '1/4 · Giriş Portları & Sabitler (5/15)' },
-        { idx: 1, blocks: 9,  label: '2/4 · Compare, Gain (K) & Mantık (9/15)' },
-        { idx: 2, blocks: 11, label: '3/4 · 1/z Debounce & S-R Latch (11/15)' },
-        { idx: 3, blocks: 15, label: '4/4 · Çıkış Portları & FDR Scope (15/15)' }
+        { idx: 0, blocks: 8,  label: '1/4 · Giriş Portları & Sabitler (8/24)' },
+        { idx: 1, blocks: 14, label: '2/4 · Compare, Gain (K), Window & Mantık (14/24)' },
+        { idx: 2, blocks: 18, label: '3/4 · 1/z Debounce, S-R Latch & Bus Switch (18/24)' },
+        { idx: 3, blocks: 24, label: '4/4 · Çıkış Portları, Acil Bara & FDR Scope (24/24)' }
       ];
 
-      // Build Comprehensive Live Simulink Model Digital Board (all 15 blocks across both subsystems!)
+      // Build Large, Vertically Expanded Live Simulink Model Digital Board (24 blocks across 3 subsystems!)
       const slxBoardEl = document.createElement('div');
       slxBoardEl.className = 'mto-digital-board slx-wide';
       slxBoardEl.innerHTML = `
         <div class="mto-board-bezel">
           <span class="mto-board-bezel-left"><span class="mto-pulse-dot"></span>SIMULINK MODEL · EPS_FCN_P1.slx (TAM MODEL)</span>
-          <span class="mto-board-status" id="slxBoardStatus">0/15 BLOK</span>
+          <span class="mto-board-status" id="slxBoardStatus">0/24 BLOK</span>
         </div>
         <div class="mto-board-svg-wrap">
-          <svg viewBox="0 0 340 242" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EPS_FCN_P1 Complete 15-Block Simulink Model Build">
+          <svg viewBox="0 0 360 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EPS_FCN_P1 Complete 24-Block 3-Subsystem Simulink Model Build">
             <defs>
               <marker id="slxBrdArrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
                 <path d="M 1 1.5 L 9 5 L 1 8.5 Z" fill="#38bdf8"/>
@@ -14730,128 +14744,195 @@
               </marker>
             </defs>
 
-            <!-- Subsystem Labels & Divider -->
-            <text x="10" y="9" fill="#5eead4" font-family="var(--font-mono)" font-size="6.4" font-weight="800">SUBSYSTEM 1 · BATTERY LOW-VOLTAGE &amp; CAUTION LOGIC</text>
-            <line x1="10" y1="124" x2="330" y2="124" stroke="rgba(45, 212, 191, 0.28)" stroke-width="1" stroke-dasharray="3 4"/>
-            <text x="10" y="133" fill="#5eead4" font-family="var(--font-mono)" font-size="6.4" font-weight="800">SUBSYSTEM 2 · SPDU OVER-CURRENT TRIP &amp; FDR EVENT LOG</text>
+            <!-- Subsystem Labels & Dividers -->
+            <text x="10" y="10" fill="#5eead4" font-family="var(--font-mono)" font-size="6.8" font-weight="800">SUBSYSTEM 1 · BATTERY LOW-VOLTAGE &amp; CAUTION LOGIC</text>
+            <line x1="10" y1="122" x2="350" y2="122" stroke="rgba(45, 212, 191, 0.28)" stroke-width="1" stroke-dasharray="3 4"/>
+            <text x="10" y="133" fill="#5eead4" font-family="var(--font-mono)" font-size="6.8" font-weight="800">SUBSYSTEM 2 · SPDU OVER-CURRENT TRIP &amp; FDR EVENT LOG</text>
+            <line x1="10" y1="238" x2="350" y2="238" stroke="rgba(45, 212, 191, 0.28)" stroke-width="1" stroke-dasharray="3 4"/>
+            <text x="10" y="249" fill="#5eead4" font-family="var(--font-mono)" font-size="6.8" font-weight="800">SUBSYSTEM 3 · DUAL GEN EMERGENCY BUS &amp; TRU ISOLATION</text>
 
-            <!-- STAGE 1: Inports & Constants (5 Blocks) -->
+            <!-- STAGE 1: Inports & Constants (8 Blocks) -->
             <g id="slxBrdStage0" class="slx-stage-grp">
-              <rect x="8" y="14" width="60" height="24" rx="12" fill="rgba(14, 34, 62, 0.95)" stroke="#38bdf8" stroke-width="1.25"/>
-              <circle cx="19" cy="26" r="6" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="0.9"/>
-              <text x="19" y="28.6" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="7.2" font-weight="700">1</text>
-              <text x="45" y="28.6" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="7.2" font-weight="700">BAT_V</text>
+              <!-- S1 Inputs -->
+              <rect x="10" y="16" width="64" height="24" rx="12" fill="rgba(14, 34, 62, 0.95)" stroke="#38bdf8" stroke-width="1.25"/>
+              <circle cx="21" cy="28" r="6" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="0.9"/>
+              <text x="21" y="30.6" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="7.2" font-weight="700">1</text>
+              <text x="48" y="30.6" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="7.2" font-weight="700">BAT_V</text>
 
-              <rect x="8" y="50" width="60" height="24" rx="4" fill="rgba(34, 24, 12, 0.92)" stroke="#fbbf24" stroke-width="1.25"/>
-              <text x="38" y="65" text-anchor="middle" fill="#fde68a" font-family="var(--font-mono)" font-size="8.6" font-weight="700">22.0 V</text>
+              <rect x="10" y="50" width="64" height="24" rx="4" fill="rgba(34, 24, 12, 0.92)" stroke="#fbbf24" stroke-width="1.25"/>
+              <text x="42" y="65" text-anchor="middle" fill="#fde68a" font-family="var(--font-mono)" font-size="8.6" font-weight="700">22.0 V</text>
 
-              <rect x="8" y="88" width="60" height="24" rx="12" fill="rgba(14, 34, 62, 0.95)" stroke="#38bdf8" stroke-width="1.25"/>
-              <circle cx="19" cy="100" r="6" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="0.9"/>
-              <text x="19" y="102.6" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="7.2" font-weight="700">2</text>
-              <text x="46" y="102.6" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="7.0" font-weight="700">BAT_SW</text>
+              <rect x="10" y="86" width="64" height="24" rx="12" fill="rgba(14, 34, 62, 0.95)" stroke="#38bdf8" stroke-width="1.25"/>
+              <circle cx="21" cy="98" r="6" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="0.9"/>
+              <text x="21" y="100.6" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="7.2" font-weight="700">2</text>
+              <text x="49" y="100.6" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="7.0" font-weight="700">BAT_SW</text>
 
-              <rect x="8" y="140" width="60" height="24" rx="12" fill="rgba(14, 34, 62, 0.95)" stroke="#38bdf8" stroke-width="1.25"/>
-              <circle cx="19" cy="152" r="6" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="0.9"/>
-              <text x="19" y="154.6" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="7.2" font-weight="700">3</text>
-              <text x="46" y="154.6" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="7.0" font-weight="700">CH_AMP</text>
+              <!-- S2 Inputs -->
+              <rect x="10" y="141" width="64" height="24" rx="12" fill="rgba(14, 34, 62, 0.95)" stroke="#38bdf8" stroke-width="1.25"/>
+              <circle cx="21" cy="153" r="6" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="0.9"/>
+              <text x="21" y="155.6" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="7.2" font-weight="700">3</text>
+              <text x="49" y="155.6" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="7.0" font-weight="700">CH_AMP</text>
 
-              <rect x="8" y="184" width="60" height="24" rx="4" fill="rgba(34, 24, 12, 0.92)" stroke="#fbbf24" stroke-width="1.25"/>
-              <text x="38" y="199" text-anchor="middle" fill="#fde68a" font-family="var(--font-mono)" font-size="8.6" font-weight="700">45.0 A</text>
+              <rect x="10" y="185" width="64" height="24" rx="4" fill="rgba(34, 24, 12, 0.92)" stroke="#fbbf24" stroke-width="1.25"/>
+              <text x="42" y="200" text-anchor="middle" fill="#fde68a" font-family="var(--font-mono)" font-size="8.6" font-weight="700">45.0 A</text>
+
+              <!-- S3 Inputs -->
+              <rect x="10" y="256" width="64" height="22" rx="11" fill="rgba(14, 34, 62, 0.95)" stroke="#38bdf8" stroke-width="1.25"/>
+              <circle cx="20" cy="267" r="5.4" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="0.9"/>
+              <text x="20" y="269.4" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="6.8" font-weight="700">4</text>
+              <text x="49" y="269.4" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="6.6" font-weight="700">GEN1_FLT</text>
+
+              <rect x="10" y="284" width="64" height="22" rx="11" fill="rgba(14, 34, 62, 0.95)" stroke="#38bdf8" stroke-width="1.25"/>
+              <circle cx="20" cy="295" r="5.4" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="0.9"/>
+              <text x="20" y="297.4" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="6.8" font-weight="700">5</text>
+              <text x="49" y="297.4" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="6.6" font-weight="700">GEN2_FLT</text>
+
+              <rect x="10" y="320" width="64" height="24" rx="12" fill="rgba(14, 34, 62, 0.95)" stroke="#38bdf8" stroke-width="1.25"/>
+              <circle cx="20" cy="332" r="5.6" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="0.9"/>
+              <text x="20" y="334.6" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="6.8" font-weight="700">6</text>
+              <text x="49" y="334.6" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="6.8" font-weight="700">TRU_VOLT</text>
             </g>
 
-            <!-- STAGE 2: Compare (<), AND Gate, Gain (K), OverCurr (>) + Input Wires (4 Blocks) -->
+            <!-- STAGE 2: Compare (<), AND Gate, Gain (K), OverCurr (>), DualGen AND, TRU Window + Input Wires (6 Blocks) -->
             <g id="slxBrdStage1" class="slx-stage-grp">
-              <path class="slx-wire-base" d="M 68 26 H 77 V 36 H 85" marker-end="url(#slxBrdArrBlue)"/>
-              <path class="slx-wire-flow" d="M 68 26 H 77 V 36 H 84"/>
-              <path class="slx-wire-base" d="M 68 62 H 77 V 52 H 85" marker-end="url(#slxBrdArrAmber)"/>
-              <path class="slx-wire-flow" d="M 68 62 H 77 V 52 H 84"/>
-              <path class="slx-wire-base" d="M 122 44 H 130 V 63 H 137" marker-end="url(#slxBrdArrBlue)"/>
-              <path class="slx-wire-flow" d="M 122 44 H 130 V 63 H 136"/>
-              <path class="slx-wire-base" d="M 68 100 H 130 V 79 H 137" marker-end="url(#slxBrdArrBlue)"/>
-              <path class="slx-wire-flow" d="M 68 100 H 130 V 79 H 136"/>
-              <path class="slx-wire-base" d="M 68 152 H 85" marker-end="url(#slxBrdArrBlue)"/>
-              <path class="slx-wire-flow" d="M 68 152 H 84"/>
-              <path class="slx-wire-base" d="M 122 152 H 130 V 167 H 137" marker-end="url(#slxBrdArrBlue)"/>
-              <path class="slx-wire-flow" d="M 122 152 H 130 V 167 H 136"/>
-              <path class="slx-wire-base" d="M 68 196 H 130 V 183 H 137" marker-end="url(#slxBrdArrAmber)"/>
-              <path class="slx-wire-flow" d="M 68 196 H 130 V 183 H 136"/>
+              <!-- S1 Wires -->
+              <path class="slx-wire-base" d="M 74 28 H 84 V 38 H 93" marker-end="url(#slxBrdArrBlue)"/>
+              <path class="slx-wire-flow" d="M 74 28 H 84 V 38 H 92"/>
+              <path class="slx-wire-base" d="M 74 62 H 84 V 54 H 93" marker-end="url(#slxBrdArrAmber)"/>
+              <path class="slx-wire-flow" d="M 74 62 H 84 V 54 H 92"/>
+              <path class="slx-wire-base" d="M 132 46 H 141 V 64 H 149" marker-end="url(#slxBrdArrBlue)"/>
+              <path class="slx-wire-flow" d="M 132 46 H 141 V 64 H 148"/>
+              <path class="slx-wire-base" d="M 74 98 H 141 V 80 H 149" marker-end="url(#slxBrdArrBlue)"/>
+              <path class="slx-wire-flow" d="M 74 98 H 141 V 80 H 148"/>
+              <!-- S2 Wires -->
+              <path class="slx-wire-base" d="M 74 153 H 93" marker-end="url(#slxBrdArrBlue)"/>
+              <path class="slx-wire-flow" d="M 74 153 H 92"/>
+              <path class="slx-wire-base" d="M 132 153 H 141 V 168 H 149" marker-end="url(#slxBrdArrBlue)"/>
+              <path class="slx-wire-flow" d="M 132 153 H 141 V 168 H 148"/>
+              <path class="slx-wire-base" d="M 74 197 H 141 V 184 H 149" marker-end="url(#slxBrdArrAmber)"/>
+              <path class="slx-wire-flow" d="M 74 197 H 141 V 184 H 148"/>
+              <!-- S3 Wires -->
+              <path class="slx-wire-base" d="M 74 267 H 104 V 274 H 125" marker-end="url(#slxBrdArrBlue)"/>
+              <path class="slx-wire-flow" d="M 74 267 H 104 V 274 H 124"/>
+              <path class="slx-wire-base" d="M 74 295 H 104 V 288 H 125" marker-end="url(#slxBrdArrBlue)"/>
+              <path class="slx-wire-flow" d="M 74 295 H 104 V 288 H 124"/>
+              <path class="slx-wire-base" d="M 74 332 H 105" marker-end="url(#slxBrdArrAmber)"/>
+              <path class="slx-wire-flow" d="M 74 332 H 104"/>
 
-              <rect x="86" y="26" width="36" height="36" rx="5" fill="rgba(13, 28, 52, 0.96)" stroke="#38bdf8" stroke-width="1.35"/>
-              <text x="104" y="49" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="14.5" font-weight="800">&lt;</text>
-              <text x="104" y="71.5" text-anchor="middle" fill="#94a3b8" font-family="var(--font-mono)" font-size="6.8" font-weight="600">Compare</text>
+              <!-- S1 Blocks -->
+              <rect x="94" y="28" width="38" height="36" rx="5" fill="rgba(13, 28, 52, 0.96)" stroke="#38bdf8" stroke-width="1.35"/>
+              <text x="113" y="51" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="14.5" font-weight="800">&lt;</text>
+              <text x="113" y="73.5" text-anchor="middle" fill="#94a3b8" font-family="var(--font-mono)" font-size="6.8" font-weight="600">Compare</text>
 
-              <rect x="138" y="52" width="40" height="38" rx="5" fill="rgba(16, 30, 56, 0.96)" stroke="#60a5fa" stroke-width="1.35"/>
-              <text x="158" y="74.5" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="9.5" font-weight="800">AND</text>
-              <text x="158" y="100" text-anchor="middle" fill="#94a3b8" font-family="var(--font-mono)" font-size="6.8" font-weight="600">Gate</text>
+              <rect x="150" y="53" width="42" height="38" rx="5" fill="rgba(16, 30, 56, 0.96)" stroke="#60a5fa" stroke-width="1.35"/>
+              <text x="171" y="75.5" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="9.5" font-weight="800">AND</text>
+              <text x="171" y="101" text-anchor="middle" fill="#94a3b8" font-family="var(--font-mono)" font-size="6.8" font-weight="600">Gate</text>
 
-              <polygon points="86,136 122,152 86,168" fill="rgba(14, 38, 68, 0.96)" stroke="#38bdf8" stroke-width="1.35" stroke-linejoin="round"/>
-              <text x="97.5" y="155.5" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="9.2" font-weight="800">K</text>
-              <text x="102" y="178.5" text-anchor="middle" fill="#94a3b8" font-family="var(--font-mono)" font-size="6.8" font-weight="600">Gain</text>
+              <!-- S2 Blocks -->
+              <polygon points="94,137 132,153 94,169" fill="rgba(14, 38, 68, 0.96)" stroke="#38bdf8" stroke-width="1.35" stroke-linejoin="round"/>
+              <text x="106" y="156.5" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="9.2" font-weight="800">K</text>
+              <text x="111" y="179.5" text-anchor="middle" fill="#94a3b8" font-family="var(--font-mono)" font-size="6.8" font-weight="600">Gain</text>
 
-              <rect x="138" y="156" width="40" height="38" rx="5" fill="rgba(13, 28, 52, 0.96)" stroke="#38bdf8" stroke-width="1.35"/>
-              <text x="158" y="180" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="14.5" font-weight="800">&gt;</text>
-              <text x="158" y="204" text-anchor="middle" fill="#94a3b8" font-family="var(--font-mono)" font-size="6.8" font-weight="600">OverCurr</text>
+              <rect x="150" y="157" width="42" height="38" rx="5" fill="rgba(13, 28, 52, 0.96)" stroke="#38bdf8" stroke-width="1.35"/>
+              <text x="171" y="181" text-anchor="middle" fill="#f8fafc" font-family="var(--font-mono)" font-size="14.5" font-weight="800">&gt;</text>
+              <text x="171" y="205" text-anchor="middle" fill="#94a3b8" font-family="var(--font-mono)" font-size="6.8" font-weight="600">OverCurr</text>
+
+              <!-- S3 Blocks -->
+              <rect x="126" y="264" width="52" height="34" rx="5" fill="rgba(26, 22, 56, 0.96)" stroke="#a78bfa" stroke-width="1.35"/>
+              <text x="152" y="280" text-anchor="middle" fill="#ede9fe" font-family="var(--font-mono)" font-size="8.8" font-weight="800">AND</text>
+              <text x="152" y="291.5" text-anchor="middle" fill="#c4b5fd" font-family="var(--font-mono)" font-size="6.2" font-weight="700">DUAL GEN</text>
+
+              <rect x="106" y="317" width="76" height="30" rx="5" fill="rgba(34, 24, 12, 0.94)" stroke="#fbbf24" stroke-width="1.35"/>
+              <text x="144" y="330.5" text-anchor="middle" fill="#fde68a" font-family="var(--font-mono)" font-size="7.4" font-weight="800">&lt;24 | &gt;31.5V</text>
+              <text x="144" y="341.5" text-anchor="middle" fill="#fbbf24" font-family="var(--font-mono)" font-size="6.0" font-weight="700">WINDOW</text>
             </g>
 
-            <!-- STAGE 3: Discrete Debounce (1/z 100ms) & S-R Fault Latch (2 Blocks) -->
+            <!-- STAGE 3: Discrete Debounce (1/z 100ms), S-R Fault Latch, Bus Shed Switch, TRU Isolation OR (4 Blocks) -->
             <g id="slxBrdStage2" class="slx-stage-grp">
-              <path class="slx-wire-base" d="M 178 71 H 195" marker-end="url(#slxBrdArrBlue)"/>
-              <path class="slx-wire-flow" d="M 178 71 H 194"/>
-              <path class="slx-wire-base" d="M 178 175 H 195" marker-end="url(#slxBrdArrBlue)"/>
-              <path class="slx-wire-flow" d="M 178 175 H 194"/>
+              <path class="slx-wire-base" d="M 192 72 H 208" marker-end="url(#slxBrdArrBlue)"/>
+              <path class="slx-wire-flow" d="M 192 72 H 207"/>
+              <path class="slx-wire-base" d="M 192 176 H 208" marker-end="url(#slxBrdArrBlue)"/>
+              <path class="slx-wire-flow" d="M 192 176 H 207"/>
+              <path class="slx-wire-base" d="M 178 281 H 208" marker-end="url(#slxBrdArrBlue)"/>
+              <path class="slx-wire-flow" d="M 178 281 H 207"/>
+              <path class="slx-wire-base" d="M 182 332 H 208" marker-end="url(#slxBrdArrAmber)"/>
+              <path class="slx-wire-flow" d="M 182 332 H 207"/>
 
-              <rect x="196" y="52" width="46" height="38" rx="5" fill="rgba(18, 30, 58, 0.96)" stroke="#38bdf8" stroke-width="1.35"/>
-              <text x="219" y="68.5" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="9.5" font-weight="800">1 / z</text>
-              <line x1="204" y1="73" x2="234" y2="73" stroke="rgba(56, 189, 248, 0.45)" stroke-width="0.9"/>
-              <text x="219" y="83.5" text-anchor="middle" fill="#93c5fd" font-family="var(--font-mono)" font-size="6.8" font-weight="700">100 ms</text>
-              <text x="219" y="100" text-anchor="middle" fill="#94a3b8" font-family="var(--font-mono)" font-size="6.8" font-weight="600">Debounce</text>
+              <rect x="209" y="53" width="48" height="38" rx="5" fill="rgba(18, 30, 58, 0.96)" stroke="#38bdf8" stroke-width="1.35"/>
+              <text x="233" y="69.5" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="9.5" font-weight="800">1 / z</text>
+              <line x1="217" y1="74" x2="249" y2="74" stroke="rgba(56, 189, 248, 0.45)" stroke-width="0.9"/>
+              <text x="233" y="84.5" text-anchor="middle" fill="#93c5fd" font-family="var(--font-mono)" font-size="6.8" font-weight="700">100 ms</text>
+              <text x="233" y="101" text-anchor="middle" fill="#94a3b8" font-family="var(--font-mono)" font-size="6.8" font-weight="600">Debounce</text>
 
-              <rect x="196" y="156" width="46" height="38" rx="5" fill="rgba(30, 22, 54, 0.95)" stroke="#a78bfa" stroke-width="1.35"/>
-              <text x="219" y="172.5" text-anchor="middle" fill="#ede9fe" font-family="var(--font-mono)" font-size="9.0" font-weight="800">S-R</text>
-              <line x1="204" y1="177" x2="234" y2="177" stroke="rgba(167, 139, 250, 0.45)" stroke-width="0.9"/>
-              <text x="219" y="187.5" text-anchor="middle" fill="#c4b5fd" font-family="var(--font-mono)" font-size="6.8" font-weight="700">Latch</text>
-              <text x="219" y="204" text-anchor="middle" fill="#94a3b8" font-family="var(--font-mono)" font-size="6.8" font-weight="600">TripHold</text>
+              <rect x="209" y="157" width="48" height="38" rx="5" fill="rgba(30, 22, 54, 0.95)" stroke="#a78bfa" stroke-width="1.35"/>
+              <text x="233" y="173.5" text-anchor="middle" fill="#ede9fe" font-family="var(--font-mono)" font-size="9.0" font-weight="800">S-R</text>
+              <line x1="217" y1="178" x2="249" y2="178" stroke="rgba(167, 139, 250, 0.45)" stroke-width="0.9"/>
+              <text x="233" y="188.5" text-anchor="middle" fill="#c4b5fd" font-family="var(--font-mono)" font-size="6.8" font-weight="700">Latch</text>
+              <text x="233" y="205" text-anchor="middle" fill="#94a3b8" font-family="var(--font-mono)" font-size="6.8" font-weight="600">TripHold</text>
+
+              <rect x="209" y="264" width="48" height="34" rx="5" fill="rgba(42, 22, 12, 0.95)" stroke="#fb923c" stroke-width="1.35"/>
+              <text x="233" y="279.5" text-anchor="middle" fill="#ffedd5" font-family="var(--font-mono)" font-size="7.6" font-weight="800">SWITCH</text>
+              <text x="233" y="291.5" text-anchor="middle" fill="#fdba74" font-family="var(--font-mono)" font-size="6.2" font-weight="700">BUS SHED</text>
+
+              <rect x="209" y="317" width="48" height="30" rx="5" fill="rgba(16, 30, 56, 0.96)" stroke="#60a5fa" stroke-width="1.35"/>
+              <text x="233" y="331" text-anchor="middle" fill="#e0f2fe" font-family="var(--font-mono)" font-size="8.8" font-weight="800">OR</text>
+              <text x="233" y="341.5" text-anchor="middle" fill="#93c5fd" font-family="var(--font-mono)" font-size="6.0" font-weight="700">ISOLATE</text>
             </g>
 
-            <!-- STAGE 4: Outports & FDR Event Logger + Live Signal Pulses (4 Blocks) -->
+            <!-- STAGE 4: Outports & FDR Event Logger + Live Signal Pulses (6 Blocks) -->
             <g id="slxBrdStage3" class="slx-stage-grp">
-              <path class="slx-wire-base" d="M 242 71 H 252 V 44 H 263" marker-end="url(#slxBrdArrGreen)"/>
-              <path class="slx-wire-flow out" d="M 242 71 H 252 V 44 H 262"/>
-              <path class="slx-wire-base" d="M 252 71 V 96 H 263" marker-end="url(#slxBrdArrGreen)"/>
-              <path class="slx-wire-flow out" d="M 252 71 V 96 H 262"/>
-              <circle cx="252" cy="71" r="2.6" fill="#34d399"/>
+              <path class="slx-wire-base" d="M 257 72 H 267 V 45 H 276" marker-end="url(#slxBrdArrGreen)"/>
+              <path class="slx-wire-flow out" d="M 257 72 H 267 V 45 H 275"/>
+              <path class="slx-wire-base" d="M 267 72 V 97 H 276" marker-end="url(#slxBrdArrGreen)"/>
+              <path class="slx-wire-flow out" d="M 267 72 V 97 H 275"/>
+              <circle cx="267" cy="72" r="2.6" fill="#34d399"/>
 
-              <path class="slx-wire-base" d="M 242 175 H 263" marker-end="url(#slxBrdArrGreen)"/>
-              <path class="slx-wire-flow out" d="M 242 175 H 262"/>
-              <path class="slx-wire-base" d="M 252 175 V 216 H 263" marker-end="url(#slxBrdArrBlue)"/>
-              <path class="slx-wire-flow" d="M 252 175 V 216 H 262"/>
-              <circle cx="252" cy="175" r="2.6" fill="#38bdf8"/>
+              <path class="slx-wire-base" d="M 257 176 H 276" marker-end="url(#slxBrdArrGreen)"/>
+              <path class="slx-wire-flow out" d="M 257 176 H 275"/>
+              <path class="slx-wire-base" d="M 267 176 V 216 H 276" marker-end="url(#slxBrdArrBlue)"/>
+              <path class="slx-wire-flow" d="M 267 176 V 216 H 275"/>
+              <circle cx="267" cy="176" r="2.6" fill="#38bdf8"/>
 
-              <rect x="264" y="31" width="68" height="26" rx="13" fill="rgba(8, 38, 34, 0.95)" stroke="#34d399" stroke-width="1.3"/>
-              <circle cx="275" cy="44" r="5.8" fill="rgba(52, 211, 153, 0.22)" stroke="#34d399" stroke-width="0.9"/>
-              <text x="275" y="46.5" text-anchor="middle" fill="#d1fae5" font-family="var(--font-mono)" font-size="7.0" font-weight="700">1</text>
-              <text x="306" y="46.5" text-anchor="middle" fill="#ecfdf5" font-family="var(--font-mono)" font-size="6.8" font-weight="700">BAT_INFO</text>
+              <path class="slx-wire-base" d="M 257 281 H 276" marker-end="url(#slxBrdArrGreen)"/>
+              <path class="slx-wire-flow out" d="M 257 281 H 275"/>
+              <path class="slx-wire-base" d="M 257 332 H 276" marker-end="url(#slxBrdArrGreen)"/>
+              <path class="slx-wire-flow out" d="M 257 332 H 275"/>
 
-              <rect x="264" y="83" width="68" height="26" rx="13" fill="rgba(8, 38, 34, 0.95)" stroke="#34d399" stroke-width="1.3"/>
-              <circle cx="275" cy="96" r="5.8" fill="rgba(52, 211, 153, 0.22)" stroke="#34d399" stroke-width="0.9"/>
-              <text x="275" y="98.5" text-anchor="middle" fill="#d1fae5" font-family="var(--font-mono)" font-size="7.0" font-weight="700">2</text>
-              <text x="306" y="98.5" text-anchor="middle" fill="#ecfdf5" font-family="var(--font-mono)" font-size="6.8" font-weight="700">CAS_WARN</text>
+              <rect x="277" y="32" width="74" height="26" rx="13" fill="rgba(8, 38, 34, 0.95)" stroke="#34d399" stroke-width="1.3"/>
+              <circle cx="288" cy="45" r="5.8" fill="rgba(52, 211, 153, 0.22)" stroke="#34d399" stroke-width="0.9"/>
+              <text x="288" y="47.5" text-anchor="middle" fill="#d1fae5" font-family="var(--font-mono)" font-size="7.0" font-weight="700">1</text>
+              <text x="321" y="47.5" text-anchor="middle" fill="#ecfdf5" font-family="var(--font-mono)" font-size="6.8" font-weight="700">BAT_INFO</text>
 
-              <rect x="264" y="162" width="68" height="26" rx="13" fill="rgba(8, 38, 34, 0.95)" stroke="#34d399" stroke-width="1.3"/>
-              <circle cx="275" cy="175" r="5.8" fill="rgba(52, 211, 153, 0.22)" stroke="#34d399" stroke-width="0.9"/>
-              <text x="275" y="177.5" text-anchor="middle" fill="#d1fae5" font-family="var(--font-mono)" font-size="7.0" font-weight="700">3</text>
-              <text x="306" y="177.5" text-anchor="middle" fill="#ecfdf5" font-family="var(--font-mono)" font-size="6.6" font-weight="700">SSPC_TRIP</text>
+              <rect x="277" y="84" width="74" height="26" rx="13" fill="rgba(8, 38, 34, 0.95)" stroke="#34d399" stroke-width="1.3"/>
+              <circle cx="288" cy="97" r="5.8" fill="rgba(52, 211, 153, 0.22)" stroke="#34d399" stroke-width="0.9"/>
+              <text x="288" y="99.5" text-anchor="middle" fill="#d1fae5" font-family="var(--font-mono)" font-size="7.0" font-weight="700">2</text>
+              <text x="321" y="99.5" text-anchor="middle" fill="#ecfdf5" font-family="var(--font-mono)" font-size="6.8" font-weight="700">CAS_WARN</text>
 
-              <rect x="264" y="204" width="68" height="24" rx="4" fill="rgba(22, 18, 48, 0.95)" stroke="#a78bfa" stroke-width="1.25"/>
-              <rect x="270" y="210" width="12" height="12" rx="2" fill="rgba(167, 139, 250, 0.18)" stroke="#c4b5fd" stroke-width="0.9"/>
-              <polyline points="271.5,218 274.5,214 277,219 280.5,213" fill="none" stroke="#6ee7b7" stroke-width="1"/>
-              <text x="307" y="218.5" text-anchor="middle" fill="#ddd6fe" font-family="var(--font-mono)" font-size="6.8" font-weight="700">FDR_LOG</text>
+              <rect x="277" y="163" width="74" height="26" rx="13" fill="rgba(8, 38, 34, 0.95)" stroke="#34d399" stroke-width="1.3"/>
+              <circle cx="288" cy="176" r="5.8" fill="rgba(52, 211, 153, 0.22)" stroke="#34d399" stroke-width="0.9"/>
+              <text x="288" y="178.5" text-anchor="middle" fill="#d1fae5" font-family="var(--font-mono)" font-size="7.0" font-weight="700">3</text>
+              <text x="321" y="178.5" text-anchor="middle" fill="#ecfdf5" font-family="var(--font-mono)" font-size="6.6" font-weight="700">SSPC_TRIP</text>
+
+              <rect x="277" y="204" width="74" height="24" rx="4" fill="rgba(22, 18, 48, 0.95)" stroke="#a78bfa" stroke-width="1.25"/>
+              <rect x="283" y="210" width="12" height="12" rx="2" fill="rgba(167, 139, 250, 0.18)" stroke="#c4b5fd" stroke-width="0.9"/>
+              <polyline points="284.5,218 287.5,214 290,219 293.5,213" fill="none" stroke="#6ee7b7" stroke-width="1"/>
+              <text x="322" y="218.5" text-anchor="middle" fill="#ddd6fe" font-family="var(--font-mono)" font-size="6.8" font-weight="700">FDR_LOG</text>
+
+              <rect x="277" y="268" width="74" height="26" rx="13" fill="rgba(8, 38, 34, 0.95)" stroke="#34d399" stroke-width="1.3"/>
+              <circle cx="288" cy="281" r="5.6" fill="rgba(52, 211, 153, 0.22)" stroke="#34d399" stroke-width="0.9"/>
+              <text x="288" y="283.4" text-anchor="middle" fill="#d1fae5" font-family="var(--font-mono)" font-size="6.8" font-weight="700">4</text>
+              <text x="322" y="283.4" text-anchor="middle" fill="#ecfdf5" font-family="var(--font-mono)" font-size="6.2" font-weight="700">EMERG_BUS</text>
+
+              <rect x="277" y="319" width="74" height="26" rx="13" fill="rgba(8, 38, 34, 0.95)" stroke="#34d399" stroke-width="1.3"/>
+              <circle cx="288" cy="332" r="5.6" fill="rgba(52, 211, 153, 0.22)" stroke="#34d399" stroke-width="0.9"/>
+              <text x="288" y="334.4" text-anchor="middle" fill="#d1fae5" font-family="var(--font-mono)" font-size="6.8" font-weight="700">5</text>
+              <text x="322" y="334.4" text-anchor="middle" fill="#ecfdf5" font-family="var(--font-mono)" font-size="6.3" font-weight="700">TRU_OPEN</text>
             </g>
           </svg>
         </div>
         <div class="mto-board-foot">
           <span>Model: <b id="slxBoardPipe">EPS_FCN_P1.slx · Fixed-Step 50Hz</b></span>
-          <span>Target: <b>KAAN 6-DOF SİMÜLATÖR</b></span>
+          <span>Kapsam: <b>3 Alt Sistem · 24 Blok</b></span>
         </div>
       `;
       if (slx3dOverlay) slx3dOverlay.appendChild(slxBoardEl);
@@ -14865,7 +14946,6 @@
       let slxPhaseTime = 0;
       let slxBuilt = SLX_STAGES.map(() => false);
 
-      // Seated headscarf-wearing female engineer typing angles
       let slxEngHeadYaw = 0, slxEngHeadPitch = -0.10;
       let slxEngArmLAngle = 0, slxEngArmRAngle = 0;
 
@@ -14877,7 +14957,7 @@
           if (slxBuilt[i]) blockCount = SLX_STAGES[i].blocks;
         }
         if (slxProgPill) {
-          slxProgPill.textContent = `${blockCount}/15 Blok`;
+          slxProgPill.textContent = `${blockCount}/24 Blok`;
         }
         sideSlxStageEls.forEach((el) => {
           const idx = parseInt(el.dataset.slxStage || '0', 10);
@@ -14934,7 +15014,7 @@
           if (btnSlxAnimPlay) btnSlxAnimPlay.textContent = '❚❚';
           if (canvas) canvas.style.display = 'block';
           if (simStage) { simStage.classList.remove('visible', 'solo'); }
-          if (stageModeBadge) stageModeBadge.innerHTML = '<b>SİMÜLATÖR</b> · SIMULINK MODEL';
+          if (stageModeBadge) stageModeBadge.innerHTML = '<b>SIMULINK</b> · EPS_FCN_P1.slx';
           resetSlxScene();
         } else {
           syncSourceAndDispatchLayout();
@@ -15040,28 +15120,32 @@
 
         if (slxBoardStatusEl) {
           if (slxPhase === 'complete') {
-            slxBoardStatusEl.textContent = '15/15 BLOK HAZIR ✓';
+            slxBoardStatusEl.textContent = '24/24 BLOK HAZIR ✓';
             slxBoardStatusEl.classList.add('done');
           } else {
             const cur = SLX_STAGES[Math.min(slxStageIdx, SLX_STAGES.length - 1)];
-            slxBoardStatusEl.textContent = `${cur.blocks}/15 BLOK`;
+            slxBoardStatusEl.textContent = `${cur.blocks}/24 BLOK`;
             slxBoardStatusEl.classList.remove('done');
           }
         }
         if (slxBoardPipeEl) {
           if (slxPhase === 'complete') {
-            slxBoardPipeEl.textContent = 'EPS_FCN_P1.slx · 15/15 Tamamlandı ✓';
+            slxBoardPipeEl.textContent = 'EPS_FCN_P1.slx · 24/24 Tamamlandı ✓';
           } else {
             const cur = SLX_STAGES[Math.min(slxStageIdx, SLX_STAGES.length - 1)];
             slxBoardPipeEl.textContent = cur.label;
           }
         }
 
-        // Position Comprehensive Simulink Model Digital Board in upper-right cleanly above seated female engineer
-        const boardW = slxBoardEl.offsetWidth || 468;
-        const boardH = slxBoardEl.offsetHeight || 340;
-        const bx = Math.max(720 + boardW * 0.5, vwO - boardW * 0.5 - 20);
-        const by = Math.max(78 + boardH * 0.5, Math.min(vhO * 0.44, 78 + boardH * 0.5 + 16));
+        // Center the large, vertically expanded Simulink Model board across the right side of the stage
+        const boardW = slxBoardEl.offsetWidth || 650;
+        const boardH = slxBoardEl.offsetHeight || 680;
+        const leftBound = slxFloatCard
+          ? Math.max(700, slxFloatCard.getBoundingClientRect().right - viewport.getBoundingClientRect().left + 22)
+          : 700;
+        const rightBound = vwO - 20;
+        const bx = Math.max(leftBound + boardW * 0.5, (leftBound + rightBound) * 0.5);
+        const by = Math.max(24 + boardH * 0.5, Math.min(vhO - 20 - boardH * 0.5, vhO * 0.505));
         slxBoardEl.style.left = `${Math.min(vwO - boardW * 0.5 - 16, bx).toFixed(1)}px`;
         slxBoardEl.style.top = `${by.toFixed(1)}px`;
         slxBoardEl.classList.add('visible');
@@ -15196,18 +15280,18 @@
           }
           latestMVP = mat4Multiply(proj, mv);
 
-          // Precompute ground-mounted 3D Simulator transforms (for Dual Mode OR mToFRS / Simulink Model Scene!)
+          // Precompute ground-mounted 3D Simulator transforms (for Dual Mode OR mToFRS Scene)
           let simWorldMV = null, simPlatMV = null, simHelmMV = null, simStickMV = null, simThrotMV = null, simHzMV = null;
-          if (dual || simReplaceOpen) {
+          if (dual || mtoOpen) {
             const stickRoll = Math.sin(simGroundTime * 1.15) * 0.24;
             const stickPitch = Math.cos(simGroundTime * 0.85) * 0.18;
             const throtSlide = Math.sin(simGroundTime * 0.72) * 0.055;
 
-            const sx = simReplaceOpen ? MTO_SIM_POS[0] : SIM_GROUND_X;
-            const sy = simReplaceOpen ? MTO_SIM_POS[1] : SIM_GROUND_Y;
-            const sz = simReplaceOpen ? MTO_SIM_POS[2] : SIM_GROUND_Z;
-            const sRot = simReplaceOpen ? MTO_SIM_YAW : SIM_GROUND_ROT_Y;
-            const sScale = simReplaceOpen ? MTO_SIM_SCALE : SIM_GROUND_SCALE;
+            const sx = mtoOpen ? MTO_SIM_POS[0] : SIM_GROUND_X;
+            const sy = mtoOpen ? MTO_SIM_POS[1] : SIM_GROUND_Y;
+            const sz = mtoOpen ? MTO_SIM_POS[2] : SIM_GROUND_Z;
+            const sRot = mtoOpen ? MTO_SIM_YAW : SIM_GROUND_ROT_Y;
+            const sScale = mtoOpen ? MTO_SIM_SCALE : SIM_GROUND_SCALE;
 
             simWorldMV = mat4Multiply(mv, mat4Translate(sx, sy, sz));
             if (sRot) simWorldMV = mat4Multiply(simWorldMV, mat4RotateY(sRot));
@@ -15454,13 +15538,10 @@
             srsDev3ArmRMV   = mat4Multiply(srsDev3ArmRMV, mat4RotateX(srsDev3ArmRAngle));
           }
 
-          // Precompute 3D mToFRS & Simulink Model Scenes (Simulator Pad + Seated Engineer at Computer Desk)
+          // Precompute 3D mToFRS Scene (Simulator Pad + Seated Engineer at Computer Desk)
           let mtoSimGroundMV = null, mtoEngGroundMV = null, mtoEngRootMV = null, mtoEngHeadMV = null, mtoEngArmLMV = null, mtoEngArmRMV = null;
-          let slxEngGroundMV = null, slxEngRootMV = null, slxEngHeadMV = null, slxEngArmLMV = null, slxEngArmRMV = null;
-          if (simReplaceOpen) {
-            mtoSimGroundMV = mat4Multiply(mv, mat4Translate(MTO_SIM_POS[0], Y_GROUND, MTO_SIM_POS[2]));
-          }
           if (mtoOpen) {
+            mtoSimGroundMV   = mat4Multiply(mv, mat4Translate(MTO_SIM_POS[0], Y_GROUND, MTO_SIM_POS[2]));
             mtoEngGroundMV   = mat4Multiply(mv, mat4Translate(MTO_ENG_POS[0], Y_GROUND, MTO_ENG_POS[2]));
             mtoEngRootMV     = mat4Multiply(mtoEngGroundMV, mat4RotateY(MTO_ENG_YAW));
             mtoEngHeadMV     = mat4Multiply(mtoEngRootMV, mat4Translate(0, 0.402, -0.02));
@@ -15470,17 +15551,6 @@
             mtoEngArmLMV     = mat4Multiply(mtoEngArmLMV, mat4RotateX(mtoEngArmLAngle));
             mtoEngArmRMV     = mat4Multiply(mtoEngRootMV, mat4Translate(-0.086, 0.368, -0.02));
             mtoEngArmRMV     = mat4Multiply(mtoEngArmRMV, mat4RotateX(mtoEngArmRAngle));
-          }
-          if (slxOpen) {
-            slxEngGroundMV   = mat4Multiply(mv, mat4Translate(SLX_ENG_POS[0], Y_GROUND, SLX_ENG_POS[2]));
-            slxEngRootMV     = mat4Multiply(slxEngGroundMV, mat4RotateY(SLX_ENG_YAW));
-            slxEngHeadMV     = mat4Multiply(slxEngRootMV, mat4Translate(0, 0.402, -0.02));
-            if (Math.abs(slxEngHeadYaw) > 0.001) slxEngHeadMV = mat4Multiply(slxEngHeadMV, mat4RotateY(slxEngHeadYaw));
-            if (Math.abs(slxEngHeadPitch) > 0.001) slxEngHeadMV = mat4Multiply(slxEngHeadMV, mat4RotateX(slxEngHeadPitch));
-            slxEngArmLMV     = mat4Multiply(slxEngRootMV, mat4Translate( 0.086, 0.368, -0.02));
-            slxEngArmLMV     = mat4Multiply(slxEngArmLMV, mat4RotateX(slxEngArmLAngle));
-            slxEngArmRMV     = mat4Multiply(slxEngRootMV, mat4Translate(-0.086, 0.368, -0.02));
-            slxEngArmRMV     = mat4Multiply(slxEngArmRMV, mat4RotateX(slxEngArmRAngle));
           }
 
           const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : (silOpen ? silActiveGroup : (srsOpen ? srsActiveGroup : 0))))))));
@@ -15578,17 +15648,13 @@
             gl.uniformMatrix4fv(lLoc.uModelView, false, srsDev3GroundMV);
             drawLines(avrdTeam3D.ringMesh, 0.98, 0.58, 0.22, 0.76);
           }
-          if (simReplaceOpen && mtoSimGroundMV) {
+          if (mtoOpen && mtoSimGroundMV) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, mtoSimGroundMV);
             drawLines(mtoScene3D.simRingMesh, 0.18, 0.86, 0.78, Math.min(1.0, 0.54 + simGroundPulse * 0.42));
           }
           if (mtoOpen && mtoEngGroundMV) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, mtoEngGroundMV);
             drawLines(avrdTeam3D.ringMesh, 0.18, 0.90, 0.76, 0.92);
-          }
-          if (slxOpen && slxEngGroundMV) {
-            gl.uniformMatrix4fv(lLoc.uModelView, false, slxEngGroundMV);
-            drawLines(avrdTeam3D.ringMesh, 0.84, 0.64, 0.98, 0.92);
           }
           gl.depthMask(true);
 
@@ -15901,22 +15967,6 @@
             bindSolid(mtoScene3D.engArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, mtoScene3D.engArmRMesh.count);
           }
 
-          if (slxOpen && slxEngRootMV) {
-            gl.uniform1f(sLoc.uRimWeight, 0.22);
-            gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
-
-            // Render 3D Computer Workstation + Seated Shawl/Headscarf-Wearing Female Simulink Engineer
-            gl.uniformMatrix4fv(sLoc.uModelView, false, slxEngRootMV);
-            bindSolid(silTeam3D.deskMesh); gl.drawArrays(gl.TRIANGLES, 0, silTeam3D.deskMesh.count);
-            bindSolid(slxWoman3D.bodyMesh); gl.drawArrays(gl.TRIANGLES, 0, slxWoman3D.bodyMesh.count);
-            gl.uniformMatrix4fv(sLoc.uModelView, false, slxEngHeadMV);
-            bindSolid(slxWoman3D.headMesh); gl.drawArrays(gl.TRIANGLES, 0, slxWoman3D.headMesh.count);
-            gl.uniformMatrix4fv(sLoc.uModelView, false, slxEngArmLMV);
-            bindSolid(slxWoman3D.armLMesh); gl.drawArrays(gl.TRIANGLES, 0, slxWoman3D.armLMesh.count);
-            gl.uniformMatrix4fv(sLoc.uModelView, false, slxEngArmRMV);
-            bindSolid(slxWoman3D.armRMesh); gl.drawArrays(gl.TRIANGLES, 0, slxWoman3D.armRMesh.count);
-          }
-
           // Pass 2: Translucent CAD Shell (+ Simulator Projection Dome)
           gl.useProgram(solidProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
@@ -15926,7 +15976,7 @@
             gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0);
             bindSolid(shellMesh); gl.drawArrays(gl.TRIANGLES, 0, shellMesh.count);
           }
-          if ((dual || simReplaceOpen) && simPlatMV) {
+          if ((dual || mtoOpen) && simPlatMV) {
             gl.uniformMatrix4fv(sLoc.uModelView, false, simPlatMV);
             gl.uniform1f(sLoc.uAlpha, 0.17); gl.uniform1f(sLoc.uRimWeight, 0.36);
             gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0);
@@ -15942,7 +15992,7 @@
             drawLines(accentWireMesh, 0.48, 0.82, 0.98, Math.min(1.0, lineOpacity * 1.08));
             drawLines(gearWireMesh, 0.74, 0.86, 0.98, Math.min(1.0, lineOpacity * 0.96));
           }
-          if ((dual || simReplaceOpen) && simPlatMV && simHzMV) {
+          if ((dual || mtoOpen) && simPlatMV && simHzMV) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, simPlatMV);
             drawLines(simGround.domeWireMesh, 0.56, 0.68, 0.80, 0.34);
             gl.uniformMatrix4fv(lLoc.uModelView, false, simHzMV);
@@ -16179,24 +16229,20 @@
               gl.drawArrays(gl.LINES, 0, 2);
             }
           }
-          if (mtoOpen || slxOpen) {
+          if (mtoOpen) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
-            const isMto = mtoOpen;
-            const activeBuild = isMto ? (mtoPhase === 'gen') : (slxPhase === 'build');
-            const isComp = isMto ? (mtoPhase === 'complete') : (slxPhase === 'complete');
-            const engPos = isMto ? MTO_ENG_POS : SLX_ENG_POS;
-            const engYaw = isMto ? MTO_ENG_YAW : SLX_ENG_YAW;
+            const activeBuild = (mtoPhase === 'gen');
+            const isComp = (mtoPhase === 'complete');
             // 1) Seated engineer's computer monitor -> Digital Board live synthesis beam
             if (activeBuild) {
-              const ex = engPos[0] + Math.sin(engYaw) * 0.25;
+              const ex = MTO_ENG_POS[0] + Math.sin(MTO_ENG_YAW) * 0.25;
               const ey = Y_GROUND + 0.376;
-              const ez = engPos[2] + Math.cos(engYaw) * 0.25;
+              const ez = MTO_ENG_POS[2] + Math.cos(MTO_ENG_YAW) * 0.25;
               gl.bindBuffer(gl.ARRAY_BUFFER, mtoScene3D.ptrBuf);
               gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([ex, ey, ez, MTO_BOARD_POS[0] - 0.16, Y_GROUND + 0.68, MTO_BOARD_POS[2] + 0.04]));
               gl.enableVertexAttribArray(lLoc.aPos);
               gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-              if (isMto) gl.uniform4f(lLoc.uLineColor, 0.22, 0.88, 0.98, 0.90);
-              else gl.uniform4f(lLoc.uLineColor, 0.84, 0.64, 0.98, 0.92);
+              gl.uniform4f(lLoc.uLineColor, 0.22, 0.88, 0.98, 0.90);
               gl.drawArrays(gl.LINES, 0, 2);
             }
             // 2) Live emerald-teal Simulink model upload beam from Digital Board -> 3D Flight Simulator cockpit!
