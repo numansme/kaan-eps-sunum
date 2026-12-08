@@ -3198,6 +3198,19 @@
       gap: 24px;
     }
 
+    .l5-float-row {
+      gap: 240px;
+      transition: gap 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .l1-float-stack.code-active .l5-float-row {
+      gap: 58px;
+    }
+
+    .l1-float-stack.simcode-active .l5-float-row {
+      gap: 158px;
+    }
+
     .l1-float-stack .l3-float-row .cert-float-card.dx-spec-card.collapsed,
     .l1-float-stack .l4-float-row .cert-float-card.dx-spec-card.collapsed,
     .l1-float-stack .l5-float-row .cert-float-card.dx-spec-card.collapsed {
@@ -3599,10 +3612,33 @@
       gap: 6px;
     }
 
-    .l1-float-stack .sw-code-spec .c-code-pre {
+    .l1-float-stack .sw-code-spec .c-code-pre,
+    #simCodeFloatCard .c-code-pre {
       padding: 6px 8px;
       font-size: 0.62rem;
       line-height: 1.38;
+    }
+
+    #simCodeFloatCard:not(.collapsed) {
+      width: 374px;
+    }
+
+    #simCodeFloatCard .dx-req-obj {
+      flex: 0 0 auto;
+      padding: 0;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    #simCodeFloatCard .c-code-box {
+      border: none;
+      border-radius: 0;
+      width: 100%;
+    }
+
+    #simCodeFloatCard .c-code-bar {
+      padding: 5px 9px;
+      gap: 6px;
     }
 
     .cert-float-card:hover {
@@ -3797,7 +3833,8 @@
     #srs3dOverlay,
     #mto3dOverlay,
     #slx3dOverlay,
-    #code3dOverlay {
+    #code3dOverlay,
+    #simCode3dOverlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -3816,7 +3853,8 @@
     #srs3dOverlay.active,
     #mto3dOverlay.active,
     #slx3dOverlay.active,
-    #code3dOverlay.active {
+    #code3dOverlay.active,
+    #simCode3dOverlay.active {
       display: block;
     }
 
@@ -4218,7 +4256,8 @@
 
     .unified-frame.mto-open .hud-bl,
     .unified-frame.slx-open .hud-bl,
-    .unified-frame.code-open .hud-bl {
+    .unified-frame.code-open .hud-bl,
+    .unified-frame.simcode-open .hud-bl {
       opacity: 0;
       pointer-events: none;
     }
@@ -4244,8 +4283,9 @@
       max-width: calc(100vw - 890px);
     }
 
-    /* System Code 3D Dual-Target Floating C Code Box + Flowing Code Conduits */
-    #codeStreamSvg {
+    /* System Code & Simulator Code Floating C Code Box + Flowing Code Conduits */
+    #codeStreamSvg,
+    #simCodeStreamSvg {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -4267,6 +4307,39 @@
       opacity: 0;
       transition: opacity 0.24s ease;
       pointer-events: none;
+    }
+
+    .code-3d-panel.sim-code-theme {
+      background: linear-gradient(168deg, rgba(8, 38, 38, 0.96), rgba(4, 16, 20, 0.98));
+      border-color: rgba(45, 212, 191, 0.90);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.74), 0 0 34px rgba(20, 184, 166, 0.34), inset 0 1px 0 rgba(153, 246, 228, 0.22);
+    }
+
+    .code-3d-panel.sim-code-theme .code-3d-head {
+      background: linear-gradient(90deg, rgba(13, 62, 60, 0.96), rgba(7, 34, 40, 0.94));
+      border-bottom-color: rgba(45, 212, 191, 0.38);
+      color: #99f6e4;
+    }
+
+    .code-3d-panel.sim-code-theme .code-3d-dot {
+      background: #2dd4bf;
+      box-shadow: 0 0 10px rgba(45, 212, 191, 0.95);
+    }
+
+    .code-3d-panel.sim-code-theme .code-3d-status {
+      background: rgba(20, 184, 166, 0.22);
+      border-color: rgba(45, 212, 191, 0.58);
+      color: #ccfbf1;
+    }
+
+    .code-3d-panel.sim-code-theme .code-3d-line.active {
+      background: rgba(20, 184, 166, 0.22);
+      box-shadow: inset 2px 0 0 #2dd4bf;
+    }
+
+    .code-3d-panel.sim-code-theme .code-3d-foot {
+      background: rgba(6, 24, 26, 0.94);
+      border-top-color: rgba(45, 212, 191, 0.26);
     }
 
     .code-3d-panel.visible {
@@ -4655,6 +4728,7 @@
         <div id="mto3dOverlay" aria-hidden="true"></div>
         <div id="slx3dOverlay" aria-hidden="true"></div>
         <div id="code3dOverlay" aria-hidden="true"></div>
+        <div id="simCode3dOverlay" aria-hidden="true"></div>
 
         <!-- Floating 3DEXPERIENCE + DOORS + Simulink + Code Traceability Hierarchy -->
         <div class="l1-float-stack" id="l1FloatStack">
@@ -4695,6 +4769,7 @@
             <path id="floatArrowMtoToFrs" class="l1-trace-path ts-arrow" marker-end="url(#floatTraceArrowTs)"/>
             <path id="floatArrowSlxToMto" class="l1-trace-path ts-arrow" marker-end="url(#floatTraceArrowTs)"/>
             <path id="floatArrowCodeToSrs" class="l1-trace-path code-arrow" marker-end="url(#floatTraceArrowCode)"/>
+            <path id="floatArrowSimCodeToSlx" class="l1-trace-path ts-arrow" marker-end="url(#floatTraceArrowTs)"/>
           </svg>
 
           <!-- Top Row: Level 1 Certification Requirements + Airvehicle Requirements -->
@@ -5935,6 +6010,108 @@
 <span class="ln">05</span>    <span class="fn">Bus_TieClose</span>(<span class="nu">DC_TIE_BUS_CLOSE</span>);
 <span class="ln">06</span>    <span class="fn">Cas_SetFlag</span>(<span class="nu">TRU_FAULT_FLAG</span>, <span class="nu">TRUE</span>);
 <span class="ln">07</span>  }
+<span class="ln">08</span>}</pre>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="dx-spec-card sys-spec sim-spec cert-float-card collapsed" id="simCodeFloatCard" aria-label="Simulator Code">
+              <div class="dx-spec-head" id="simCodeFloatHead" role="button" tabindex="0" aria-expanded="false">
+                <div class="dx-spec-left">
+                  <div class="dx-spec-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                      <defs>
+                        <linearGradient id="simCodeFloatGrad" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#bae6fd"/>
+                          <stop offset="55%" stop-color="#38bdf8"/>
+                          <stop offset="100%" stop-color="#0284c7"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M5.2 2.0H14.6L19.4 6.8V19.6C19.4 20.9 18.3 22.0 17.0 22.0H5.2C3.9 22.0 2.8 20.9 2.8 19.6V4.4C2.8 3.1 3.9 2.0 5.2 2.0Z" fill="rgba(12, 28, 52, 0.94)" stroke="url(#simCodeFloatGrad)" stroke-width="1.65" stroke-linejoin="round"/>
+                      <path d="M14.4 2.1V5.6C14.4 6.4 15.0 7.0 15.8 7.0H19.3Z" fill="#38bdf8"/>
+                      <path d="M9.0 5.6C7.9 5.6 7.6 6.2 7.6 7.0V7.6C7.6 8.2 7.1 8.5 6.6 8.6C7.1 8.7 7.6 9.0 7.6 9.6V10.2C7.6 11.0 7.9 11.6 9.0 11.6" fill="none" stroke="#fbbf24" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M11.6 5.6C12.7 5.6 13.0 6.2 13.0 7.0V7.6C13.0 8.2 13.5 8.5 14.0 8.6C13.5 8.7 13.0 9.0 13.0 9.6V10.2C13.0 11.0 12.7 11.6 11.6 11.6" fill="none" stroke="#fbbf24" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+                      <line x1="6.4" y1="14.2" x2="11.0" y2="14.2" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="13.2" y1="14.2" x2="16.2" y2="14.2" stroke="#6ee7b7" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="8.2" y1="16.7" x2="12.6" y2="16.7" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="14.6" y1="16.7" x2="16.2" y2="16.7" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="6.4" y1="19.2" x2="9.8" y2="19.2" stroke="#6ee7b7" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="11.8" y1="19.2" x2="14.8" y2="19.2" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="dx-spec-titles">
+                    <div class="dx-meta-row">
+                      <span class="dx-state-pill mto-pill">Code</span>
+                    </div>
+                    <div class="dx-spec-name">Simulator Code</div>
+                  </div>
+                </div>
+                <div class="cert-float-head-right">
+                  <div class="cert-head-ctrls">
+                    <span class="cert-prog-pill" id="simCodeProgPill">0/3 Fonk.</span>
+                    <button type="button" class="cert-mini-btn" id="btnSimCodeAnimPlay" title="Duraklat / Devam Et" aria-label="Simulator Code animasyonunu duraklat veya devam ettir">❚❚</button>
+                    <button type="button" class="cert-mini-btn" id="btnSimCodeAnimReset" title="Baştan Başlat" aria-label="Simulator Code animasyonunu baştan başlat">↻</button>
+                  </div>
+                  <span class="cert-spec-chevron" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="cert-float-body">
+                <!-- Auto-Gen Simulink C Code 1: Subsystem 1 Battery Low-Voltage -->
+                <div class="dx-req-obj" data-simcode-idx="0">
+                  <div class="c-code-box">
+                    <div class="c-code-bar">
+                      <span class="c-code-file">EPS_FCN_P1.c · Subsystem 1</span>
+                      <span class="cert-req-badge" id="sideSimCodeStatus_0">BEKLİYOR</span>
+                    </div>
+                    <pre class="c-code-pre"><span class="ln">01</span><span class="cm">/* Auto-gen: EPS_FCN_P1.slx (50 Hz) */</span>
+<span class="ln">02</span><span class="kw">void</span> <span class="fn">EPS_FCN_BatStep</span>(<span class="ty">EpsIn_t</span> *u, <span class="ty">EpsOut_t</span> *y) {
+<span class="ln">03</span>  <span class="kw">static</span> <span class="ty">uint8_t</span> debCnt = <span class="nu">0U</span>;
+<span class="ln">04</span>  <span class="ty">bool</span> low = (u-&gt;batVolt &lt; <span class="nu">22.0f</span>) &amp;&amp; u-&gt;batSw;
+<span class="ln">05</span>  debCnt = low ? <span class="fn">MIN</span>(debCnt + <span class="nu">1U</span>, <span class="nu">5U</span>) : <span class="nu">0U</span>;
+<span class="ln">06</span>  y-&gt;batInfo = (debCnt &gt;= <span class="nu">5U</span>) ? <span class="nu">BAT_LOW</span> : <span class="nu">BAT_OK</span>;
+<span class="ln">07</span>  <span class="fn">SimData_Write</span>(<span class="nu">SIM_CAS_WARN</span>, y-&gt;batInfo);
+<span class="ln">08</span>}</pre>
+                  </div>
+                </div>
+
+                <!-- Auto-Gen Simulink C Code 2: Subsystem 2 SPDU Over-Current Trip -->
+                <div class="dx-req-obj" data-simcode-idx="1">
+                  <div class="c-code-box">
+                    <div class="c-code-bar">
+                      <span class="c-code-file">EPS_FCN_P1.c · Subsystem 2</span>
+                      <span class="cert-req-badge" id="sideSimCodeStatus_1">BEKLİYOR</span>
+                    </div>
+                    <pre class="c-code-pre"><span class="ln">01</span><span class="cm">/* Auto-gen: SPDU Over-Current Latch */</span>
+<span class="ln">02</span><span class="kw">void</span> <span class="fn">EPS_FCN_SpduStep</span>(<span class="ty">EpsIn_t</span> *u, <span class="ty">EpsOut_t</span> *y) {
+<span class="ln">03</span>  <span class="kw">static</span> <span class="ty">bool</span> srLatch = <span class="nu">FALSE</span>;
+<span class="ln">04</span>  <span class="kw">float</span> amp = u-&gt;chAmp * <span class="nu">K_GAIN</span>;
+<span class="ln">05</span>  <span class="kw">if</span> (amp &gt; <span class="nu">45.0f</span>) srLatch = <span class="nu">TRUE</span>;
+<span class="ln">06</span>  y-&gt;sspcTrip = srLatch;
+<span class="ln">07</span>  <span class="fn">SimData_LogFdr</span>(<span class="nu">SIM_SSPC_TRIP</span>, y-&gt;sspcTrip);
+<span class="ln">08</span>}</pre>
+                  </div>
+                </div>
+
+                <!-- Auto-Gen Simulink C Code 3: Subsystem 3 Dual Gen Emerg & TRU Isolation -->
+                <div class="dx-req-obj" data-simcode-idx="2">
+                  <div class="c-code-box">
+                    <div class="c-code-bar">
+                      <span class="c-code-file">EPS_FCN_P1.c · Subsystem 3</span>
+                      <span class="cert-req-badge" id="sideSimCodeStatus_2">BEKLİYOR</span>
+                    </div>
+                    <pre class="c-code-pre"><span class="ln">01</span><span class="cm">/* Auto-gen: Emerg Bus &amp; TRU Window */</span>
+<span class="ln">02</span><span class="kw">void</span> <span class="fn">EPS_FCN_BusTruStep</span>(<span class="ty">EpsIn_t</span> *u, <span class="ty">EpsOut_t</span> *y) {
+<span class="ln">03</span>  <span class="ty">bool</span> dualFlt = u-&gt;gen1Flt &amp;&amp; u-&gt;gen2Flt;
+<span class="ln">04</span>  <span class="ty">bool</span> truOut  = (u-&gt;truV &lt; <span class="nu">24.0f</span>) || (u-&gt;truV &gt; <span class="nu">31.5f</span>);
+<span class="ln">05</span>  y-&gt;emergBus  = dualFlt;
+<span class="ln">06</span>  y-&gt;truOpen   = truOut;
+<span class="ln">07</span>  <span class="fn">SimData_PublishBus</span>(y-&gt;emergBus, y-&gt;truOpen);
 <span class="ln">08</span>}</pre>
                   </div>
                 </div>
@@ -11203,6 +11380,9 @@
         if (certDrawerOpen && typeof setCodeCardOpen === 'function' && codeOpen) {
           setCodeCardOpen(false);
         }
+        if (certDrawerOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) {
+          setSimCodeCardOpen(false);
+        }
         if (certFloatCard) certFloatCard.classList.toggle('collapsed', !certDrawerOpen);
         if (certFloatHead) certFloatHead.setAttribute('aria-expanded', String(certDrawerOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('cert-open', certDrawerOpen);
@@ -11614,6 +11794,9 @@
         }
         if (avrdOpen && typeof setCodeCardOpen === 'function' && codeOpen) {
           setCodeCardOpen(false);
+        }
+        if (avrdOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) {
+          setSimCodeCardOpen(false);
         }
         if (avrdFloatCard) avrdFloatCard.classList.toggle('collapsed', !avrdOpen);
         if (avrdFloatHead) avrdFloatHead.setAttribute('aria-expanded', String(avrdOpen));
@@ -12058,6 +12241,27 @@
           codeArrowEl.classList.toggle('lit', codeLit);
           codeArrowEl.setAttribute('marker-end', codeLit ? 'url(#floatTraceArrowCodeLit)' : 'url(#floatTraceArrowCode)');
         }
+
+        // Emerald-teal upward arrow: Simulator Code (Row 5, right under Simulink Model) -> Simulink Model (Row 4, right)
+        const simCodeCardEl = document.getElementById('simCodeFloatCard');
+        const simCodeArrowEl = document.getElementById('floatArrowSimCodeToSlx');
+        if (simCodeCardEl && slxCardEl && simCodeArrowEl) {
+          const scR = simCodeCardEl.getBoundingClientRect();
+          const slxR = slxCardEl.getBoundingClientRect();
+          const scTopY = scR.top - sr.top;
+          const slxBotY = (slxR.bottom - sr.top) + 3;
+          const slxMidX = (slxR.left - sr.left) + slxR.width * 0.50;
+          const scAnchorX = Math.max(scR.left - sr.left + 24, Math.min(scR.right - sr.left - 24, slxMidX));
+          if (Math.abs(scAnchorX - slxMidX) < 4) {
+            simCodeArrowEl.setAttribute('d', `M ${slxMidX.toFixed(1)},${scTopY.toFixed(1)} L ${slxMidX.toFixed(1)},${slxBotY.toFixed(1)}`);
+          } else {
+            const midScY = slxBotY + (scTopY - slxBotY) * 0.50;
+            simCodeArrowEl.setAttribute('d', `M ${scAnchorX.toFixed(1)},${scTopY.toFixed(1)} C ${scAnchorX.toFixed(1)},${midScY.toFixed(1)} ${slxMidX.toFixed(1)},${midScY.toFixed(1)} ${slxMidX.toFixed(1)},${slxBotY.toFixed(1)}`);
+          }
+          const scLit = ((typeof simCodeOpen !== 'undefined') && simCodeOpen) || ((typeof slxOpen !== 'undefined') && slxOpen);
+          simCodeArrowEl.classList.toggle('lit', scLit);
+          simCodeArrowEl.setAttribute('marker-end', scLit ? 'url(#floatTraceArrowTsLit)' : 'url(#floatTraceArrowTs)');
+        }
       }
 
       let floatArrowRaf = 0;
@@ -12163,6 +12367,9 @@
         }
         if (sysOpen && typeof setCodeCardOpen === 'function' && codeOpen) {
           setCodeCardOpen(false);
+        }
+        if (sysOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) {
+          setSimCodeCardOpen(false);
         }
         if (sysFloatCard) sysFloatCard.classList.toggle('collapsed', !sysOpen);
         if (sysFloatHead) sysFloatHead.setAttribute('aria-expanded', String(sysOpen));
@@ -12535,6 +12742,7 @@
         if (tsOpen && typeof setMtoCardOpen === 'function' && mtoOpen) setMtoCardOpen(false);
         if (tsOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
         if (tsOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
+        if (tsOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
         if (tsFloatCard) tsFloatCard.classList.toggle('collapsed', !tsOpen);
         if (tsFloatHead) tsFloatHead.setAttribute('aria-expanded', String(tsOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('ts-active', tsOpen);
@@ -12949,6 +13157,7 @@
         if (frsOpen && typeof setMtoCardOpen === 'function' && mtoOpen) setMtoCardOpen(false);
         if (frsOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
         if (frsOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
+        if (frsOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
         if (frsFloatCard) frsFloatCard.classList.toggle('collapsed', !frsOpen);
         if (frsFloatHead) frsFloatHead.setAttribute('aria-expanded', String(frsOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('frs-open', frsOpen);
@@ -13377,6 +13586,7 @@
         if (icdOpen && typeof setMtoCardOpen === 'function' && mtoOpen) setMtoCardOpen(false);
         if (icdOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
         if (icdOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
+        if (icdOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
         if (icdFloatCard) icdFloatCard.classList.toggle('collapsed', !icdOpen);
         if (icdFloatHead) icdFloatHead.setAttribute('aria-expanded', String(icdOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('icd-open', icdOpen);
@@ -14076,6 +14286,7 @@
         if (silOpen && typeof setMtoCardOpen === 'function' && mtoOpen) setMtoCardOpen(false);
         if (silOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
         if (silOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
+        if (silOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
         if (silFloatCard) silFloatCard.classList.toggle('collapsed', !silOpen);
         if (silFloatHead) silFloatHead.setAttribute('aria-expanded', String(silOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('sil-active', silOpen);
@@ -14489,6 +14700,7 @@
         if (srsOpen && typeof setMtoCardOpen === 'function' && mtoOpen) setMtoCardOpen(false);
         if (srsOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
         if (srsOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
+        if (srsOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
         if (srsFloatCard) srsFloatCard.classList.toggle('collapsed', !srsOpen);
         if (srsFloatHead) srsFloatHead.setAttribute('aria-expanded', String(srsOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('srs-open', srsOpen);
@@ -14929,6 +15141,7 @@
         if (mtoOpen && srsOpen) setSrsCardOpen(false);
         if (mtoOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
         if (mtoOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
+        if (mtoOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
         if (mtoFloatCard) mtoFloatCard.classList.toggle('collapsed', !mtoOpen);
         if (mtoFloatHead) mtoFloatHead.setAttribute('aria-expanded', String(mtoOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('mto-active', mtoOpen);
@@ -15405,6 +15618,7 @@
         if (slxOpen && srsOpen) setSrsCardOpen(false);
         if (slxOpen && mtoOpen) setMtoCardOpen(false);
         if (slxOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
+        if (slxOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
         if (slxFloatCard) slxFloatCard.classList.toggle('collapsed', !slxOpen);
         if (slxFloatHead) slxFloatHead.setAttribute('aria-expanded', String(slxOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('slx-active', slxOpen);
@@ -15567,7 +15781,9 @@
           idx: 0,
           reqId: 'KAAN_SRS_305',
           file: 'eps_bat_mgr.c',
-          activeGroup: 1,
+          activeGroup: 6,
+          eqName: 'BAT-1/2 · 28V DC BATARYA',
+          anchor3d: [0.095, 0.085, 0.54],
           lines: [
             '<span class="ln">01</span><span class="cm">/* KAAN_SRS_305: Battery Low-Voltage Caution */</span>',
             '<span class="ln">02</span><span class="kw">void</span> <span class="fn">EPS_BatLowVolt_Update</span>(<span class="ty">EpsCtx_t</span> *c) {',
@@ -15578,14 +15794,15 @@
             '<span class="ln">07</span>  }',
             '<span class="ln">08</span>}'
           ],
-          simTokens: ['if(BAT_LOW)', 'CAS_BAT_LOW=1', 'WARN_LED=ON', 'NVM_LOG()'],
-          acTokens:  ['EPS_BatLow()', 'CAS_FLAG=1', 'LED_CMD=1', '0x305_OK']
+          acTokens: ['if(BAT_LOW)', 'CAS_BAT_LOW=1', 'WARN_LED=ON', 'NVM_LOG()']
         },
         {
           idx: 1,
           reqId: 'KAAN_SRS_618',
           file: 'eps_bus_mgr.c',
-          activeGroup: 2,
+          activeGroup: 4,
+          eqName: 'EPDC · ACİL BARA YÖNETİMİ',
+          anchor3d: [0.00, 0.095, 0.12],
           lines: [
             '<span class="ln">01</span><span class="cm">/* KAAN_SRS_618: Emergency Bus Transfer */</span>',
             '<span class="ln">02</span><span class="kw">void</span> <span class="fn">EPS_EmergBus_Update</span>(<span class="ty">EpsCtx_t</span> *c) {',
@@ -15596,14 +15813,15 @@
             '<span class="ln">07</span>  }',
             '<span class="ln">08</span>}'
           ],
-          simTokens: ['GEN_DUAL_FLT', 'EMERG_BUS=1', 'LOAD_SHED()', 'EMERG_MODE'],
-          acTokens:  ['Bus_SetCmd()', 'SHED_REQ=1', 'BAT_BUS_ON', '0x618_OK']
+          acTokens: ['GEN_DUAL_FLT', 'EMERG_BUS=1', 'LOAD_SHED()', 'EMERG_MODE']
         },
         {
           idx: 2,
           reqId: 'KAAN_SRS_472',
           file: 'eps_tru_mgr.c',
-          activeGroup: 4,
+          activeGroup: 3,
+          eqName: 'TRU-1/2 · TRAFO DOĞRULTUCU',
+          anchor3d: [-0.11, 0.075, -0.34],
           lines: [
             '<span class="ln">01</span><span class="cm">/* KAAN_SRS_472: TRU Contactor Isolation */</span>',
             '<span class="ln">02</span><span class="kw">void</span> <span class="fn">EPS_TruIsol_Update</span>(<span class="ty">EpsCtx_t</span> *c) {',
@@ -15614,38 +15832,27 @@
             '<span class="ln">07</span>  }',
             '<span class="ln">08</span>}'
           ],
-          simTokens: ['TRU_DEGRADED', 'RELAY_OPEN()', 'DC_TIE_CLS', 'TRU_FLT=1'],
-          acTokens:  ['EPS_TruIsol()', 'ISOL_RELAY', 'TIE_BUS=1', '0x472_OK']
+          acTokens: ['TRU_DEGRADED', 'RELAY_OPEN()', 'DC_TIE_CLS', 'TRU_FLT=1']
         }
       ];
 
-      // Build #code3dOverlay DOM: Dual SVG Conduits + Floating C Code Box + 8 Flowing C Code Token Pills
+      // Build #code3dOverlay DOM: Single Aircraft Conduit + Floating C Code Box + 4 Flowing C Code Token Pills
       const codeSvgNS = 'http://www.w3.org/2000/svg';
       const codeStreamSvg = document.createElementNS(codeSvgNS, 'svg');
       codeStreamSvg.setAttribute('id', 'codeStreamSvg');
       codeStreamSvg.innerHTML = `
         <defs>
-          <linearGradient id="codeGradSim" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#fbbf24"/>
-            <stop offset="100%" stop-color="#2dd4bf"/>
-          </linearGradient>
           <linearGradient id="codeGradAc" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#fbbf24"/>
             <stop offset="100%" stop-color="#38bdf8"/>
           </linearGradient>
-          <marker id="codeArrSim" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#2dd4bf"/>
-          </marker>
           <marker id="codeArrAc" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#38bdf8"/>
           </marker>
         </defs>
-        <path id="codePathSimBase" class="code-stream-path" stroke="url(#codeGradSim)"/>
-        <path id="codePathSimFlow" class="code-stream-flow" stroke="url(#codeGradSim)" marker-end="url(#codeArrSim)"/>
         <path id="codePathAcBase" class="code-stream-path" stroke="url(#codeGradAc)"/>
         <path id="codePathAcFlow" class="code-stream-flow" stroke="url(#codeGradAc)" marker-end="url(#codeArrAc)"/>
-        <circle id="codeTargetSim" r="9" fill="rgba(45, 212, 191, 0.16)" stroke="#2dd4bf" stroke-width="1.8"/>
-        <circle id="codeTargetAc"  r="9" fill="rgba(56, 189, 248, 0.16)" stroke="#38bdf8" stroke-width="1.8"/>
+        <circle id="codeTargetAc" r="9" fill="rgba(56, 189, 248, 0.18)" stroke="#38bdf8" stroke-width="1.9"/>
       `;
       if (code3dOverlay) code3dOverlay.appendChild(codeStreamSvg);
 
@@ -15658,36 +15865,27 @@
         </div>
         <pre class="c-code-pre code-3d-pre" id="code3dPre"></pre>
         <div class="code-3d-foot">
-          <span class="tgt-sim">↙ KAAN 6-DOF SİMÜLATÖR</span>
-          <span>ISO C · OFP + REHOSTED</span>
-          <span class="tgt-ac">KAAN GERÇEK UÇAK ↘</span>
+          <span>ISO C · KAAN OFP</span>
+          <span class="tgt-ac">HEDEF EKİPMAN: <b id="code3dEqTarget">BAT-1/2 · 28V DC BATARYA</b> ↘</span>
         </div>
       `;
       if (code3dOverlay) code3dOverlay.appendChild(codePanelEl);
 
-      const codeSimTokenEls = [];
-      const codeAcTokenEls  = [];
+      const codeAcTokenEls = [];
       for (let i = 0; i < 4; i++) {
-        const ts = document.createElement('div');
-        ts.className = 'code-token-pill to-sim';
-        if (code3dOverlay) code3dOverlay.appendChild(ts);
-        codeSimTokenEls.push(ts);
-
         const ta = document.createElement('div');
         ta.className = 'code-token-pill to-ac';
         if (code3dOverlay) code3dOverlay.appendChild(ta);
         codeAcTokenEls.push(ta);
       }
 
-      const code3dFileEl   = document.getElementById('code3dFile');
-      const code3dStatusEl = document.getElementById('code3dStatus');
-      const code3dPreEl    = document.getElementById('code3dPre');
-      const codePathSimBase = document.getElementById('codePathSimBase');
-      const codePathSimFlow = document.getElementById('codePathSimFlow');
-      const codePathAcBase  = document.getElementById('codePathAcBase');
-      const codePathAcFlow  = document.getElementById('codePathAcFlow');
-      const codeTargetSim   = document.getElementById('codeTargetSim');
-      const codeTargetAc    = document.getElementById('codeTargetAc');
+      const code3dFileEl     = document.getElementById('code3dFile');
+      const code3dStatusEl   = document.getElementById('code3dStatus');
+      const code3dPreEl      = document.getElementById('code3dPre');
+      const code3dEqTargetEl = document.getElementById('code3dEqTarget');
+      const codePathAcBase   = document.getElementById('codePathAcBase');
+      const codePathAcFlow   = document.getElementById('codePathAcFlow');
+      const codeTargetAc     = document.getElementById('codeTargetAc');
 
       let codeOpen = false;
       let codeAnimPaused = false;
@@ -15755,6 +15953,7 @@
         if (codeOpen && srsOpen) setSrsCardOpen(false);
         if (codeOpen && mtoOpen) setMtoCardOpen(false);
         if (codeOpen && slxOpen) setSlxCardOpen(false);
+        if (codeOpen && typeof setSimCodeCardOpen === 'function' && simCodeOpen) setSimCodeCardOpen(false);
         if (codeFloatCard) codeFloatCard.classList.toggle('collapsed', !codeOpen);
         if (codeFloatHead) codeFloatHead.setAttribute('aria-expanded', String(codeOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('code-active', codeOpen);
@@ -15765,7 +15964,7 @@
           if (btnCodeAnimPlay) btnCodeAnimPlay.textContent = '❚❚';
           if (canvas) canvas.style.display = 'block';
           if (simStage) { simStage.classList.remove('visible', 'solo'); }
-          if (stageModeBadge) stageModeBadge.innerHTML = '<b>UÇAK + SİMÜLATÖR</b> · SYSTEM CODE (C)';
+          if (stageModeBadge) stageModeBadge.innerHTML = '<b>KAAN UÇAK</b> · SYSTEM CODE (C)';
           resetCodeScene();
         } else {
           codeActiveGroup = 0;
@@ -15827,9 +16026,8 @@
         codePhaseTime += simDt;
         if (codePhase === 'stream') {
           const cur = CODE_FUNCS[Math.min(codeStepIdx, CODE_FUNCS.length - 1)];
-          codeActiveGroup = cur ? cur.activeGroup : 1;
+          codeActiveGroup = cur ? cur.activeGroup : 6;
           codePulse = 0.65 + 0.35 * Math.abs(Math.sin(elapsed * 4.4));
-          simGroundPulse = Math.max(simGroundPulse, 0.55 + 0.35 * Math.abs(Math.sin(elapsed * 3.8)));
           if (codePhaseTime >= CODE_STEP_DUR) {
             codeDone[codeStepIdx] = true;
             if (codeStepIdx < CODE_FUNCS.length - 1) {
@@ -15841,7 +16039,6 @@
               codePhase = 'complete';
               codePhaseTime = 0;
               codePulse = 0.88;
-              simGroundPulse = 1.0;
               codeAnimPaused = true;
               if (btnCodeAnimPlay) btnCodeAnimPlay.textContent = '▶';
               refreshCodeUI();
@@ -15868,7 +16065,7 @@
         const vhO = Math.max(1, viewport.clientHeight);
         const cur = CODE_FUNCS[Math.min(codeStepIdx, CODE_FUNCS.length - 1)];
 
-        // Render active C function lines into the floating C Code box (block spans without extra newline)
+        // Render active C function lines into the floating C Code box
         if (code3dPreEl && codeRenderedIdx !== codeStepIdx) {
           codeRenderedIdx = codeStepIdx;
           code3dPreEl.innerHTML = cur.lines.map((l, idx) => `<span class="code-3d-line" data-cl="${idx}">${l}</span>`).join('');
@@ -15882,9 +16079,10 @@
           });
         }
         if (code3dFileEl) code3dFileEl.textContent = cur.file;
+        if (code3dEqTargetEl) code3dEqTargetEl.textContent = cur.eqName;
         if (code3dStatusEl) {
           if (codePhase === 'complete') {
-            code3dStatusEl.textContent = '3/3 C KODU AKTARILDI ✓';
+            code3dStatusEl.textContent = '3/3 UÇAK EKİPMANINA AKTARILDI ✓';
             code3dStatusEl.classList.add('done');
           } else {
             code3dStatusEl.textContent = `${codeStepIdx + 1}/3 · ${cur.reqId}`;
@@ -15892,69 +16090,44 @@
           }
         }
 
-        // Project 3D Flight Simulator cockpit & 3D KAAN Aircraft central EPS bay
-        const pSim = project3D([SIM_GROUND_X, SIM_GROUND_Y + 0.16, SIM_GROUND_Z], latestMVP, vwO, vhO)
-          || { x: vwO * 0.56, y: vhO * 0.70 };
-        const pAc  = project3D([0.05, 0.12, 0.0], latestMVP, vwO, vhO)
-          || { x: vwO * 0.80, y: vhO * 0.70 };
+        // Project ONLY the active KAAN Aircraft EPS equipment (BAT-1/2, EPDC, or TRU-1/2)
+        const pAc = project3D(cur.anchor3d, latestMVP, vwO, vhO)
+          || { x: vwO * 0.72, y: vhO * 0.68 };
 
-        // Position C Code Box cleanly clear of all left-side requirement cards, directly ABOVE BOTH Simulator & KAAN Aircraft
+        // Position C Code Box cleanly clear of left-side cards, directly ABOVE the 3D KAAN Aircraft
         const panelW = codePanelEl.offsetWidth || 560;
         const panelH = codePanelEl.offsetHeight || 205;
         const vpRect = viewport.getBoundingClientRect();
         const stackRight = l1FloatStack
           ? Math.max(730, l1FloatStack.getBoundingClientRect().right - vpRect.left + 16)
           : 730;
-        const rawMidX = (pSim.x + pAc.x) * 0.5;
-        const px = Math.max(stackRight + panelW * 0.5, Math.min(vwO - panelW * 0.5 - 18, rawMidX));
+        const px = Math.max(stackRight + panelW * 0.5, Math.min(vwO - panelW * 0.5 - 20, pAc.x));
         const py = Math.max(36 + panelH * 0.5, Math.min(200, 44 + panelH * 0.5));
         codePanelEl.style.left = `${px.toFixed(1)}px`;
         codePanelEl.style.top  = `${py.toFixed(1)}px`;
         codePanelEl.classList.add('visible');
 
-        // Build two smooth glowing quadratic Bezier conduits from bottom of C Code Box -> Simulator & KAAN Aircraft
+        // Build smooth glowing quadratic Bezier conduit from C Code Box -> KAAN Aircraft EPS Equipment ONLY
         const srcY = py + panelH * 0.5 - 1;
-        const simSrcX = px - panelW * 0.24;
-        const acSrcX  = px + panelW * 0.24;
-        const simCtrlX = simSrcX - 24;
-        const simCtrlY = srcY + (pSim.y - srcY) * 0.52;
-        const acCtrlX  = acSrcX + 24;
-        const acCtrlY  = srcY + (pAc.y - srcY) * 0.52;
+        const acSrcX  = px;
+        const acCtrlX = (acSrcX + pAc.x) * 0.5 + 32;
+        const acCtrlY = srcY + (pAc.y - srcY) * 0.50;
+        const dAc = `M ${acSrcX.toFixed(1)},${srcY.toFixed(1)} Q ${acCtrlX.toFixed(1)},${acCtrlY.toFixed(1)} ${pAc.x.toFixed(1)},${(pAc.y - 10).toFixed(1)}`;
 
-        const dSim = `M ${simSrcX.toFixed(1)},${srcY.toFixed(1)} Q ${simCtrlX.toFixed(1)},${simCtrlY.toFixed(1)} ${pSim.x.toFixed(1)},${(pSim.y - 10).toFixed(1)}`;
-        const dAc  = `M ${acSrcX.toFixed(1)},${srcY.toFixed(1)} Q ${acCtrlX.toFixed(1)},${acCtrlY.toFixed(1)} ${pAc.x.toFixed(1)},${(pAc.y - 10).toFixed(1)}`;
-
-        if (codePathSimBase) codePathSimBase.setAttribute('d', dSim);
-        if (codePathSimFlow) codePathSimFlow.setAttribute('d', dSim);
-        if (codePathAcBase)  codePathAcBase.setAttribute('d', dAc);
-        if (codePathAcFlow)  codePathAcFlow.setAttribute('d', dAc);
+        if (codePathAcBase) codePathAcBase.setAttribute('d', dAc);
+        if (codePathAcFlow) codePathAcFlow.setAttribute('d', dAc);
 
         const pulseR = 8 + 3.2 * Math.abs(Math.sin(codeStreamClock * 4.5));
-        if (codeTargetSim) {
-          codeTargetSim.setAttribute('cx', pSim.x.toFixed(1));
-          codeTargetSim.setAttribute('cy', pSim.y.toFixed(1));
-          codeTargetSim.setAttribute('r', pulseR.toFixed(1));
-        }
         if (codeTargetAc) {
           codeTargetAc.setAttribute('cx', pAc.x.toFixed(1));
           codeTargetAc.setAttribute('cy', pAc.y.toFixed(1));
           codeTargetAc.setAttribute('r', pulseR.toFixed(1));
         }
 
-        // Stream 4 glowing C code tokens down to the 3D Simulator and 4 down to the 3D KAAN Aircraft!
+        // Stream 4 glowing C code tokens down into the highlighted KAAN Aircraft EPS equipment!
         const speed = 0.34;
         for (let i = 0; i < 4; i++) {
-          const tSim = (codeStreamClock * speed + i * 0.25) % 1.0;
-          const ptS = evalQuadBezier(simSrcX, srcY, simCtrlX, simCtrlY, pSim.x, pSim.y - 10, tSim);
-          const elS = codeSimTokenEls[i];
-          if (elS) {
-            elS.textContent = cur.simTokens[i];
-            elS.style.left = `${ptS.x.toFixed(1)}px`;
-            elS.style.top  = `${ptS.y.toFixed(1)}px`;
-            elS.style.opacity = `${Math.min(1, Math.sin(tSim * Math.PI) * 1.45).toFixed(2)}`;
-          }
-
-          const tAc = (codeStreamClock * speed + i * 0.25 + 0.12) % 1.0;
+          const tAc = (codeStreamClock * speed + i * 0.25) % 1.0;
           const ptA = evalQuadBezier(acSrcX, srcY, acCtrlX, acCtrlY, pAc.x, pAc.y - 10, tAc);
           const elA = codeAcTokenEls[i];
           if (elA) {
@@ -15967,6 +16140,356 @@
       }
 
       refreshCodeUI();
+
+      // =========================================================================
+      // 5M. FLOATING SIMULATOR CODE (EPS_FCN_P1.c) + 3D SIMULATOR STREAMING SCENE
+      //     (Auto-Generated Simulink C Code Box Above 3D Simulator + Live Flow!)
+      // =========================================================================
+      const simCodeFloatCard    = document.getElementById('simCodeFloatCard');
+      const simCodeFloatHead    = document.getElementById('simCodeFloatHead');
+      const simCodeProgPill     = document.getElementById('simCodeProgPill');
+      const btnSimCodeAnimPlay  = document.getElementById('btnSimCodeAnimPlay');
+      const btnSimCodeAnimReset = document.getElementById('btnSimCodeAnimReset');
+      const simCode3dOverlay    = document.getElementById('simCode3dOverlay');
+      const sideSimCodeItemEls  = Array.from(document.querySelectorAll('#simCodeFloatCard .dx-req-obj[data-simcode-idx]'));
+
+      // 3D Simulator placement cleanly below the emerald-teal Simulator C Code box
+      const SIMCODE_SIM_SCALE = 0.64;
+      const SIMCODE_SIM_POS   = [0.16, Y_GROUND + 0.86 * SIMCODE_SIM_SCALE, 0.22];
+
+      const SIM_CODE_FUNCS = [
+        {
+          idx: 0,
+          subLabel: 'Subsystem 1 · Batarya',
+          file: 'EPS_FCN_P1.c',
+          lines: [
+            '<span class="ln">01</span><span class="cm">/* Auto-gen: EPS_FCN_P1.slx (50 Hz) */</span>',
+            '<span class="ln">02</span><span class="kw">void</span> <span class="fn">EPS_FCN_BatStep</span>(<span class="ty">EpsIn_t</span> *u, <span class="ty">EpsOut_t</span> *y) {',
+            '<span class="ln">03</span>  <span class="kw">static</span> <span class="ty">uint8_t</span> debCnt = <span class="nu">0U</span>;',
+            '<span class="ln">04</span>  <span class="ty">bool</span> low = (u-&gt;batVolt &lt; <span class="nu">22.0f</span>) &amp;&amp; u-&gt;batSw;',
+            '<span class="ln">05</span>  debCnt = low ? <span class="fn">MIN</span>(debCnt + <span class="nu">1U</span>, <span class="nu">5U</span>) : <span class="nu">0U</span>;',
+            '<span class="ln">06</span>  y-&gt;batInfo = (debCnt &gt;= <span class="nu">5U</span>) ? <span class="nu">BAT_LOW</span> : <span class="nu">BAT_OK</span>;',
+            '<span class="ln">07</span>  <span class="fn">SimData_Write</span>(<span class="nu">SIM_CAS_WARN</span>, y-&gt;batInfo);',
+            '<span class="ln">08</span>}'
+          ],
+          simTokens: ['batVolt<22.0f', 'debCnt>=5U', 'CAS_WARN=1', 'SimData_Write()']
+        },
+        {
+          idx: 1,
+          subLabel: 'Subsystem 2 · SPDU',
+          file: 'EPS_FCN_P1.c',
+          lines: [
+            '<span class="ln">01</span><span class="cm">/* Auto-gen: SPDU Over-Current Latch */</span>',
+            '<span class="ln">02</span><span class="kw">void</span> <span class="fn">EPS_FCN_SpduStep</span>(<span class="ty">EpsIn_t</span> *u, <span class="ty">EpsOut_t</span> *y) {',
+            '<span class="ln">03</span>  <span class="kw">static</span> <span class="ty">bool</span> srLatch = <span class="nu">FALSE</span>;',
+            '<span class="ln">04</span>  <span class="kw">float</span> amp = u-&gt;chAmp * <span class="nu">K_GAIN</span>;',
+            '<span class="ln">05</span>  <span class="kw">if</span> (amp &gt; <span class="nu">45.0f</span>) srLatch = <span class="nu">TRUE</span>;',
+            '<span class="ln">06</span>  y-&gt;sspcTrip = srLatch;',
+            '<span class="ln">07</span>  <span class="fn">SimData_LogFdr</span>(<span class="nu">SIM_SSPC_TRIP</span>, y-&gt;sspcTrip);',
+            '<span class="ln">08</span>}'
+          ],
+          simTokens: ['chAmp*K_GAIN', 'amp>45.0f', 'SSPC_TRIP=1', 'SimData_LogFdr()']
+        },
+        {
+          idx: 2,
+          subLabel: 'Subsystem 3 · Acil Bara/TRU',
+          file: 'EPS_FCN_P1.c',
+          lines: [
+            '<span class="ln">01</span><span class="cm">/* Auto-gen: Emerg Bus &amp; TRU Window */</span>',
+            '<span class="ln">02</span><span class="kw">void</span> <span class="fn">EPS_FCN_BusTruStep</span>(<span class="ty">EpsIn_t</span> *u, <span class="ty">EpsOut_t</span> *y) {',
+            '<span class="ln">03</span>  <span class="ty">bool</span> dualFlt = u-&gt;gen1Flt &amp;&amp; u-&gt;gen2Flt;',
+            '<span class="ln">04</span>  <span class="ty">bool</span> truOut  = (u-&gt;truV &lt; <span class="nu">24.0f</span>) || (u-&gt;truV &gt; <span class="nu">31.5f</span>);',
+            '<span class="ln">05</span>  y-&gt;emergBus  = dualFlt;',
+            '<span class="ln">06</span>  y-&gt;truOpen   = truOut;',
+            '<span class="ln">07</span>  <span class="fn">SimData_PublishBus</span>(y-&gt;emergBus, y-&gt;truOpen);',
+            '<span class="ln">08</span>}'
+          ],
+          simTokens: ['gen1&&gen2Flt', 'truV<24|31.5', 'EMERG_BUS=1', 'SimData_Pub()']
+        }
+      ];
+
+      // Build #simCode3dOverlay DOM: Emerald-Teal Conduit + Floating Simulator C Code Box + 4 Flowing Tokens
+      const simCodeStreamSvg = document.createElementNS(codeSvgNS, 'svg');
+      simCodeStreamSvg.setAttribute('id', 'simCodeStreamSvg');
+      simCodeStreamSvg.innerHTML = `
+        <defs>
+          <linearGradient id="simCodeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#5eead4"/>
+            <stop offset="100%" stop-color="#14b8a6"/>
+          </linearGradient>
+          <marker id="simCodeArr" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#2dd4bf"/>
+          </marker>
+        </defs>
+        <path id="simCodePathBase" class="code-stream-path" stroke="url(#simCodeGrad)"/>
+        <path id="simCodePathFlow" class="code-stream-flow" stroke="url(#simCodeGrad)" marker-end="url(#simCodeArr)"/>
+        <circle id="simCodeTarget" r="9" fill="rgba(45, 212, 191, 0.18)" stroke="#2dd4bf" stroke-width="1.9"/>
+      `;
+      if (simCode3dOverlay) simCode3dOverlay.appendChild(simCodeStreamSvg);
+
+      const simCodePanelEl = document.createElement('div');
+      simCodePanelEl.className = 'code-3d-panel sim-code-theme';
+      simCodePanelEl.innerHTML = `
+        <div class="code-3d-head">
+          <span class="code-3d-head-left"><span class="code-3d-dot"></span>SIMULATOR C CODE · <span id="simCode3dFile">EPS_FCN_P1.c</span></span>
+          <span class="code-3d-status" id="simCode3dStatus">1/3 · Subsystem 1</span>
+        </div>
+        <pre class="c-code-pre code-3d-pre" id="simCode3dPre"></pre>
+        <div class="code-3d-foot">
+          <span>ISO C · SIMULINK AUTO-GEN (50 Hz)</span>
+          <span class="tgt-sim">HEDEF: <b>KAAN 6-DOF SİMÜLATÖR</b> ↘</span>
+        </div>
+      `;
+      if (simCode3dOverlay) simCode3dOverlay.appendChild(simCodePanelEl);
+
+      const simCodeTokenEls = [];
+      for (let i = 0; i < 4; i++) {
+        const ts = document.createElement('div');
+        ts.className = 'code-token-pill to-sim';
+        if (simCode3dOverlay) simCode3dOverlay.appendChild(ts);
+        simCodeTokenEls.push(ts);
+      }
+
+      const simCode3dFileEl   = document.getElementById('simCode3dFile');
+      const simCode3dStatusEl = document.getElementById('simCode3dStatus');
+      const simCode3dPreEl    = document.getElementById('simCode3dPre');
+      const simCodePathBase   = document.getElementById('simCodePathBase');
+      const simCodePathFlow   = document.getElementById('simCodePathFlow');
+      const simCodeTarget     = document.getElementById('simCodeTarget');
+
+      let simCodeOpen = false;
+      let simCodeAnimPaused = false;
+      let simCodeStepIdx = 0;
+      let simCodePhase = 'stream'; // 'stream' -> 'complete'
+      let simCodePhaseTime = 0;
+      let simCodeStreamClock = 0;
+      let simCodeDone = SIM_CODE_FUNCS.map(() => false);
+      let simCodeRenderedIdx = -1;
+
+      const SIM_CODE_STEP_DUR = 3.40;
+
+      function refreshSimCodeUI() {
+        const doneCnt = simCodeDone.filter(Boolean).length;
+        if (simCodeProgPill) simCodeProgPill.textContent = `${doneCnt}/3 Fonk.`;
+        sideSimCodeItemEls.forEach((el) => {
+          const idx = parseInt(el.dataset.simcodeIdx || '0', 10);
+          const isCur = simCodeOpen && simCodePhase === 'stream' && idx === simCodeStepIdx;
+          const isDone = simCodeDone[idx];
+          el.classList.toggle('cert-scanning', isCur);
+          el.classList.toggle('cert-verified', isDone && !isCur);
+          const badge = document.getElementById(`sideSimCodeStatus_${idx}`);
+          if (badge) {
+            if (isCur) badge.textContent = 'AKTARILIYOR...';
+            else if (isDone) badge.textContent = 'AKTARILDI ✓';
+            else badge.textContent = 'BEKLİYOR';
+          }
+        });
+      }
+
+      function resetSimCodeScene() {
+        simCodeStepIdx = 0;
+        simCodePhase = 'stream';
+        simCodePhaseTime = 0;
+        simCodeDone = SIM_CODE_FUNCS.map(() => false);
+        simCodeRenderedIdx = -1;
+        refreshSimCodeUI();
+      }
+
+      function jumpToSimCodeFunc(idx) {
+        const nextIdx = Math.max(0, Math.min(SIM_CODE_FUNCS.length - 1, idx));
+        simCodeStepIdx = nextIdx;
+        simCodePhase = 'stream';
+        simCodePhaseTime = 0;
+        for (let i = 0; i < SIM_CODE_FUNCS.length; i++) simCodeDone[i] = i < nextIdx;
+        simCodeRenderedIdx = -1;
+        refreshSimCodeUI();
+      }
+
+      function setSimCodeCardOpen(open) {
+        simCodeOpen = !!open;
+        if (simCodeOpen && certDrawerOpen) setCertCardOpen(false);
+        if (simCodeOpen && avrdOpen) setAvrdCardOpen(false);
+        if (simCodeOpen && sysOpen) setSysCardOpen(false);
+        if (simCodeOpen && tsOpen) setTsCardOpen(false);
+        if (simCodeOpen && frsOpen) setFrsCardOpen(false);
+        if (simCodeOpen && icdOpen) setIcdCardOpen(false);
+        if (simCodeOpen && silOpen) setSilCardOpen(false);
+        if (simCodeOpen && srsOpen) setSrsCardOpen(false);
+        if (simCodeOpen && mtoOpen) setMtoCardOpen(false);
+        if (simCodeOpen && slxOpen) setSlxCardOpen(false);
+        if (simCodeOpen && codeOpen) setCodeCardOpen(false);
+        if (simCodeFloatCard) simCodeFloatCard.classList.toggle('collapsed', !simCodeOpen);
+        if (simCodeFloatHead) simCodeFloatHead.setAttribute('aria-expanded', String(simCodeOpen));
+        if (l1FloatStack) l1FloatStack.classList.toggle('simcode-active', simCodeOpen);
+        if (unifiedFrameEl) unifiedFrameEl.classList.toggle('simcode-open', simCodeOpen);
+        if (simCode3dOverlay) simCode3dOverlay.classList.toggle('active', simCodeOpen && !traceMode);
+        if (simCodeOpen) {
+          simCodeAnimPaused = false;
+          if (btnSimCodeAnimPlay) btnSimCodeAnimPlay.textContent = '❚❚';
+          if (canvas) canvas.style.display = 'block';
+          if (simStage) { simStage.classList.remove('visible', 'solo'); }
+          if (stageModeBadge) stageModeBadge.innerHTML = '<b>SİMÜLATÖR</b> · SIMULATOR CODE (C)';
+          resetSimCodeScene();
+        } else {
+          syncSourceAndDispatchLayout();
+        }
+        scheduleFloatTraceArrows();
+      }
+
+      if (simCodeFloatHead) {
+        simCodeFloatHead.addEventListener('click', (e) => {
+          if (e.target.closest('.cert-mini-btn')) return;
+          setSimCodeCardOpen(!simCodeOpen);
+        });
+        simCodeFloatHead.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target.closest('.cert-mini-btn')) return;
+            e.preventDefault();
+            setSimCodeCardOpen(!simCodeOpen);
+          }
+        });
+      }
+      if (btnSimCodeAnimPlay) {
+        btnSimCodeAnimPlay.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (simCodePhase === 'complete') {
+            resetSimCodeScene();
+            simCodeAnimPaused = false;
+            btnSimCodeAnimPlay.textContent = '❚❚';
+            return;
+          }
+          simCodeAnimPaused = !simCodeAnimPaused;
+          btnSimCodeAnimPlay.textContent = simCodeAnimPaused ? '▶' : '❚❚';
+        });
+      }
+      if (btnSimCodeAnimReset) {
+        btnSimCodeAnimReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          simCodeAnimPaused = false;
+          if (btnSimCodeAnimPlay) btnSimCodeAnimPlay.textContent = '❚❚';
+          resetSimCodeScene();
+        });
+      }
+      sideSimCodeItemEls.forEach((el) => {
+        el.addEventListener('click', () => {
+          const idx = parseInt(el.dataset.simcodeIdx || '0', 10);
+          if (!simCodeOpen) setSimCodeCardOpen(true);
+          simCodeAnimPaused = false;
+          if (btnSimCodeAnimPlay) btnSimCodeAnimPlay.textContent = '❚❚';
+          jumpToSimCodeFunc(idx);
+        });
+      });
+
+      function updateSimCodeScene(simDt) {
+        if (!simCodeOpen) return;
+        simCodeStreamClock += simDt;
+        if (simCodeAnimPaused || simDt <= 0) return;
+
+        simCodePhaseTime += simDt;
+        if (simCodePhase === 'stream') {
+          simGroundPulse = Math.max(simGroundPulse, 0.55 + 0.35 * Math.abs(Math.sin(elapsed * 4.2)));
+          if (simCodePhaseTime >= SIM_CODE_STEP_DUR) {
+            simCodeDone[simCodeStepIdx] = true;
+            if (simCodeStepIdx < SIM_CODE_FUNCS.length - 1) {
+              simCodeStepIdx += 1;
+              simCodePhaseTime = 0;
+              simCodeRenderedIdx = -1;
+              refreshSimCodeUI();
+            } else {
+              simCodePhase = 'complete';
+              simCodePhaseTime = 0;
+              simGroundPulse = 1.0;
+              simCodeAnimPaused = true;
+              if (btnSimCodeAnimPlay) btnSimCodeAnimPlay.textContent = '▶';
+              refreshSimCodeUI();
+            }
+          }
+        }
+      }
+
+      function syncSimCode3DOverlay() {
+        if (!simCode3dOverlay) return;
+        const active = simCodeOpen && !traceMode && !!latestMVP;
+        simCode3dOverlay.classList.toggle('active', active);
+        if (!active) return;
+
+        const vwO = Math.max(1, viewport.clientWidth);
+        const vhO = Math.max(1, viewport.clientHeight);
+        const cur = SIM_CODE_FUNCS[Math.min(simCodeStepIdx, SIM_CODE_FUNCS.length - 1)];
+
+        if (simCode3dPreEl && simCodeRenderedIdx !== simCodeStepIdx) {
+          simCodeRenderedIdx = simCodeStepIdx;
+          simCode3dPreEl.innerHTML = cur.lines.map((l, idx) => `<span class="code-3d-line" data-cl="${idx}">${l}</span>`).join('');
+        }
+        const activeLineIdx = simCodePhase === 'complete'
+          ? -1
+          : Math.min(cur.lines.length - 1, Math.floor((simCodePhaseTime / SIM_CODE_STEP_DUR) * cur.lines.length));
+        if (simCode3dPreEl) {
+          simCode3dPreEl.querySelectorAll('.code-3d-line').forEach((lnEl, i) => {
+            lnEl.classList.toggle('active', i === activeLineIdx);
+          });
+        }
+        if (simCode3dFileEl) simCode3dFileEl.textContent = cur.file;
+        if (simCode3dStatusEl) {
+          if (simCodePhase === 'complete') {
+            simCode3dStatusEl.textContent = '3/3 SİMÜLATÖRE AKTARILDI ✓';
+            simCode3dStatusEl.classList.add('done');
+          } else {
+            simCode3dStatusEl.textContent = `${simCodeStepIdx + 1}/3 · ${cur.subLabel}`;
+            simCode3dStatusEl.classList.remove('done');
+          }
+        }
+
+        // Project 3D 6-DOF Flight Simulator cockpit
+        const pSim = project3D([SIMCODE_SIM_POS[0], SIMCODE_SIM_POS[1] + 0.14, SIMCODE_SIM_POS[2]], latestMVP, vwO, vhO)
+          || { x: vwO * 0.74, y: vhO * 0.70 };
+
+        // Position Simulator C Code Box cleanly clear of left-side cards, directly ABOVE the 3D Simulator
+        const panelW = simCodePanelEl.offsetWidth || 560;
+        const panelH = simCodePanelEl.offsetHeight || 205;
+        const vpRect = viewport.getBoundingClientRect();
+        const stackRight = l1FloatStack
+          ? Math.max(740, l1FloatStack.getBoundingClientRect().right - vpRect.left + 16)
+          : 740;
+        const px = Math.max(stackRight + panelW * 0.5, Math.min(vwO - panelW * 0.5 - 20, pSim.x));
+        const py = Math.max(36 + panelH * 0.5, Math.min(200, 44 + panelH * 0.5));
+        simCodePanelEl.style.left = `${px.toFixed(1)}px`;
+        simCodePanelEl.style.top  = `${py.toFixed(1)}px`;
+        simCodePanelEl.classList.add('visible');
+
+        // Build glowing emerald-teal curved Bezier conduit from Simulator C Code Box -> 3D Flight Simulator cockpit
+        const srcY = py + panelH * 0.5 - 1;
+        const simSrcX = px;
+        const simCtrlX = (simSrcX + pSim.x) * 0.5 - 28;
+        const simCtrlY = srcY + (pSim.y - srcY) * 0.50;
+        const dSim = `M ${simSrcX.toFixed(1)},${srcY.toFixed(1)} Q ${simCtrlX.toFixed(1)},${simCtrlY.toFixed(1)} ${pSim.x.toFixed(1)},${(pSim.y - 10).toFixed(1)}`;
+
+        if (simCodePathBase) simCodePathBase.setAttribute('d', dSim);
+        if (simCodePathFlow) simCodePathFlow.setAttribute('d', dSim);
+
+        const pulseR = 8 + 3.2 * Math.abs(Math.sin(simCodeStreamClock * 4.5));
+        if (simCodeTarget) {
+          simCodeTarget.setAttribute('cx', pSim.x.toFixed(1));
+          simCodeTarget.setAttribute('cy', pSim.y.toFixed(1));
+          simCodeTarget.setAttribute('r', pulseR.toFixed(1));
+        }
+
+        // Stream 4 glowing emerald-teal C code tokens directly down into the 3D Simulator!
+        const speed = 0.34;
+        for (let i = 0; i < 4; i++) {
+          const tS = (simCodeStreamClock * speed + i * 0.25) % 1.0;
+          const ptS = evalQuadBezier(simSrcX, srcY, simCtrlX, simCtrlY, pSim.x, pSim.y - 10, tS);
+          const elS = simCodeTokenEls[i];
+          if (elS) {
+            elS.textContent = cur.simTokens[i];
+            elS.style.left = `${ptS.x.toFixed(1)}px`;
+            elS.style.top  = `${ptS.y.toFixed(1)}px`;
+            elS.style.opacity = `${Math.min(1, Math.sin(tS * Math.PI) * 1.45).toFixed(2)}`;
+          }
+        }
+      }
+
+      refreshSimCodeUI();
       requestAnimationFrame(updateFloatTraceArrows);
 
       // =========================================================================
@@ -15999,6 +16522,7 @@
         updateMtoScene(simDt);
         updateSlxScene(simDt);
         updateCodeScene(simDt);
+        updateSimCodeScene(simDt);
         if (autoRotate && !isDragging && !globalPaused) targetYaw += simDt * 0.28;
 
         const k = Math.min(1, dt * 8.5);
@@ -16009,15 +16533,15 @@
 
         const vw = Math.max(1, viewport.clientWidth);
         const vh = Math.max(1, viewport.clientHeight);
-        const simReplaceOpen = mtoOpen || slxOpen;
-        const dual = ((showAircraft && showSim) || codeOpen) && !simReplaceOpen;
+        const simReplaceOpen = mtoOpen || slxOpen || simCodeOpen;
+        const dual = showAircraft && showSim && !simReplaceOpen && !codeOpen;
         dualBlend += ((dual ? 1 : 0) - dualBlend) * Math.min(1, dt * 6.8);
 
         // Exact dynamic centering & auto-fit zoom of KAAN / Simulator using nominal panel widths
         let targetOcc = 0;
         let targetLeftOcc = 0;
         let targetExtraDist = 0;
-        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen || tsOpen || frsOpen || icdOpen || silOpen || srsOpen || mtoOpen || slxOpen || codeOpen;
+        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen || tsOpen || frsOpen || icdOpen || silOpen || srsOpen || mtoOpen || slxOpen || codeOpen || simCodeOpen;
         if (certDrawerOpen && certFloatCard) {
           targetLeftOcc = Math.min(vw * 0.40, (certFloatCard.offsetWidth || 336) + 20);
         } else if (avrdOpen && avrdFloatCard) {
@@ -16049,7 +16573,10 @@
           targetLeftOcc = Math.min(vw * 0.50, slxRightEdge);
         } else if (codeOpen && codeFloatCard) {
           const codeRightEdge = (codeFloatCard.offsetLeft || 0) + (codeFloatCard.offsetWidth || 374) + 120;
-          targetLeftOcc = Math.min(vw * 0.43, codeRightEdge);
+          targetLeftOcc = Math.min(vw * 0.44, codeRightEdge);
+        } else if (simCodeOpen && simCodeFloatCard) {
+          const scRightEdge = (simCodeFloatCard.offsetLeft || 350) + (simCodeFloatCard.offsetWidth || 374) + 24;
+          targetLeftOcc = Math.min(vw * 0.50, scRightEdge);
         }
         if (dispatchOpen) {
           const nomDispW = (showAircraft ? dispatchBox.offsetWidth : dispatchRehostedBox.offsetWidth) || 260;
@@ -16079,14 +16606,14 @@
           sim3D.render(dt, (leftOccupiedPx - occupiedPx) / vw, globalPaused);
         }
 
-        // Render 3D KAAN Aircraft (+ Ground-Mounted 3D Simulator / mToFRS / Simulink / System Code Scene)
+        // Render 3D KAAN Aircraft (+ Ground-Mounted 3D Simulator / mToFRS / Simulink / System Code / Simulator Code Scene)
         if (showAircraft || simReplaceOpen || codeOpen) {
           gl.viewport(0, 0, canvas.width, canvas.height);
           gl.clearColor(0, 0, 0, 0);
           gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-          const effDist = dist + extraDist + 1.05 * dualBlend + (codeOpen ? 0.36 : 0);
-          const effTy = ty + (codeOpen ? -0.62 : 0);
+          const effDist = dist + extraDist + 1.05 * dualBlend + (codeOpen ? 0.25 : 0);
+          const effTy = ty + (codeOpen ? -0.46 : (simCodeOpen ? -0.46 : 0));
           const proj = mat4Perspective(36 * Math.PI / 180, vw / vh, 0.1, 40.0);
           const halfWorldW = Math.tan(18 * Math.PI / 180) * effDist * (vw / vh);
           const panX = ((leftOccupiedPx - occupiedPx) / vw) * halfWorldW;
@@ -16099,15 +16626,15 @@
           }
           latestMVP = mat4Multiply(proj, mv);
 
-          // Precompute ground-mounted 3D Simulator transforms (for Dual Mode, mToFRS, or Simulink Model Scene)
+          // Precompute ground-mounted 3D Simulator transforms (for Dual Mode, mToFRS, Simulink Model, or Simulator Code Scene)
           let simWorldMV = null, simPlatMV = null, simHelmMV = null, simStickMV = null, simThrotMV = null, simHzMV = null;
           if (dual || simReplaceOpen) {
             const stickRoll = Math.sin(simGroundTime * 1.15) * 0.24;
             const stickPitch = Math.cos(simGroundTime * 0.85) * 0.18;
             const throtSlide = Math.sin(simGroundTime * 0.72) * 0.055;
 
-            const activeSimPos = slxOpen ? SLX_SIM_POS : MTO_SIM_POS;
-            const activeSimScale = slxOpen ? SLX_SIM_SCALE : MTO_SIM_SCALE;
+            const activeSimPos = simCodeOpen ? SIMCODE_SIM_POS : (slxOpen ? SLX_SIM_POS : MTO_SIM_POS);
+            const activeSimScale = simCodeOpen ? SIMCODE_SIM_SCALE : (slxOpen ? SLX_SIM_SCALE : MTO_SIM_SCALE);
             const sx = simReplaceOpen ? activeSimPos[0] : SIM_GROUND_X;
             const sy = simReplaceOpen ? activeSimPos[1] : SIM_GROUND_Y;
             const sz = simReplaceOpen ? activeSimPos[2] : SIM_GROUND_Z;
@@ -16359,12 +16886,15 @@
             srsDev3ArmRMV   = mat4Multiply(srsDev3ArmRMV, mat4RotateX(srsDev3ArmRAngle));
           }
 
-          // Precompute 3D mToFRS & Simulink Model Scene (Simulator Pad only — no engineer/desk!)
+          // Precompute 3D mToFRS, Simulink Model & Simulator Code Scene (Simulator Pad only)
           let mtoSimGroundMV = null;
           if (simReplaceOpen) {
-            const padPos = slxOpen ? SLX_SIM_POS : MTO_SIM_POS;
+            const padPos = simCodeOpen ? SIMCODE_SIM_POS : (slxOpen ? SLX_SIM_POS : MTO_SIM_POS);
+            const padScale = simCodeOpen ? SIMCODE_SIM_SCALE : (slxOpen ? SLX_SIM_SCALE : MTO_SIM_SCALE);
             mtoSimGroundMV = mat4Multiply(mv, mat4Translate(padPos[0], Y_GROUND, padPos[2]));
-            if (slxOpen) mtoSimGroundMV = mat4Multiply(mtoSimGroundMV, mat4Scale(SLX_SIM_SCALE / MTO_SIM_SCALE));
+            if (Math.abs(padScale - MTO_SIM_SCALE) > 0.001) {
+              mtoSimGroundMV = mat4Multiply(mtoSimGroundMV, mat4Scale(padScale / MTO_SIM_SCALE));
+            }
           }
 
           const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : (silOpen ? silActiveGroup : (srsOpen ? srsActiveGroup : (codeOpen ? codeActiveGroup : 0)))))))));
@@ -17063,6 +17593,7 @@
         syncMto3DOverlay();
         syncSlx3DOverlay();
         syncCode3DOverlay();
+        syncSimCode3DOverlay();
 
         calloutSvg.style.display = (showAircraft && showLabels && !simReplaceOpen && !codeOpen) ? 'block' : 'none';
         if (showAircraft && showLabels && !simReplaceOpen && !codeOpen && latestMVP) {
