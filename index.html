@@ -3149,6 +3149,17 @@
       filter: drop-shadow(0 0 9px rgba(167, 139, 250, 0.90));
     }
 
+    .l1-trace-path.code-arrow {
+      stroke: rgba(251, 191, 36, 0.86);
+      filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.48));
+    }
+
+    .l1-trace-path.code-arrow.lit {
+      stroke: #fde68a;
+      stroke-width: 2.6;
+      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.92));
+    }
+
     @keyframes floatTraceFlow {
       from { stroke-dashoffset: 22; }
       to   { stroke-dashoffset: 0; }
@@ -3167,7 +3178,8 @@
 
     .l2-float-row,
     .l3-float-row,
-    .l4-float-row {
+    .l4-float-row,
+    .l5-float-row {
       position: relative;
       z-index: 2;
       display: flex;
@@ -3180,13 +3192,15 @@
     }
 
     .l3-float-row,
-    .l4-float-row {
+    .l4-float-row,
+    .l5-float-row {
       padding-left: 0;
       gap: 24px;
     }
 
     .l1-float-stack .l3-float-row .cert-float-card.dx-spec-card.collapsed,
-    .l1-float-stack .l4-float-row .cert-float-card.dx-spec-card.collapsed {
+    .l1-float-stack .l4-float-row .cert-float-card.dx-spec-card.collapsed,
+    .l1-float-stack .l5-float-row .cert-float-card.dx-spec-card.collapsed {
       width: 192px;
     }
 
@@ -3508,6 +3522,89 @@
       max-height: calc(100vh - 480px);
     }
 
+    .l5-float-row .cert-float-body {
+      max-height: calc(100vh - 538px);
+    }
+
+    /* System Code Floating Theme (Deep Warm Amber-Bronze — matches İzlenebilirlik #specSysCode!) */
+    .l1-float-stack .dx-spec-card.sw-code-spec {
+      --spec-accent: #fbbf24;
+      --spec-border: rgba(245, 158, 11, 0.58);
+      --spec-glow: rgba(245, 158, 11, 0.30);
+      background: linear-gradient(165deg, rgba(56, 35, 12, 0.94), rgba(30, 18, 7, 0.97));
+      border-color: rgba(245, 158, 11, 0.58);
+    }
+
+    .l1-float-stack .dx-spec-card.sw-code-spec:hover,
+    .l1-float-stack .dx-spec-card.sw-code-spec:not(.collapsed) {
+      border-color: rgba(251, 191, 36, 0.92);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.60), 0 0 26px rgba(245, 158, 11, 0.32), inset 0 1px 0 rgba(253, 230, 138, 0.14);
+    }
+
+    .l1-float-stack .dx-spec-card.sw-code-spec:not(.collapsed) {
+      width: 374px;
+    }
+
+    .l1-float-stack .sw-code-spec .dx-state-pill {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(251, 191, 36, 0.72);
+      color: #fde68a;
+    }
+
+    .l1-float-stack .sw-code-spec .cert-spec-chevron {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+    }
+
+    .l1-float-stack .sw-code-spec:not(.collapsed) .cert-spec-chevron {
+      background: rgba(245, 158, 11, 0.38);
+    }
+
+    .l1-float-stack .sw-code-spec .cert-float-body {
+      background: rgba(20, 12, 5, 0.90);
+      scrollbar-color: rgba(251, 191, 36, 0.44) transparent;
+      gap: 7px;
+    }
+
+    .l1-float-stack .sw-code-spec .dx-req-obj {
+      flex: 0 0 auto;
+      padding: 0;
+      border-radius: 9px;
+      overflow: hidden;
+      background: rgba(14, 9, 4, 0.92);
+      border: 1px solid rgba(245, 158, 11, 0.30);
+    }
+
+    .l1-float-stack .sw-code-spec .dx-req-obj:hover {
+      border-color: rgba(251, 191, 36, 0.76);
+    }
+
+    .l1-float-stack .sw-code-spec .dx-req-obj.cert-scanning {
+      border-color: rgba(251, 191, 36, 0.98);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.38);
+    }
+
+    .l1-float-stack .sw-code-spec .dx-req-obj.cert-verified {
+      border-color: rgba(52, 211, 153, 0.70);
+    }
+
+    .l1-float-stack .sw-code-spec .c-code-box {
+      border: none;
+      border-radius: 0;
+      width: 100%;
+    }
+
+    .l1-float-stack .sw-code-spec .c-code-bar {
+      padding: 5px 9px;
+      gap: 6px;
+    }
+
+    .l1-float-stack .sw-code-spec .c-code-pre {
+      padding: 6px 8px;
+      font-size: 0.62rem;
+      line-height: 1.38;
+    }
+
     .cert-float-card:hover {
       border-color: rgba(56, 189, 248, 0.78);
     }
@@ -3699,7 +3796,8 @@
     #sil3dOverlay,
     #srs3dOverlay,
     #mto3dOverlay,
-    #slx3dOverlay {
+    #slx3dOverlay,
+    #code3dOverlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -3717,7 +3815,8 @@
     #sil3dOverlay.active,
     #srs3dOverlay.active,
     #mto3dOverlay.active,
-    #slx3dOverlay.active {
+    #slx3dOverlay.active,
+    #code3dOverlay.active {
       display: block;
     }
 
@@ -4118,7 +4217,8 @@
     }
 
     .unified-frame.mto-open .hud-bl,
-    .unified-frame.slx-open .hud-bl {
+    .unified-frame.slx-open .hud-bl,
+    .unified-frame.code-open .hud-bl {
       opacity: 0;
       pointer-events: none;
     }
@@ -4126,8 +4226,8 @@
     /* Large Digital Smartboard Overlay Beside 3D Simulator for mToFRS Auto-Generation & Comprehensive Simulink Model */
     .mto-digital-board {
       position: absolute;
-      width: 420px;
-      max-width: calc(100vw - 560px);
+      width: 500px;
+      max-width: calc(100vw - 680px);
       transform: translate(-50%, -50%);
       border-radius: 14px;
       background: linear-gradient(168deg, rgba(8, 36, 38, 0.96), rgba(4, 17, 22, 0.98));
@@ -4142,6 +4242,168 @@
     .mto-digital-board.slx-wide {
       width: 454px;
       max-width: calc(100vw - 890px);
+    }
+
+    /* System Code 3D Dual-Target Floating C Code Box + Flowing Code Conduits */
+    #codeStreamSvg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .code-3d-panel {
+      position: absolute;
+      width: 560px;
+      max-width: calc(100vw - 756px);
+      transform: translate(-50%, -50%);
+      border-radius: 14px;
+      background: linear-gradient(168deg, rgba(44, 27, 9, 0.96), rgba(16, 10, 4, 0.98));
+      border: 2px solid rgba(251, 191, 36, 0.88);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.74), 0 0 34px rgba(245, 158, 11, 0.32), inset 0 1px 0 rgba(254, 240, 138, 0.22);
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.24s ease;
+      pointer-events: none;
+    }
+
+    .code-3d-panel.visible {
+      opacity: 1;
+    }
+
+    .code-3d-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: linear-gradient(90deg, rgba(64, 38, 12, 0.96), rgba(34, 20, 7, 0.94));
+      border-bottom: 1px solid rgba(251, 191, 36, 0.36);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+    }
+
+    .code-3d-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .code-3d-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.95);
+    }
+
+    .code-3d-status {
+      font-size: 0.63rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.56);
+      color: #fef3c7;
+      white-space: nowrap;
+    }
+
+    .code-3d-status.done {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: rgba(52, 211, 153, 0.72);
+      color: #a7f3d0;
+    }
+
+    .code-3d-pre {
+      margin: 0;
+      padding: 10px 13px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.52;
+      color: #f8fafc;
+      background: rgba(10, 7, 4, 0.76);
+      white-space: pre;
+      overflow: hidden;
+    }
+
+    .code-3d-line {
+      display: block;
+      padding: 0 4px;
+      border-radius: 4px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .code-3d-line.active {
+      background: rgba(245, 158, 11, 0.20);
+      box-shadow: inset 2px 0 0 #fbbf24;
+    }
+
+    .code-3d-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(24, 15, 6, 0.94);
+      border-top: 1px solid rgba(251, 191, 36, 0.24);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .code-3d-foot .tgt-sim { color: #5eead4; }
+    .code-3d-foot .tgt-ac  { color: #7dd3fc; }
+
+    .code-token-pill {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.60rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      pointer-events: none;
+      border: 1px solid rgba(251, 191, 36, 0.85);
+      background: rgba(24, 15, 5, 0.94);
+      color: #fef3c7;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+    }
+
+    .code-token-pill.to-sim {
+      border-color: rgba(45, 212, 191, 0.88);
+      background: rgba(6, 30, 30, 0.94);
+      color: #99f6e4;
+      box-shadow: 0 0 12px rgba(20, 184, 166, 0.48);
+    }
+
+    .code-token-pill.to-ac {
+      border-color: rgba(56, 189, 248, 0.90);
+      background: rgba(7, 25, 44, 0.94);
+      color: #bae6fd;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.48);
+    }
+
+    .code-stream-path {
+      fill: none;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      opacity: 0.42;
+    }
+
+    .code-stream-flow {
+      fill: none;
+      stroke-width: 3.0;
+      stroke-linecap: round;
+      stroke-dasharray: 8 10;
+      animation: floatTraceFlow 0.72s linear infinite;
     }
 
     .mto-digital-board.slx-wide .mto-board-bezel {
@@ -4392,8 +4654,9 @@
         <div id="srs3dOverlay" aria-hidden="true"></div>
         <div id="mto3dOverlay" aria-hidden="true"></div>
         <div id="slx3dOverlay" aria-hidden="true"></div>
+        <div id="code3dOverlay" aria-hidden="true"></div>
 
-        <!-- Floating 3DEXPERIENCE + DOORS + Simulink Traceability Hierarchy (Cert + AVRD -> System + TS -> ICD -> FRS <- SIL Tests, SRS + mToFRS <- Simulink Model) -->
+        <!-- Floating 3DEXPERIENCE + DOORS + Simulink + Code Traceability Hierarchy -->
         <div class="l1-float-stack" id="l1FloatStack">
           <svg id="l1TraceSvg" aria-hidden="true">
             <defs>
@@ -4415,6 +4678,12 @@
               <marker id="floatTraceArrowFrsLit" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#c4b5fd"/>
               </marker>
+              <marker id="floatTraceArrowCode" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fbbf24"/>
+              </marker>
+              <marker id="floatTraceArrowCodeLit" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#fde68a"/>
+              </marker>
             </defs>
             <path id="floatArrowToCert" class="l1-trace-path" marker-end="url(#floatTraceArrow)"/>
             <path id="floatArrowToAvrd" class="l1-trace-path" marker-end="url(#floatTraceArrow)"/>
@@ -4425,6 +4694,7 @@
             <path id="floatArrowSrsToFrs" class="l1-trace-path frs-arrow" marker-end="url(#floatTraceArrowFrs)"/>
             <path id="floatArrowMtoToFrs" class="l1-trace-path ts-arrow" marker-end="url(#floatTraceArrowTs)"/>
             <path id="floatArrowSlxToMto" class="l1-trace-path ts-arrow" marker-end="url(#floatTraceArrowTs)"/>
+            <path id="floatArrowCodeToSrs" class="l1-trace-path code-arrow" marker-end="url(#floatTraceArrowCode)"/>
           </svg>
 
           <!-- Top Row: Level 1 Certification Requirements + Airvehicle Requirements -->
@@ -5561,6 +5831,111 @@
                       <span class="cert-req-badge" id="sideSlxStatus_3">BEKLİYOR</span>
                     </div>
                     <div class="dx-req-title">BAT_INFO, CAS_WARN, SSPC_TRIP, FDR_LOG, EMERG_BUS, TRU_OPEN (6 Blok)</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Row 5: System Code (Directly Under Software Requirements — Matches İzlenebilirlik #specSysCode Format!) -->
+          <div class="l5-float-row" id="l5FloatRow">
+            <article class="dx-spec-card sys-spec sw-code-spec cert-float-card collapsed" id="codeFloatCard" aria-label="System Code">
+              <div class="dx-spec-head" id="codeFloatHead" role="button" tabindex="0" aria-expanded="false">
+                <div class="dx-spec-left">
+                  <div class="dx-spec-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                      <defs>
+                        <linearGradient id="codeFloatGrad" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#bae6fd"/>
+                          <stop offset="55%" stop-color="#38bdf8"/>
+                          <stop offset="100%" stop-color="#0284c7"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M5.2 2.0H14.6L19.4 6.8V19.6C19.4 20.9 18.3 22.0 17.0 22.0H5.2C3.9 22.0 2.8 20.9 2.8 19.6V4.4C2.8 3.1 3.9 2.0 5.2 2.0Z" fill="rgba(12, 28, 52, 0.94)" stroke="url(#codeFloatGrad)" stroke-width="1.65" stroke-linejoin="round"/>
+                      <path d="M14.4 2.1V5.6C14.4 6.4 15.0 7.0 15.8 7.0H19.3Z" fill="#38bdf8"/>
+                      <path d="M9.0 5.6C7.9 5.6 7.6 6.2 7.6 7.0V7.6C7.6 8.2 7.1 8.5 6.6 8.6C7.1 8.7 7.6 9.0 7.6 9.6V10.2C7.6 11.0 7.9 11.6 9.0 11.6" fill="none" stroke="#fbbf24" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M11.6 5.6C12.7 5.6 13.0 6.2 13.0 7.0V7.6C13.0 8.2 13.5 8.5 14.0 8.6C13.5 8.7 13.0 9.0 13.0 9.6V10.2C13.0 11.0 12.7 11.6 11.6 11.6" fill="none" stroke="#fbbf24" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+                      <line x1="6.4" y1="14.2" x2="11.0" y2="14.2" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="13.2" y1="14.2" x2="16.2" y2="14.2" stroke="#6ee7b7" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="8.2" y1="16.7" x2="12.6" y2="16.7" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="14.6" y1="16.7" x2="16.2" y2="16.7" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="6.4" y1="19.2" x2="9.8" y2="19.2" stroke="#6ee7b7" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="11.8" y1="19.2" x2="14.8" y2="19.2" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="dx-spec-titles">
+                    <div class="dx-meta-row">
+                      <span class="dx-state-pill">Code</span>
+                    </div>
+                    <div class="dx-spec-name">System Code</div>
+                  </div>
+                </div>
+                <div class="cert-float-head-right">
+                  <div class="cert-head-ctrls">
+                    <span class="cert-prog-pill" id="codeProgPill">0/3 Fonk.</span>
+                    <button type="button" class="cert-mini-btn" id="btnCodeAnimPlay" title="Duraklat / Devam Et" aria-label="System Code animasyonunu duraklat veya devam ettir">❚❚</button>
+                    <button type="button" class="cert-mini-btn" id="btnCodeAnimReset" title="Baştan Başlat" aria-label="System Code animasyonunu baştan başlat">↻</button>
+                  </div>
+                  <span class="cert-spec-chevron" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="cert-float-body">
+                <!-- C Code 1: KAAN_SRS_305 -->
+                <div class="dx-req-obj" data-code-idx="0">
+                  <div class="c-code-box">
+                    <div class="c-code-bar">
+                      <span class="c-code-file">eps_bat_mgr.c · KAAN_SRS_305</span>
+                      <span class="cert-req-badge" id="sideCodeStatus_0">BEKLİYOR</span>
+                    </div>
+                    <pre class="c-code-pre"><span class="ln">01</span><span class="cm">/* SRS_305: Battery Low-Voltage Caution */</span>
+<span class="ln">02</span><span class="kw">void</span> <span class="fn">EPS_BatLowVolt_Update</span>(<span class="ty">EpsCtx_t</span> *c) {
+<span class="ln">03</span>  <span class="kw">if</span> (c-&gt;batteryInfo == <span class="nu">BAT_LOW</span>) {
+<span class="ln">04</span>    <span class="fn">Cas_SetFlag</span>(<span class="nu">CAS_BAT_LOW_FLAG</span>, <span class="nu">TRUE</span>);
+<span class="ln">05</span>    <span class="fn">Panel_SetLed</span>(<span class="nu">BAT_WARN_LED_CMD</span>, <span class="nu">TRUE</span>);
+<span class="ln">06</span>    <span class="fn">Nvm_LogEvent</span>(<span class="nu">NVM_BAT_LOG_REQ</span>);
+<span class="ln">07</span>  }
+<span class="ln">08</span>}</pre>
+                  </div>
+                </div>
+
+                <!-- C Code 2: KAAN_SRS_618 -->
+                <div class="dx-req-obj" data-code-idx="1">
+                  <div class="c-code-box">
+                    <div class="c-code-bar">
+                      <span class="c-code-file">eps_bus_mgr.c · KAAN_SRS_618</span>
+                      <span class="cert-req-badge" id="sideCodeStatus_1">BEKLİYOR</span>
+                    </div>
+                    <pre class="c-code-pre"><span class="ln">01</span><span class="cm">/* SRS_618: Emergency Bus Transfer */</span>
+<span class="ln">02</span><span class="kw">void</span> <span class="fn">EPS_EmergBus_Update</span>(<span class="ty">EpsCtx_t</span> *c) {
+<span class="ln">03</span>  <span class="kw">if</span> (c-&gt;genDualFault == <span class="nu">TRUE</span>) {
+<span class="ln">04</span>    <span class="fn">Bus_SetCmd</span>(<span class="nu">EMERG_BAT_BUS_CMD</span>, <span class="nu">TRUE</span>);
+<span class="ln">05</span>    <span class="fn">Load_Shed</span>(<span class="nu">NON_ESS_SHED_REQ</span>, <span class="nu">TRUE</span>);
+<span class="ln">06</span>    c-&gt;epsEmergMode = <span class="nu">TRUE</span>;
+<span class="ln">07</span>  }
+<span class="ln">08</span>}</pre>
+                  </div>
+                </div>
+
+                <!-- C Code 3: KAAN_SRS_472 -->
+                <div class="dx-req-obj" data-code-idx="2">
+                  <div class="c-code-box">
+                    <div class="c-code-bar">
+                      <span class="c-code-file">eps_tru_mgr.c · KAAN_SRS_472</span>
+                      <span class="cert-req-badge" id="sideCodeStatus_2">BEKLİYOR</span>
+                    </div>
+                    <pre class="c-code-pre"><span class="ln">01</span><span class="cm">/* SRS_472: TRU Contactor Isolation */</span>
+<span class="ln">02</span><span class="kw">void</span> <span class="fn">EPS_TruIsol_Update</span>(<span class="ty">EpsCtx_t</span> *c) {
+<span class="ln">03</span>  <span class="kw">if</span> (c-&gt;truHealth == <span class="nu">TRU_DEGRADED</span>) {
+<span class="ln">04</span>    <span class="fn">Relay_Open</span>(<span class="nu">TRU_ISOL_RELAY_OPEN</span>);
+<span class="ln">05</span>    <span class="fn">Bus_TieClose</span>(<span class="nu">DC_TIE_BUS_CLOSE</span>);
+<span class="ln">06</span>    <span class="fn">Cas_SetFlag</span>(<span class="nu">TRU_FAULT_FLAG</span>, <span class="nu">TRUE</span>);
+<span class="ln">07</span>  }
+<span class="ln">08</span>}</pre>
                   </div>
                 </div>
               </div>
@@ -10825,6 +11200,9 @@
         if (certDrawerOpen && typeof setSlxCardOpen === 'function' && slxOpen) {
           setSlxCardOpen(false);
         }
+        if (certDrawerOpen && typeof setCodeCardOpen === 'function' && codeOpen) {
+          setCodeCardOpen(false);
+        }
         if (certFloatCard) certFloatCard.classList.toggle('collapsed', !certDrawerOpen);
         if (certFloatHead) certFloatHead.setAttribute('aria-expanded', String(certDrawerOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('cert-open', certDrawerOpen);
@@ -11233,6 +11611,9 @@
         }
         if (avrdOpen && typeof setSlxCardOpen === 'function' && slxOpen) {
           setSlxCardOpen(false);
+        }
+        if (avrdOpen && typeof setCodeCardOpen === 'function' && codeOpen) {
+          setCodeCardOpen(false);
         }
         if (avrdFloatCard) avrdFloatCard.classList.toggle('collapsed', !avrdOpen);
         if (avrdFloatHead) avrdFloatHead.setAttribute('aria-expanded', String(avrdOpen));
@@ -11662,6 +12043,21 @@
           slxArrowEl.classList.toggle('lit', slxLit);
           slxArrowEl.setAttribute('marker-end', slxLit ? 'url(#floatTraceArrowTsLit)' : 'url(#floatTraceArrowTs)');
         }
+
+        // Warm amber upward arrow: System Code (Row 5, left) -> Software Requirements (Row 4, left)
+        const codeCardEl = document.getElementById('codeFloatCard');
+        const codeArrowEl = document.getElementById('floatArrowCodeToSrs');
+        if (codeCardEl && srsCardEl && codeArrowEl) {
+          const codeR = codeCardEl.getBoundingClientRect();
+          const srsR = srsCardEl.getBoundingClientRect();
+          const arrowX = (srsR.left - sr.left) + Math.min(srsR.width * 0.50, codeR.width * 0.50);
+          const codeTopY = codeR.top - sr.top;
+          const srsBotY = (srsR.bottom - sr.top) + 3;
+          codeArrowEl.setAttribute('d', `M ${arrowX.toFixed(1)},${codeTopY.toFixed(1)} L ${arrowX.toFixed(1)},${srsBotY.toFixed(1)}`);
+          const codeLit = ((typeof codeOpen !== 'undefined') && codeOpen) || ((typeof srsOpen !== 'undefined') && srsOpen);
+          codeArrowEl.classList.toggle('lit', codeLit);
+          codeArrowEl.setAttribute('marker-end', codeLit ? 'url(#floatTraceArrowCodeLit)' : 'url(#floatTraceArrowCode)');
+        }
       }
 
       let floatArrowRaf = 0;
@@ -11764,6 +12160,9 @@
         }
         if (sysOpen && typeof setSlxCardOpen === 'function' && slxOpen) {
           setSlxCardOpen(false);
+        }
+        if (sysOpen && typeof setCodeCardOpen === 'function' && codeOpen) {
+          setCodeCardOpen(false);
         }
         if (sysFloatCard) sysFloatCard.classList.toggle('collapsed', !sysOpen);
         if (sysFloatHead) sysFloatHead.setAttribute('aria-expanded', String(sysOpen));
@@ -12135,6 +12534,7 @@
         if (tsOpen && typeof setSrsCardOpen === 'function' && srsOpen) setSrsCardOpen(false);
         if (tsOpen && typeof setMtoCardOpen === 'function' && mtoOpen) setMtoCardOpen(false);
         if (tsOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
+        if (tsOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
         if (tsFloatCard) tsFloatCard.classList.toggle('collapsed', !tsOpen);
         if (tsFloatHead) tsFloatHead.setAttribute('aria-expanded', String(tsOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('ts-active', tsOpen);
@@ -12548,6 +12948,7 @@
         if (frsOpen && typeof setSrsCardOpen === 'function' && srsOpen) setSrsCardOpen(false);
         if (frsOpen && typeof setMtoCardOpen === 'function' && mtoOpen) setMtoCardOpen(false);
         if (frsOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
+        if (frsOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
         if (frsFloatCard) frsFloatCard.classList.toggle('collapsed', !frsOpen);
         if (frsFloatHead) frsFloatHead.setAttribute('aria-expanded', String(frsOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('frs-open', frsOpen);
@@ -12975,6 +13376,7 @@
         if (icdOpen && typeof setSrsCardOpen === 'function' && srsOpen) setSrsCardOpen(false);
         if (icdOpen && typeof setMtoCardOpen === 'function' && mtoOpen) setMtoCardOpen(false);
         if (icdOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
+        if (icdOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
         if (icdFloatCard) icdFloatCard.classList.toggle('collapsed', !icdOpen);
         if (icdFloatHead) icdFloatHead.setAttribute('aria-expanded', String(icdOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('icd-open', icdOpen);
@@ -13673,6 +14075,7 @@
         if (silOpen && typeof setSrsCardOpen === 'function' && srsOpen) setSrsCardOpen(false);
         if (silOpen && typeof setMtoCardOpen === 'function' && mtoOpen) setMtoCardOpen(false);
         if (silOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
+        if (silOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
         if (silFloatCard) silFloatCard.classList.toggle('collapsed', !silOpen);
         if (silFloatHead) silFloatHead.setAttribute('aria-expanded', String(silOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('sil-active', silOpen);
@@ -14085,6 +14488,7 @@
         if (srsOpen && silOpen) setSilCardOpen(false);
         if (srsOpen && typeof setMtoCardOpen === 'function' && mtoOpen) setMtoCardOpen(false);
         if (srsOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
+        if (srsOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
         if (srsFloatCard) srsFloatCard.classList.toggle('collapsed', !srsOpen);
         if (srsFloatHead) srsFloatHead.setAttribute('aria-expanded', String(srsOpen));
         if (unifiedFrameEl) unifiedFrameEl.classList.toggle('srs-open', srsOpen);
@@ -14275,12 +14679,10 @@
       const mto3dOverlay   = document.getElementById('mto3dOverlay');
       const sideMtoReqEls  = Array.from(document.querySelectorAll('#mtoFloatCard .dx-req-obj[data-mto-req]'));
 
-      // 3D Stage Positions: Flight Simulator (left-center), Seated Engineer at Computer Desk (beside Simulator), Large Digital Board (upper-right)
-      const MTO_SIM_SCALE  = 0.72;
-      const MTO_SIM_POS    = [-0.66, Y_GROUND + 0.86 * MTO_SIM_SCALE, 0.16];
+      // 3D Stage Positions: Flight Simulator (left-center beside card) + Enlarged mToFRS Digital Board (right)
+      const MTO_SIM_SCALE  = 0.64;
+      const MTO_SIM_POS    = [-0.78, Y_GROUND + 0.86 * MTO_SIM_SCALE, 0.16];
       const MTO_SIM_YAW    = SIM_GROUND_ROT_Y + 0.36;
-      const MTO_ENG_POS    = [0.48, Y_GROUND, 0.96];
-      const MTO_ENG_YAW    = 2.68; // Desk & Monitor angled cleanly toward Large Digital Board & visible from front-right camera
       const MTO_BOARD_POS  = [1.05, Y_GROUND, -0.38];
       const MTO_BOARD_YAW  = -0.34;
 
@@ -14526,6 +14928,7 @@
         if (mtoOpen && silOpen) setSilCardOpen(false);
         if (mtoOpen && srsOpen) setSrsCardOpen(false);
         if (mtoOpen && typeof setSlxCardOpen === 'function' && slxOpen) setSlxCardOpen(false);
+        if (mtoOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
         if (mtoFloatCard) mtoFloatCard.classList.toggle('collapsed', !mtoOpen);
         if (mtoFloatHead) mtoFloatHead.setAttribute('aria-expanded', String(mtoOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('mto-active', mtoOpen);
@@ -14684,14 +15087,11 @@
           mtoBoardPipeEl.textContent = (mtoPhase === 'gen' && cur) ? `${cur.reqId} → ${cur.slxFile}` : 'KAAN_FRS → .slx (3/3)';
         }
 
-        // Anchor Large Digital Smartboard cleanly in upper-right above the 3D board stand (never covering seated engineer/desk!)
-        const pBoard = project3D([MTO_BOARD_POS[0], Y_GROUND + 0.85, MTO_BOARD_POS[2]], latestMVP, vwO, vhO);
-        const boardW = mtoBoardEl.offsetWidth || 420;
-        const boardH = mtoBoardEl.offsetHeight || 275;
-        const bxRaw = pBoard ? pBoard.x : (vwO - boardW * 0.5 - 22);
-        const byRaw = pBoard ? (pBoard.y - 42) : (vhO * 0.36);
-        const bx = Math.max(Math.min(vwO - boardW * 0.5 - 18, 560 + boardW * 0.5), Math.min(vwO - boardW * 0.5 - 18, bxRaw));
-        const by = Math.max(82 + boardH * 0.5, Math.min(Math.max(82 + boardH * 0.5, vhO * 0.44), byRaw));
+        // Anchor Enlarged mToFRS Digital Smartboard cleanly on the right beside the 3D Simulator
+        const boardW = mtoBoardEl.offsetWidth || 500;
+        const boardH = mtoBoardEl.offsetHeight || 340;
+        const bx = vwO - boardW * 0.5 - 20;
+        const by = Math.max(82 + boardH * 0.5, Math.min(vhO - 24 - boardH * 0.5, vhO * 0.50));
         mtoBoardEl.style.left = `${bx.toFixed(1)}px`;
         mtoBoardEl.style.top = `${by.toFixed(1)}px`;
         mtoBoardEl.classList.add('visible');
@@ -15004,6 +15404,7 @@
         if (slxOpen && silOpen) setSilCardOpen(false);
         if (slxOpen && srsOpen) setSrsCardOpen(false);
         if (slxOpen && mtoOpen) setMtoCardOpen(false);
+        if (slxOpen && typeof setCodeCardOpen === 'function' && codeOpen) setCodeCardOpen(false);
         if (slxFloatCard) slxFloatCard.classList.toggle('collapsed', !slxOpen);
         if (slxFloatHead) slxFloatHead.setAttribute('aria-expanded', String(slxOpen));
         if (l1FloatStack) l1FloatStack.classList.toggle('slx-active', slxOpen);
@@ -15148,6 +15549,424 @@
       }
 
       refreshSlxUI();
+
+      // =========================================================================
+      // 5L. FLOATING SYSTEM CODE (C) + DUAL 3D SIMULATOR & KAAN AIRCRAFT SCENE
+      //     (C Code Box Above Both Targets + Live Flowing C Code Streams to Both!)
+      // =========================================================================
+      const codeFloatCard    = document.getElementById('codeFloatCard');
+      const codeFloatHead    = document.getElementById('codeFloatHead');
+      const codeProgPill     = document.getElementById('codeProgPill');
+      const btnCodeAnimPlay  = document.getElementById('btnCodeAnimPlay');
+      const btnCodeAnimReset = document.getElementById('btnCodeAnimReset');
+      const code3dOverlay    = document.getElementById('code3dOverlay');
+      const sideCodeItemEls  = Array.from(document.querySelectorAll('#codeFloatCard .dx-req-obj[data-code-idx]'));
+
+      const CODE_FUNCS = [
+        {
+          idx: 0,
+          reqId: 'KAAN_SRS_305',
+          file: 'eps_bat_mgr.c',
+          activeGroup: 1,
+          lines: [
+            '<span class="ln">01</span><span class="cm">/* KAAN_SRS_305: Battery Low-Voltage Caution */</span>',
+            '<span class="ln">02</span><span class="kw">void</span> <span class="fn">EPS_BatLowVolt_Update</span>(<span class="ty">EpsCtx_t</span> *c) {',
+            '<span class="ln">03</span>  <span class="kw">if</span> (c-&gt;batteryInfo == <span class="nu">BAT_LOW</span>) {',
+            '<span class="ln">04</span>    <span class="fn">Cas_SetFlag</span>(<span class="nu">CAS_BAT_LOW_FLAG</span>, <span class="nu">TRUE</span>);',
+            '<span class="ln">05</span>    <span class="fn">Panel_SetLed</span>(<span class="nu">BAT_WARN_LED_CMD</span>, <span class="nu">TRUE</span>);',
+            '<span class="ln">06</span>    <span class="fn">Nvm_LogEvent</span>(<span class="nu">NVM_BAT_LOG_REQ</span>);',
+            '<span class="ln">07</span>  }',
+            '<span class="ln">08</span>}'
+          ],
+          simTokens: ['if(BAT_LOW)', 'CAS_BAT_LOW=1', 'WARN_LED=ON', 'NVM_LOG()'],
+          acTokens:  ['EPS_BatLow()', 'CAS_FLAG=1', 'LED_CMD=1', '0x305_OK']
+        },
+        {
+          idx: 1,
+          reqId: 'KAAN_SRS_618',
+          file: 'eps_bus_mgr.c',
+          activeGroup: 2,
+          lines: [
+            '<span class="ln">01</span><span class="cm">/* KAAN_SRS_618: Emergency Bus Transfer */</span>',
+            '<span class="ln">02</span><span class="kw">void</span> <span class="fn">EPS_EmergBus_Update</span>(<span class="ty">EpsCtx_t</span> *c) {',
+            '<span class="ln">03</span>  <span class="kw">if</span> (c-&gt;genDualFault == <span class="nu">TRUE</span>) {',
+            '<span class="ln">04</span>    <span class="fn">Bus_SetCmd</span>(<span class="nu">EMERG_BAT_BUS_CMD</span>, <span class="nu">TRUE</span>);',
+            '<span class="ln">05</span>    <span class="fn">Load_Shed</span>(<span class="nu">NON_ESS_SHED_REQ</span>, <span class="nu">TRUE</span>);',
+            '<span class="ln">06</span>    c-&gt;epsEmergMode = <span class="nu">TRUE</span>;',
+            '<span class="ln">07</span>  }',
+            '<span class="ln">08</span>}'
+          ],
+          simTokens: ['GEN_DUAL_FLT', 'EMERG_BUS=1', 'LOAD_SHED()', 'EMERG_MODE'],
+          acTokens:  ['Bus_SetCmd()', 'SHED_REQ=1', 'BAT_BUS_ON', '0x618_OK']
+        },
+        {
+          idx: 2,
+          reqId: 'KAAN_SRS_472',
+          file: 'eps_tru_mgr.c',
+          activeGroup: 4,
+          lines: [
+            '<span class="ln">01</span><span class="cm">/* KAAN_SRS_472: TRU Contactor Isolation */</span>',
+            '<span class="ln">02</span><span class="kw">void</span> <span class="fn">EPS_TruIsol_Update</span>(<span class="ty">EpsCtx_t</span> *c) {',
+            '<span class="ln">03</span>  <span class="kw">if</span> (c-&gt;truHealth == <span class="nu">TRU_DEGRADED</span>) {',
+            '<span class="ln">04</span>    <span class="fn">Relay_Open</span>(<span class="nu">TRU_ISOL_RELAY_OPEN</span>);',
+            '<span class="ln">05</span>    <span class="fn">Bus_TieClose</span>(<span class="nu">DC_TIE_BUS_CLOSE</span>);',
+            '<span class="ln">06</span>    <span class="fn">Cas_SetFlag</span>(<span class="nu">TRU_FAULT_FLAG</span>, <span class="nu">TRUE</span>);',
+            '<span class="ln">07</span>  }',
+            '<span class="ln">08</span>}'
+          ],
+          simTokens: ['TRU_DEGRADED', 'RELAY_OPEN()', 'DC_TIE_CLS', 'TRU_FLT=1'],
+          acTokens:  ['EPS_TruIsol()', 'ISOL_RELAY', 'TIE_BUS=1', '0x472_OK']
+        }
+      ];
+
+      // Build #code3dOverlay DOM: Dual SVG Conduits + Floating C Code Box + 8 Flowing C Code Token Pills
+      const codeSvgNS = 'http://www.w3.org/2000/svg';
+      const codeStreamSvg = document.createElementNS(codeSvgNS, 'svg');
+      codeStreamSvg.setAttribute('id', 'codeStreamSvg');
+      codeStreamSvg.innerHTML = `
+        <defs>
+          <linearGradient id="codeGradSim" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#2dd4bf"/>
+          </linearGradient>
+          <linearGradient id="codeGradAc" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#38bdf8"/>
+          </linearGradient>
+          <marker id="codeArrSim" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#2dd4bf"/>
+          </marker>
+          <marker id="codeArrAc" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#38bdf8"/>
+          </marker>
+        </defs>
+        <path id="codePathSimBase" class="code-stream-path" stroke="url(#codeGradSim)"/>
+        <path id="codePathSimFlow" class="code-stream-flow" stroke="url(#codeGradSim)" marker-end="url(#codeArrSim)"/>
+        <path id="codePathAcBase" class="code-stream-path" stroke="url(#codeGradAc)"/>
+        <path id="codePathAcFlow" class="code-stream-flow" stroke="url(#codeGradAc)" marker-end="url(#codeArrAc)"/>
+        <circle id="codeTargetSim" r="9" fill="rgba(45, 212, 191, 0.16)" stroke="#2dd4bf" stroke-width="1.8"/>
+        <circle id="codeTargetAc"  r="9" fill="rgba(56, 189, 248, 0.16)" stroke="#38bdf8" stroke-width="1.8"/>
+      `;
+      if (code3dOverlay) code3dOverlay.appendChild(codeStreamSvg);
+
+      const codePanelEl = document.createElement('div');
+      codePanelEl.className = 'code-3d-panel';
+      codePanelEl.innerHTML = `
+        <div class="code-3d-head">
+          <span class="code-3d-head-left"><span class="code-3d-dot"></span>SYSTEM C CODE · <span id="code3dFile">eps_bat_mgr.c</span></span>
+          <span class="code-3d-status" id="code3dStatus">1/3 · KAAN_SRS_305</span>
+        </div>
+        <pre class="c-code-pre code-3d-pre" id="code3dPre"></pre>
+        <div class="code-3d-foot">
+          <span class="tgt-sim">↙ KAAN 6-DOF SİMÜLATÖR</span>
+          <span>ISO C · OFP + REHOSTED</span>
+          <span class="tgt-ac">KAAN GERÇEK UÇAK ↘</span>
+        </div>
+      `;
+      if (code3dOverlay) code3dOverlay.appendChild(codePanelEl);
+
+      const codeSimTokenEls = [];
+      const codeAcTokenEls  = [];
+      for (let i = 0; i < 4; i++) {
+        const ts = document.createElement('div');
+        ts.className = 'code-token-pill to-sim';
+        if (code3dOverlay) code3dOverlay.appendChild(ts);
+        codeSimTokenEls.push(ts);
+
+        const ta = document.createElement('div');
+        ta.className = 'code-token-pill to-ac';
+        if (code3dOverlay) code3dOverlay.appendChild(ta);
+        codeAcTokenEls.push(ta);
+      }
+
+      const code3dFileEl   = document.getElementById('code3dFile');
+      const code3dStatusEl = document.getElementById('code3dStatus');
+      const code3dPreEl    = document.getElementById('code3dPre');
+      const codePathSimBase = document.getElementById('codePathSimBase');
+      const codePathSimFlow = document.getElementById('codePathSimFlow');
+      const codePathAcBase  = document.getElementById('codePathAcBase');
+      const codePathAcFlow  = document.getElementById('codePathAcFlow');
+      const codeTargetSim   = document.getElementById('codeTargetSim');
+      const codeTargetAc    = document.getElementById('codeTargetAc');
+
+      let codeOpen = false;
+      let codeAnimPaused = false;
+      let codeStepIdx = 0;
+      let codePhase = 'stream'; // 'stream' -> 'complete'
+      let codePhaseTime = 0;
+      let codeStreamClock = 0;
+      let codeDone = CODE_FUNCS.map(() => false);
+      let codeActiveGroup = 0;
+      let codePulse = 0;
+      let codeRenderedIdx = -1;
+
+      const CODE_STEP_DUR = 3.40;
+
+      function refreshCodeUI() {
+        const doneCnt = codeDone.filter(Boolean).length;
+        if (codeProgPill) codeProgPill.textContent = `${doneCnt}/3 Fonk.`;
+        sideCodeItemEls.forEach((el) => {
+          const idx = parseInt(el.dataset.codeIdx || '0', 10);
+          const isCur = codeOpen && codePhase === 'stream' && idx === codeStepIdx;
+          const isDone = codeDone[idx];
+          el.classList.toggle('cert-scanning', isCur);
+          el.classList.toggle('cert-verified', isDone && !isCur);
+          const badge = document.getElementById(`sideCodeStatus_${idx}`);
+          if (badge) {
+            if (isCur) badge.textContent = 'AKTARILIYOR...';
+            else if (isDone) badge.textContent = 'AKTARILDI ✓';
+            else badge.textContent = 'BEKLİYOR';
+          }
+        });
+      }
+
+      function resetCodeScene() {
+        codeStepIdx = 0;
+        codePhase = 'stream';
+        codePhaseTime = 0;
+        codeDone = CODE_FUNCS.map(() => false);
+        codeActiveGroup = CODE_FUNCS[0].activeGroup;
+        codePulse = 0.85;
+        codeRenderedIdx = -1;
+        refreshCodeUI();
+      }
+
+      function jumpToCodeFunc(idx) {
+        const nextIdx = Math.max(0, Math.min(CODE_FUNCS.length - 1, idx));
+        codeStepIdx = nextIdx;
+        codePhase = 'stream';
+        codePhaseTime = 0;
+        for (let i = 0; i < CODE_FUNCS.length; i++) codeDone[i] = i < nextIdx;
+        codeActiveGroup = CODE_FUNCS[nextIdx].activeGroup;
+        codePulse = 0.90;
+        codeRenderedIdx = -1;
+        refreshCodeUI();
+      }
+
+      function setCodeCardOpen(open) {
+        codeOpen = !!open;
+        if (codeOpen && certDrawerOpen) setCertCardOpen(false);
+        if (codeOpen && avrdOpen) setAvrdCardOpen(false);
+        if (codeOpen && sysOpen) setSysCardOpen(false);
+        if (codeOpen && tsOpen) setTsCardOpen(false);
+        if (codeOpen && frsOpen) setFrsCardOpen(false);
+        if (codeOpen && icdOpen) setIcdCardOpen(false);
+        if (codeOpen && silOpen) setSilCardOpen(false);
+        if (codeOpen && srsOpen) setSrsCardOpen(false);
+        if (codeOpen && mtoOpen) setMtoCardOpen(false);
+        if (codeOpen && slxOpen) setSlxCardOpen(false);
+        if (codeFloatCard) codeFloatCard.classList.toggle('collapsed', !codeOpen);
+        if (codeFloatHead) codeFloatHead.setAttribute('aria-expanded', String(codeOpen));
+        if (l1FloatStack) l1FloatStack.classList.toggle('code-active', codeOpen);
+        if (unifiedFrameEl) unifiedFrameEl.classList.toggle('code-open', codeOpen);
+        if (code3dOverlay) code3dOverlay.classList.toggle('active', codeOpen && !traceMode);
+        if (codeOpen) {
+          codeAnimPaused = false;
+          if (btnCodeAnimPlay) btnCodeAnimPlay.textContent = '❚❚';
+          if (canvas) canvas.style.display = 'block';
+          if (simStage) { simStage.classList.remove('visible', 'solo'); }
+          if (stageModeBadge) stageModeBadge.innerHTML = '<b>UÇAK + SİMÜLATÖR</b> · SYSTEM CODE (C)';
+          resetCodeScene();
+        } else {
+          codeActiveGroup = 0;
+          codePulse = 0;
+          syncSourceAndDispatchLayout();
+        }
+        scheduleFloatTraceArrows();
+      }
+
+      if (codeFloatHead) {
+        codeFloatHead.addEventListener('click', (e) => {
+          if (e.target.closest('.cert-mini-btn')) return;
+          setCodeCardOpen(!codeOpen);
+        });
+        codeFloatHead.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target.closest('.cert-mini-btn')) return;
+            e.preventDefault();
+            setCodeCardOpen(!codeOpen);
+          }
+        });
+      }
+      if (btnCodeAnimPlay) {
+        btnCodeAnimPlay.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (codePhase === 'complete') {
+            resetCodeScene();
+            codeAnimPaused = false;
+            btnCodeAnimPlay.textContent = '❚❚';
+            return;
+          }
+          codeAnimPaused = !codeAnimPaused;
+          btnCodeAnimPlay.textContent = codeAnimPaused ? '▶' : '❚❚';
+        });
+      }
+      if (btnCodeAnimReset) {
+        btnCodeAnimReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          codeAnimPaused = false;
+          if (btnCodeAnimPlay) btnCodeAnimPlay.textContent = '❚❚';
+          resetCodeScene();
+        });
+      }
+      sideCodeItemEls.forEach((el) => {
+        el.addEventListener('click', () => {
+          const idx = parseInt(el.dataset.codeIdx || '0', 10);
+          if (!codeOpen) setCodeCardOpen(true);
+          codeAnimPaused = false;
+          if (btnCodeAnimPlay) btnCodeAnimPlay.textContent = '❚❚';
+          jumpToCodeFunc(idx);
+        });
+      });
+
+      function updateCodeScene(simDt) {
+        if (!codeOpen) return;
+        codeStreamClock += simDt;
+        if (codeAnimPaused || simDt <= 0) return;
+
+        codePhaseTime += simDt;
+        if (codePhase === 'stream') {
+          const cur = CODE_FUNCS[Math.min(codeStepIdx, CODE_FUNCS.length - 1)];
+          codeActiveGroup = cur ? cur.activeGroup : 1;
+          codePulse = 0.65 + 0.35 * Math.abs(Math.sin(elapsed * 4.4));
+          simGroundPulse = Math.max(simGroundPulse, 0.55 + 0.35 * Math.abs(Math.sin(elapsed * 3.8)));
+          if (codePhaseTime >= CODE_STEP_DUR) {
+            codeDone[codeStepIdx] = true;
+            if (codeStepIdx < CODE_FUNCS.length - 1) {
+              codeStepIdx += 1;
+              codePhaseTime = 0;
+              codeRenderedIdx = -1;
+              refreshCodeUI();
+            } else {
+              codePhase = 'complete';
+              codePhaseTime = 0;
+              codePulse = 0.88;
+              simGroundPulse = 1.0;
+              codeAnimPaused = true;
+              if (btnCodeAnimPlay) btnCodeAnimPlay.textContent = '▶';
+              refreshCodeUI();
+            }
+          }
+        }
+      }
+
+      function evalQuadBezier(p0x, p0y, cx, cy, p1x, p1y, t) {
+        const mt = 1 - t;
+        return {
+          x: mt * mt * p0x + 2 * mt * t * cx + t * t * p1x,
+          y: mt * mt * p0y + 2 * mt * t * cy + t * t * p1y
+        };
+      }
+
+      function syncCode3DOverlay() {
+        if (!code3dOverlay) return;
+        const active = codeOpen && !traceMode && !!latestMVP;
+        code3dOverlay.classList.toggle('active', active);
+        if (!active) return;
+
+        const vwO = Math.max(1, viewport.clientWidth);
+        const vhO = Math.max(1, viewport.clientHeight);
+        const cur = CODE_FUNCS[Math.min(codeStepIdx, CODE_FUNCS.length - 1)];
+
+        // Render active C function lines into the floating C Code box (block spans without extra newline)
+        if (code3dPreEl && codeRenderedIdx !== codeStepIdx) {
+          codeRenderedIdx = codeStepIdx;
+          code3dPreEl.innerHTML = cur.lines.map((l, idx) => `<span class="code-3d-line" data-cl="${idx}">${l}</span>`).join('');
+        }
+        const activeLineIdx = codePhase === 'complete'
+          ? -1
+          : Math.min(cur.lines.length - 1, Math.floor((codePhaseTime / CODE_STEP_DUR) * cur.lines.length));
+        if (code3dPreEl) {
+          code3dPreEl.querySelectorAll('.code-3d-line').forEach((lnEl, i) => {
+            lnEl.classList.toggle('active', i === activeLineIdx);
+          });
+        }
+        if (code3dFileEl) code3dFileEl.textContent = cur.file;
+        if (code3dStatusEl) {
+          if (codePhase === 'complete') {
+            code3dStatusEl.textContent = '3/3 C KODU AKTARILDI ✓';
+            code3dStatusEl.classList.add('done');
+          } else {
+            code3dStatusEl.textContent = `${codeStepIdx + 1}/3 · ${cur.reqId}`;
+            code3dStatusEl.classList.remove('done');
+          }
+        }
+
+        // Project 3D Flight Simulator cockpit & 3D KAAN Aircraft central EPS bay
+        const pSim = project3D([SIM_GROUND_X, SIM_GROUND_Y + 0.16, SIM_GROUND_Z], latestMVP, vwO, vhO)
+          || { x: vwO * 0.56, y: vhO * 0.70 };
+        const pAc  = project3D([0.05, 0.12, 0.0], latestMVP, vwO, vhO)
+          || { x: vwO * 0.80, y: vhO * 0.70 };
+
+        // Position C Code Box cleanly clear of all left-side requirement cards, directly ABOVE BOTH Simulator & KAAN Aircraft
+        const panelW = codePanelEl.offsetWidth || 560;
+        const panelH = codePanelEl.offsetHeight || 205;
+        const vpRect = viewport.getBoundingClientRect();
+        const stackRight = l1FloatStack
+          ? Math.max(730, l1FloatStack.getBoundingClientRect().right - vpRect.left + 16)
+          : 730;
+        const rawMidX = (pSim.x + pAc.x) * 0.5;
+        const px = Math.max(stackRight + panelW * 0.5, Math.min(vwO - panelW * 0.5 - 18, rawMidX));
+        const py = Math.max(36 + panelH * 0.5, Math.min(200, 44 + panelH * 0.5));
+        codePanelEl.style.left = `${px.toFixed(1)}px`;
+        codePanelEl.style.top  = `${py.toFixed(1)}px`;
+        codePanelEl.classList.add('visible');
+
+        // Build two smooth glowing quadratic Bezier conduits from bottom of C Code Box -> Simulator & KAAN Aircraft
+        const srcY = py + panelH * 0.5 - 1;
+        const simSrcX = px - panelW * 0.24;
+        const acSrcX  = px + panelW * 0.24;
+        const simCtrlX = simSrcX - 24;
+        const simCtrlY = srcY + (pSim.y - srcY) * 0.52;
+        const acCtrlX  = acSrcX + 24;
+        const acCtrlY  = srcY + (pAc.y - srcY) * 0.52;
+
+        const dSim = `M ${simSrcX.toFixed(1)},${srcY.toFixed(1)} Q ${simCtrlX.toFixed(1)},${simCtrlY.toFixed(1)} ${pSim.x.toFixed(1)},${(pSim.y - 10).toFixed(1)}`;
+        const dAc  = `M ${acSrcX.toFixed(1)},${srcY.toFixed(1)} Q ${acCtrlX.toFixed(1)},${acCtrlY.toFixed(1)} ${pAc.x.toFixed(1)},${(pAc.y - 10).toFixed(1)}`;
+
+        if (codePathSimBase) codePathSimBase.setAttribute('d', dSim);
+        if (codePathSimFlow) codePathSimFlow.setAttribute('d', dSim);
+        if (codePathAcBase)  codePathAcBase.setAttribute('d', dAc);
+        if (codePathAcFlow)  codePathAcFlow.setAttribute('d', dAc);
+
+        const pulseR = 8 + 3.2 * Math.abs(Math.sin(codeStreamClock * 4.5));
+        if (codeTargetSim) {
+          codeTargetSim.setAttribute('cx', pSim.x.toFixed(1));
+          codeTargetSim.setAttribute('cy', pSim.y.toFixed(1));
+          codeTargetSim.setAttribute('r', pulseR.toFixed(1));
+        }
+        if (codeTargetAc) {
+          codeTargetAc.setAttribute('cx', pAc.x.toFixed(1));
+          codeTargetAc.setAttribute('cy', pAc.y.toFixed(1));
+          codeTargetAc.setAttribute('r', pulseR.toFixed(1));
+        }
+
+        // Stream 4 glowing C code tokens down to the 3D Simulator and 4 down to the 3D KAAN Aircraft!
+        const speed = 0.34;
+        for (let i = 0; i < 4; i++) {
+          const tSim = (codeStreamClock * speed + i * 0.25) % 1.0;
+          const ptS = evalQuadBezier(simSrcX, srcY, simCtrlX, simCtrlY, pSim.x, pSim.y - 10, tSim);
+          const elS = codeSimTokenEls[i];
+          if (elS) {
+            elS.textContent = cur.simTokens[i];
+            elS.style.left = `${ptS.x.toFixed(1)}px`;
+            elS.style.top  = `${ptS.y.toFixed(1)}px`;
+            elS.style.opacity = `${Math.min(1, Math.sin(tSim * Math.PI) * 1.45).toFixed(2)}`;
+          }
+
+          const tAc = (codeStreamClock * speed + i * 0.25 + 0.12) % 1.0;
+          const ptA = evalQuadBezier(acSrcX, srcY, acCtrlX, acCtrlY, pAc.x, pAc.y - 10, tAc);
+          const elA = codeAcTokenEls[i];
+          if (elA) {
+            elA.textContent = cur.acTokens[i];
+            elA.style.left = `${ptA.x.toFixed(1)}px`;
+            elA.style.top  = `${ptA.y.toFixed(1)}px`;
+            elA.style.opacity = `${Math.min(1, Math.sin(tAc * Math.PI) * 1.45).toFixed(2)}`;
+          }
+        }
+      }
+
+      refreshCodeUI();
       requestAnimationFrame(updateFloatTraceArrows);
 
       // =========================================================================
@@ -15179,6 +15998,7 @@
         updateSrsScene(simDt);
         updateMtoScene(simDt);
         updateSlxScene(simDt);
+        updateCodeScene(simDt);
         if (autoRotate && !isDragging && !globalPaused) targetYaw += simDt * 0.28;
 
         const k = Math.min(1, dt * 8.5);
@@ -15190,14 +16010,14 @@
         const vw = Math.max(1, viewport.clientWidth);
         const vh = Math.max(1, viewport.clientHeight);
         const simReplaceOpen = mtoOpen || slxOpen;
-        const dual = showAircraft && showSim && !simReplaceOpen;
+        const dual = ((showAircraft && showSim) || codeOpen) && !simReplaceOpen;
         dualBlend += ((dual ? 1 : 0) - dualBlend) * Math.min(1, dt * 6.8);
 
         // Exact dynamic centering & auto-fit zoom of KAAN / Simulator using nominal panel widths
         let targetOcc = 0;
         let targetLeftOcc = 0;
         let targetExtraDist = 0;
-        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen || tsOpen || frsOpen || icdOpen || silOpen || srsOpen || mtoOpen || slxOpen;
+        const leftBoxOpen = certDrawerOpen || avrdOpen || sysOpen || tsOpen || frsOpen || icdOpen || silOpen || srsOpen || mtoOpen || slxOpen || codeOpen;
         if (certDrawerOpen && certFloatCard) {
           targetLeftOcc = Math.min(vw * 0.40, (certFloatCard.offsetWidth || 336) + 20);
         } else if (avrdOpen && avrdFloatCard) {
@@ -15227,6 +16047,9 @@
         } else if (slxOpen && slxFloatCard) {
           const slxRightEdge = (slxFloatCard.offsetLeft || 352) + (slxFloatCard.offsetWidth || 358) + 24;
           targetLeftOcc = Math.min(vw * 0.50, slxRightEdge);
+        } else if (codeOpen && codeFloatCard) {
+          const codeRightEdge = (codeFloatCard.offsetLeft || 0) + (codeFloatCard.offsetWidth || 374) + 120;
+          targetLeftOcc = Math.min(vw * 0.43, codeRightEdge);
         }
         if (dispatchOpen) {
           const nomDispW = (showAircraft ? dispatchBox.offsetWidth : dispatchRehostedBox.offsetWidth) || 260;
@@ -15251,19 +16074,19 @@
 
         simStage.style.width = '';
 
-        // Render Solo 3D Simulator only when Aircraft is hidden and Simulator-replacement scene is not active
-        if (showSim && !showAircraft && !simReplaceOpen) {
+        // Render Solo 3D Simulator only when Aircraft is hidden and Simulator-replacement / System Code scene is not active
+        if (showSim && !showAircraft && !simReplaceOpen && !codeOpen) {
           sim3D.render(dt, (leftOccupiedPx - occupiedPx) / vw, globalPaused);
         }
 
-        // Render 3D KAAN Aircraft (+ Ground-Mounted 3D Simulator / mToFRS & Simulink Model Simulator Scene)
-        if (showAircraft || simReplaceOpen) {
+        // Render 3D KAAN Aircraft (+ Ground-Mounted 3D Simulator / mToFRS / Simulink / System Code Scene)
+        if (showAircraft || simReplaceOpen || codeOpen) {
           gl.viewport(0, 0, canvas.width, canvas.height);
           gl.clearColor(0, 0, 0, 0);
           gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-          const effDist = dist + extraDist + 1.05 * dualBlend;
-          const effTy = ty;
+          const effDist = dist + extraDist + 1.05 * dualBlend + (codeOpen ? 0.36 : 0);
+          const effTy = ty + (codeOpen ? -0.62 : 0);
           const proj = mat4Perspective(36 * Math.PI / 180, vw / vh, 0.1, 40.0);
           const halfWorldW = Math.tan(18 * Math.PI / 180) * effDist * (vw / vh);
           const panX = ((leftOccupiedPx - occupiedPx) / vw) * halfWorldW;
@@ -15536,28 +16359,17 @@
             srsDev3ArmRMV   = mat4Multiply(srsDev3ArmRMV, mat4RotateX(srsDev3ArmRAngle));
           }
 
-          // Precompute 3D mToFRS & Simulink Model Scene (Simulator Pad + mToFRS Seated Engineer)
-          let mtoSimGroundMV = null, mtoEngGroundMV = null, mtoEngRootMV = null, mtoEngHeadMV = null, mtoEngArmLMV = null, mtoEngArmRMV = null;
+          // Precompute 3D mToFRS & Simulink Model Scene (Simulator Pad only — no engineer/desk!)
+          let mtoSimGroundMV = null;
           if (simReplaceOpen) {
             const padPos = slxOpen ? SLX_SIM_POS : MTO_SIM_POS;
             mtoSimGroundMV = mat4Multiply(mv, mat4Translate(padPos[0], Y_GROUND, padPos[2]));
             if (slxOpen) mtoSimGroundMV = mat4Multiply(mtoSimGroundMV, mat4Scale(SLX_SIM_SCALE / MTO_SIM_SCALE));
           }
-          if (mtoOpen) {
-            mtoEngGroundMV   = mat4Multiply(mv, mat4Translate(MTO_ENG_POS[0], Y_GROUND, MTO_ENG_POS[2]));
-            mtoEngRootMV     = mat4Multiply(mtoEngGroundMV, mat4RotateY(MTO_ENG_YAW));
-            mtoEngHeadMV     = mat4Multiply(mtoEngRootMV, mat4Translate(0, 0.402, -0.02));
-            if (Math.abs(mtoEngHeadYaw) > 0.001) mtoEngHeadMV = mat4Multiply(mtoEngHeadMV, mat4RotateY(mtoEngHeadYaw));
-            if (Math.abs(mtoEngHeadPitch) > 0.001) mtoEngHeadMV = mat4Multiply(mtoEngHeadMV, mat4RotateX(mtoEngHeadPitch));
-            mtoEngArmLMV     = mat4Multiply(mtoEngRootMV, mat4Translate( 0.086, 0.368, -0.02));
-            mtoEngArmLMV     = mat4Multiply(mtoEngArmLMV, mat4RotateX(mtoEngArmLAngle));
-            mtoEngArmRMV     = mat4Multiply(mtoEngRootMV, mat4Translate(-0.086, 0.368, -0.02));
-            mtoEngArmRMV     = mat4Multiply(mtoEngArmRMV, mat4RotateX(mtoEngArmRAngle));
-          }
 
-          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : (silOpen ? silActiveGroup : (srsOpen ? srsActiveGroup : 0))))))));
-          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : (silOpen ? silActiveGroup : (srsOpen ? srsActiveGroup : 0))))))));
-          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : (sysOpen ? sysPulse : (tsOpen ? tsPulse : (frsOpen ? frsPulse : (icdOpen ? icdPulse : (silOpen ? silPulse : (srsOpen ? srsPulse : 0))))))));
+          const focusGroup = hoverGroup || (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : (silOpen ? silActiveGroup : (srsOpen ? srsActiveGroup : (codeOpen ? codeActiveGroup : 0)))))))));
+          const effEmitGroup = emitPulse > 0.05 ? emitGroup : (certDrawerOpen ? certActiveGroup : (avrdOpen ? avrdActiveGroup : (sysOpen ? sysActiveGroup : (tsOpen ? tsActiveGroup : (frsOpen ? frsActiveGroup : (icdOpen ? icdActiveGroup : (silOpen ? silActiveGroup : (srsOpen ? srsActiveGroup : (codeOpen ? codeActiveGroup : 0)))))))));
+          const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : (sysOpen ? sysPulse : (tsOpen ? tsPulse : (frsOpen ? frsPulse : (icdOpen ? icdPulse : (silOpen ? silPulse : (srsOpen ? srsPulse : (codeOpen ? codePulse : 0)))))))));
           gl.enable(gl.DEPTH_TEST);
 
           // Pass 0: Ground Grid & Contact Rings (+ Inspector / Design Team / Simulator Ground Rings)
@@ -15653,10 +16465,6 @@
           if (simReplaceOpen && mtoSimGroundMV) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, mtoSimGroundMV);
             drawLines(mtoScene3D.simRingMesh, 0.18, 0.86, 0.78, Math.min(1.0, 0.54 + simGroundPulse * 0.42));
-          }
-          if (mtoOpen && mtoEngGroundMV) {
-            gl.uniformMatrix4fv(lLoc.uModelView, false, mtoEngGroundMV);
-            drawLines(avrdTeam3D.ringMesh, 0.18, 0.90, 0.76, 0.92);
           }
           gl.depthMask(true);
 
@@ -15953,22 +16761,6 @@
             bindSolid(srsTeam3D.dev3ArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, srsTeam3D.dev3ArmRMesh.count);
           }
 
-          if (mtoOpen && mtoEngRootMV) {
-            gl.uniform1f(sLoc.uRimWeight, 0.22);
-            gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
-
-            // Render 3D Computer Workstation + Seated Typing MBD Engineer beside the Simulator (no extra 3D screen!)
-            gl.uniformMatrix4fv(sLoc.uModelView, false, mtoEngRootMV);
-            bindSolid(silTeam3D.deskMesh); gl.drawArrays(gl.TRIANGLES, 0, silTeam3D.deskMesh.count);
-            bindSolid(mtoScene3D.engBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, mtoScene3D.engBodyMesh.count);
-            gl.uniformMatrix4fv(sLoc.uModelView, false, mtoEngHeadMV);
-            bindSolid(sysTeam3D.epsHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, sysTeam3D.epsHeadMesh.count);
-            gl.uniformMatrix4fv(sLoc.uModelView, false, mtoEngArmLMV);
-            bindSolid(mtoScene3D.engArmLMesh); gl.drawArrays(gl.TRIANGLES, 0, mtoScene3D.engArmLMesh.count);
-            gl.uniformMatrix4fv(sLoc.uModelView, false, mtoEngArmRMV);
-            bindSolid(mtoScene3D.engArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, mtoScene3D.engArmRMesh.count);
-          }
-
           // Pass 2: Translucent CAD Shell (+ Simulator Projection Dome)
           gl.useProgram(solidProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
@@ -16234,22 +17026,10 @@
           if (mtoOpen || slxOpen) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
             const isComp = mtoOpen ? (mtoPhase === 'complete') : (slxPhase === 'complete');
-            // 1) Seated engineer's computer monitor -> Digital Board live synthesis beam (mToFRS only)
-            if (mtoOpen && mtoPhase === 'gen') {
-              const ex = MTO_ENG_POS[0] + Math.sin(MTO_ENG_YAW) * 0.25;
-              const ey = Y_GROUND + 0.376;
-              const ez = MTO_ENG_POS[2] + Math.cos(MTO_ENG_YAW) * 0.25;
-              gl.bindBuffer(gl.ARRAY_BUFFER, mtoScene3D.ptrBuf);
-              gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array([ex, ey, ez, MTO_BOARD_POS[0] - 0.16, Y_GROUND + 0.68, MTO_BOARD_POS[2] + 0.04]));
-              gl.enableVertexAttribArray(lLoc.aPos);
-              gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-              gl.uniform4f(lLoc.uLineColor, 0.22, 0.88, 0.98, 0.90);
-              gl.drawArrays(gl.LINES, 0, 2);
-            }
-            // 2) Live emerald-teal Simulink model upload beam from Digital Board -> 3D Flight Simulator cockpit!
+            // Live emerald-teal Simulink model upload beam from Digital Board -> 3D Flight Simulator cockpit!
             const simTarget = slxOpen ? SLX_SIM_POS : MTO_SIM_POS;
-            const bx = MTO_BOARD_POS[0] - (slxOpen ? 0.34 : 0.48);
-            const by = Y_GROUND + (slxOpen ? 0.56 : 0.66);
+            const bx = MTO_BOARD_POS[0] - (slxOpen ? 0.34 : 0.42);
+            const by = Y_GROUND + (slxOpen ? 0.56 : 0.62);
             const bz = MTO_BOARD_POS[2] + 0.02;
             const tx = simTarget[0] + 0.18;
             const tyT = simTarget[1] + 0.04;
@@ -16282,9 +17062,10 @@
         syncSrs3DOverlay();
         syncMto3DOverlay();
         syncSlx3DOverlay();
+        syncCode3DOverlay();
 
-        calloutSvg.style.display = (showAircraft && showLabels && !simReplaceOpen) ? 'block' : 'none';
-        if (showAircraft && showLabels && !simReplaceOpen && latestMVP) {
+        calloutSvg.style.display = (showAircraft && showLabels && !simReplaceOpen && !codeOpen) ? 'block' : 'none';
+        if (showAircraft && showLabels && !simReplaceOpen && !codeOpen && latestMVP) {
           const focusGroup = hoverGroup;
           for (const c of calloutNodes) {
             if (c.group === 7 && !showSim) { c.g.style.display = 'none'; continue; }
