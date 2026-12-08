@@ -4769,7 +4769,7 @@
             <path id="floatArrowMtoToFrs" class="l1-trace-path ts-arrow" marker-end="url(#floatTraceArrowTs)"/>
             <path id="floatArrowSlxToMto" class="l1-trace-path ts-arrow" marker-end="url(#floatTraceArrowTs)"/>
             <path id="floatArrowCodeToSrs" class="l1-trace-path code-arrow" marker-end="url(#floatTraceArrowCode)"/>
-            <path id="floatArrowSimCodeToSlx" class="l1-trace-path ts-arrow" marker-end="url(#floatTraceArrowTs)"/>
+            <path id="floatArrowSimCodeToSlx" class="l1-trace-path code-arrow" marker-end="url(#floatTraceArrowCode)"/>
           </svg>
 
           <!-- Top Row: Level 1 Certification Requirements + Airvehicle Requirements -->
@@ -6016,7 +6016,7 @@
               </div>
             </article>
 
-            <article class="dx-spec-card sys-spec sim-spec cert-float-card collapsed" id="simCodeFloatCard" aria-label="Simulator Code">
+            <article class="dx-spec-card sys-spec sw-code-spec cert-float-card collapsed" id="simCodeFloatCard" aria-label="Simulator Code">
               <div class="dx-spec-head" id="simCodeFloatHead" role="button" tabindex="0" aria-expanded="false">
                 <div class="dx-spec-left">
                   <div class="dx-spec-icon" aria-hidden="true">
@@ -6042,7 +6042,7 @@
                   </div>
                   <div class="dx-spec-titles">
                     <div class="dx-meta-row">
-                      <span class="dx-state-pill mto-pill">Code</span>
+                      <span class="dx-state-pill">Code</span>
                     </div>
                     <div class="dx-spec-name">Simulator Code</div>
                   </div>
@@ -12260,7 +12260,7 @@
           }
           const scLit = ((typeof simCodeOpen !== 'undefined') && simCodeOpen) || ((typeof slxOpen !== 'undefined') && slxOpen);
           simCodeArrowEl.classList.toggle('lit', scLit);
-          simCodeArrowEl.setAttribute('marker-end', scLit ? 'url(#floatTraceArrowTsLit)' : 'url(#floatTraceArrowTs)');
+          simCodeArrowEl.setAttribute('marker-end', scLit ? 'url(#floatTraceArrowCodeLit)' : 'url(#floatTraceArrowCode)');
         }
       }
 
@@ -16208,27 +16208,27 @@
         }
       ];
 
-      // Build #simCode3dOverlay DOM: Emerald-Teal Conduit + Floating Simulator C Code Box + 4 Flowing Tokens
+      // Build #simCode3dOverlay DOM: Warm Amber-Orange Conduit + Floating Simulator C Code Box + 4 Flowing Tokens
       const simCodeStreamSvg = document.createElementNS(codeSvgNS, 'svg');
       simCodeStreamSvg.setAttribute('id', 'simCodeStreamSvg');
       simCodeStreamSvg.innerHTML = `
         <defs>
           <linearGradient id="simCodeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#5eead4"/>
-            <stop offset="100%" stop-color="#14b8a6"/>
+            <stop offset="0%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
           </linearGradient>
           <marker id="simCodeArr" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#2dd4bf"/>
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 Z" fill="#fbbf24"/>
           </marker>
         </defs>
         <path id="simCodePathBase" class="code-stream-path" stroke="url(#simCodeGrad)"/>
         <path id="simCodePathFlow" class="code-stream-flow" stroke="url(#simCodeGrad)" marker-end="url(#simCodeArr)"/>
-        <circle id="simCodeTarget" r="9" fill="rgba(45, 212, 191, 0.18)" stroke="#2dd4bf" stroke-width="1.9"/>
+        <circle id="simCodeTarget" r="9" fill="rgba(251, 191, 36, 0.20)" stroke="#fbbf24" stroke-width="1.9"/>
       `;
       if (simCode3dOverlay) simCode3dOverlay.appendChild(simCodeStreamSvg);
 
       const simCodePanelEl = document.createElement('div');
-      simCodePanelEl.className = 'code-3d-panel sim-code-theme';
+      simCodePanelEl.className = 'code-3d-panel';
       simCodePanelEl.innerHTML = `
         <div class="code-3d-head">
           <span class="code-3d-head-left"><span class="code-3d-dot"></span>SIMULATOR C CODE · <span id="simCode3dFile">EPS_FCN_P1.c</span></span>
@@ -16237,7 +16237,7 @@
         <pre class="c-code-pre code-3d-pre" id="simCode3dPre"></pre>
         <div class="code-3d-foot">
           <span>ISO C · SIMULINK AUTO-GEN (50 Hz)</span>
-          <span class="tgt-sim">HEDEF: <b>KAAN 6-DOF SİMÜLATÖR</b> ↘</span>
+          <span style="color:#fde68a;">HEDEF: <b>KAAN 6-DOF SİMÜLATÖR</b> ↘</span>
         </div>
       `;
       if (simCode3dOverlay) simCode3dOverlay.appendChild(simCodePanelEl);
@@ -16245,7 +16245,7 @@
       const simCodeTokenEls = [];
       for (let i = 0; i < 4; i++) {
         const ts = document.createElement('div');
-        ts.className = 'code-token-pill to-sim';
+        ts.className = 'code-token-pill';
         if (simCode3dOverlay) simCode3dOverlay.appendChild(ts);
         simCodeTokenEls.push(ts);
       }
