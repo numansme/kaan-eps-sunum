@@ -3098,6 +3098,15 @@
       pointer-events: none;
       max-width: calc(100% - 32px);
       max-height: calc(100% - 62px);
+      transition: opacity 0.25s ease;
+    }
+
+    .l1-float-stack.dimmed {
+      opacity: 0.12;
+    }
+
+    .l1-float-stack.dimmed .cert-float-card {
+      pointer-events: none;
     }
 
     #l1TraceSvg {
@@ -11353,7 +11362,7 @@
       bindToggle('btnShell',   () => showShell,   v => { showShell = v; });
       bindToggle('btnAuto',    () => autoRotate,  v => { autoRotate = v; });
 
-      // Keyboard shortcuts: E -> Etiket, K -> Kabuk, D -> Dönüş
+      // Keyboard shortcuts: E -> Etiket, K -> Kabuk, D -> Dönüş, H -> Kutuları Silikleştir / Göster
       window.addEventListener('keydown', (e) => {
         if (traceMode || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
         const tag = e.target && e.target.tagName;
@@ -11365,6 +11374,8 @@
           document.getElementById('btnShell')?.click();
         } else if (e.code === 'KeyD' || k === 'd') {
           document.getElementById('btnAuto')?.click();
+        } else if (e.code === 'KeyH' || k === 'h') {
+          document.getElementById('l1FloatStack')?.classList.toggle('dimmed');
         }
       });
 
