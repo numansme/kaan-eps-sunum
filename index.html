@@ -4705,12 +4705,6 @@
     </div>
 
     <div class="toolbar">
-      <!-- Traceability View Toggle (Left of Uçak / Simülatör) -->
-      <button type="button" class="btn-traceability" id="btnTraceability">
-        <span class="src-dot"></span>
-        <span>İzlenebilirlik</span>
-      </button>
-
       <!-- Source Multi-Select: Uçak (Default Active) + Simülatör (Can select BOTH!) -->
       <div class="source-group" role="group" aria-label="Kaynak Seçimi">
         <button type="button" class="src-toggle-btn active" id="btnSrcAircraft" data-src-mode="aircraft">
@@ -10608,7 +10602,7 @@
         const anySrc = showAircraft || showSim;
 
         document.body.classList.toggle('trace-mode', traceMode);
-        btnTraceability.classList.toggle('active', traceMode);
+        if (btnTraceability) btnTraceability.classList.toggle('active', traceMode);
         btnSrcAircraft.classList.toggle('active', !traceMode && showAircraft);
         btnSrcSim.classList.toggle('active', !traceMode && showSim);
 
@@ -11121,12 +11115,14 @@
 
       applyTraceReveal(-1);
 
-      btnTraceability.addEventListener('click', () => {
-        traceMode = !traceMode;
-        if (traceMode) clearBurstTimers();
-        syncSourceAndDispatchLayout();
-        if (traceMode) applyTraceReveal(-1);
-      });
+      if (btnTraceability) {
+        btnTraceability.addEventListener('click', () => {
+          traceMode = !traceMode;
+          if (traceMode) clearBurstTimers();
+          syncSourceAndDispatchLayout();
+          if (traceMode) applyTraceReveal(-1);
+        });
+      }
 
       window.addEventListener('resize', () => {
         if (traceMode) requestAnimationFrame(updateTraceLinks);
