@@ -4899,6 +4899,55 @@
       to { opacity: 0; }
     }
 
+    /* ASPİLSAN Subcontractor Delivery Truck Side Livery Plate (tracks 3D cargo wall!) */
+    .ts-truck-brand {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px 3.5px;
+      border-radius: 5px;
+      background: linear-gradient(155deg, rgba(10, 34, 62, 0.94), rgba(6, 20, 40, 0.96));
+      border: 1.2px solid rgba(56, 189, 248, 0.62);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+      transform-origin: center center;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .ts-truck-brand.visible {
+      opacity: 1;
+    }
+
+    .ts-truck-brand-title {
+      font-family: 'Franklin Gothic Medium', 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #f8fafc;
+      line-height: 1.08;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+    }
+
+    .ts-truck-brand-rule {
+      width: 100%;
+      height: 1.5px;
+      margin: 2px 0;
+      background: linear-gradient(90deg, transparent, #f59e0b 20%, #38bdf8 80%, transparent);
+    }
+
+    .ts-truck-brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.48rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #fcd34d;
+      line-height: 1.05;
+    }
+
     @media (max-width: 820px) {
       .mto-digital-board { width: min(340px, calc(100vw - 24px)); max-width: calc(100vw - 24px); }
       .hud-bl input[type="range"] { width: 52px; }
@@ -10099,54 +10148,208 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         return { genRotorMesh, genRotorWireMesh, apuRotorMesh, pulseOrbs, flowTrailBuf, guideBuf };
       })();
 
-      // 1A-IV. Technical Requirements 3D — Subcontractor Candidate LRUs & Mechanical Bay Envelope
+      // 1A-IV. Technical Requirements 3D — ASPİLSAN Subcontractor Delivery Truck, Maintenance Ladder & Smooth Articulated Technician
       const tsSubEquip3D = (() => {
-        // Candidate A: Oversized Vendor Prototype (Crimson/Dark-Slate)
-        const va = createMeshBuilder();
-        va.addBox(0, 0.015, 0, 0.36, 0.145, 0.25, '#475569', 0.56, 0.12, 0);
-        va.addBox(0, 0.092, 0, 0.30, 0.022, 0.20, '#f43f5e', 0.78, 0.44, 0);
-        va.addCylinder(-0.11, 0.105, -0.05, 0.016, 0.016, 0.032, 10, 'y', '#fda4af', 0.85, 0.38, 0, true);
-        va.addCylinder( 0.11, 0.105, -0.05, 0.016, 0.016, 0.032, 10, 'y', '#fda4af', 0.85, 0.38, 0, true);
-        const vendorAMesh = va.upload();
+        // 1) 3D ASPİLSAN Aerospace Delivery Truck (local origin on Y_GROUND, cab at +X, openable rear cargo bed at -X!)
+        const tb = createMeshBuilder();
+        const tw = createLineBuilder();
 
-        // Candidate B: Alternate Industrial Vendor Battery Pack (Steel-Blue)
-        const vb = createMeshBuilder();
-        vb.addBox(0, 0.005, 0, 0.31, 0.112, 0.21, '#1e3a8a', 0.58, 0.22, 0);
-        for (const cx of [-0.08, 0, 0.08]) {
-          vb.addCylinder(cx, 0.068, 0, 0.026, 0.026, 0.17, 12, 'z', '#38bdf8', 0.80, 0.40, 0, true);
+        // Steel chassis rails, bumpers & fuel tank
+        tb.addBox(0.0, 0.115, 0.0, 0.86, 0.048, 0.34, '#1e293b', 0.62, 0.04, 0);
+        tb.addBox(0.455, 0.115, 0.0, 0.042, 0.062, 0.39, '#334155', 0.72, 0.06, 0); // Front bumper
+        tb.addBox(-0.455, 0.115, 0.0, 0.036, 0.050, 0.38, '#334155', 0.70, 0.06, 0); // Rear step bumper
+        tb.addCylinder(0.02, 0.098, 0.175, 0.028, 0.028, 0.14, 12, 'x', '#475569', 0.76, 0.04, 0, true); // Side tank
+
+        // Aerodynamic Silver-White Cab (+X: x = +0.16..+0.44)
+        tb.addBox(0.295, 0.235, 0.0, 0.275, 0.195, 0.365, '#e2e8f0', 0.62, 0.06, 0);
+        // Sculpted angled cab upper roof + windshield bay
+        const cabBotF = [0.432, 0.245, 0], cabTopF = [0.365, 0.390, 0];
+        tb.addBox(0.268, 0.355, 0.0, 0.215, 0.095, 0.355, '#e2e8f0', 0.62, 0.06, 0);
+        // Sloped panoramic dark-sapphire windshield (facing +X)
+        tb.addFaceQuad(
+          [0.433, 0.250, -0.160], [0.433, 0.250, 0.160],
+          [0.376, 0.390,  0.156], [0.376, 0.390, -0.156],
+          '#0c4a6e', 0.92, 0.26, 0
+        );
+        tw.addPolyline([[0.434, 0.250, -0.160], [0.434, 0.250, 0.160], [0.377, 0.390, 0.156], [0.377, 0.390, -0.156]], true);
+        // Side cab windows (+Z and -Z) + side mirrors + navy-amber door stripe
+        for (const s of [-1, 1]) {
+          tb.addBox(0.290, 0.330, s * 0.184, 0.165, 0.098, 0.008, '#0f172a', 0.90, 0.18, 0);
+          tb.addBox(0.295, 0.215, s * 0.185, 0.265, 0.022, 0.008, '#0c4a6e', 0.72, 0.16, 0);
+          tb.addBox(0.295, 0.198, s * 0.186, 0.265, 0.010, 0.008, '#f59e0b', 0.82, 0.42, 0);
+          // Side mirror
+          tb.addTube([0.375, 0.315, s * 0.182], [0.382, 0.320, s * 0.222], 0.006, 0.006, 6, '#1e293b', 0.65, 0, 0);
+          tb.addBox(0.382, 0.316, s * 0.226, 0.018, 0.048, 0.012, '#334155', 0.78, 0.08, 0);
+          // Glowing LED headlights (+X) & crimson taillights (-X)
+          tb.addBox(0.438, 0.175, s * 0.132, 0.014, 0.032, 0.056, '#fef08a', 0.96, 0.95, 0);
+          tb.addBox(-0.456, 0.132, s * 0.145, 0.014, 0.026, 0.048, '#f43f5e', 0.92, 0.88, 0);
         }
-        vb.addBox(0, 0.005, 0.112, 0.14, 0.044, 0.022, '#7dd3fc', 0.84, 0.35, 0);
-        const vendorBMesh = vb.upload();
+        // Front radiator grille slats + aero roof fairing tapering up to cargo box
+        tb.addBox(0.436, 0.182, 0.0, 0.012, 0.072, 0.175, '#1e293b', 0.68, 0.04, 0);
+        tb.addFaceQuad(
+          [0.340, 0.400, -0.175], [0.340, 0.400, 0.175],
+          [0.148, 0.468,  0.182], [0.148, 0.468, -0.182],
+          '#cbd5e1', 0.65, 0.05, 0
+        );
 
-        // Candidate C: Qualified Subcontractor Aerospace BAT-1/2 (Matches KAAN Bay Spec Perfectly!)
+        // Hollow Lighted ASPİLSAN Cargo Box (-X: x = -0.44..+0.15, open cleanly on -X end!)
+        tb.addBox(-0.145, 0.150, 0.0, 0.59, 0.024, 0.39, '#334155', 0.54, 0.06, 0); // Cargo floor
+        tb.addBox(-0.145, 0.465, 0.0, 0.59, 0.022, 0.39, '#f1f5f9', 0.60, 0.06, 0); // Cargo roof
+        tb.addBox( 0.140, 0.308, 0.0, 0.022, 0.31, 0.39, '#e2e8f0', 0.58, 0.08, 0); // Front bulkhead
+        tb.addBox(-0.145, 0.446, 0.0, 0.36, 0.012, 0.12, '#7dd3fc', 0.92, 0.72, 0); // Cargo interior ceiling LED!
+        for (const s of [-1, 1]) {
+          tb.addBox(-0.145, 0.308, s * 0.186, 0.59, 0.305, 0.018, '#f1f5f9', 0.58, 0.05, 0); // Left & right walls
+          // Crisp ASPİLSAN corporate navy + cyan + amber livery bands along both side walls
+          tb.addBox(-0.145, 0.436, s * 0.197, 0.58, 0.032, 0.006, '#0c4a6e', 0.72, 0.18, 0);
+          tb.addBox(-0.145, 0.182, s * 0.197, 0.58, 0.028, 0.006, '#0c4a6e', 0.72, 0.18, 0);
+          tb.addBox(-0.145, 0.200, s * 0.198, 0.58, 0.010, 0.006, '#f59e0b', 0.85, 0.48, 0);
+          tw.addLine([-0.44, 0.466, s * 0.196], [0.15, 0.466, s * 0.196]);
+          tw.addLine([-0.44, 0.150, s * 0.196], [0.15, 0.150, s * 0.196]);
+        }
+        // Rear cargo portal frame
+        tw.addPolyline([[-0.442, 0.150, -0.192], [-0.442, 0.466, -0.192], [-0.442, 0.466, 0.192], [-0.442, 0.150, 0.192]], true);
+        const truckBodyMesh = tb.upload();
+        const truckWireMesh = tw.upload();
+
+        // Animated Rear Cargo Tailgate / Liftgate (pivoted at [-0.44, 0.148, 0], swings cleanly open!)
+        const tg = createMeshBuilder();
+        tg.addBox(0, 0.110, 0, 0.018, 0.220, 0.376, '#cbd5e1', 0.62, 0.05, 0);
+        tg.addBox(-0.010, 0.110, 0, 0.006, 0.185, 0.340, '#0c4a6e', 0.72, 0.16, 0);
+        tg.addBox(-0.012, 0.195, 0, 0.006, 0.020, 0.330, '#f59e0b', 0.85, 0.44, 0);
+        const truckTailgateMesh = tg.upload();
+
+        // Single High-Detail Rotating Wheel (centered at [0,0,0], axle along X -> rotated Y 90° when mounted!)
+        const wh = createMeshBuilder();
+        wh.addWheel(0, 0, 0, 0.080, 0.058, 0.048, '#0f172a', '#cbd5e1');
+        // 5 alloy spoke bars so wheel spin is crisply visible as truck drives!
+        for (let k = 0; k < 5; k++) {
+          const a = (k / 5) * Math.PI * 2;
+          wh.addTube([0.024, 0, 0], [0.024, Math.cos(a) * 0.044, Math.sin(a) * 0.044], 0.006, 0.005, 6, '#38bdf8', 0.85, 0.25, 0);
+          wh.addTube([-0.024, 0, 0], [-0.024, Math.cos(a) * 0.044, Math.sin(a) * 0.044], 0.006, 0.005, 6, '#38bdf8', 0.85, 0.25, 0);
+        }
+        const truckWheelMesh = wh.upload();
+
+        // 2) 3D Aircraft Maintenance Boarding Ladder (resting on Y_GROUND right beside KAAN battery bay!)
+        const lb = createMeshBuilder();
+        const lw = createLineBuilder();
+        // Top working platform beside KAAN's starboard fuselage (x: 0.45..0.58, y: 0.36, z: 0.56 ± 0.14)
+        const lz = 0.56;
+        lb.addBox(0.515, 0.360, lz, 0.155, 0.018, 0.27, '#64748b', 0.70, 0.06, 0);
+        lb.addBox(0.442, 0.365, lz, 0.016, 0.024, 0.27, '#f59e0b', 0.86, 0.42, 0); // Safety yellow aircraft-edge bumper!
+        // 4 brushed-aluminum non-slip steps rising cleanly from x=0.86 (ground) up to x=0.58 (platform)
+        for (let st = 0; st < 4; st++) {
+          const sx = 0.84 - st * 0.085;
+          const sy = 0.085 + st * 0.088;
+          lb.addBox(sx, sy, lz, 0.072, 0.014, 0.24, '#94a3b8', 0.76, 0.08, 0);
+          lw.addLine([sx + 0.036, sy + 0.008, lz - 0.12], [sx + 0.036, sy + 0.008, lz + 0.12]);
+        }
+        // Angled twin side stringers, vertical support frame legs, cross braces & tubular handrails
+        for (const dz of [-0.128, 0.128]) {
+          const z = lz + dz;
+          lb.addTube([0.89, 0.012, z], [0.57, 0.362, z], 0.012, 0.012, 8, '#cbd5e1', 0.78, 0.08, 0); // Inclined stringer
+          lb.addTube([0.46, 0.012, z], [0.46, 0.362, z], 0.012, 0.012, 8, '#64748b', 0.72, 0.04, 0); // Front vertical leg
+          lb.addTube([0.57, 0.012, z], [0.57, 0.362, z], 0.010, 0.010, 8, '#64748b', 0.70, 0.04, 0); // Mid vertical leg
+          lb.addTube([0.46, 0.020, z], [0.89, 0.020, z], 0.010, 0.010, 8, '#475569', 0.68, 0.04, 0); // Base rail
+          // Safety yellow tubular handrail along both sides of the ladder!
+          lb.addTube([0.89, 0.020, z], [0.89, 0.245, z], 0.008, 0.008, 8, '#fbbf24', 0.82, 0.26, 0);
+          lb.addTube([0.57, 0.362, z], [0.57, 0.565, z], 0.008, 0.008, 8, '#fbbf24', 0.82, 0.26, 0);
+          lb.addTube([0.89, 0.245, z], [0.57, 0.565, z], 0.009, 0.009, 8, '#fbbf24', 0.85, 0.32, 0);
+          lb.addTube([0.57, 0.565, z], [0.46, 0.565, z], 0.009, 0.009, 8, '#fbbf24', 0.85, 0.32, 0);
+          lb.addTube([0.46, 0.362, z], [0.46, 0.565, z], 0.008, 0.008, 8, '#fbbf24', 0.82, 0.26, 0);
+          lw.addPolyline([[0.89, 0.245, z], [0.57, 0.565, z], [0.46, 0.565, z]]);
+        }
+        const ladderMesh = lb.upload();
+        const ladderWireMesh = lw.upload();
+
+        // 3) Smooth, Organic, Non-Boxy Articulated 3D ASPİLSAN Technician (Ellipsoids + Capsules + Sphere Joints!)
+        const tt = createMeshBuilder();
+        // Contoured athletic chest & ribcage (NOT boxy!)
+        tt.addEllipsoid(0, 0.382, 0, 0.064, 0.068, 0.042, 14, 18, '#0c4a6e', 0.48, 0.14, 0);
+        // Sculpted upper shoulders / trapezius yoke
+        tt.addEllipsoid(0, 0.422, 0, 0.072, 0.026, 0.036, 10, 16, '#0369a1', 0.52, 0.16, 0);
+        // Tapered waist & sculpted pelvis
+        tt.addEllipsoid(0, 0.296, 0, 0.052, 0.050, 0.037, 12, 16, '#1e293b', 0.42, 0.06, 0);
+        tt.addCylinder(0, 0.312, 0, 0.054, 0.054, 0.018, 16, 'y', '#0f172a', 0.65, 0.05, 0, true); // Utility belt
+        // High-visibility amber-lime reflective safety vest bands curving smoothly over torso
+        for (const sx of [-0.032, 0.032]) {
+          tt.addTube([sx, 0.326, 0.038], [sx, 0.432, 0.024], 0.007, 0.007, 8, '#fbbf24', 0.86, 0.52, 0);
+          tt.addTube([sx, 0.326, -0.038], [sx, 0.432, -0.024], 0.007, 0.007, 8, '#fbbf24', 0.86, 0.52, 0);
+        }
+        // Rounded collar + smooth anatomical neck
+        tt.addCylinder(0, 0.445, 0, 0.026, 0.030, 0.016, 14, 'y', '#0284c7', 0.56, 0.18, 0, true);
+        tt.addCylinder(0, 0.464, 0, 0.017, 0.020, 0.034, 12, 'y', '#eab696', 0.36, 0.06, 0, true);
+        const techTorsoMesh = tt.upload();
+
+        // Smooth Sculpted Head + Sleek Aerospace Technician Cap & Visor (pivoted at [0, 0.474, 0])
+        const th = createMeshBuilder();
+        th.addEllipsoid(0, 0.044, 0.002, 0.035, 0.043, 0.039, 14, 18, '#eab696', 0.36, 0.06, 0); // Face/cranium
+        th.addEllipsoid(0, 0.042, 0.039, 0.006, 0.009, 0.008, 8, 10, '#dfa583', 0.34, 0.04, 0); // Subtle nose
+        th.addEllipsoid(0, 0.064, -0.004, 0.037, 0.028, 0.041, 12, 16, '#0c4a6e', 0.58, 0.16, 0); // Aerospace cap dome
+        th.addEllipsoid(0, 0.056, 0.034, 0.030, 0.007, 0.024, 8, 12, '#0284c7', 0.62, 0.22, 0); // Curved cap visor brim
+        th.addTube([-0.024, 0.048, 0.034], [0.024, 0.048, 0.034], 0.007, 0.007, 8, '#38bdf8', 0.90, 0.42, 0); // Safety glasses
+        // Slim rounded hearing-protection earcups on left/right sides
+        for (const sx of [-0.038, 0.038]) {
+          th.addEllipsoid(sx, 0.044, -0.002, 0.009, 0.016, 0.014, 8, 10, '#f59e0b', 0.72, 0.28, 0);
+        }
+        const techHeadMesh = th.upload();
+
+        // Smooth Articulated Leg (pivoted at hip [±0.032, 0.264, 0], total drop = 0.264 to Y_GROUND!)
+        const tl = createMeshBuilder();
+        tl.addSphere(0, 0, 0, 0.025, 10, 12, '#1e293b', 0.40, 0.04, 0); // Hip socket
+        tl.addTube([0, 0, 0], [0, -0.125, 0.006], 0.025, 0.020, 12, '#1e293b', 0.42, 0.05, 0); // Sculpted thigh
+        tl.addSphere(0, -0.125, 0.006, 0.020, 10, 12, '#334155', 0.48, 0.06, 0); // Rounded knee pad
+        tl.addTube([0, -0.125, 0.006], [0, -0.242, -0.003], 0.019, 0.015, 12, '#1e293b', 0.42, 0.05, 0); // Tapered calf
+        tl.addSphere(0, -0.242, -0.003, 0.015, 8, 10, '#0f172a', 0.52, 0.04, 0); // Ankle
+        tl.addEllipsoid(0, -0.251, 0.017, 0.020, 0.014, 0.036, 10, 14, '#0f172a', 0.56, 0.05, 0); // Contoured boot
+        const techLegMesh = tl.upload();
+
+        // Smooth Articulated Left & Right Arms (pivoted at shoulders [±0.074, 0.418, 0])
+        function buildTechArm(side) {
+          const ab = createMeshBuilder();
+          const s = side; // +1 = left (+X), -1 = right (-X)
+          ab.addSphere(0, 0, 0, 0.023, 10, 12, '#0369a1', 0.50, 0.14, 0); // Deltoid cap
+          ab.addTube([0, 0, 0], [s * 0.014, -0.100, 0.020], 0.019, 0.016, 12, '#0c4a6e', 0.48, 0.12, 0); // Upper arm
+          ab.addSphere(s * 0.014, -0.100, 0.020, 0.016, 10, 12, '#0369a1', 0.50, 0.14, 0); // Rounded elbow
+          ab.addTube([s * 0.014, -0.100, 0.020], [s * 0.004, -0.192, 0.068], 0.015, 0.012, 12, '#0284c7', 0.50, 0.16, 0); // Forearm
+          ab.addEllipsoid(s * 0.002, -0.204, 0.078, 0.014, 0.013, 0.019, 10, 12, '#e2e8f0', 0.70, 0.18, 0); // Aerospace ESD glove
+          return ab.upload();
+        }
+        const techArmLMesh = buildTechArm(1);
+        const techArmRMesh = buildTechArm(-1);
+
+        // 4) ASPİLSAN BAT-1/2 Aerospace Battery Pack (carried by technician & mounted cleanly into KAAN!)
         const vc = createMeshBuilder();
-        for (const bx of [-0.098, 0.098]) {
-          vc.addBox(bx, 0, 0, 0.132, 0.096, 0.185, '#d97706', 0.56, 0.32, 0);
-          vc.addBox(bx, 0.054, 0, 0.112, 0.016, 0.155, '#fbbf24', 0.78, 0.45, 0);
-          vc.addCylinder(bx - 0.026, 0.072, -0.038, 0.012, 0.012, 0.026, 10, 'y', '#fef3c7', 0.90, 0.42, 0, true);
-          vc.addCylinder(bx + 0.026, 0.072, -0.038, 0.012, 0.012, 0.026, 10, 'y', '#34d399', 0.90, 0.56, 0, true);
+        for (const bx of [-0.088, 0.088]) {
+          vc.addBox(bx, 0, 0, 0.120, 0.086, 0.168, '#d97706', 0.58, 0.34, 0);
+          vc.addBox(bx, 0.048, 0, 0.102, 0.015, 0.140, '#fbbf24', 0.80, 0.48, 0);
+          vc.addCylinder(bx - 0.022, 0.064, -0.032, 0.011, 0.011, 0.024, 10, 'y', '#fef3c7', 0.90, 0.44, 0, true);
+          vc.addCylinder(bx + 0.022, 0.064, -0.032, 0.011, 0.011, 0.024, 10, 'y', '#34d399', 0.90, 0.58, 0, true);
         }
-        vc.addBox(0, 0.056, -0.038, 0.100, 0.016, 0.024, '#34d399', 0.86, 0.55, 0);
-        const vendorCMesh = vc.upload();
+        vc.addBox(0, 0.050, -0.032, 0.092, 0.015, 0.022, '#34d399', 0.88, 0.56, 0);
+        const batPackMesh = vc.upload();
 
-        // Precision Mechanical Bay Envelope Wireframe (centered at [0, 0.025, 0.54])
+        // 5) Minimalist 8-Corner Mechanical Bay Envelope Wireframe (centered at [0, 0.025, 0.54])
         const bw = createLineBuilder();
-        const hx = 0.178, hy = 0.076, hz = 0.115;
+        const hx = 0.182, hy = 0.078, hz = 0.118;
         const cx = 0.0, cy = 0.025, cz = 0.54;
-        const pts = [
+        const corners = [
           [cx-hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz+hz],[cx-hx,cy-hy,cz+hz],
           [cx-hx,cy+hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz]
         ];
-        for (const [a, b] of [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]) {
-          bw.addLine(pts[a], pts[b]);
+        for (const p of corners) {
+          const sx = Math.sign(p[0] - cx), sy = Math.sign(p[1] - cy), sz = Math.sign(p[2] - cz);
+          bw.addLine(p, [p[0] - sx * 0.055, p[1], p[2]]);
+          bw.addLine(p, [p[0], p[1] - sy * 0.036, p[2]]);
+          bw.addLine(p, [p[0], p[1], p[2] - sz * 0.044]);
         }
         const bayCageMesh = bw.upload();
 
-        const guideBuf = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, guideBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(20 * 3), gl.DYNAMIC_DRAW);
-
-        return { vendorAMesh, vendorBMesh, vendorCMesh, bayCageMesh, guideBuf };
+        return {
+          truckBodyMesh, truckWireMesh, truckTailgateMesh, truckWheelMesh,
+          ladderMesh, ladderWireMesh,
+          techTorsoMesh, techHeadMesh, techLegMesh, techArmLMesh, techArmRMesh,
+          batPackMesh, bayCageMesh
+        };
       })();
 
       // 1A-V. Functional Requirements 3D — Clean Step-Synchronized Airborne Light Signals (ZERO Text!)
@@ -13472,7 +13675,7 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
       }
 
       // =========================================================================
-      // 5E. FLOATING TECHNICAL REQUIREMENTS — SUBCONTRACTOR EQUIPMENT ARRIVAL / SWAP
+      // 5E. FLOATING TECHNICAL REQUIREMENTS — ASPİLSAN TRUCK DELIVERY, LADDER INSTALL & HARNESS DATA FLOW
       // =========================================================================
       const tsFloatCard = document.getElementById('tsFloatCard');
       const tsFloatHead = document.getElementById('tsFloatHead');
@@ -13482,31 +13685,104 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
       const ts3dOverlay = document.getElementById('ts3dOverlay');
       const sideTsReqEls = Array.from(document.querySelectorAll('#tsFloatCard .dx-req-obj'));
 
-      const TS_BAY_CENTER = [0.00, 0.020, 0.54];
-      const TS_STAGE_POS  = [1.22, 0.300, 0.54];
+      const TS_BAY_CENTER     = [0.00, 0.020, 0.54];
+      const TS_TRUCK_START_X  = 2.38;
+      const TS_TRUCK_PARK_X   = 1.38;
+      const TS_TRUCK_EXIT_X   = 3.25;
+      const TS_TRUCK_Z        = 1.00;
+      const TS_TRUCK_YAW      = -0.36;
+
+      function tsTruckLocalToWorld(lx, ly, lz, tx = tsTruckX) {
+        const c = Math.cos(TS_TRUCK_YAW), s = Math.sin(TS_TRUCK_YAW);
+        return [
+          tx + lx * c + lz * s,
+          Y_GROUND + ly,
+          TS_TRUCK_Z - lx * s + lz * c
+        ];
+      }
+
+      // Data/power harness paths cascading FROM newly connected ASPİLSAN BAT-1/2 -> all other KAAN equipment!
+      // Slightly lifted along top surface of internal harnesses (+0.018 Y) so luminous pulses remain vivid and unobstructed!
+      const TS_BAT_HARNESS_PATHS = [
+        // Stage 0 (0.00s): BAT-1/2 -> EPDC primary battery telemetry & 28V DC bus
+        { color: 'amber',   delay: 0.00, speed: 0.92, phase: 0.00, pts: [[-0.098, 0.062,  0.48], [-0.095, 0.054,  0.36], [-0.085, 0.048,  0.25], [-0.060, 0.042,  0.14]] },
+        { color: 'amber',   delay: 0.00, speed: 0.92, phase: 0.48, pts: [[ 0.098, 0.062,  0.48], [ 0.095, 0.054,  0.36], [ 0.085, 0.048,  0.25], [ 0.060, 0.042,  0.14]] },
+        // Stage 1 (0.26s): EPDC -> SPDU-FWD / Cockpit (1553B BMS SoC/SoH telemetry & emergency power)
+        { color: 'cyan',    delay: 0.26, speed: 0.66, phase: 0.12, pts: [[-0.065, 0.032,  0.25], [-0.165, 0.022,  0.44], [-0.175, 0.004,  0.74], [-0.095, -0.020, 0.94], [-0.055, -0.022, 1.00]] },
+        { color: 'cyan',    delay: 0.26, speed: 0.66, phase: 0.62, pts: [[ 0.065, 0.032,  0.25], [ 0.165, 0.022,  0.44], [ 0.175, 0.004,  0.74], [ 0.095, -0.020, 0.94], [ 0.055, -0.022, 1.00]] },
+        // Stage 1 (0.28s): EPDC -> SPDU-L / SPDU-R
+        { color: 'cyan',    delay: 0.28, speed: 0.84, phase: 0.22, pts: [[-0.140, 0.038,  0.08], [-0.255, 0.038,  0.04], [-0.295, 0.038, -0.08]] },
+        { color: 'cyan',    delay: 0.28, speed: 0.84, phase: 0.72, pts: [[ 0.140, 0.038,  0.08], [ 0.255, 0.038,  0.04], [ 0.295, 0.038, -0.08]] },
+        // Stage 1 (0.28s): EPDC -> TRU-1/2
+        { color: 'emerald', delay: 0.28, speed: 0.86, phase: 0.18, pts: [[-0.072, 0.042,  0.00], [-0.088, 0.042, -0.10], [-0.105, 0.042, -0.22]] },
+        { color: 'emerald', delay: 0.28, speed: 0.86, phase: 0.68, pts: [[ 0.072, 0.042,  0.00], [ 0.088, 0.042, -0.10], [ 0.105, 0.042, -0.22]] },
+        // Stage 1 (0.30s): EPDC -> APU (autonomous ground start bus)
+        { color: 'amber',   delay: 0.30, speed: 0.68, phase: 0.30, pts: [[ 0.000, 0.052, -0.01], [ 0.000, 0.096, -0.18], [ 0.000, 0.096, -0.48], [ 0.000, 0.088, -0.68]] },
+        // Stage 1 (0.34s): EPDC -> GEN-1/2 (status & bus synchronization)
+        { color: 'violet',  delay: 0.34, speed: 0.62, phase: 0.15, pts: [[-0.085, 0.050,  0.00], [-0.165, 0.084, -0.14], [-0.185, 0.088, -0.52], [-0.195, 0.078, -0.96]] },
+        { color: 'violet',  delay: 0.34, speed: 0.62, phase: 0.65, pts: [[ 0.085, 0.050,  0.00], [ 0.165, 0.084, -0.14], [ 0.185, 0.088, -0.52], [ 0.195, 0.078, -0.96]] },
+        // Stage 2 (0.52s): SPDU-L/R -> Wing Feeders
+        { color: 'cyan',    delay: 0.52, speed: 0.70, phase: 0.36, pts: [[-0.355, 0.034, -0.21], [-0.560, 0.034, -0.34], [-0.880, 0.034, -0.58], [-1.160, 0.032, -0.78]] },
+        { color: 'cyan',    delay: 0.52, speed: 0.70, phase: 0.86, pts: [[ 0.355, 0.034, -0.21], [ 0.560, 0.034, -0.34], [ 0.880, 0.034, -0.58], [ 1.160, 0.032, -0.78]] }
+      ];
 
       const TS_STEPS = [
-        { idx: 0, reqId: 'TF-Req-0011402', cand: 0, depart: true,  dur: 3.4, bayTag: 'ADAY-A · 28V/40Ah TESTİ', hudText: 'ALT YÜKLENİCİ EKİPMAN A: GELİŞ → YUVA DENEMESİ → AYRILIŞ' },
-        { idx: 1, reqId: 'TF-Req-0011408', cand: 1, depart: true,  dur: 3.4, bayTag: 'ADAY-B · ZARF ÖLÇÜMÜ', hudText: 'ALT YÜKLENİCİ EKİPMAN B: GELİŞ → ZARF ÖLÇÜMÜ → AYRILIŞ' },
-        { idx: 2, reqId: 'TF-Req-0011415', cand: 2, depart: false, dur: 3.2, bayTag: 'BAT-1/2 · BMS + 810H ✓', hudText: 'NİHAİ ALT YÜKLENİCİ BATARYA: GELİŞ → YUVAYA KİLİTLENDİ ✓' },
-        { idx: 3, reqId: 'TF-Req-0011423', cand: 2, depart: false, dur: 2.6, bayTag: 'BAT-1/2 · 1553B ONAYLI ✓', hudText: 'ALT YÜKLENİCİ EKİPMAN ENTEGRASYONU DOĞRULANDI ✓' }
+        { idx: 0, reqId: 'TF-Req-0011402', phase: 'arrive',  hudText: 'ASPİLSAN KAMYONU UÇAĞA YAKLAŞIYOR · 28V/40Ah BATARYA' },
+        { idx: 1, reqId: 'TF-Req-0011408', phase: 'climb',   hudText: 'TEKNİSYEN MERDİVENDEN ÇIKIP BATARYAYI UÇAĞA TAŞIYOR' },
+        { idx: 2, reqId: 'TF-Req-0011415', phase: 'install', hudText: 'BAT-1/2 YUVAYA MONTE EDİLİP HARNESS BAĞLANIYOR' },
+        { idx: 3, reqId: 'TF-Req-0011423', phase: 'depart',  hudText: 'HARNESS İÇİNDEN VERİ AKIŞI AKTİF · ASPİLSAN AYRILIYOR ✓' }
       ];
+
+      // Crisp ASPİLSAN / ALT YÜKLENİCİ corporate livery decal tracked directly onto the 3D truck's cargo wall!
+      const tsTruckBrandEl = document.createElement('div');
+      tsTruckBrandEl.className = 'ts-truck-brand';
+      tsTruckBrandEl.innerHTML = '<div class="ts-truck-brand-title">ASPİLSAN</div><div class="ts-truck-brand-rule"></div><div class="ts-truck-brand-sub">ALT YÜKLENİCİ</div>';
+      if (ts3dOverlay) ts3dOverlay.appendChild(tsTruckBrandEl);
 
       const tsBayTagEl = document.createElement('div');
       tsBayTagEl.className = 'avrd-3d-tag';
       if (ts3dOverlay) ts3dOverlay.appendChild(tsBayTagEl);
-      const tsHud = createAeroHudPill(ts3dOverlay, 'ALT YÜKLENİCİ EKİPMAN DOĞRULAMA');
+      const tsHud = createAeroHudPill(ts3dOverlay, 'ALT YÜKLENİCİ · ASPİLSAN ENTEGRASYONU');
 
       let tsOpen = false;
       let tsAnimPaused = false;
       let tsStepIdx = 0;
-      let tsPhase = 'eval'; // 'eval' | 'agree'
+      let tsPhase = 'arrive'; // 'arrive' | 'pickup' | 'climb' | 'install' | 'descend' | 'depart' | 'agree'
       let tsPhaseTime = 0;
       let tsAccepted = TS_STEPS.map(() => false);
       let tsActiveGroup = 0;
       let tsPulse = 0;
       let tsHideBat = false;
-      let tsVendorState = { visible: false, cand: 0, x: TS_STAGE_POS[0], y: TS_STAGE_POS[1], z: TS_STAGE_POS[2], locked: false };
+      let tsFlowActive = false;
+      let tsFlowClock = 0;
+
+      // Live 3D Truck, Technician & Carried Battery kinematics
+      let tsTruckVisible = false;
+      let tsTruckX = TS_TRUCK_START_X;
+      let tsTruckWheelSpin = 0;
+      let tsTailgateAngle = 0; // 0 = closed, 1.52 = open down
+      let tsLadderVisible = false;
+
+      let tsTechVisible = false;
+      let tsTechPos = [1.35, Y_GROUND, 1.12];
+      let tsTechYaw = -Math.PI * 0.5;
+      let tsTechLegSwing = 0;
+      let tsTechArmAngle = 0;
+      let tsTechHeadPitch = 0;
+
+      let tsBatState = 'truck'; // 'truck' | 'carried' | 'placing' | 'mounted'
+      let tsBatPos = [0, 0, 0];
+      let tsBatYaw = 0;
+      let tsBatScale = 0.84;
+
+      const TS_DUR = {
+        arrive:  2.05,
+        pickup:  1.75,
+        climb:   2.05,
+        install: 2.10,
+        descend: 1.95,
+        depart:  2.15
+      };
 
       function refreshTsUI() {
         const doneCount = tsAccepted.filter(Boolean).length;
@@ -13523,7 +13799,7 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
           if (badge) {
             badge.classList.toggle('scanning', isActive);
             badge.classList.toggle('ok', isDone && !isActive);
-            badge.textContent = (isDone && !isActive) ? 'ONAYLI ✓' : (isActive ? 'TESTTE...' : 'BEKLİYOR');
+            badge.textContent = (isDone && !isActive) ? 'ONAYLI ✓' : (isActive ? 'ENTEGRE...' : 'BEKLİYOR');
           }
         });
         tsActiveGroup = tsOpen ? 6 : 0;
@@ -13531,22 +13807,49 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
 
       function resetTsBriefing() {
         tsStepIdx = 0;
-        tsPhase = 'eval';
+        tsPhase = 'arrive';
         tsPhaseTime = 0;
         tsAccepted = TS_STEPS.map(() => false);
-        tsPulse = 0.85;
+        tsPulse = 0.75;
         tsHideBat = true;
-        tsVendorState = { visible: true, cand: 0, x: TS_STAGE_POS[0], y: TS_STAGE_POS[1], z: TS_STAGE_POS[2], locked: false };
+        tsFlowActive = false;
+        tsFlowClock = 0;
+        tsTruckVisible = true;
+        tsTruckX = TS_TRUCK_START_X;
+        tsTruckWheelSpin = 0;
+        tsTailgateAngle = 0;
+        tsLadderVisible = true;
+        tsTechVisible = false;
+        tsBatState = 'truck';
+        tsBatPos = tsTruckLocalToWorld(-0.22, 0.215, 0, tsTruckX);
+        tsBatYaw = TS_TRUCK_YAW;
+        tsBatScale = 0.84;
         refreshTsUI();
       }
 
       function jumpTsToStep(idx) {
-        tsStepIdx = Math.max(0, Math.min(TS_STEPS.length - 1, idx));
-        tsPhase = 'eval';
+        const clamped = Math.max(0, Math.min(TS_STEPS.length - 1, idx));
+        tsStepIdx = clamped;
         tsPhaseTime = 0;
-        tsAccepted[tsStepIdx] = false;
+        tsAccepted = TS_STEPS.map((_, i) => i < clamped);
         tsPulse = 0.85;
-        tsHideBat = true;
+        tsLadderVisible = true;
+        if (clamped === 0) {
+          resetTsBriefing();
+          return;
+        } else if (clamped === 1) {
+          tsPhase = 'climb';
+          tsTruckVisible = true; tsTruckX = TS_TRUCK_PARK_X; tsTailgateAngle = 1.52;
+          tsTechVisible = true; tsBatState = 'carried'; tsHideBat = true; tsFlowActive = false;
+        } else if (clamped === 2) {
+          tsPhase = 'install';
+          tsTruckVisible = true; tsTruckX = TS_TRUCK_PARK_X; tsTailgateAngle = 1.52;
+          tsTechVisible = true; tsBatState = 'placing'; tsHideBat = true; tsFlowActive = false;
+        } else {
+          tsPhase = 'descend';
+          tsTruckVisible = true; tsTruckX = TS_TRUCK_PARK_X; tsTailgateAngle = 1.52;
+          tsTechVisible = true; tsBatState = 'mounted'; tsHideBat = false; tsFlowActive = true; tsFlowClock = 0.8;
+        }
         refreshTsUI();
       }
 
@@ -13576,7 +13879,10 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         } else {
           tsActiveGroup = 0;
           tsHideBat = false;
-          tsVendorState.visible = false;
+          tsFlowActive = false;
+          tsTruckVisible = false;
+          tsTechVisible = false;
+          tsLadderVisible = false;
         }
         scheduleFloatTraceArrows();
       }
@@ -13627,53 +13933,235 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
 
       function updateTsBriefing(dt) {
         tsPulse = Math.max(0, tsPulse - dt * 1.2);
-        if (!tsOpen || tsAnimPaused || dt <= 0) return;
+        if (!tsOpen || dt <= 0) return;
+        if (tsFlowActive) tsFlowClock += dt;
+        if (tsAnimPaused) return;
 
         const smooth = (u) => { const c = Math.max(0, Math.min(1, u)); return c * c * (3 - 2 * c); };
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const cabDoorPt = tsTruckLocalToWorld(0.24, 0, 0.30, TS_TRUCK_PARK_X);
+        const rearBedPt = tsTruckLocalToWorld(-0.56, 0, 0.10, TS_TRUCK_PARK_X);
+
         if (tsPhase === 'agree') {
-          tsHideBat = true;
-          tsVendorState = { visible: true, cand: 2, x: TS_BAY_CENTER[0], y: TS_BAY_CENTER[1], z: TS_BAY_CENTER[2], locked: true };
-          tsPulse = 0.60 + 0.25 * Math.sin(elapsed * 5.0);
+          tsHideBat = false;
+          tsFlowActive = true;
+          tsTruckVisible = false;
+          tsTechVisible = false;
+          tsLadderVisible = false;
+          tsBatState = 'mounted';
+          tsPulse = 0.58 + 0.28 * Math.sin(elapsed * 5.2);
           return;
         }
 
-        const cur = TS_STEPS[Math.min(tsStepIdx, TS_STEPS.length - 1)];
         tsPhaseTime += dt;
-        const p = Math.min(1, tsPhaseTime / cur.dur);
-        tsHideBat = true;
+        const dur = TS_DUR[tsPhase] || 2.0;
+        const p = Math.min(1, tsPhaseTime / dur);
 
-        let travel = 0; // 0 = at staging pos outside aircraft, 1 = seated inside KAAN battery bay
-        let locked = false;
-        if (cur.depart) {
-          // Arrive (0..0.34) -> Inspect inside bay (0.34..0.66) -> Depart back out (0.66..1.0)
-          if (p < 0.34) travel = smooth(p / 0.34);
-          else if (p < 0.66) travel = 1.0;
-          else travel = 1.0 - smooth((p - 0.66) / 0.34);
-        } else if (tsStepIdx === 2) {
-          // Final qualified subcontractor unit arrives & locks cleanly into KAAN bay
-          travel = p < 0.45 ? smooth(p / 0.45) : 1.0;
-          locked = p >= 0.45;
-        } else {
-          // Step 3: Qualified subcontractor battery locked in & running 1553B verification
-          travel = 1.0;
-          locked = true;
-        }
-
-        const bx = TS_STAGE_POS[0] + (TS_BAY_CENTER[0] - TS_STAGE_POS[0]) * travel;
-        const by = TS_STAGE_POS[1] + (TS_BAY_CENTER[1] - TS_STAGE_POS[1]) * travel + Math.sin(travel * Math.PI) * 0.24;
-        const bz = TS_STAGE_POS[2];
-        tsVendorState = { visible: true, cand: cur.cand, x: bx, y: by, z: bz, locked };
-        tsPulse = 0.55 + 0.35 * Math.sin(elapsed * 7.0);
-
-        if (tsPhaseTime >= cur.dur) {
-          tsAccepted[tsStepIdx] = true;
-          if (tsStepIdx + 1 < TS_STEPS.length) {
-            tsStepIdx += 1;
+        if (tsPhase === 'arrive') {
+          // Truck approaches from right apron & parks smoothly beside maintenance ladder; tailgate opens!
+          tsStepIdx = 0;
+          tsHideBat = true;
+          tsFlowActive = false;
+          tsTruckVisible = true;
+          tsLadderVisible = true;
+          tsTechVisible = false;
+          const driveT = smooth(Math.min(1, p / 0.78));
+          tsTruckX = lerp(TS_TRUCK_START_X, TS_TRUCK_PARK_X, driveT);
+          tsTruckWheelSpin = (TS_TRUCK_START_X - tsTruckX) / 0.080;
+          tsTailgateAngle = p > 0.76 ? smooth((p - 0.76) / 0.24) * 1.52 : 0;
+          tsBatState = 'truck';
+          tsBatPos = tsTruckLocalToWorld(-0.22, 0.215, 0, tsTruckX);
+          tsBatYaw = TS_TRUCK_YAW;
+          tsBatScale = 0.84;
+          if (tsPhaseTime >= dur) {
+            tsPhase = 'pickup';
             tsPhaseTime = 0;
             refreshTsUI();
+          }
+        } else if (tsPhase === 'pickup') {
+          // Technician steps out of cab door, walks to open rear cargo bed, and lifts ASPİLSAN battery pack!
+          tsStepIdx = 0;
+          tsHideBat = true;
+          tsTruckVisible = true;
+          tsTruckX = TS_TRUCK_PARK_X;
+          tsTailgateAngle = 1.52;
+          tsLadderVisible = true;
+          tsTechVisible = true;
+          const walkYaw = Math.atan2(rearBedPt[0] - cabDoorPt[0], rearBedPt[2] - cabDoorPt[2]);
+          const bedInside = tsTruckLocalToWorld(-0.22, 0.215, 0, tsTruckX);
+          const faceBedYaw = Math.atan2(bedInside[0] - rearBedPt[0], bedInside[2] - rearBedPt[2]);
+          if (p < 0.56) {
+            const w = smooth(p / 0.56);
+            const tx = lerp(cabDoorPt[0], rearBedPt[0], w);
+            const tz = lerp(cabDoorPt[2], rearBedPt[2], w);
+            tsTechPos = [tx, Y_GROUND + Math.abs(Math.sin(w * Math.PI * 4)) * 0.014, tz];
+            tsTechYaw = walkYaw;
+            tsTechLegSwing = Math.sin(w * Math.PI * 4) * 0.42;
+            tsTechArmAngle = -Math.sin(w * Math.PI * 4) * 0.28;
+            tsTechHeadPitch = 0.08;
+            tsBatState = 'truck';
+            tsBatPos = bedInside;
+            tsBatYaw = TS_TRUCK_YAW;
+            tsBatScale = 0.84;
           } else {
+            // Turn toward open rear cargo bed and lift the ASPİLSAN battery pack cleanly into gloved hands
+            const g = smooth((p - 0.56) / 0.44);
+            tsTechPos = [rearBedPt[0], Y_GROUND, rearBedPt[2]];
+            tsTechYaw = lerp(walkYaw, faceBedYaw, Math.min(1, g * 1.6));
+            tsTechLegSwing = 0;
+            tsTechArmAngle = -0.82 * g;
+            tsTechHeadPitch = 0.16;
+            tsBatState = 'carried';
+            const handPt = [tsTechPos[0] + Math.sin(tsTechYaw) * 0.155, tsTechPos[1] + 0.310, tsTechPos[2] + Math.cos(tsTechYaw) * 0.155];
+            tsBatPos = [lerp(bedInside[0], handPt[0], g), lerp(bedInside[1], handPt[1], g), lerp(bedInside[2], handPt[2], g)];
+            tsBatYaw = tsTechYaw;
+            tsBatScale = 0.78;
+          }
+          if (tsPhaseTime >= dur) {
+            tsAccepted[0] = true;
+            tsStepIdx = 1;
+            tsPhase = 'climb';
+            tsPhaseTime = 0;
+            refreshTsUI();
+          }
+        } else if (tsPhase === 'climb') {
+          // Carrying battery pack, technician walks to ladder foot & climbs step-by-step up to KAAN's battery bay!
+          tsStepIdx = 1;
+          tsHideBat = true;
+          tsTruckVisible = true; tsTruckX = TS_TRUCK_PARK_X; tsTailgateAngle = 1.52;
+          tsLadderVisible = true;
+          tsTechVisible = true;
+          tsBatState = 'carried';
+          tsTechArmAngle = -0.82;
+          tsTechHeadPitch = -0.10;
+          if (p < 0.24) {
+            const w = smooth(p / 0.24);
+            const tx = lerp(rearBedPt[0], 0.89, w);
+            const tz = lerp(rearBedPt[2], 0.56, w);
+            tsTechPos = [tx, Y_GROUND + Math.abs(Math.sin(w * Math.PI * 2)) * 0.012, tz];
+            const toLadYaw = Math.atan2(0.89 - rearBedPt[0], 0.56 - rearBedPt[2]);
+            tsTechYaw = lerp(toLadYaw, -Math.PI * 0.50, w);
+            tsTechLegSwing = Math.sin(w * Math.PI * 2) * 0.35;
+          } else {
+            // Climb 4 aluminum ladder steps smoothly up from [0.89, 0, 0.56] -> [0.51, 0.368, 0.56]
+            const c = smooth((p - 0.24) / 0.76);
+            const tx = lerp(0.89, 0.51, c);
+            const ty = Y_GROUND + lerp(0.0, 0.368, c) + Math.abs(Math.sin(c * Math.PI * 4)) * 0.022;
+            tsTechPos = [tx, ty, 0.56];
+            tsTechYaw = -Math.PI * 0.50;
+            tsTechLegSwing = Math.sin(c * Math.PI * 4) * 0.52;
+          }
+          tsBatPos = [tsTechPos[0] + Math.sin(tsTechYaw) * 0.155, tsTechPos[1] + 0.310, tsTechPos[2] + Math.cos(tsTechYaw) * 0.155];
+          tsBatYaw = tsTechYaw;
+          tsBatScale = 0.78;
+          if (tsPhaseTime >= dur) {
+            tsAccepted[1] = true;
+            tsStepIdx = 2;
+            tsPhase = 'install';
+            tsPhaseTime = 0;
+            refreshTsUI();
+          }
+        } else if (tsPhase === 'install') {
+          // Standing on top ladder platform, technician seats BAT-1/2 into KAAN & connects internal harnesses!
+          tsStepIdx = 2;
+          tsTruckVisible = true; tsTruckX = TS_TRUCK_PARK_X; tsTailgateAngle = 1.52;
+          tsLadderVisible = true;
+          tsTechVisible = true;
+          tsTechPos = [0.51, Y_GROUND + 0.368, 0.56];
+          tsTechYaw = -Math.PI * 0.50;
+          tsTechLegSwing = 0;
+          tsTechHeadPitch = 0.18;
+          if (p < 0.48) {
+            // Smoothly guide ASPİLSAN BAT-1/2 pack from technician's hands into KAAN's forward bay!
+            const m = smooth(p / 0.48);
+            tsTechArmAngle = lerp(-0.82, -1.04, m);
+            tsHideBat = true;
+            tsFlowActive = false;
+            tsBatState = 'placing';
+            tsBatPos = [
+              lerp(0.355, TS_BAY_CENTER[0], m),
+              lerp(Y_GROUND + 0.678, TS_BAY_CENTER[1], m) + Math.sin(m * Math.PI) * 0.055,
+              lerp(0.56, TS_BAY_CENTER[2], m)
+            ];
+            tsBatYaw = lerp(-Math.PI * 0.50, 0, m);
+            tsBatScale = lerp(0.78, 1.0, m);
+            tsPulse = 0.65;
+          } else {
+            // Battery locked into KAAN & connectors secured -> HARNESS DATA FLOW BURSTS OUT IMMEDIATELY!
+            const w = (p - 0.48) / 0.52;
+            tsTechArmAngle = -0.96 + Math.sin(w * Math.PI * 6) * 0.12;
+            tsHideBat = false;
+            tsBatState = 'mounted';
+            if (!tsFlowActive) {
+              tsFlowActive = true;
+              tsFlowClock = 0;
+            }
+            tsPulse = 0.78 + 0.22 * Math.sin(elapsed * 9.0);
+          }
+          if (tsPhaseTime >= dur) {
+            tsAccepted[2] = true;
+            tsStepIdx = 3;
+            tsPhase = 'descend';
+            tsPhaseTime = 0;
+            refreshTsUI();
+          }
+        } else if (tsPhase === 'descend') {
+          // Harness data flows from BAT-1/2 to all other equipment while technician descends ladder & boards truck!
+          tsStepIdx = 3;
+          tsHideBat = false;
+          tsFlowActive = true;
+          tsBatState = 'mounted';
+          tsTruckVisible = true; tsTruckX = TS_TRUCK_PARK_X;
+          tsLadderVisible = true;
+          tsTechVisible = true;
+          tsTechHeadPitch = 0.06;
+          tsPulse = 0.62 + 0.28 * Math.sin(elapsed * 7.0);
+          if (p < 0.50) {
+            // Climb down ladder steps from [0.51, 0.368, 0.56] -> [0.90, 0, 0.56]
+            const d = smooth(p / 0.50);
+            const tx = lerp(0.51, 0.90, d);
+            const ty = Y_GROUND + lerp(0.368, 0.0, d) + Math.abs(Math.sin(d * Math.PI * 4)) * 0.018;
+            tsTechPos = [tx, ty, 0.56];
+            tsTechYaw = Math.PI * 0.50;
+            tsTechLegSwing = Math.sin(d * Math.PI * 4) * 0.46;
+            tsTechArmAngle = -Math.sin(d * Math.PI * 4) * 0.28;
+            tsTailgateAngle = 1.52;
+          } else {
+            // Walk back past cargo bed (closing tailgate) and right up to truck cab door!
+            const w = smooth((p - 0.50) / 0.50);
+            const tx = lerp(0.90, cabDoorPt[0], w);
+            const tz = lerp(0.56, cabDoorPt[2], w);
+            tsTechPos = [tx, Y_GROUND + Math.abs(Math.sin(w * Math.PI * 4)) * 0.014, tz];
+            tsTechYaw = Math.atan2(cabDoorPt[0] - 0.90, cabDoorPt[2] - 0.56);
+            tsTechLegSwing = Math.sin(w * Math.PI * 4) * 0.42;
+            tsTechArmAngle = -Math.sin(w * Math.PI * 4) * 0.26;
+            tsTailgateAngle = lerp(1.52, 0, Math.min(1, w * 1.8));
+          }
+          if (tsPhaseTime >= dur) {
+            tsPhase = 'depart';
+            tsPhaseTime = 0;
+            refreshTsUI();
+          }
+        } else if (tsPhase === 'depart') {
+          // Technician boarded cab -> ASPİLSAN truck drives cleanly away while KAAN's harnesses keep streaming data!
+          tsStepIdx = 3;
+          tsHideBat = false;
+          tsFlowActive = true;
+          tsBatState = 'mounted';
+          tsTechVisible = false;
+          tsTruckVisible = true;
+          tsLadderVisible = p < 0.55;
+          tsTailgateAngle = 0;
+          const driveOut = smooth(p);
+          tsTruckX = lerp(TS_TRUCK_PARK_X, TS_TRUCK_EXIT_X, driveOut);
+          tsTruckWheelSpin = -(tsTruckX - TS_TRUCK_PARK_X) / 0.080;
+          tsPulse = 0.60 + 0.28 * Math.sin(elapsed * 6.5);
+          if (tsPhaseTime >= dur) {
+            tsAccepted[3] = true;
             tsPhase = 'agree';
             tsPhaseTime = 0;
+            tsTruckVisible = false;
+            tsLadderVisible = false;
             if (btnTsAnimPlay) btnTsAnimPlay.textContent = '▶';
             refreshTsUI();
           }
@@ -13690,24 +14178,59 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         const vhO = Math.max(1, viewport.clientHeight);
         const cur = TS_STEPS[Math.min(tsStepIdx, TS_STEPS.length - 1)];
 
-        const pBay = project3D([tsVendorState.x, tsVendorState.y + 0.18, tsVendorState.z], latestMVP, vwO, vhO);
-        if (pBay && cur) {
-          tsBayTagEl.textContent = tsPhase === 'agree' ? 'BAT-1/2 · ONAYLI ✓' : cur.bayTag;
-          const halfW = Math.max(118, (tsBayTagEl.offsetWidth || 210) * 0.5 + 18);
-          tsBayTagEl.style.left = `${Math.max(halfW, Math.min(vwO - halfW, pBay.x)).toFixed(1)}px`;
-          tsBayTagEl.style.top = `${Math.max(76, Math.min(vhO - 54, pBay.y)).toFixed(1)}px`;
-          tsBayTagEl.classList.add('visible');
-          tsBayTagEl.classList.toggle('discussing', !tsVendorState.locked && tsPhase !== 'agree');
-          tsBayTagEl.classList.toggle('eps-locked', tsVendorState.locked || tsPhase === 'agree');
+        // 1) Pin crisp ASPİLSAN / ALT YÜKLENİCİ branding plate directly onto the 3D truck's side cargo panel!
+        if (tsTruckVisible && tsTruckX < 3.15) {
+          const wCenter = tsTruckLocalToWorld(-0.145, 0.312, 0.206, tsTruckX);
+          const wLeft   = tsTruckLocalToWorld(-0.420, 0.312, 0.206, tsTruckX);
+          const wRight  = tsTruckLocalToWorld( 0.130, 0.312, 0.206, tsTruckX);
+          const pC = project3D(wCenter, latestMVP, vwO, vhO);
+          const pL = project3D(wLeft, latestMVP, vwO, vhO);
+          const pR = project3D(wRight, latestMVP, vwO, vhO);
+          if (pC && pL && pR && pC.x > 40 && pC.x < vwO - 20) {
+            const dx = pR.x - pL.x, dy = pR.y - pL.y;
+            const spanPx = Math.hypot(dx, dy);
+            const angDeg = Math.atan2(dy, dx) * (180 / Math.PI);
+            const sc = Math.max(0.52, Math.min(1.12, spanPx / 126));
+            tsTruckBrandEl.style.left = `${pC.x.toFixed(1)}px`;
+            tsTruckBrandEl.style.top = `${pC.y.toFixed(1)}px`;
+            tsTruckBrandEl.style.transform = `translate(-50%, -50%) rotate(${angDeg.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+            tsTruckBrandEl.classList.add('visible');
+          } else {
+            tsTruckBrandEl.classList.remove('visible');
+          }
+        } else {
+          tsTruckBrandEl.classList.remove('visible');
+        }
+
+        // 2) Clean status pill above KAAN's battery bay once mounting/flowing
+        const showBayTag = (tsPhase === 'install' || tsPhase === 'descend' || tsPhase === 'depart' || tsPhase === 'agree');
+        if (showBayTag) {
+          const pBay = project3D([TS_BAY_CENTER[0], TS_BAY_CENTER[1] + 0.24, TS_BAY_CENTER[2]], latestMVP, vwO, vhO);
+          if (pBay) {
+            tsBayTagEl.textContent = tsFlowActive
+              ? 'ASPİLSAN BAT-1/2 · HARNESS VERİ AKIŞI ✓'
+              : 'ASPİLSAN BAT-1/2 · MONTE EDİLİYOR...';
+            const halfW = Math.max(120, (tsBayTagEl.offsetWidth || 230) * 0.5 + 16);
+            tsBayTagEl.style.left = `${Math.max(halfW, Math.min(vwO - halfW, pBay.x)).toFixed(1)}px`;
+            tsBayTagEl.style.top = `${Math.max(76, Math.min(vhO - 54, pBay.y)).toFixed(1)}px`;
+            tsBayTagEl.classList.add('visible');
+            tsBayTagEl.classList.toggle('discussing', !tsFlowActive);
+            tsBayTagEl.classList.toggle('eps-locked', tsFlowActive);
+          } else {
+            tsBayTagEl.classList.remove('visible');
+          }
         } else {
           tsBayTagEl.classList.remove('visible');
         }
 
+        // 3) Top-right serious aerospace HUD pill
         if (tsHud && tsHud.el && cur) {
           tsHud.el.classList.add('visible');
-          tsHud.el.classList.toggle('ok', tsPhase === 'agree' || tsVendorState.locked);
-          tsHud.el.classList.toggle('amber', !tsVendorState.locked && tsPhase !== 'agree');
-          tsHud.valEl.textContent = tsPhase === 'agree' ? 'ALT YÜKLENİCİ BAT-1/2 YUVAYA ENTEGRE EDİLDİ ✓' : cur.hudText;
+          tsHud.el.classList.toggle('ok', tsPhase === 'agree' || tsFlowActive);
+          tsHud.el.classList.toggle('amber', !tsFlowActive && tsPhase !== 'agree');
+          tsHud.valEl.textContent = tsPhase === 'agree'
+            ? 'ASPİLSAN BAT-1/2 ENTEGRE EDİLDİ · HARNESS VERİ AKIŞI AKTİF ✓'
+            : cur.hudText;
         }
       }
 
@@ -16701,7 +17224,7 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
           gl.clearColor(0, 0, 0, 0);
           gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-          const effDist = dist + extraDist + 1.05 * dualBlend + (codeOpen ? 0.25 : 0) + (silOpen ? 0.48 : 0) + (avrdOpen ? 0.18 : 0);
+          const effDist = dist + extraDist + 1.05 * dualBlend + (codeOpen ? 0.25 : 0) + (silOpen ? 0.48 : 0) + (avrdOpen ? 0.18 : 0) + (tsOpen ? 0.84 : 0);
           const effTy = ty + (codeOpen ? -0.46 : (simCodeOpen ? -0.46 : 0));
           const proj = mat4Perspective(36 * Math.PI / 180, vw / vh, 0.1, 40.0);
           const halfWorldW = Math.tan(18 * Math.PI / 180) * effDist * (vw / vh);
@@ -16770,6 +17293,13 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
           if (silOpen) {
             silBenchMV = mat4Multiply(mv, mat4Translate(SIL_LAB_POS[0], SIL_LAB_POS[1], SIL_LAB_POS[2]));
             silBenchMV = mat4Multiply(silBenchMV, mat4RotateY(SIL_LAB_YAW));
+          }
+
+          // Precompute 3D ASPİLSAN Subcontractor Delivery Truck transform when Technical Requirements is open
+          let tsTruckMV = null;
+          if (tsOpen && tsTruckVisible) {
+            tsTruckMV = mat4Multiply(mv, mat4Translate(tsTruckX, Y_GROUND, TS_TRUCK_Z));
+            tsTruckMV = mat4Multiply(tsTruckMV, mat4RotateY(TS_TRUCK_YAW));
           }
 
           // Precompute 3D mToFRS, Simulink Model & Simulator Code Scene (Simulator Pad only)
@@ -16937,16 +17467,111 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
             }
           }
 
-          // 1C. Technical Requirements: Subcontractor Battery Candidates Gliding Into & Out of KAAN's Battery Bay
-          if (tsOpen && !simReplaceOpen && tsVendorState.visible) {
-            const vMesh = tsVendorState.cand === 0
-              ? tsSubEquip3D.vendorAMesh
-              : (tsVendorState.cand === 1 ? tsSubEquip3D.vendorBMesh : tsSubEquip3D.vendorCMesh);
-            const vMV = mat4Multiply(mv, mat4Translate(tsVendorState.x, tsVendorState.y, tsVendorState.z));
-            gl.uniformMatrix4fv(sLoc.uModelView, false, vMV);
-            gl.uniform1f(sLoc.uRimWeight, 0.30);
+          // 1C. Technical Requirements: ASPİLSAN Delivery Truck, Maintenance Ladder, Smooth Articulated Technician & Post-Install Harness Flow
+          if (tsOpen && !simReplaceOpen) {
+            gl.uniform1f(sLoc.uRimWeight, 0.24);
             gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
-            bindSolid(vMesh); gl.drawArrays(gl.TRIANGLES, 0, vMesh.count);
+
+            // A) 3D Aircraft Maintenance Boarding Ladder resting on Y_GROUND beside KAAN's battery bay
+            if (tsLadderVisible) {
+              const ladMV = mat4Multiply(mv, mat4Translate(0, Y_GROUND, 0));
+              gl.uniformMatrix4fv(sLoc.uModelView, false, ladMV);
+              bindSolid(tsSubEquip3D.ladderMesh); gl.drawArrays(gl.TRIANGLES, 0, tsSubEquip3D.ladderMesh.count);
+            }
+
+            // B) 3D ASPİLSAN Subcontractor Delivery Truck + Animated Rear Tailgate + 4 Rotating Alloy Wheels
+            if (tsTruckVisible && tsTruckMV) {
+              gl.uniformMatrix4fv(sLoc.uModelView, false, tsTruckMV);
+              bindSolid(tsSubEquip3D.truckBodyMesh); gl.drawArrays(gl.TRIANGLES, 0, tsSubEquip3D.truckBodyMesh.count);
+
+              // Rear cargo tailgate pivoting cleanly outward toward -X
+              let tgMV = mat4Multiply(tsTruckMV, mat4Translate(-0.44, 0.148, 0));
+              tgMV = mat4Multiply(tgMV, mat4RotateZ(tsTailgateAngle));
+              gl.uniformMatrix4fv(sLoc.uModelView, false, tgMV);
+              bindSolid(tsSubEquip3D.truckTailgateMesh); gl.drawArrays(gl.TRIANGLES, 0, tsSubEquip3D.truckTailgateMesh.count);
+
+              // 4 high-detail rotating wheels (local axle along X -> RotateY(PI/2) puts axle on Z -> RotateZ spins cleanly!)
+              const wheelCoords = [[-0.265, 0.192], [-0.265, -0.192], [0.275, 0.192], [0.275, -0.192]];
+              for (const [wx, wz] of wheelCoords) {
+                let wMV = mat4Multiply(tsTruckMV, mat4Translate(wx, 0.080, wz));
+                wMV = mat4Multiply(wMV, mat4RotateZ(tsTruckWheelSpin));
+                wMV = mat4Multiply(wMV, mat4RotateY(Math.PI * 0.5));
+                gl.uniformMatrix4fv(sLoc.uModelView, false, wMV);
+                bindSolid(tsSubEquip3D.truckWheelMesh); gl.drawArrays(gl.TRIANGLES, 0, tsSubEquip3D.truckWheelMesh.count);
+              }
+            }
+
+            // C) Smooth, Non-Boxy Articulated 3D ASPİLSAN Technician
+            if (tsTechVisible) {
+              gl.uniform1f(sLoc.uRimWeight, 0.22);
+              let techMV = mat4Multiply(mv, mat4Translate(tsTechPos[0], tsTechPos[1], tsTechPos[2]));
+              techMV = mat4Multiply(techMV, mat4RotateY(tsTechYaw));
+
+              // Contoured athletic torso & safety vest
+              gl.uniformMatrix4fv(sLoc.uModelView, false, techMV);
+              bindSolid(tsSubEquip3D.techTorsoMesh); gl.drawArrays(gl.TRIANGLES, 0, tsSubEquip3D.techTorsoMesh.count);
+
+              // Smooth sculpted head + aerospace cap + visor
+              let headMV = mat4Multiply(techMV, mat4Translate(0, 0.474, 0));
+              headMV = mat4Multiply(headMV, mat4RotateX(tsTechHeadPitch));
+              gl.uniformMatrix4fv(sLoc.uModelView, false, headMV);
+              bindSolid(tsSubEquip3D.techHeadMesh); gl.drawArrays(gl.TRIANGLES, 0, tsSubEquip3D.techHeadMesh.count);
+
+              // Left & right smooth articulated legs
+              let legLMV = mat4Multiply(techMV, mat4Translate( 0.032, 0.264, 0));
+              legLMV = mat4Multiply(legLMV, mat4RotateX(tsTechLegSwing));
+              gl.uniformMatrix4fv(sLoc.uModelView, false, legLMV);
+              bindSolid(tsSubEquip3D.techLegMesh); gl.drawArrays(gl.TRIANGLES, 0, tsSubEquip3D.techLegMesh.count);
+
+              let legRMV = mat4Multiply(techMV, mat4Translate(-0.032, 0.264, 0));
+              legRMV = mat4Multiply(legRMV, mat4RotateX(-tsTechLegSwing));
+              gl.uniformMatrix4fv(sLoc.uModelView, false, legRMV);
+              bindSolid(tsSubEquip3D.techLegMesh); gl.drawArrays(gl.TRIANGLES, 0, tsSubEquip3D.techLegMesh.count);
+
+              // Left & right smooth articulated arms (both raised together when carrying/mounting battery, opposing swing when walking)
+              const twoHanded = (tsBatState === 'carried' || tsBatState === 'placing' || tsPhase === 'install');
+              const armLAng = tsTechArmAngle;
+              const armRAng = twoHanded ? tsTechArmAngle : -tsTechArmAngle;
+
+              let armLMV = mat4Multiply(techMV, mat4Translate( 0.074, 0.418, 0));
+              armLMV = mat4Multiply(armLMV, mat4RotateX(armLAng));
+              gl.uniformMatrix4fv(sLoc.uModelView, false, armLMV);
+              bindSolid(tsSubEquip3D.techArmLMesh); gl.drawArrays(gl.TRIANGLES, 0, tsSubEquip3D.techArmLMesh.count);
+
+              let armRMV = mat4Multiply(techMV, mat4Translate(-0.074, 0.418, 0));
+              armRMV = mat4Multiply(armRMV, mat4RotateX(armRAng));
+              gl.uniformMatrix4fv(sLoc.uModelView, false, armRMV);
+              bindSolid(tsSubEquip3D.techArmRMesh); gl.drawArrays(gl.TRIANGLES, 0, tsSubEquip3D.techArmRMesh.count);
+            }
+
+            // D) ASPİLSAN BAT-1/2 Battery Pack (inside cargo bed, carried up ladder, or gliding cleanly into KAAN's bay!)
+            if (tsBatState !== 'mounted' && (tsTruckVisible || tsTechVisible)) {
+              let batMV = mat4Multiply(mv, mat4Translate(tsBatPos[0], tsBatPos[1], tsBatPos[2]));
+              batMV = mat4Multiply(batMV, mat4RotateY(tsBatYaw));
+              batMV = mat4Multiply(batMV, mat4Scale(tsBatScale));
+              gl.uniformMatrix4fv(sLoc.uModelView, false, batMV);
+              gl.uniform1f(sLoc.uRimWeight, 0.30);
+              bindSolid(tsSubEquip3D.batPackMesh); gl.drawArrays(gl.TRIANGLES, 0, tsSubEquip3D.batPackMesh.count);
+            }
+
+            // E) Live Post-Install Harness-Internal Data/Power Flow cascading FROM BAT-1/2 to all other KAAN equipment!
+            if (tsFlowActive) {
+              gl.uniform1f(sLoc.uRimWeight, 0.14);
+              for (const h of TS_BAT_HARNESS_PATHS) {
+                const tLocal = tsFlowClock - (h.delay || 0);
+                if (tLocal < 0) continue;
+                const orb = sysFlow3D.pulseOrbs[h.color] || sysFlow3D.pulseOrbs.amber;
+                for (let k = 0; k < 3; k++) {
+                  const u = (tLocal * h.speed + h.phase + k / 3) % 1.0;
+                  const pt = samplePolyline(h.pts, u);
+                  const sc = 1.24 + 0.28 * Math.sin(elapsed * 9.0 + k * 2.1);
+                  let pMV = mat4Multiply(mv, mat4Translate(pt[0], pt[1], pt[2]));
+                  pMV = mat4Multiply(pMV, mat4Scale(sc));
+                  gl.uniformMatrix4fv(sLoc.uModelView, false, pMV);
+                  bindSolid(orb); gl.drawArrays(gl.TRIANGLES, 0, orb.count);
+                }
+              }
+            }
           }
 
           // 1D. Functional Requirements (FRS): Clean Step-Synchronized Luminous Airborne Light Pulses (ZERO Text!)
@@ -17254,36 +17879,57 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
             gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
           }
 
-          // 3D. Technical Requirements: Subcontractor Bay Tolerance Envelope & Approach/Departure Guide Rail
+          // 3D. Technical Requirements: Battery Bay Lock Brackets, Truck/Ladder Wireframes & Post-Install Harness Flow Trails
           if (tsOpen && !simReplaceOpen) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
-            const isLocked = tsVendorState.locked || tsPhase === 'agree';
-            const isReject = tsVendorState.cand < 2 && tsVendorState.x > 0.14;
-            if (isLocked) {
-              drawLines(tsSubEquip3D.bayCageMesh, 0.18, 0.94, 0.62, 0.96);
-            } else if (isReject) {
-              drawLines(tsSubEquip3D.bayCageMesh, 0.98, 0.42, 0.36, 0.92);
+            if (tsFlowActive || tsPhase === 'agree') {
+              drawLines(tsSubEquip3D.bayCageMesh, 0.20, 0.94, 0.64, 0.90);
             } else {
-              drawLines(tsSubEquip3D.bayCageMesh, 0.98, 0.80, 0.22, 0.92);
+              drawLines(tsSubEquip3D.bayCageMesh, 0.98, 0.80, 0.22, 0.88);
             }
 
-            if (tsVendorState.visible && !isLocked) {
-              const bx = TS_BAY_CENTER[0], by = TS_BAY_CENTER[1], bz = TS_BAY_CENTER[2];
-              const sx = TS_STAGE_POS[0], sy = TS_STAGE_POS[1], sz = TS_STAGE_POS[2];
-              const vx = tsVendorState.x, vy = tsVendorState.y, vz = tsVendorState.z;
-              const gVerts = new Float32Array([
-                bx, by + 0.04, bz,    sx, sy, sz,
-                bx, by + 0.04, bz - 0.08,   vx, vy, vz - 0.08,
-                bx, by + 0.04, bz + 0.08,   vx, vy, vz + 0.08,
-                vx, vy - 0.09, vz,    vx, vy + 0.09, vz,
-                sx, sy - 0.06, sz,    sx, sy + 0.06, sz
-              ]);
-              gl.bindBuffer(gl.ARRAY_BUFFER, tsSubEquip3D.guideBuf);
-              gl.bufferSubData(gl.ARRAY_BUFFER, 0, gVerts);
-              gl.enableVertexAttribArray(lLoc.aPos);
-              gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-              gl.uniform4f(lLoc.uLineColor, 0.98, 0.82, 0.26, 0.65);
-              gl.drawArrays(gl.LINES, 0, 10);
+            if (tsTruckVisible && tsTruckMV) {
+              gl.uniformMatrix4fv(lLoc.uModelView, false, tsTruckMV);
+              drawLines(tsSubEquip3D.truckWireMesh, 0.42, 0.84, 0.98, 0.56);
+            }
+
+            if (tsLadderVisible) {
+              const ladMV = mat4Multiply(mv, mat4Translate(0, Y_GROUND, 0));
+              gl.uniformMatrix4fv(lLoc.uModelView, false, ladMV);
+              drawLines(tsSubEquip3D.ladderWireMesh, 0.98, 0.80, 0.24, 0.72);
+            }
+
+            // Luminous data/power flow trails hugging strictly INSIDE KAAN's internal harnesses once BAT-1/2 is connected!
+            if (tsFlowActive) {
+              gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
+              gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+              const trailSegs = 4;
+              const trailData = new Float32Array(TS_BAT_HARNESS_PATHS.length * 3 * trailSegs * 6);
+              let ti = 0;
+              for (const h of TS_BAT_HARNESS_PATHS) {
+                const tLocal = tsFlowClock - (h.delay || 0);
+                if (tLocal < 0) continue;
+                for (let k = 0; k < 3; k++) {
+                  const headU = (tLocal * h.speed + h.phase + k / 3) % 1.0;
+                  for (let s = 0; s < trailSegs; s++) {
+                    const u0 = Math.max(0, headU - (s / trailSegs) * 0.22);
+                    const u1 = Math.max(0, headU - ((s + 1) / trailSegs) * 0.22);
+                    const p0 = samplePolyline(h.pts, u0);
+                    const p1 = samplePolyline(h.pts, u1);
+                    trailData[ti++] = p0[0]; trailData[ti++] = p0[1]; trailData[ti++] = p0[2];
+                    trailData[ti++] = p1[0]; trailData[ti++] = p1[1]; trailData[ti++] = p1[2];
+                  }
+                }
+              }
+              if (ti > 0) {
+                gl.bindBuffer(gl.ARRAY_BUFFER, sysFlow3D.flowTrailBuf);
+                gl.bufferSubData(gl.ARRAY_BUFFER, 0, trailData.subarray(0, ti));
+                gl.enableVertexAttribArray(lLoc.aPos);
+                gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+                gl.uniform4f(lLoc.uLineColor, 1.0, 0.88, 0.36, 0.98);
+                gl.drawArrays(gl.LINES, 0, ti / 3);
+              }
+              gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
             }
           }
 
