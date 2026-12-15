@@ -9908,7 +9908,7 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
       // 1A. SERIOUS AEROSPACE 3D ANIMATION ASSETS (NO CARTOON CHARACTERS)
       // =========================================================================
 
-      // 1A-I. Certification Scan 3D — Precision Holographic Bounding Cage, Reticle & Laser Sweep Plane
+      // 1A-I. Certification 3D — Minimalist Precision 8-Corner CAD Brackets & Clean Leader Stems (No Ground Ring!)
       const certScan3D = (() => {
         const cb = createLineBuilder();
         const s = 0.5;
@@ -9916,36 +9916,20 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
           [-s,-s,-s],[s,-s,-s],[s,-s,s],[-s,-s,s],
           [-s, s,-s],[s, s,-s],[s, s,s],[-s, s,s]
         ];
-        const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-        for (const [a, b] of edges) cb.addLine(corners[a], corners[b]);
+        // Only sleek minimalist L-shaped corner brackets — zero distracting full cube edges!
         for (const c of corners) {
           const sx = Math.sign(c[0]), sy = Math.sign(c[1]), sz = Math.sign(c[2]);
-          cb.addLine(c, [c[0] - sx * 0.18, c[1], c[2]]);
-          cb.addLine(c, [c[0], c[1] - sy * 0.18, c[2]]);
-          cb.addLine(c, [c[0], c[1], c[2] - sz * 0.18]);
+          cb.addLine(c, [c[0] - sx * 0.24, c[1], c[2]]);
+          cb.addLine(c, [c[0], c[1] - sy * 0.24, c[2]]);
+          cb.addLine(c, [c[0], c[1], c[2] - sz * 0.24]);
         }
-        const cageMesh = cb.upload();
+        const bracketMesh = cb.upload();
 
-        const rb = createLineBuilder();
-        for (const r of [0.22, 0.28]) {
-          const pts = [];
-          for (let i = 0; i < 32; i++) {
-            const a = (i / 32) * Math.PI * 2;
-            pts.push([Math.cos(a) * r, 0, Math.sin(a) * r]);
-          }
-          rb.addPolyline(pts, true);
-        }
-        for (let i = 0; i < 4; i++) {
-          const a = (i / 4) * Math.PI * 2;
-          rb.addLine([Math.cos(a) * 0.18, 0, Math.sin(a) * 0.18], [Math.cos(a) * 0.32, 0, Math.sin(a) * 0.32]);
-        }
-        const ringMesh = rb.upload();
+        const leaderBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, leaderBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(12 * 2 * 3), gl.DYNAMIC_DRAW);
 
-        const sweepBuf = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, sweepBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(24 * 6), gl.DYNAMIC_DRAW);
-
-        return { cageMesh, ringMesh, sweepBuf };
+        return { bracketMesh, leaderBuf };
       })();
 
       // 1A-II. Airvehicle Trade-Study 3D — Morphing Wing Variants, Single Engine, Thrust Plumes, AESA Radar & Pods
@@ -10049,21 +10033,70 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         };
       })();
 
-      // 1A-III. System Requirements 3D — Dynamic High-Voltage Electric Sparks & Drop-In Alignment Guides
-      const sysSpark3D = (() => {
-        const sparkMainBuf = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, sparkMainBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(240 * 3), gl.DYNAMIC_DRAW);
+      // 1A-III. System Requirements 3D — Spinning 3D Generator/APU Rotors & Harness-Internal Data/Power Flow (No Sparks!)
+      const sysFlow3D = (() => {
+        // Detailed 3D Generator Rotor Assembly (local origin [0,0,0], spins cleanly around Z-axis!)
+        const gr = createMeshBuilder();
+        const grw = createLineBuilder();
+        // Brushed titanium drive shaft extending cleanly through front & aft generator faces
+        gr.addCylinder(0, 0, 0, 0.022, 0.022, 0.36, 14, 'z', '#e2e8f0', 0.90, 0.42, 0, true);
+        // Front & aft high-contrast 6-blade cooling/turbine impellers + outer spinning armature bars!
+        for (const zFan of [-0.155, 0.155]) {
+          gr.addCylinder(0, 0, zFan, 0.036, 0.036, 0.024, 14, 'z', '#38bdf8', 0.88, 0.65, 0, true);
+          for (let b = 0; b < 6; b++) {
+            const ang = (b / 6) * Math.PI * 2;
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            const px = ca * 0.064, py = sa * 0.064;
+            const bladeCol = (b % 2 === 0) ? '#38bdf8' : '#e0e7ff';
+            gr.addTube([ca * 0.024, sa * 0.024, zFan], [ca * 0.094, sa * 0.094, zFan], 0.013, 0.008, 6, bladeCol, 0.86, 0.68, 0);
+            grw.addLine([ca * 0.024, sa * 0.024, zFan], [ca * 0.098, sa * 0.098, zFan]);
+            gr.addBox(px, py, zFan, 0.016, 0.016, 0.012, bladeCol, 0.86, 0.55, 0);
+          }
+          grw.addCircleZ(0, 0, zFan, 0.098, 20);
+        }
+        // 4 outer longitudinal armature commutator bars rotating visibly around the generator cylinder
+        for (let k = 0; k < 4; k++) {
+          const ang = (k / 4) * Math.PI * 2;
+          const ax = Math.cos(ang) * 0.082, ay = Math.sin(ang) * 0.082;
+          gr.addTube([ax, ay, -0.11], [ax, ay, 0.11], 0.007, 0.007, 6, k % 2 === 0 ? '#7dd3fc' : '#f5d0fe', 0.90, 0.72, 0);
+        }
+        const genRotorMesh = gr.upload();
+        const genRotorWireMesh = grw.upload();
 
-        const sparkBurstBuf = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, sparkBurstBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(120 * 3), gl.DYNAMIC_DRAW);
+        // High-speed 3D APU Turbine Rotor Assembly (centered at [0,0,0], spins around Z-axis)
+        const ar = createMeshBuilder();
+        ar.addCylinder(0, 0, 0, 0.018, 0.018, 0.30, 12, 'z', '#fde68a', 0.90, 0.52, 0, true);
+        for (const zFan of [-0.145, 0.135]) {
+          for (let b = 0; b < 6; b++) {
+            const ang = (b / 6) * Math.PI * 2;
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            ar.addTube([ca * 0.018, sa * 0.018, zFan], [ca * 0.072, sa * 0.072, zFan], 0.010, 0.007, 6, b % 2 === 0 ? '#fb7185' : '#fde68a', 0.88, 0.72, 0);
+          }
+        }
+        const apuRotorMesh = ar.upload();
+
+        // Compact luminous 3D harness-internal data/power pulse orbs
+        function makePulse(hex) {
+          const b = createMeshBuilder();
+          b.addSphere(0, 0, 0, 0.021, 8, 10, hex, 0.96, 1.0, 0);
+          return b.upload();
+        }
+        const pulseOrbs = {
+          violet:  makePulse('#d8b4fe'),
+          emerald: makePulse('#6ee7b7'),
+          cyan:    makePulse('#38bdf8'),
+          amber:   makePulse('#fbbf24')
+        };
+
+        const flowTrailBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, flowTrailBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(220 * 2 * 3), gl.DYNAMIC_DRAW);
 
         const guideBuf = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, guideBuf);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(24 * 3), gl.DYNAMIC_DRAW);
 
-        return { sparkMainBuf, sparkBurstBuf, guideBuf };
+        return { genRotorMesh, genRotorWireMesh, apuRotorMesh, pulseOrbs, flowTrailBuf, guideBuf };
       })();
 
       // 1A-IV. Technical Requirements 3D — Subcontractor Candidate LRUs & Mechanical Bay Envelope
@@ -10116,27 +10149,26 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         return { vendorAMesh, vendorBMesh, vendorCMesh, bayCageMesh, guideBuf };
       })();
 
-      // 1A-V. Functional Requirements 3D — Pure Airborne Luminous Light Orbs & Arcing Signal Trails (ZERO Text!)
+      // 1A-V. Functional Requirements 3D — Clean Step-Synchronized Airborne Light Signals (ZERO Text!)
       const frsLight3D = (() => {
         function makeOrb(hex) {
           const b = createMeshBuilder();
-          b.addSphere(0, 0, 0, 0.026, 8, 12, hex, 0.95, 1.0, 0);
+          b.addSphere(0, 0, 0, 0.021, 8, 12, hex, 0.96, 1.0, 0);
           return b.upload();
         }
         const orbs = [
           makeOrb('#38bdf8'),
           makeOrb('#c084fc'),
           makeOrb('#34d399'),
-          makeOrb('#fbbf24'),
-          makeOrb('#f472b6')
+          makeOrb('#fbbf24')
         ];
         const arcsBuf = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, arcsBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(12 * 16 * 2 * 3), gl.DYNAMIC_DRAW);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(12 * 24 * 2 * 3), gl.DYNAMIC_DRAW);
 
         const trailsBuf = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, trailsBuf);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(24 * 6 * 2 * 3), gl.DYNAMIC_DRAW);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(24 * 12 * 2 * 3), gl.DYNAMIC_DRAW);
 
         return { orbs, arcsBuf, trailsBuf };
       })();
@@ -12274,11 +12306,11 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
       const cert3dOverlay = document.getElementById('cert3dOverlay');
 
       const CERT_CHECKS = [
-        { idx: 0, reqId: 'TF-Req-0002641', std: 'MIL-STD-1797',  reqKey: 'MIL-STD-1797',  group: 5, anchor3d: [0.00, 0.16,  1.06], cageCenter: [0.00, 0.04,  1.06], cageSize: [0.42, 0.36, 0.48], label: 'KOKPİT / SPDU-FWD' },
-        { idx: 1, reqId: 'TF-Req-0005168', std: 'MIL-STD-1568',  reqKey: 'MIL-STD-1568',  group: 6, anchor3d: [0.00, 0.16,  0.54], cageCenter: [0.00, 0.04,  0.54], cageSize: [0.44, 0.24, 0.34], label: 'BAT-1/2 ENERJİ BÖLMESİ' },
-        { idx: 2, reqId: 'TF-Req-0008924', std: 'MIL-STD-704F',  reqKey: 'MIL-STD-704F',  group: 4, anchor3d: [0.00, 0.18,  0.12], cageCenter: [0.00, 0.04,  0.12], cageSize: [0.46, 0.24, 0.38], label: 'EPDC ANA BARA' },
-        { idx: 3, reqId: 'TF-Req-0007385', std: 'DO-178C',       reqKey: 'DO-178C',       group: 3, anchor3d: [0.00, 0.16, -0.34], cageCenter: [0.00, 0.04, -0.34], cageSize: [0.46, 0.24, 0.36], label: 'TRU-1/2 & AVİYONİK SW' },
-        { idx: 4, reqId: 'TF-Req-0004178', std: 'MIL-HDBK-516C', reqKey: 'MIL-HDBK-516C', group: 1, anchor3d: [0.00, 0.16, -1.04], cageCenter: [0.00, 0.02, -1.04], cageSize: [0.68, 0.28, 0.44], label: 'ÇİFT MOTOR · GEN-1/2' }
+        { idx: 0, reqId: 'TF-Req-0002641', std: 'MIL-STD-1797',  reqKey: 'MIL-STD-1797',  group: 5, anchor3d: [ 0.00, 0.04,  1.06], tag3d: [-0.28, 0.30,  1.10], cageCenter: [0.00, -0.02,  1.06], cageSize: [0.34, 0.22, 0.34], label: 'KOKPİT / SPDU-FWD' },
+        { idx: 1, reqId: 'TF-Req-0005168', std: 'MIL-STD-1568',  reqKey: 'MIL-STD-1568',  group: 6, anchor3d: [ 0.00, 0.06,  0.54], tag3d: [ 0.34, 0.26,  0.56], cageCenter: [0.00,  0.03,  0.54], cageSize: [0.38, 0.20, 0.30], label: 'BAT-1/2 ENERJİ BÖLMESİ' },
+        { idx: 2, reqId: 'TF-Req-0008924', std: 'MIL-STD-704F',  reqKey: 'MIL-STD-704F',  group: 4, anchor3d: [ 0.00, 0.08,  0.12], tag3d: [-0.36, 0.42,  0.14], cageCenter: [0.00,  0.03,  0.12], cageSize: [0.40, 0.20, 0.34], label: 'EPDC ANA BARA' },
+        { idx: 3, reqId: 'TF-Req-0007385', std: 'DO-178C',       reqKey: 'DO-178C',       group: 3, anchor3d: [ 0.00, 0.06, -0.34], tag3d: [ 0.38, 0.36, -0.32], cageCenter: [0.00,  0.03, -0.34], cageSize: [0.40, 0.20, 0.32], label: 'TRU-1/2 & AVİYONİK SW' },
+        { idx: 4, reqId: 'TF-Req-0004178', std: 'MIL-HDBK-516C', reqKey: 'MIL-HDBK-516C', group: 1, anchor3d: [ 0.00, 0.04, -1.04], tag3d: [-0.14, 0.48, -1.04], cageCenter: [0.00,  0.00, -1.04], cageSize: [0.62, 0.22, 0.38], label: 'ÇİFT MOTOR · GEN-1/2' }
       ];
 
       const sideCertReqEls = Array.from(document.querySelectorAll('#certFloatCard .dx-req-obj'));
@@ -12286,7 +12318,7 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
       const cert3dTagEls = CERT_CHECKS.map((c) => {
         const el = document.createElement('div');
         el.className = 'cert-3d-tag';
-        el.textContent = `${c.std} · CERTIFIED ✓`;
+        el.textContent = `✓ CERTIFIED · ${c.std}`;
         if (cert3dOverlay) cert3dOverlay.appendChild(el);
         return el;
       });
@@ -12300,11 +12332,11 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
       let certResults = CERT_CHECKS.map(() => null); // null | 'ok'
       let certActiveGroup = 0;
       let certInspectPulse = 0;
-      let certSweepZ = 1.65;
+      let certSelectProg = 0;
       let certCertifiedMask = 0;
 
-      const CERT_SCAN_DUR = 1.55;
-      const CERT_HOLD_DUR = 1.05;
+      const CERT_SCAN_DUR = 1.35;
+      const CERT_HOLD_DUR = 1.00;
 
       function refreshCertUI() {
         const okCount = certResults.filter(r => r === 'ok').length;
@@ -12331,7 +12363,7 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
             badge.classList.toggle('scanning', anyActive);
             badge.classList.toggle('ok', allReqOk);
             badge.classList.remove('nok');
-            badge.textContent = allReqOk ? 'CERTIFIED ✓' : (anyActive ? 'TARANIYOR...' : 'BEKLİYOR');
+            badge.textContent = allReqOk ? 'CERTIFIED ✓' : (anyActive ? 'SEÇİLDİ...' : 'BEKLİYOR');
           }
         });
 
@@ -12347,7 +12379,7 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         certPhase = 'scan';
         certPhaseTime = 0;
         certResults = CERT_CHECKS.map(() => null);
-        certSweepZ = CERT_CHECKS[0].cageCenter[2] + 0.35;
+        certSelectProg = 0;
         certInspectPulse = 0.85;
         refreshCertUI();
       }
@@ -12358,6 +12390,7 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         certPhase = 'scan';
         certPhaseTime = 0;
         certResults[nextIdx] = null;
+        certSelectProg = 0;
         certInspectPulse = 0.85;
         refreshCertUI();
       }
@@ -12444,24 +12477,25 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         certPhaseTime += dt;
 
         if (certPhase === 'scan' && cur) {
-          const prog = Math.min(1, certPhaseTime / CERT_SCAN_DUR);
-          const halfZ = cur.cageSize[2] * 0.58;
-          certSweepZ = cur.cageCenter[2] + halfZ - prog * (halfZ * 2);
-          certInspectPulse = 0.45 + 0.35 * Math.sin(elapsed * 7.5);
+          certSelectProg = Math.min(1, certPhaseTime / CERT_SCAN_DUR);
+          certInspectPulse = 0.45 + 0.35 * Math.sin(elapsed * 6.5);
           if (certPhaseTime >= CERT_SCAN_DUR) {
             certResults[certStepIdx] = 'ok';
             certPhase = 'certified';
             certPhaseTime = 0;
+            certSelectProg = 1;
             certInspectPulse = 1.0;
             refreshCertUI();
           }
         } else if (certPhase === 'certified') {
-          certInspectPulse = 0.55 + 0.30 * Math.sin(elapsed * 6.0);
+          certSelectProg = 1;
+          certInspectPulse = 0.50 + 0.25 * Math.sin(elapsed * 5.0);
           if (certPhaseTime >= CERT_HOLD_DUR) {
             if (certStepIdx + 1 < CERT_CHECKS.length) {
               certStepIdx += 1;
               certPhase = 'scan';
               certPhaseTime = 0;
+              certSelectProg = 0;
               certInspectPulse = 0.85;
               refreshCertUI();
             } else {
@@ -12471,9 +12505,6 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
               refreshCertUI();
             }
           }
-        } else if (certPhase === 'complete') {
-          // Gentle continuous full-airframe emerald certification sweep
-          certSweepZ = 1.72 - ((elapsed * 0.65) % 1.0) * 3.30;
         }
       }
 
@@ -12490,20 +12521,21 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         CERT_CHECKS.forEach((c, idx) => {
           const el = cert3dTagEls[idx];
           if (!el) return;
-          const p = project3D(c.anchor3d, latestMVP, vwO, vhO);
+          const p = project3D(c.tag3d, latestMVP, vwO, vhO);
           const isScanning = (certPhase === 'scan' && certStepIdx === idx);
           const isCert = certResults[idx] === 'ok';
           if (!p || (!isScanning && !isCert)) {
             el.classList.remove('visible');
             return;
           }
-          el.style.left = `${p.x.toFixed(1)}px`;
-          el.style.top = `${p.y.toFixed(1)}px`;
+          el.textContent = isScanning ? `${c.std} · SEÇİLDİ` : `✓ CERTIFIED · ${c.std}`;
+          const halfW = Math.max(96, (el.offsetWidth || 180) * 0.5 + 14);
+          el.style.left = `${Math.max(halfW, Math.min(vwO - halfW, p.x)).toFixed(1)}px`;
+          el.style.top = `${Math.max(74, Math.min(vhO - 54, p.y)).toFixed(1)}px`;
           el.classList.add('visible');
           el.classList.toggle('scanning', isScanning);
           el.classList.toggle('ok', isCert && !isScanning);
           el.classList.remove('nok');
-          el.textContent = isScanning ? `${c.std} · TARANIYOR...` : `${c.std} · CERTIFIED ✓`;
         });
 
         if (certHud && certHud.el) {
@@ -12512,11 +12544,11 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
           certHud.el.classList.toggle('ok', certPhase === 'complete' || certPhase === 'certified');
           certHud.el.classList.remove('amber');
           if (certPhase === 'complete') {
-            certHud.valEl.textContent = `KAAN AIRWORTHINESS · ${okCount}/${CERT_CHECKS.length} PARÇA CERTIFIED ✓`;
+            certHud.valEl.textContent = `KAAN AIRWORTHINESS · ${okCount}/${CERT_CHECKS.length} EKİPMAN CERTIFIED ✓`;
           } else if (cur) {
             certHud.valEl.textContent = certPhase === 'certified'
               ? `${cur.label} · ${cur.std} CERTIFIED ✓`
-              : `${cur.label} · ${cur.std} DOĞRULAMA TARAMASI...`;
+              : `${cur.label} · ${cur.std} DOĞRULANIYOR...`;
           }
         }
       }
@@ -12882,51 +12914,66 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         {
           idx: 0, reqId: 'TF-Req-0003481', group: 1, groups: [1, 2], dur: 3.4,
           anchor3d: [0.00, 0.14, -1.04],
-          tagLabel: 'GEN-1/2 + APU · 115V AC ✓',
-          tagPending: 'GÜÇ ÜRETİM EKİPMANI...',
-          sparkPairs: [
-            [[-0.215, 0.03, -1.04], [0.00, 0.04, -0.74]],
-            [[ 0.215, 0.03, -1.04], [0.00, 0.04, -0.74]],
-            [[-0.215, 0.03, -1.04], [0.215, 0.03, -1.04]]
-          ]
+          tagLabel: 'GEN-1/2 + APU · ROTOR AKTİF ✓',
+          tagPending: 'JENERATÖR & APU ENTEGRASYONU...'
         },
         {
           idx: 1, reqId: 'TF-Req-0006829', group: 3, groups: [3], dur: 3.4,
           anchor3d: [0.00, 0.14, -0.34],
-          tagLabel: 'TRU-1/2 · 28V DC REG ✓',
-          tagPending: 'DOĞRULTUCU ENTEGRASYONU...',
-          sparkPairs: [
-            [[-0.215, 0.03, -1.04], [-0.105, 0.04, -0.34]],
-            [[ 0.215, 0.03, -1.04], [ 0.105, 0.04, -0.34]],
-            [[ 0.00,  0.05, -0.74], [ 0.00,  0.04, -0.34]]
-          ]
+          tagLabel: 'TRU-1/2 · HARNESS AKIŞI ✓',
+          tagPending: 'DOĞRULTUCU ENTEGRASYONU...'
         },
         {
           idx: 2, reqId: 'TF-Req-0001954', group: 4, groups: [4, 5], dur: 3.5,
           anchor3d: [0.00, 0.16, 0.12],
-          tagLabel: 'EPDC + SPDU/SSPC ✓',
-          tagPending: 'DAĞITIM BARA SEÇİMİ...',
-          sparkPairs: [
-            [[-0.105, 0.04, -0.34], [0.00,  0.05,  0.12]],
-            [[ 0.105, 0.04, -0.34], [0.00,  0.05,  0.12]],
-            [[ 0.00,  0.05,  0.12], [-0.295, 0.03, -0.18]],
-            [[ 0.00,  0.05,  0.12], [ 0.295, 0.03, -0.18]],
-            [[ 0.00,  0.05,  0.12], [ 0.00,  0.00,  1.06]]
-          ]
+          tagLabel: 'EPDC + SPDU · DAĞITIM AKTİF ✓',
+          tagPending: 'DAĞITIM BARA ENTEGRASYONU...'
         },
         {
           idx: 3, reqId: 'TF-Req-0008216', group: 6, groups: [6], dur: 3.5,
           anchor3d: [0.00, 0.16, 0.54],
-          tagLabel: 'BAT-1/2 · ACİL BARA ✓',
-          tagPending: 'BATARYA & BARA BAĞLANTISI...',
-          sparkPairs: [
-            [[ 0.00,  0.05,  0.12], [-0.098, 0.06,  0.54]],
-            [[ 0.00,  0.05,  0.12], [ 0.098, 0.06,  0.54]],
-            [[-0.098, 0.06,  0.54], [ 0.098, 0.06,  0.54]],
-            [[ 0.00,  0.06,  0.54], [ 0.00,  0.00,  1.06]]
-          ]
+          tagLabel: 'BAT-1/2 · TÜM HARNESS AKTİF ✓',
+          tagPending: 'BATARYA & ACİL BARA...'
         }
       ];
+
+      // Exact internal KAAN 3D harness polylines — pulses glide smoothly INSIDE each harness once connected units are installed!
+      const SYS_HARNESS_PATHS = [
+        // GEN-1/2 -> TRU-1/2 (115V AC Primary Bus Harnesses)
+        { reqGroups: [1, 3], color: 'violet', speed: 0.72, phase: 0.00, pts: [[-0.215, 0.048, -0.98], [-0.215, 0.052, -0.78], [-0.135, 0.042, -0.56], [-0.115, 0.022, -0.44]] },
+        { reqGroups: [1, 3], color: 'violet', speed: 0.72, phase: 0.50, pts: [[ 0.215, 0.048, -0.98], [ 0.215, 0.052, -0.78], [ 0.135, 0.042, -0.56], [ 0.115, 0.022, -0.44]] },
+        // GEN-1/2 -> EPDC Main Feeders
+        { reqGroups: [1, 4], color: 'violet', speed: 0.58, phase: 0.18, pts: [[-0.195, 0.058, -0.96], [-0.185, 0.068, -0.52], [-0.165, 0.064, -0.14], [-0.085, 0.030,  0.00]] },
+        { reqGroups: [1, 4], color: 'violet', speed: 0.58, phase: 0.68, pts: [[ 0.195, 0.058, -0.96], [ 0.185, 0.068, -0.52], [ 0.165, 0.064, -0.14], [ 0.085, 0.030,  0.00]] },
+        // APU -> EPDC Auxiliary Power Bus
+        { reqGroups: [2, 4], color: 'amber',  speed: 0.64, phase: 0.35, pts: [[ 0.000, 0.068, -0.68], [ 0.000, 0.076, -0.48], [ 0.000, 0.076, -0.18], [ 0.000, 0.032, -0.01]] },
+        // TRU-1/2 -> EPDC 28V DC Regulated Harnesses
+        { reqGroups: [3, 4], color: 'emerald', speed: 0.85, phase: 0.10, pts: [[-0.105, 0.022, -0.22], [-0.088, 0.022, -0.10], [-0.072, 0.022,  0.00]] },
+        { reqGroups: [3, 4], color: 'emerald', speed: 0.85, phase: 0.60, pts: [[ 0.105, 0.022, -0.22], [ 0.088, 0.022, -0.10], [ 0.072, 0.022,  0.00]] },
+        // EPDC -> SPDU-L/R Secondary Distribution
+        { reqGroups: [4, 5], color: 'cyan',   speed: 0.80, phase: 0.25, pts: [[-0.140, 0.018,  0.08], [-0.255, 0.018,  0.04], [-0.295, 0.018, -0.08]] },
+        { reqGroups: [4, 5], color: 'cyan',   speed: 0.80, phase: 0.75, pts: [[ 0.140, 0.018,  0.08], [ 0.255, 0.018,  0.04], [ 0.295, 0.018, -0.08]] },
+        // EPDC -> SPDU-FWD / Cockpit Avionics Trunk
+        { reqGroups: [4, 5], color: 'cyan',   speed: 0.60, phase: 0.05, pts: [[-0.065, 0.012,  0.25], [-0.165, 0.002,  0.44], [-0.175, -0.018, 0.74], [-0.095, -0.042, 0.94], [-0.055, -0.045, 1.00]] },
+        { reqGroups: [4, 5], color: 'cyan',   speed: 0.60, phase: 0.55, pts: [[ 0.065, 0.012,  0.25], [ 0.165, 0.002,  0.44], [ 0.175, -0.018, 0.74], [ 0.095, -0.042, 0.94], [ 0.055, -0.045, 1.00]] },
+        // SPDU-L/R -> Wing Actuator & Sensor Feeders
+        { reqGroups: [5, 5], color: 'cyan',   speed: 0.66, phase: 0.30, pts: [[-0.355, 0.014, -0.21], [-0.560, 0.014, -0.34], [-0.880, 0.014, -0.58], [-1.160, 0.012, -0.78]] },
+        { reqGroups: [5, 5], color: 'cyan',   speed: 0.66, phase: 0.80, pts: [[ 0.355, 0.014, -0.21], [ 0.560, 0.014, -0.34], [ 0.880, 0.014, -0.58], [ 1.160, 0.012, -0.78]] },
+        // EPDC <-> BAT-1/2 Emergency & Charge Harnesses
+        { reqGroups: [4, 6], color: 'amber',  speed: 0.82, phase: 0.15, pts: [[-0.085, 0.028,  0.25], [-0.095, 0.034,  0.36], [-0.098, 0.042,  0.46]] },
+        { reqGroups: [4, 6], color: 'amber',  speed: 0.82, phase: 0.65, pts: [[ 0.098, 0.042,  0.46], [ 0.095, 0.034,  0.36], [ 0.085, 0.028,  0.25]] }
+      ];
+
+      function samplePolyline(pts, u) {
+        const clamped = Math.max(0, Math.min(1, u));
+        const n = pts.length - 1;
+        if (n <= 0) return pts[0] || [0, 0, 0];
+        const segF = clamped * n;
+        const idx = Math.min(n - 1, Math.floor(segF));
+        const localT = segF - idx;
+        const a = pts[idx], b = pts[idx + 1];
+        return [a[0] + (b[0] - a[0]) * localT, a[1] + (b[1] - a[1]) * localT, a[2] + (b[2] - a[2]) * localT];
+      }
 
       const sys3dTagEls = SYS_STEPS.map((s) => {
         const el = document.createElement('div');
@@ -12935,7 +12982,7 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         if (sys3dOverlay) sys3dOverlay.appendChild(el);
         return el;
       });
-      const sysHud = createAeroHudPill(sys3dOverlay, 'EPS SİSTEM MİMARİSİ & YÜK TRANSFERİ');
+      const sysHud = createAeroHudPill(sys3dOverlay, 'EPS SİSTEM MİMARİSİ & HARNESS AKIŞI');
 
       let sysOpen = false;
       let sysAnimPaused = false;
@@ -12947,7 +12994,8 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
       let sysPulse = 0;
       let sysHideMask = 0;
       let sysMovingUnits = []; // [{ group, dy }]
-      let sysSparkIntensity = 0;
+      let sysGenSpinAngle = 0;
+      let sysFlowClock = 0;
       let sysStatusText = '';
 
       // Keep SVG traceability arrows (System -> Cert/AVRD + Technical Spec -> System) perfectly aligned
@@ -13221,7 +13269,8 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         sysPulse = 0.85;
         sysHideMask = 63; // Start with bays ready so equipment builds up dynamically!
         sysMovingUnits = [];
-        sysSparkIntensity = 0.8;
+        sysGenSpinAngle = 0;
+        sysFlowClock = 0;
         refreshSysUI();
       }
 
@@ -13261,7 +13310,6 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
           sysActiveGroup = 0;
           sysHideMask = 0;
           sysMovingUnits = [];
-          sysSparkIntensity = 0;
         }
         scheduleFloatTraceArrows();
       }
@@ -13314,13 +13362,18 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         sysPulse = Math.max(0, sysPulse - dt * 1.3);
         if (!sysOpen || sysAnimPaused || dt <= 0) return;
 
+        // Continuously spin twin generator & APU rotors + flow pulses through installed internal harnesses!
+        sysFlowClock += dt;
+        const genInstalled = (sysHideMask & 1) === 0;
+        const genSpinSpeed = genInstalled ? 8.8 : 3.2;
+        sysGenSpinAngle += dt * genSpinSpeed;
+
         const smooth = (u) => { const c = Math.max(0, Math.min(1, u)); return c * c * (3 - 2 * c); };
 
         if (sysPhase === 'complete') {
           sysHideMask = 0;
           sysMovingUnits = [];
-          sysSparkIntensity = 0.85;
-          sysStatusText = 'TÜM ELEKTRİKSEL EKİPMANLAR ENTEGRE · BARA ENERJİLİ ✓';
+          sysStatusText = 'TÜM EKİPMANLAR ENTEGRE · JENERATÖR & HARNESS AKIŞI AKTİF ✓';
           return;
         }
 
@@ -13334,33 +13387,25 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
           for (const g of SYS_STEPS[i].groups) installedMask |= (1 << (g - 1));
         }
 
-        // Current step: drop equipment in (0..0.34), briefly lift out for comparison/swap (0.34..0.58), lock in + spark (0.58..1.0)!
+        // Current step: drop equipment cleanly into bay (0..0.38), settle & verify, then lock + activate harness flow (0.38..1.0)!
         let curMask = 0;
         for (const g of cur.groups) curMask |= (1 << (g - 1));
         sysMovingUnits = [];
 
-        if (p < 0.34) {
-          const e = smooth(p / 0.34);
-          const dy = (1 - e) * 0.62;
+        if (p < 0.38) {
+          const e = smooth(p / 0.38);
+          const dy = (1 - e) * 0.56;
           for (const g of cur.groups) sysMovingUnits.push({ group: g, dy });
-          sysHideMask = 63 ^ installedMask; // Hide everything not yet installed (moving units rendered separately!)
-          sysSparkIntensity = 0.68;
+          sysHideMask = 63 ^ installedMask;
           sysPulse = 0.65;
           sysStatusText = `${cur.tagPending} EKİPMAN EKLENİYOR`;
-        } else if (p < 0.56) {
-          const u = (p - 0.34) / 0.22;
-          const lift = Math.sin(u * Math.PI) * 0.38;
-          for (const g of cur.groups) sysMovingUnits.push({ group: g, dy: lift });
-          sysHideMask = 63 ^ installedMask;
-          sysSparkIntensity = 0.82;
-          sysPulse = 0.85;
-          sysStatusText = `${cur.tagPending} ÇIKARMA / DEĞİŞİM TESTİ`;
         } else {
-          // Snapped cleanly into aircraft -> full highlight + intense electric sparks between equipment!
+          // Equipment installed -> generators spin at full RPM & data/power flows smoothly INSIDE connected harnesses!
           sysHideMask = 63 ^ (installedMask | curMask);
-          sysSparkIntensity = 1.0;
-          sysPulse = 0.72 + 0.28 * Math.sin(elapsed * 10.0);
-          sysStatusText = `${cur.tagLabel} · ENERJİ HATTI AKTİF`;
+          sysPulse = 0.58 + 0.28 * Math.sin(elapsed * 7.0);
+          sysStatusText = sysStepIdx === 0
+            ? 'GEN-1/2 + APU ROTORLARI DÖNÜYOR · 115V AC AKTİF'
+            : `${cur.tagLabel} · HARNESS VERİ AKIŞI AKTİF`;
         }
 
         if (sysPhaseTime >= cur.dur) {
@@ -13400,18 +13445,19 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
             el.classList.remove('visible');
             return;
           }
-          el.style.left = `${p.x.toFixed(1)}px`;
-          el.style.top = `${p.y.toFixed(1)}px`;
+          el.textContent = isLocked ? s.tagLabel : s.tagPending;
+          const halfW = Math.max(96, (el.offsetWidth || 190) * 0.5 + 14);
+          el.style.left = `${Math.max(halfW, Math.min(vwO - halfW, p.x)).toFixed(1)}px`;
+          el.style.top = `${Math.max(74, Math.min(vhO - 54, p.y)).toFixed(1)}px`;
           el.classList.add('visible');
           el.classList.toggle('discussing', isCur && !isLocked);
           el.classList.toggle('eps-locked', isLocked);
-          el.textContent = isLocked ? s.tagLabel : s.tagPending;
         });
 
         if (sysHud && sysHud.el) {
           sysHud.el.classList.add('visible');
           sysHud.el.classList.toggle('ok', sysPhase === 'complete');
-          sysHud.el.classList.toggle('amber', sysPhase === 'swap' && sysSparkIntensity >= 0.9);
+          sysHud.el.classList.remove('amber');
           sysHud.valEl.textContent = sysStatusText || 'EPS EKİPMAN ENTEGRASYONU...';
         }
       }
@@ -13687,17 +13733,53 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         { idx: 3, reqId: 'KAAN_FRS_614', srcGroup: 5, dstGroup: 4, dur: 2.6 }
       ];
 
-      // 8 Simultaneous Bidirectional Airborne Light Arcs crisscrossing through the air between KAAN's equipment!
-      const FRS_AIR_ROUTES = [
-        { from: [ 0.10, 0.08,  0.54], to: [ 0.00, 0.10,  1.06], arch: 0.34, orbIdx: 0, speed: 0.72, phase: 0.00, bi: true },  // BAT <-> SPDU-FWD/Kokpit
-        { from: [-0.21, 0.05, -1.04], to: [ 0.00, 0.10,  0.12], arch: 0.42, orbIdx: 1, speed: 0.64, phase: 0.25, bi: true },  // GEN-1 <-> EPDC
-        { from: [ 0.21, 0.05, -1.04], to: [ 0.29, 0.06, -0.18], arch: 0.36, orbIdx: 2, speed: 0.78, phase: 0.50, bi: true },  // GEN-2 <-> SPDU-R
-        { from: [-0.10, 0.06, -0.34], to: [ 0.00, 0.10,  0.12], arch: 0.28, orbIdx: 3, speed: 0.85, phase: 0.15, bi: true },  // TRU-1 <-> EPDC
-        { from: [ 0.00, 0.10,  0.12], to: [-0.29, 0.06, -0.18], arch: 0.30, orbIdx: 4, speed: 0.75, phase: 0.68, bi: true },  // EPDC <-> SPDU-L
-        { from: [ 0.00, 0.07, -0.74], to: [ 0.10, 0.08,  0.54], arch: 0.48, orbIdx: 0, speed: 0.58, phase: 0.40, bi: true },  // APU <-> BAT
-        { from: [-0.29, 0.06, -0.18], to: [ 0.29, 0.06, -0.18], arch: 0.38, orbIdx: 1, speed: 0.82, phase: 0.82, bi: true },  // SPDU-L <-> SPDU-R
-        { from: [ 0.10, 0.06, -0.34], to: [ 0.00, 0.10,  1.06], arch: 0.46, orbIdx: 2, speed: 0.62, phase: 0.10, bi: true }   // TRU-2 <-> Kokpit
+      // Clean, symmetric, uncluttered step-synchronized airborne light arcs (ZERO text on signals!)
+      // Only 2-3 harmonious non-crossing luminous arcs flow at any moment matching the active FRS requirement!
+      const FRS_STEP_ARCS = [
+        // Step 0 (KAAN_FRS_412): BAT-1/2 <-> Kokpit / SPDU-FWD (clean dual parallel elevation ribbons)
+        [
+          { from: [ 0.00, 0.08,  0.54], to: [ 0.00, 0.04,  1.06], arch: 0.34, bowX: -0.10, orbIdx: 0, speed: 0.62, phase: 0.00, rev: false },
+          { from: [ 0.00, 0.04,  1.06], to: [ 0.00, 0.08,  0.54], arch: 0.24, bowX:  0.10, orbIdx: 2, speed: 0.56, phase: 0.45, rev: false }
+        ],
+        // Step 1 (KAAN_FRS_735): GEN-1/2 <-> EPDC (symmetric left & right twin wing-ribbon arcs + center return)
+        [
+          { from: [-0.215, 0.05, -1.04], to: [ 0.00, 0.09,  0.12], arch: 0.38, bowX: -0.14, orbIdx: 1, speed: 0.56, phase: 0.00, rev: false },
+          { from: [ 0.215, 0.05, -1.04], to: [ 0.00, 0.09,  0.12], arch: 0.38, bowX:  0.14, orbIdx: 1, speed: 0.56, phase: 0.22, rev: false },
+          { from: [ 0.00,  0.09,  0.12], to: [ 0.00, 0.08,  0.54], arch: 0.26, bowX:  0.00, orbIdx: 3, speed: 0.64, phase: 0.50, rev: false }
+        ],
+        // Step 2 (KAAN_FRS_289): TRU-1/2 <-> EPDC (symmetric left/right regulated DC feedback arcs)
+        [
+          { from: [-0.105, 0.06, -0.34], to: [ 0.00, 0.09,  0.12], arch: 0.28, bowX: -0.10, orbIdx: 2, speed: 0.68, phase: 0.00, rev: false },
+          { from: [ 0.105, 0.06, -0.34], to: [ 0.00, 0.09,  0.12], arch: 0.28, bowX:  0.10, orbIdx: 2, speed: 0.68, phase: 0.35, rev: false },
+          { from: [ 0.00,  0.09,  0.12], to: [ 0.00, 0.06, -0.34], arch: 0.40, bowX:  0.00, orbIdx: 0, speed: 0.58, phase: 0.60, rev: false }
+        ],
+        // Step 3 (KAAN_FRS_614): EPDC -> SPDU-L, SPDU-R & SPDU-FWD (clean balanced 3-way distribution fan)
+        [
+          { from: [ 0.00, 0.09,  0.12], to: [-0.295, 0.06, -0.18], arch: 0.26, bowX: -0.08, orbIdx: 0, speed: 0.66, phase: 0.00, rev: false },
+          { from: [ 0.00, 0.09,  0.12], to: [ 0.295, 0.06, -0.18], arch: 0.26, bowX:  0.08, orbIdx: 0, speed: 0.66, phase: 0.33, rev: false },
+          { from: [ 0.00, 0.09,  0.12], to: [ 0.00,  0.04,  1.06], arch: 0.36, bowX:  0.00, orbIdx: 2, speed: 0.58, phase: 0.66, rev: false }
+        ]
       ];
+      const FRS_COMPLETE_ARCS = [
+        // Calm, harmonious centerline spine once all FRS verified (zero crossing clutter!)
+        { from: [-0.215, 0.05, -1.04], to: [-0.105, 0.06, -0.34], arch: 0.26, bowX: -0.06, orbIdx: 1, speed: 0.56, phase: 0.00, rev: false },
+        { from: [ 0.215, 0.05, -1.04], to: [ 0.105, 0.06, -0.34], arch: 0.26, bowX:  0.06, orbIdx: 1, speed: 0.56, phase: 0.25, rev: false },
+        { from: [ 0.00,  0.06, -0.34], to: [ 0.00,  0.09,  0.12], arch: 0.24, bowX:  0.00, orbIdx: 2, speed: 0.62, phase: 0.45, rev: false },
+        { from: [ 0.00,  0.09,  0.12], to: [ 0.00,  0.04,  1.06], arch: 0.34, bowX:  0.00, orbIdx: 0, speed: 0.54, phase: 0.70, rev: false }
+      ];
+      function getActiveFrsArcs() {
+        if (frsPhase === 'complete') return FRS_COMPLETE_ARCS;
+        return FRS_STEP_ARCS[Math.min(frsStepIdx, FRS_STEP_ARCS.length - 1)] || FRS_COMPLETE_ARCS;
+      }
+      function evalFrsArc(arc, t) {
+        const u = Math.max(0, Math.min(1, t));
+        const s = Math.sin(u * Math.PI);
+        return [
+          arc.from[0] + (arc.to[0] - arc.from[0]) * u + (arc.bowX || 0) * s,
+          arc.from[1] + (arc.to[1] - arc.from[1]) * u + arc.arch * s,
+          arc.from[2] + (arc.to[2] - arc.from[2]) * u
+        ];
+      }
 
       let frsOpen = false;
       let frsAnimPaused = false;
@@ -13893,26 +13975,39 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         }
       ];
 
-      // 9 sparkling fountain telemetry pills erupting cleanly upward & outward from KAAN's equipment!
-      const ICD_FOUNTAIN_SOURCES = [
-        [ 0.00, 0.08,  0.54], // BAT-1/2
-        [-0.21, 0.05, -1.04], // GEN-1
-        [ 0.21, 0.05, -1.04], // GEN-2
-        [ 0.00, 0.08, -0.34], // TRU-1/2
-        [ 0.00, 0.09,  0.12], // EPDC
-        [-0.29, 0.06, -0.18], // SPDU-L
-        [ 0.29, 0.06, -0.18], // SPDU-R
-        [ 0.00, 0.07, -0.74], // APU
-        [ 0.00, 0.02,  1.06]  // SPDU-FWD
+      // Sequential one-equipment-at-a-time ICD emitters (clean, uncluttered, strictly in order!)
+      const ICD_SEQ_UNITS = [
+        { group: 6, name: 'BAT-1/2',  anchor: [0.00, 0.08,  0.54], labels: ['BAT_VOLT_28V', '1553B · 20Hz', '28.4 V DC', 'BMS_OK'] },
+        { group: 1, name: 'GEN-1/2',  anchor: [0.00, 0.06, -1.04], labels: ['GEN_STATUS',   '50Hz · RT-12', '115.2V AC', '400 Hz'] },
+        { group: 3, name: 'TRU-1/2',  anchor: [0.00, 0.08, -0.34], labels: ['TRU_OUT_VOLT', '25Hz · RT-15', '28.1 V DC', '12.4 A'] },
+        { group: 4, name: 'EPDC',     anchor: [0.00, 0.10,  0.12], labels: ['EPDC_BUS_CTL', '50Hz · ARINC', '270V / 28V', 'BUS OK'] },
+        { group: 5, name: 'SPDU',     anchor: [0.00, 0.04,  1.06], labels: ['SPDU_CH_CURR', '50Hz · SSPC',  'CH_TRIP=0',  'LOAD OK'] }
       ];
 
-      const icdDataPillEls = Array.from({ length: 9 }, () => {
+      function getActiveIcdEmitter() {
+        if (icdPhase !== 'complete') {
+          const cur = ICD_STEPS[Math.min(icdStepIdx, ICD_STEPS.length - 1)];
+          if (cur) {
+            return {
+              group: cur.group,
+              name: cur.reqId,
+              anchor: cur.anchor3d,
+              labels: icdStreamIsRevB ? cur.streamB : cur.streamA
+            };
+          }
+        }
+        const seqIdx = Math.floor(icdStreamClock / 2.8) % ICD_SEQ_UNITS.length;
+        return ICD_SEQ_UNITS[seqIdx];
+      }
+
+      // Only 4 cleanly staggered non-overlapping pills rising from the SINGLE active equipment!
+      const icdDataPillEls = Array.from({ length: 4 }, () => {
         const el = document.createElement('div');
         el.className = 'icd-data-pill';
         if (icd3dOverlay) icd3dOverlay.appendChild(el);
         return el;
       });
-      const icdHud = createAeroHudPill(icd3dOverlay, 'ICD ARAYÜZ VERİ AKIŞI');
+      const icdHud = createAeroHudPill(icd3dOverlay, 'ICD SIRALI VERİ AKIŞI');
 
       let icdOpen = false;
       let icdAnimPaused = false;
@@ -14075,7 +14170,8 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         icdStreamActive = true;
 
         if (icdPhase === 'complete') {
-          icdActiveGroup = 0;
+          const em = getActiveIcdEmitter();
+          icdActiveGroup = em ? em.group : 0;
           icdStreamIsRevB = false;
           icdPulse = 0.55 + 0.25 * Math.sin(elapsed * 5.0);
           return;
@@ -14118,31 +14214,27 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         const vwO = Math.max(1, viewport.clientWidth);
         const vhO = Math.max(1, viewport.clientHeight);
         const cur = ICD_STEPS[Math.min(icdStepIdx, ICD_STEPS.length - 1)];
-        const labels = cur ? (icdStreamIsRevB ? cur.streamB : cur.streamA) : ICD_STEPS[0].streamA;
-        const ambientLabels = ['BAT_28V ↑', 'GEN_115V ↑', 'TRU_28V ↑', 'EPDC_BUS ↑', 'SPDU_CH ↑', '1553B ↑', 'RT-12 ↑', 'ARINC ↑', 'CRC OK ↑'];
+        const em = getActiveIcdEmitter();
+        const labels = em ? em.labels : ICD_STEPS[0].streamA;
+        const base = em ? em.anchor : [0, 0.08, 0.54];
+        const pOrigin = project3D([base[0], base[1] + 0.08, base[2]], latestMVP, vwO, vhO);
 
+        // 4 clean non-overlapping screen-space fan lanes rising gracefully from the SINGLE active equipment!
+        const laneDx = [-108, -36, 36, 108];
         for (let i = 0; i < icdDataPillEls.length; i++) {
           const pill = icdDataPillEls[i];
-          const isPrimary = (i < 5 && cur && icdPhase !== 'complete');
-          const base = isPrimary ? cur.anchor3d : ICD_FOUNTAIN_SOURCES[i % ICD_FOUNTAIN_SOURCES.length];
-          const prog = ((icdStreamClock * (isPrimary ? 0.68 : 0.48)) + i * 0.17) % 1.0;
-          const ang = (i * 1.45) + Math.floor((icdStreamClock * 0.68 + i * 0.17)) * 0.9;
-          const spread = (isPrimary ? 0.42 : 0.28) * prog;
-          // Parabolic fountain trajectory: shoots steeply upward then arcs outward!
-          const px = base[0] + Math.cos(ang) * spread;
-          const py = base[1] + 0.10 + (1.05 * prog - 0.56 * prog * prog);
-          const pz = base[2] + Math.sin(ang) * spread;
-          const pData = project3D([px, py, pz], latestMVP, vwO, vhO);
-          if (pData) {
-            const fade = prog < 0.14 ? (prog / 0.14) : (prog > 0.72 ? Math.max(0, (1 - prog) / 0.28) : 1.0);
-            pill.style.left = `${pData.x.toFixed(1)}px`;
-            pill.style.top = `${pData.y.toFixed(1)}px`;
-            pill.style.opacity = (fade * (isPrimary ? 0.98 : 0.76)).toFixed(2);
-            pill.textContent = isPrimary ? labels[i % labels.length] : ambientLabels[i % ambientLabels.length];
-            pill.classList.toggle('rev-b', isPrimary && icdStreamIsRevB);
-          } else {
-            pill.style.opacity = '0';
-          }
+          if (!pOrigin) { pill.style.opacity = '0'; continue; }
+          const prog = ((icdStreamClock * 0.52) + i * 0.25) % 1.0;
+          const easeOut = 1 - Math.pow(1 - prog, 2);
+          const px = pOrigin.x + laneDx[i] * easeOut;
+          const py = pOrigin.y - 26 - prog * 148;
+          const fade = prog < 0.16 ? (prog / 0.16) : (prog > 0.72 ? Math.max(0, (1 - prog) / 0.28) : 1.0);
+          pill.textContent = labels[i % labels.length];
+          const halfW = Math.max(54, (pill.offsetWidth || 96) * 0.5 + 10);
+          pill.style.left = `${Math.max(halfW, Math.min(vwO - halfW, px)).toFixed(1)}px`;
+          pill.style.top = `${Math.max(76, Math.min(vhO - 54, py)).toFixed(1)}px`;
+          pill.style.opacity = (fade * 0.96).toFixed(2);
+          pill.classList.toggle('rev-b', icdStreamIsRevB);
         }
 
         if (icdHud && icdHud.el) {
@@ -14150,8 +14242,8 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
           icdHud.el.classList.toggle('ok', icdPhase === 'complete');
           icdHud.el.classList.toggle('amber', icdStreamIsRevB);
           icdHud.valEl.textContent = icdPhase === 'complete'
-            ? 'TÜM EKİPMANLARDAN CANLI ICD VERİ AKIŞI AKTİF ✓'
-            : (icdStreamIsRevB ? `${cur.reqId} · REV B (100 Hz · CRC-B) VERİ AKIŞI ↑` : `${cur.reqId} · EKİPMAN VERİ AKIŞI ↑`);
+            ? `SIRALI VERİ AKIŞI · AKTİF: ${em ? em.name : 'EPS'} ↑`
+            : (icdStreamIsRevB ? `${cur.reqId} · REV B (100 Hz · CRC-B) VERİ AKIŞI ↑` : `${cur.reqId} · SIRALI EKİPMAN VERİ AKIŞI ↑`);
         }
       }
 
@@ -16696,7 +16788,7 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
           const effEmitPulse = emitPulse > 0.05 ? emitPulse : (certDrawerOpen ? certInspectPulse : (avrdOpen ? avrdPulse : (sysOpen ? sysPulse : (tsOpen ? tsPulse : (frsOpen ? frsPulse : (icdOpen ? icdPulse : (silOpen ? silPulse : (srsOpen ? srsPulse : (codeOpen ? codePulse : 0)))))))));
           gl.enable(gl.DEPTH_TEST);
 
-          // Pass 0: Ground Grid & Contact Rings (+ Certification Reticle / SIL Lab Floor Pad / Simulator Ring)
+          // Pass 0: Ground Grid & Contact Rings (+ SIL Lab Floor Pad / Simulator Ring)
           gl.useProgram(lineProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
           gl.uniformMatrix4fv(lLoc.uProj, false, proj); gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
@@ -16707,21 +16799,6 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
           if (dual) {
             const padBoost = hoverGroup === 7 ? 0.26 : simGroundPulse * 0.25;
             drawLines(simContactMesh, 0.18, 0.83, 0.75, Math.min(1.0, 0.42 + padBoost));
-          }
-          if (certDrawerOpen && !simReplaceOpen) {
-            const curChk = CERT_CHECKS[Math.min(certStepIdx, CERT_CHECKS.length - 1)];
-            const rx = certPhase === 'complete' ? 0 : (curChk ? curChk.cageCenter[0] : 0);
-            const rz = certPhase === 'complete' ? 0 : (curChk ? curChk.cageCenter[2] : 0);
-            const rScale = certPhase === 'complete' ? 4.2 : 1.55;
-            let ringMV = mat4Multiply(mv, mat4Translate(rx, Y_GROUND + 0.005, rz));
-            ringMV = mat4Multiply(ringMV, mat4RotateY(elapsed * 0.85));
-            ringMV = mat4Multiply(ringMV, mat4Scale(rScale));
-            gl.uniformMatrix4fv(lLoc.uModelView, false, ringMV);
-            if (certPhase === 'certified' || certPhase === 'complete') {
-              drawLines(certScan3D.ringMesh, 0.20, 0.92, 0.62, 0.88);
-            } else {
-              drawLines(certScan3D.ringMesh, 0.24, 0.86, 1.0, 0.85);
-            }
           }
           if (silOpen && silBenchMV && !simReplaceOpen) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, silBenchMV);
@@ -16802,19 +16879,61 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
             }
           }
 
-          // 1B. System Requirements: Animated Drop-In / Lift-Out Electrical Equipment Units
-          if (sysOpen && !simReplaceOpen && sysMovingUnits.length > 0) {
-            gl.uniform1f(sLoc.uRimWeight, 0.28);
-            for (const mu of sysMovingUnits) {
-              const gMesh = equipGroupMeshes[mu.group];
-              const ctr = EQUIP_CENTERS[mu.group];
-              if (!gMesh || !ctr) continue;
-              const uMV = mat4Multiply(mv, mat4Translate(ctr[0], ctr[1] + mu.dy, ctr[2]));
-              gl.uniformMatrix4fv(sLoc.uModelView, false, uMV);
-              gl.uniform1f(sLoc.uFocusGroup, mu.group);
-              gl.uniform1f(sLoc.uEmitGroup, mu.group);
-              gl.uniform1f(sLoc.uEmitPulse, Math.max(0.55, sysPulse));
-              bindSolid(gMesh); gl.drawArrays(gl.TRIANGLES, 0, gMesh.count);
+          // 1B. System Requirements: Drop-In Equipment + Spinning 3D Generator/APU Rotors + Harness-Internal Flow Pulses
+          if (sysOpen && !simReplaceOpen) {
+            // 1) Animated drop-in equipment units
+            if (sysMovingUnits.length > 0) {
+              gl.uniform1f(sLoc.uRimWeight, 0.28);
+              for (const mu of sysMovingUnits) {
+                const gMesh = equipGroupMeshes[mu.group];
+                const ctr = EQUIP_CENTERS[mu.group];
+                if (!gMesh || !ctr) continue;
+                const uMV = mat4Multiply(mv, mat4Translate(ctr[0], ctr[1] + mu.dy, ctr[2]));
+                gl.uniformMatrix4fv(sLoc.uModelView, false, uMV);
+                gl.uniform1f(sLoc.uFocusGroup, mu.group);
+                gl.uniform1f(sLoc.uEmitGroup, mu.group);
+                gl.uniform1f(sLoc.uEmitPulse, Math.max(0.55, sysPulse));
+                bindSolid(gMesh); gl.drawArrays(gl.TRIANGLES, 0, gMesh.count);
+              }
+            }
+
+            // 2) Spinning 3D Mechanical Rotors on GEN-1, GEN-2 & APU (visible as soon as installed or descending!)
+            gl.uniform1f(sLoc.uRimWeight, 0.22);
+            gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
+            const genMove = sysMovingUnits.find(m => m.group === 1);
+            const genDy = genMove ? genMove.dy : 0;
+            if ((sysHideMask & 1) === 0 || genMove) {
+              for (const gx of [-0.215, 0.215]) {
+                const spinDir = gx < 0 ? 1 : -1;
+                let rMV = mat4Multiply(mv, mat4Translate(gx, -0.015 + genDy, -1.04));
+                rMV = mat4Multiply(rMV, mat4RotateZ(sysGenSpinAngle * spinDir));
+                gl.uniformMatrix4fv(sLoc.uModelView, false, rMV);
+                bindSolid(sysFlow3D.genRotorMesh); gl.drawArrays(gl.TRIANGLES, 0, sysFlow3D.genRotorMesh.count);
+              }
+            }
+            const apuMove = sysMovingUnits.find(m => m.group === 2);
+            const apuDy = apuMove ? apuMove.dy : 0;
+            if ((sysHideMask & 2) === 0 || apuMove) {
+              let aMV = mat4Multiply(mv, mat4Translate(0.0, 0.008 + apuDy, -0.74));
+              aMV = mat4Multiply(aMV, mat4RotateZ(-sysGenSpinAngle * 1.45));
+              gl.uniformMatrix4fv(sLoc.uModelView, false, aMV);
+              bindSolid(sysFlow3D.apuRotorMesh); gl.drawArrays(gl.TRIANGLES, 0, sysFlow3D.apuRotorMesh.count);
+            }
+
+            // 3) Luminous data/power pulses gliding STRICTLY INSIDE installed internal harnesses!
+            for (const h of SYS_HARNESS_PATHS) {
+              const gA = h.reqGroups[0], gB = h.reqGroups[1];
+              if ((sysHideMask & (1 << (gA - 1))) !== 0 || (sysHideMask & (1 << (gB - 1))) !== 0) continue;
+              const orb = sysFlow3D.pulseOrbs[h.color] || sysFlow3D.pulseOrbs.cyan;
+              for (let k = 0; k < 2; k++) {
+                const u = (sysFlowClock * h.speed + h.phase + k * 0.50) % 1.0;
+                const pt = samplePolyline(h.pts, u);
+                const sc = 0.85 + 0.22 * Math.sin(elapsed * 8.0 + k * 2.1);
+                let pMV = mat4Multiply(mv, mat4Translate(pt[0], pt[1], pt[2]));
+                pMV = mat4Multiply(pMV, mat4Scale(sc));
+                gl.uniformMatrix4fv(sLoc.uModelView, false, pMV);
+                bindSolid(orb); gl.drawArrays(gl.TRIANGLES, 0, orb.count);
+              }
             }
           }
 
@@ -16830,62 +16949,57 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
             bindSolid(vMesh); gl.drawArrays(gl.TRIANGLES, 0, vMesh.count);
           }
 
-          // 1D. Functional Requirements (FRS): Pure Glowing Airborne Light Orbs Traveling Both Ways (ZERO Text!)
+          // 1D. Functional Requirements (FRS): Clean Step-Synchronized Luminous Airborne Light Pulses (ZERO Text!)
           if (frsOpen && !simReplaceOpen) {
             gl.uniform1f(sLoc.uRimWeight, 0.12);
             gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
-            for (let ri = 0; ri < FRS_AIR_ROUTES.length; ri++) {
-              const r = FRS_AIR_ROUTES[ri];
-              const tf = (elapsed * r.speed + r.phase) % 1.0;
-              const fx = r.from[0] + (r.to[0] - r.from[0]) * tf;
-              const fy = r.from[1] + (r.to[1] - r.from[1]) * tf + Math.sin(tf * Math.PI) * r.arch;
-              const fz = r.from[2] + (r.to[2] - r.from[2]) * tf;
-              const fSc = 0.92 + 0.26 * Math.sin(elapsed * 9.0 + ri * 1.3);
-              let orbMV = mat4Multiply(mv, mat4Translate(fx, fy, fz));
-              orbMV = mat4Multiply(orbMV, mat4Scale(fSc));
-              gl.uniformMatrix4fv(sLoc.uModelView, false, orbMV);
-              const fOrb = frsLight3D.orbs[r.orbIdx % frsLight3D.orbs.length];
-              bindSolid(fOrb); gl.drawArrays(gl.TRIANGLES, 0, fOrb.count);
-
-              if (r.bi) {
-                const tb = 1.0 - ((elapsed * r.speed * 0.90 + r.phase + 0.48) % 1.0);
-                const bx = r.from[0] + (r.to[0] - r.from[0]) * tb;
-                const by = r.from[1] + (r.to[1] - r.from[1]) * tb + Math.sin(tb * Math.PI) * (r.arch * 1.18);
-                const bz = r.from[2] + (r.to[2] - r.from[2]) * tb;
-                const bSc = 0.88 + 0.24 * Math.cos(elapsed * 8.4 + ri * 1.7);
-                let bMV = mat4Multiply(mv, mat4Translate(bx, by, bz));
-                bMV = mat4Multiply(bMV, mat4Scale(bSc));
-                gl.uniformMatrix4fv(sLoc.uModelView, false, bMV);
-                const bOrb = frsLight3D.orbs[(r.orbIdx + 2) % frsLight3D.orbs.length];
-                bindSolid(bOrb); gl.drawArrays(gl.TRIANGLES, 0, bOrb.count);
+            const arcs = getActiveFrsArcs();
+            for (let ri = 0; ri < arcs.length; ri++) {
+              const r = arcs[ri];
+              const orbMesh = frsLight3D.orbs[r.orbIdx % frsLight3D.orbs.length];
+              // 2 calmly spaced silky light orbs per clean ribbon arc
+              for (let pIdx = 0; pIdx < 2; pIdx++) {
+                const t = (elapsed * r.speed + r.phase + pIdx * 0.50) % 1.0;
+                const pos = evalFrsArc(r, t);
+                const envSc = Math.sin(t * Math.PI);
+                const fSc = (0.55 + 0.55 * envSc) * (0.94 + 0.14 * Math.sin(elapsed * 7.0 + ri + pIdx));
+                let orbMV = mat4Multiply(mv, mat4Translate(pos[0], pos[1], pos[2]));
+                orbMV = mat4Multiply(orbMV, mat4Scale(fSc));
+                gl.uniformMatrix4fv(sLoc.uModelView, false, orbMV);
+                bindSolid(orbMesh); gl.drawArrays(gl.TRIANGLES, 0, orbMesh.count);
               }
             }
           }
 
-          // 1E. ICD: Rising & Cascading 3D Luminous Data Voxels Erupting Like a Fountain From KAAN's Equipment!
+          // 1E. ICD: Clean Sequential Single-Equipment Rising 3D Data Voxels!
           if (icdOpen && !simReplaceOpen && icdStreamActive) {
             gl.uniform1f(sLoc.uRimWeight, 0.16);
             gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
+            const em = getActiveIcdEmitter();
+            const srcList = (em && em.group === 1)
+              ? [[-0.215, 0.05, -1.04], [0.215, 0.05, -1.04]]
+              : [(em ? em.anchor : [0, 0.08, 0.54])];
             const voxPool = icdStreamIsRevB
-              ? [icdFountain3D.voxelAmber, icdFountain3D.voxelCyan, icdFountain3D.voxelAmber, icdFountain3D.voxelEmerald]
-              : [icdFountain3D.voxelCyan, icdFountain3D.voxelViolet, icdFountain3D.voxelEmerald, icdFountain3D.voxelAmber];
-            const totalVox = ICD_FOUNTAIN_SOURCES.length * 3;
-            for (let k = 0; k < totalVox; k++) {
-              const src = ICD_FOUNTAIN_SOURCES[k % ICD_FOUNTAIN_SOURCES.length];
-              const sub = Math.floor(k / ICD_FOUNTAIN_SOURCES.length);
-              const t = (icdStreamClock * (0.76 + sub * 0.16) + k / totalVox) % 1.0;
-              const ang = k * 2.39996 + icdStreamClock * 0.42;
-              const rad = 0.03 + t * (0.28 + (k % 3) * 0.07);
-              const vx = src[0] + Math.cos(ang) * rad;
-              const vy = src[1] + 0.06 + t * 0.96 - t * t * 0.54;
-              const vz = src[2] + Math.sin(ang) * rad;
-              const sc = Math.max(0.18, Math.sin(t * Math.PI) * 1.18);
-              let vMV = mat4Multiply(mv, mat4Translate(vx, vy, vz));
-              vMV = mat4Multiply(vMV, mat4RotateY(elapsed * 3.6 + k));
-              vMV = mat4Multiply(vMV, mat4Scale(sc));
-              gl.uniformMatrix4fv(sLoc.uModelView, false, vMV);
-              const vm = voxPool[k % voxPool.length];
-              bindSolid(vm); gl.drawArrays(gl.TRIANGLES, 0, vm.count);
+              ? [icdFountain3D.voxelAmber, icdFountain3D.voxelCyan]
+              : [icdFountain3D.voxelCyan, icdFountain3D.voxelViolet, icdFountain3D.voxelEmerald];
+            const perUnit = srcList.length === 1 ? 8 : 5;
+            for (let si = 0; si < srcList.length; si++) {
+              const src = srcList[si];
+              for (let k = 0; k < perUnit; k++) {
+                const t = (icdStreamClock * 0.62 + k / perUnit + si * 0.25) % 1.0;
+                const ang = (k / perUnit) * Math.PI * 2 + icdStreamClock * 0.55;
+                const rad = 0.025 + Math.pow(t, 0.85) * 0.18;
+                const vx = src[0] + Math.cos(ang) * rad;
+                const vy = src[1] + 0.06 + t * 0.72 - t * t * 0.22;
+                const vz = src[2] + Math.sin(ang) * rad;
+                const sc = Math.max(0.15, Math.sin(t * Math.PI) * 1.05);
+                let vMV = mat4Multiply(mv, mat4Translate(vx, vy, vz));
+                vMV = mat4Multiply(vMV, mat4RotateY(elapsed * 3.0 + k));
+                vMV = mat4Multiply(vMV, mat4Scale(sc));
+                gl.uniformMatrix4fv(sLoc.uModelView, false, vMV);
+                const vm = voxPool[(k + si) % voxPool.length];
+                bindSolid(vm); gl.drawArrays(gl.TRIANGLES, 0, vm.count);
+              }
             }
           }
 
@@ -17003,53 +17117,39 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
             drawLines(simGround.hzWireMesh, 0.18, 0.83, 0.75, Math.min(1.0, 0.78 + simGroundPulse * 0.22));
           }
 
-          // 3A. Certification Scan 3D — Precision CAD Bounding Cages, Verification Reticle & Sweeping Laser Grid
+          // 3A. Certification 3D — Minimalist Precision 8-Corner CAD Brackets & Clean Leader Stems (No Ground Ring / No Curtain!)
           if (certDrawerOpen && !simReplaceOpen) {
+            const leaderVerts = new Float32Array(CERT_CHECKS.length * 6);
+            let li = 0;
             for (let i = 0; i < CERT_CHECKS.length; i++) {
               const chk = CERT_CHECKS[i];
               const isOk = certResults[i] === 'ok';
               const isActive = (i === certStepIdx && certPhase !== 'complete');
               if (!isOk && !isActive) continue;
               const cc = chk.cageCenter, cs = chk.cageSize;
+              // Smooth optical lock-on contraction (1.22 -> 1.02) when selecting equipment
+              const lockBoost = (!isOk && isActive) ? (1.22 - 0.20 * Math.min(1, certSelectProg * 1.4)) : 1.02;
               let cMV = mat4Multiply(mv, mat4Translate(cc[0], cc[1], cc[2]));
-              cMV = mat4Multiply(cMV, mat4ScaleXYZ(cs[0], cs[1], cs[2]));
+              cMV = mat4Multiply(cMV, mat4ScaleXYZ(cs[0] * lockBoost, cs[1] * lockBoost, cs[2] * lockBoost));
               gl.uniformMatrix4fv(lLoc.uModelView, false, cMV);
               if (isOk) {
-                drawLines(certScan3D.cageMesh, 0.18, 0.94, 0.62, isActive ? 0.98 : 0.74);
+                drawLines(certScan3D.bracketMesh, 0.20, 0.94, 0.62, isActive ? 0.96 : 0.56);
               } else {
-                const pA = 0.68 + 0.30 * Math.sin(elapsed * 8.0);
-                drawLines(certScan3D.cageMesh, 0.24, 0.88, 1.0, pA);
+                const pA = 0.72 + 0.26 * Math.sin(elapsed * 6.5);
+                drawLines(certScan3D.bracketMesh, 0.28, 0.88, 1.0, pA);
               }
-              if (isActive) {
-                let hMV = mat4Multiply(mv, mat4Translate(cc[0], cc[1] + Math.sin(elapsed * 4.5) * 0.08, cc[2]));
-                hMV = mat4Multiply(hMV, mat4RotateY(-elapsed * 1.6));
-                hMV = mat4Multiply(hMV, mat4Scale(Math.max(cs[0], cs[2]) * 1.42));
-                gl.uniformMatrix4fv(lLoc.uModelView, false, hMV);
-                drawLines(certScan3D.ringMesh, isOk ? 0.22 : 0.30, isOk ? 0.96 : 0.90, isOk ? 0.66 : 1.0, 0.86);
-              }
+              // Clean thin leader line connecting equipment directly to its CERTIFIED stamp badge
+              leaderVerts[li++] = chk.anchor3d[0]; leaderVerts[li++] = chk.anchor3d[1] + 0.03; leaderVerts[li++] = chk.anchor3d[2];
+              leaderVerts[li++] = chk.tag3d[0];    leaderVerts[li++] = chk.tag3d[1] - 0.03;    leaderVerts[li++] = chk.tag3d[2];
             }
-            if (certPhase === 'scan') {
-              const zS = certSweepZ;
-              const xW = 0.62, yB = -0.22, yT = 0.34;
-              const sweepVerts = new Float32Array([
-                -xW, yB, zS,   xW, yB, zS,
-                 xW, yB, zS,   xW, yT, zS,
-                 xW, yT, zS,  -xW, yT, zS,
-                -xW, yT, zS,  -xW, yB, zS,
-                -xW, 0.06, zS, xW, 0.06, zS,
-                -xW, 0.20, zS, xW, 0.20, zS,
-                -xW, -0.08, zS, xW, -0.08, zS,
-                -0.30, yB, zS, -0.30, yT, zS,
-                 0.00, yB, zS,  0.00, yT, zS,
-                 0.30, yB, zS,  0.30, yT, zS
-              ]);
+            if (li > 0) {
               gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
-              gl.bindBuffer(gl.ARRAY_BUFFER, certScan3D.sweepBuf);
-              gl.bufferSubData(gl.ARRAY_BUFFER, 0, sweepVerts);
+              gl.bindBuffer(gl.ARRAY_BUFFER, certScan3D.leaderBuf);
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, leaderVerts.subarray(0, li));
               gl.enableVertexAttribArray(lLoc.aPos);
               gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-              gl.uniform4f(lLoc.uLineColor, 0.24, 0.92, 1.0, 0.86);
-              gl.drawArrays(gl.LINES, 0, 20);
+              gl.uniform4f(lLoc.uLineColor, certPhase === 'scan' ? 0.34 : 0.22, certPhase === 'scan' ? 0.88 : 0.94, certPhase === 'scan' ? 0.98 : 0.66, 0.58);
+              gl.drawArrays(gl.LINES, 0, li / 3);
             }
           }
 
@@ -17082,86 +17182,53 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
             }
           }
 
-          // 3C. System Requirements: High-Voltage Electric Sparks / Arcs ("Kıvılcım") & Drop-In Alignment Rails
+          // 3C. System Requirements: Spinning Generator Rotor Wireframes + Luminous Harness-Internal Flow Trails (ZERO Sparks!)
           if (sysOpen && !simReplaceOpen) {
-            gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
             gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-            if (sysSparkIntensity > 0.05) {
-              let pairs = [];
-              if (sysPhase === 'complete') {
-                pairs = [
-                  SYS_STEPS[0].sparkPairs[0],
-                  SYS_STEPS[1].sparkPairs[0],
-                  SYS_STEPS[2].sparkPairs[0],
-                  SYS_STEPS[2].sparkPairs[2],
-                  SYS_STEPS[3].sparkPairs[0]
-                ];
-              } else {
-                const curSys = SYS_STEPS[Math.min(sysStepIdx, SYS_STEPS.length - 1)];
-                if (curSys && curSys.sparkPairs) pairs = curSys.sparkPairs.slice(0, 5);
-              }
 
-              const seed = Math.floor(elapsed * 22);
-              const hash = (n) => { const s = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453; return s - Math.floor(s); };
-              const segs = 8;
-              const boltData = new Float32Array(pairs.length * 2 * segs * 6);
-              const burstData = new Float32Array(pairs.length * 10 * 6);
-              let bi = 0, ri = 0;
-
-              for (let pi = 0; pi < pairs.length; pi++) {
-                const pA = pairs[pi][0], pB = pairs[pi][1];
-                for (let strand = 0; strand < 2; strand++) {
-                  let prevX = pA[0], prevY = pA[1] + 0.03, prevZ = pA[2];
-                  const archLift = strand === 0 ? 0.22 : 0.14;
-                  const jitAmp = strand === 0 ? 0.085 : 0.065;
-                  for (let s = 1; s <= segs; s++) {
-                    const t = s / segs;
-                    const env = Math.sin(t * Math.PI);
-                    const jit = jitAmp * env;
-                    const key = pi * 67 + strand * 31 + s * 3;
-                    const nx = pA[0] + (pB[0] - pA[0]) * t + (s < segs ? (hash(key) - 0.5) * 2 * jit : 0);
-                    const ny = pA[1] + 0.03 + (pB[1] - pA[1]) * t + env * archLift + (s < segs ? (hash(key + 1) - 0.5) * 2 * jit : 0);
-                    const nz = pA[2] + (pB[2] - pA[2]) * t + (s < segs ? (hash(key + 2) - 0.5) * 2 * jit : 0);
-                    boltData[bi++] = prevX; boltData[bi++] = prevY; boltData[bi++] = prevZ;
-                    boltData[bi++] = nx;    boltData[bi++] = ny;    boltData[bi++] = nz;
-                    prevX = nx; prevY = ny; prevZ = nz;
-                  }
-                }
-                // Incandescent golden-white spark bursts ("kıvılcım") crackling outward from terminals & arc crest!
-                const mid = [(pA[0] + pB[0]) * 0.5, (pA[1] + pB[1]) * 0.5 + 0.21, (pA[2] + pB[2]) * 0.5];
-                const origins = [pA, pB, mid, mid, mid];
-                for (let k = 0; k < 10; k++) {
-                  const orig = origins[k % origins.length];
-                  const th = hash(pi * 89 + k * 5) * Math.PI * 2;
-                  const ph = (hash(pi * 89 + k * 5 + 1) - 0.18) * Math.PI * 0.85;
-                  const len = 0.075 + hash(pi * 89 + k * 5 + 2) * 0.125;
-                  burstData[ri++] = orig[0];
-                  burstData[ri++] = orig[1] + 0.03;
-                  burstData[ri++] = orig[2];
-                  burstData[ri++] = orig[0] + Math.cos(th) * Math.cos(ph) * len;
-                  burstData[ri++] = orig[1] + 0.03 + Math.sin(ph) * len + 0.03;
-                  burstData[ri++] = orig[2] + Math.sin(th) * Math.cos(ph) * len;
-                }
-              }
-
-              if (bi > 0) {
-                gl.bindBuffer(gl.ARRAY_BUFFER, sysSpark3D.sparkMainBuf);
-                gl.bufferSubData(gl.ARRAY_BUFFER, 0, boltData);
-                gl.enableVertexAttribArray(lLoc.aPos);
-                gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-                gl.uniform4f(lLoc.uLineColor, 0.58, 0.97, 1.0, Math.min(1.0, 1.0 * sysSparkIntensity));
-                gl.drawArrays(gl.LINES, 0, bi / 3);
-              }
-              if (ri > 0) {
-                gl.bindBuffer(gl.ARRAY_BUFFER, sysSpark3D.sparkBurstBuf);
-                gl.bufferSubData(gl.ARRAY_BUFFER, 0, burstData);
-                gl.enableVertexAttribArray(lLoc.aPos);
-                gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-                gl.uniform4f(lLoc.uLineColor, 1.0, 0.88, 0.24, Math.min(1.0, 1.0 * sysSparkIntensity));
-                gl.drawArrays(gl.LINES, 0, ri / 3);
+            // 1) Crisp spinning wireframe rings & blade lines on GEN-1 and GEN-2
+            const genMove = sysMovingUnits.find(m => m.group === 1);
+            const genDy = genMove ? genMove.dy : 0;
+            if ((sysHideMask & 1) === 0 || genMove) {
+              for (const gx of [-0.215, 0.215]) {
+                const spinDir = gx < 0 ? 1 : -1;
+                let rMV = mat4Multiply(mv, mat4Translate(gx, -0.015 + genDy, -1.04));
+                rMV = mat4Multiply(rMV, mat4RotateZ(sysGenSpinAngle * spinDir));
+                gl.uniformMatrix4fv(lLoc.uModelView, false, rMV);
+                drawLines(sysFlow3D.genRotorWireMesh, 0.50, 0.92, 1.0, 0.88);
               }
             }
 
+            // 2) Luminous data/power flow trails hugging strictly INSIDE KAAN's installed harnesses!
+            gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
+            const trailSegs = 5;
+            const trailData = new Float32Array(SYS_HARNESS_PATHS.length * 2 * trailSegs * 6);
+            let ti = 0;
+            for (const h of SYS_HARNESS_PATHS) {
+              const gA = h.reqGroups[0], gB = h.reqGroups[1];
+              if ((sysHideMask & (1 << (gA - 1))) !== 0 || (sysHideMask & (1 << (gB - 1))) !== 0) continue;
+              for (let k = 0; k < 2; k++) {
+                const headU = (sysFlowClock * h.speed + h.phase + k * 0.50) % 1.0;
+                for (let s = 0; s < trailSegs; s++) {
+                  const u0 = Math.max(0, headU - (s / trailSegs) * 0.22);
+                  const u1 = Math.max(0, headU - ((s + 1) / trailSegs) * 0.22);
+                  const p0 = samplePolyline(h.pts, u0);
+                  const p1 = samplePolyline(h.pts, u1);
+                  trailData[ti++] = p0[0]; trailData[ti++] = p0[1]; trailData[ti++] = p0[2];
+                  trailData[ti++] = p1[0]; trailData[ti++] = p1[1]; trailData[ti++] = p1[2];
+                }
+              }
+            }
+            if (ti > 0) {
+              gl.bindBuffer(gl.ARRAY_BUFFER, sysFlow3D.flowTrailBuf);
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, trailData.subarray(0, ti));
+              gl.enableVertexAttribArray(lLoc.aPos);
+              gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+              gl.uniform4f(lLoc.uLineColor, 0.56, 0.94, 1.0, 0.92);
+              gl.drawArrays(gl.LINES, 0, ti / 3);
+            }
+
+            // 3) Subtle vertical alignment guide rails while an equipment unit lowers cleanly into its bay
             if (sysMovingUnits.length > 0) {
               const gVerts = new Float32Array(Math.min(2, sysMovingUnits.length) * 4 * 6);
               let gi = 0;
@@ -17176,11 +17243,11 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
                 }
               }
               if (gi > 0) {
-                gl.bindBuffer(gl.ARRAY_BUFFER, sysSpark3D.guideBuf);
-                gl.bufferSubData(gl.ARRAY_BUFFER, 0, gVerts);
+                gl.bindBuffer(gl.ARRAY_BUFFER, sysFlow3D.guideBuf);
+                gl.bufferSubData(gl.ARRAY_BUFFER, 0, gVerts.subarray(0, gi));
                 gl.enableVertexAttribArray(lLoc.aPos);
                 gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-                gl.uniform4f(lLoc.uLineColor, 0.24, 0.88, 1.0, 0.72);
+                gl.uniform4f(lLoc.uLineColor, 0.24, 0.88, 1.0, 0.62);
                 gl.drawArrays(gl.LINES, 0, gi / 3);
               }
             }
@@ -17220,105 +17287,98 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
             }
           }
 
-          // 3E. Functional Requirements (FRS): Multiple Simultaneous Pure Airborne Light Signal Arcs & Comet Trails (ZERO Text!)
+          // 3E. Functional Requirements (FRS): Clean Step-Synchronized Silky Airborne Light Ribbons & Tapered Comet Trails (ZERO Text!)
           if (frsOpen && !simReplaceOpen) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
             gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-            const arcSegs = 14;
-            const arcVerts = new Float32Array(FRS_AIR_ROUTES.length * arcSegs * 6);
+            const arcs = getActiveFrsArcs();
+            const arcSegs = 22;
+            const arcVerts = new Float32Array(arcs.length * arcSegs * 6);
             let ai = 0;
-            for (const r of FRS_AIR_ROUTES) {
+            for (const r of arcs) {
               for (let s = 0; s < arcSegs; s++) {
-                const t0 = s / arcSegs, t1 = (s + 1) / arcSegs;
-                arcVerts[ai++] = r.from[0] + (r.to[0] - r.from[0]) * t0;
-                arcVerts[ai++] = r.from[1] + (r.to[1] - r.from[1]) * t0 + Math.sin(t0 * Math.PI) * r.arch;
-                arcVerts[ai++] = r.from[2] + (r.to[2] - r.from[2]) * t0;
-                arcVerts[ai++] = r.from[0] + (r.to[0] - r.from[0]) * t1;
-                arcVerts[ai++] = r.from[1] + (r.to[1] - r.from[1]) * t1 + Math.sin(t1 * Math.PI) * r.arch;
-                arcVerts[ai++] = r.from[2] + (r.to[2] - r.from[2]) * t1;
+                const p0 = evalFrsArc(r, s / arcSegs);
+                const p1 = evalFrsArc(r, (s + 1) / arcSegs);
+                arcVerts[ai++] = p0[0]; arcVerts[ai++] = p0[1]; arcVerts[ai++] = p0[2];
+                arcVerts[ai++] = p1[0]; arcVerts[ai++] = p1[1]; arcVerts[ai++] = p1[2];
               }
             }
-            gl.bindBuffer(gl.ARRAY_BUFFER, frsLight3D.arcsBuf);
-            gl.bufferSubData(gl.ARRAY_BUFFER, 0, arcVerts);
-            gl.enableVertexAttribArray(lLoc.aPos);
-            gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-            gl.uniform4f(lLoc.uLineColor, 0.42, 0.78, 1.0, 0.30);
-            gl.drawArrays(gl.LINES, 0, ai / 3);
+            if (ai > 0) {
+              gl.bindBuffer(gl.ARRAY_BUFFER, frsLight3D.arcsBuf);
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, arcVerts.subarray(0, ai));
+              gl.enableVertexAttribArray(lLoc.aPos);
+              gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+              gl.uniform4f(lLoc.uLineColor, 0.46, 0.82, 1.0, 0.24);
+              gl.drawArrays(gl.LINES, 0, ai / 3);
+            }
 
-            // Luminous comet tails trailing behind all forward & reverse airborne light orbs!
-            const tailSegs = 5;
-            const trailVerts = new Float32Array(FRS_AIR_ROUTES.length * 2 * tailSegs * 6);
+            // Silky 10-segment luminous comet tails behind each clean airborne light orb!
+            const tailSegs = 10;
+            const trailVerts = new Float32Array(arcs.length * 2 * tailSegs * 6);
             let ti = 0;
-            for (const r of FRS_AIR_ROUTES) {
-              const tf = (elapsed * r.speed + r.phase) % 1.0;
-              for (let s = 0; s < tailSegs; s++) {
-                const u0 = Math.max(0, tf - (s / tailSegs) * 0.16);
-                const u1 = Math.max(0, tf - ((s + 1) / tailSegs) * 0.16);
-                trailVerts[ti++] = r.from[0] + (r.to[0] - r.from[0]) * u0;
-                trailVerts[ti++] = r.from[1] + (r.to[1] - r.from[1]) * u0 + Math.sin(u0 * Math.PI) * r.arch;
-                trailVerts[ti++] = r.from[2] + (r.to[2] - r.from[2]) * u0;
-                trailVerts[ti++] = r.from[0] + (r.to[0] - r.from[0]) * u1;
-                trailVerts[ti++] = r.from[1] + (r.to[1] - r.from[1]) * u1 + Math.sin(u1 * Math.PI) * r.arch;
-                trailVerts[ti++] = r.from[2] + (r.to[2] - r.from[2]) * u1;
-              }
-              if (r.bi) {
-                const tb = 1.0 - ((elapsed * r.speed * 0.90 + r.phase + 0.48) % 1.0);
+            for (const r of arcs) {
+              for (let pIdx = 0; pIdx < 2; pIdx++) {
+                const headT = (elapsed * r.speed + r.phase + pIdx * 0.50) % 1.0;
                 for (let s = 0; s < tailSegs; s++) {
-                  const u0 = Math.min(1, tb + (s / tailSegs) * 0.16);
-                  const u1 = Math.min(1, tb + ((s + 1) / tailSegs) * 0.16);
-                  trailVerts[ti++] = r.from[0] + (r.to[0] - r.from[0]) * u0;
-                  trailVerts[ti++] = r.from[1] + (r.to[1] - r.from[1]) * u0 + Math.sin(u0 * Math.PI) * (r.arch * 1.18);
-                  trailVerts[ti++] = r.from[2] + (r.to[2] - r.from[2]) * u0;
-                  trailVerts[ti++] = r.from[0] + (r.to[0] - r.from[0]) * u1;
-                  trailVerts[ti++] = r.from[1] + (r.to[1] - r.from[1]) * u1 + Math.sin(u1 * Math.PI) * (r.arch * 1.18);
-                  trailVerts[ti++] = r.from[2] + (r.to[2] - r.from[2]) * u1;
+                  const u0 = Math.max(0, headT - (s / tailSegs) * 0.22);
+                  const u1 = Math.max(0, headT - ((s + 1) / tailSegs) * 0.22);
+                  const p0 = evalFrsArc(r, u0);
+                  const p1 = evalFrsArc(r, u1);
+                  trailVerts[ti++] = p0[0]; trailVerts[ti++] = p0[1]; trailVerts[ti++] = p0[2];
+                  trailVerts[ti++] = p1[0]; trailVerts[ti++] = p1[1]; trailVerts[ti++] = p1[2];
                 }
               }
             }
-            gl.bindBuffer(gl.ARRAY_BUFFER, frsLight3D.trailsBuf);
-            gl.bufferSubData(gl.ARRAY_BUFFER, 0, trailVerts);
-            gl.enableVertexAttribArray(lLoc.aPos);
-            gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-            gl.uniform4f(lLoc.uLineColor, 0.78, 0.95, 1.0, 0.96);
-            gl.drawArrays(gl.LINES, 0, ti / 3);
+            if (ti > 0) {
+              gl.bindBuffer(gl.ARRAY_BUFFER, frsLight3D.trailsBuf);
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, trailVerts.subarray(0, ti));
+              gl.enableVertexAttribArray(lLoc.aPos);
+              gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+              gl.uniform4f(lLoc.uLineColor, 0.78, 0.96, 1.0, 0.94);
+              gl.drawArrays(gl.LINES, 0, ti / 3);
+            }
             gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
           }
 
-          // 3F. ICD: Multi-Equipment Sparkling 3D Parabolic Data Fountain Jets!
+          // 3F. ICD: Clean Sequential Single-Equipment Upward Telemetry Fountain!
           if (icdOpen && !simReplaceOpen && icdStreamActive) {
             gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
             gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-            const perSrc = 12;
-            const totalJets = ICD_FOUNTAIN_SOURCES.length * perSrc;
-            const jetVerts = new Float32Array(totalJets * 6);
+            const em = getActiveIcdEmitter();
+            const srcList = (em && em.group === 1)
+              ? [[-0.215, 0.05, -1.04], [0.215, 0.05, -1.04]]
+              : [(em ? em.anchor : [0, 0.08, 0.54])];
+            const perSrc = srcList.length === 1 ? 16 : 12;
+            const jetVerts = new Float32Array(srcList.length * perSrc * 6);
             let ji = 0;
-            for (let si = 0; si < ICD_FOUNTAIN_SOURCES.length; si++) {
-              const src = ICD_FOUNTAIN_SOURCES[si];
+            for (let si = 0; si < srcList.length; si++) {
+              const src = srcList[si];
               for (let k = 0; k < perSrc; k++) {
-                const idx = si * perSrc + k;
-                const t0 = (icdStreamClock * (0.86 + (k % 3) * 0.14) + k / perSrc + si * 0.13) % 1.0;
-                const t1 = Math.min(1.0, t0 + 0.15);
-                const ang = (k / perSrc) * Math.PI * 2 + si * 0.65 + icdStreamClock * 0.35;
-                const r0 = 0.02 + t0 * (0.30 + (k % 3) * 0.06);
-                const r1 = 0.02 + t1 * (0.30 + (k % 3) * 0.06);
+                const t0 = (icdStreamClock * 0.72 + k / perSrc + si * 0.25) % 1.0;
+                const t1 = Math.min(1.0, t0 + 0.16);
+                const ang = (k / perSrc) * Math.PI * 2 + icdStreamClock * 0.45;
+                const r0 = 0.02 + Math.pow(t0, 0.85) * 0.19;
+                const r1 = 0.02 + Math.pow(t1, 0.85) * 0.19;
                 jetVerts[ji++] = src[0] + Math.cos(ang) * r0;
-                jetVerts[ji++] = src[1] + 0.04 + t0 * 1.02 - t0 * t0 * 0.56;
+                jetVerts[ji++] = src[1] + 0.04 + t0 * 0.76 - t0 * t0 * 0.24;
                 jetVerts[ji++] = src[2] + Math.sin(ang) * r0;
                 jetVerts[ji++] = src[0] + Math.cos(ang) * r1;
-                jetVerts[ji++] = src[1] + 0.04 + t1 * 1.02 - t1 * t1 * 0.56;
+                jetVerts[ji++] = src[1] + 0.04 + t1 * 0.76 - t1 * t1 * 0.24;
                 jetVerts[ji++] = src[2] + Math.sin(ang) * r1;
               }
             }
-            gl.bindBuffer(gl.ARRAY_BUFFER, icdFountain3D.fountainBuf);
-            gl.bufferSubData(gl.ARRAY_BUFFER, 0, jetVerts);
-            gl.enableVertexAttribArray(lLoc.aPos);
-            gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
-            if (icdStreamIsRevB) {
-              gl.uniform4f(lLoc.uLineColor, 1.0, 0.80, 0.22, 0.96);
-            } else {
-              gl.uniform4f(lLoc.uLineColor, 0.26, 0.90, 1.0, 0.94);
+            if (ji > 0) {
+              gl.bindBuffer(gl.ARRAY_BUFFER, icdFountain3D.fountainBuf);
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, jetVerts.subarray(0, ji));
+              gl.enableVertexAttribArray(lLoc.aPos);
+              gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+              if (icdStreamIsRevB) {
+                gl.uniform4f(lLoc.uLineColor, 1.0, 0.80, 0.22, 0.96);
+              } else {
+                gl.uniform4f(lLoc.uLineColor, 0.28, 0.90, 1.0, 0.92);
+              }
+              gl.drawArrays(gl.LINES, 0, ji / 3);
             }
-            gl.drawArrays(gl.LINES, 0, ji / 3);
             gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
           }
 
