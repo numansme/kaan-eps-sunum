@@ -10169,17 +10169,30 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         const genRotorMesh = gr.upload();
         const genRotorWireMesh = grw.upload();
 
-        // High-speed 3D APU Turbine Rotor Assembly (centered at [0,0,0], spins around Z-axis)
+        // High-speed 3D APU Coaxial Turbine Gear Assembly (centered at [0,0,0], spins cleanly around Z-axis!)
         const ar = createMeshBuilder();
-        ar.addCylinder(0, 0, 0, 0.018, 0.018, 0.30, 12, 'z', '#fde68a', 0.90, 0.52, 0, true);
-        for (const zFan of [-0.145, 0.135]) {
-          for (let b = 0; b < 6; b++) {
-            const ang = (b / 6) * Math.PI * 2;
+        const arw = createLineBuilder();
+        ar.addCylinder(0, 0, 0, 0.020, 0.020, 0.34, 14, 'z', '#fde68a', 0.90, 0.56, 0, true);
+        for (const zFan of [-0.150, 0.000, 0.145]) {
+          ar.addCylinder(0, 0, zFan, 0.032, 0.032, 0.022, 14, 'z', '#f59e0b', 0.90, 0.65, 0, true);
+          for (let b = 0; b < 8; b++) {
+            const ang = (b / 8) * Math.PI * 2;
             const ca = Math.cos(ang), sa = Math.sin(ang);
-            ar.addTube([ca * 0.018, sa * 0.018, zFan], [ca * 0.072, sa * 0.072, zFan], 0.010, 0.007, 6, b % 2 === 0 ? '#fb7185' : '#fde68a', 0.88, 0.72, 0);
+            const bladeCol = (b % 2 === 0) ? '#fb7185' : '#fde68a';
+            ar.addTube([ca * 0.020, sa * 0.020, zFan], [ca * 0.086, sa * 0.086, zFan], 0.011, 0.007, 6, bladeCol, 0.88, 0.78, 0);
+            ar.addBox(ca * 0.072, sa * 0.072, zFan, 0.014, 0.014, 0.012, bladeCol, 0.90, 0.68, 0);
+            arw.addLine([ca * 0.020, sa * 0.020, zFan], [ca * 0.092, sa * 0.092, zFan]);
           }
+          arw.addCircleZ(0, 0, zFan, 0.092, 20);
+        }
+        // 4 longitudinal golden drive-gear bars rotating visibly around the APU core
+        for (let k = 0; k < 4; k++) {
+          const ang = (k / 4) * Math.PI * 2;
+          const ax = Math.cos(ang) * 0.068, ay = Math.sin(ang) * 0.068;
+          ar.addTube([ax, ay, -0.145], [ax, ay, 0.140], 0.006, 0.006, 6, k % 2 === 0 ? '#fde68a' : '#fb7185', 0.92, 0.74, 0);
         }
         const apuRotorMesh = ar.upload();
+        const apuRotorWireMesh = arw.upload();
 
         // Compact luminous 3D harness-internal data/power pulse orbs
         function makePulse(hex) {
@@ -10202,7 +10215,7 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         gl.bindBuffer(gl.ARRAY_BUFFER, guideBuf);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(24 * 3), gl.DYNAMIC_DRAW);
 
-        return { genRotorMesh, genRotorWireMesh, apuRotorMesh, pulseOrbs, flowTrailBuf, guideBuf };
+        return { genRotorMesh, genRotorWireMesh, apuRotorMesh, apuRotorWireMesh, pulseOrbs, flowTrailBuf, guideBuf };
       })();
 
       // 1A-IV. Technical Requirements 3D — Executive Aerospace Digital-Twin ASPİLSAN BAT-1/2 Explodable LRU & CAD Inspection Geometry
@@ -12316,11 +12329,15 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
       let coverBlend = coverOpen ? 1 : 0;
       let coverPulseAcc = 0;
       let coverPulseIdx = 0;
+      let coverThrottle = 0.10;
+      let coverGenSpin = 0;
+      let coverApuSpin = 0;
+      let coverFlowClock = 0;
 
-      let yaw = coverOpen ? -0.54 : PRESETS.isoFront.yaw;
-      let pitch = coverOpen ? 0.24 : PRESETS.isoFront.pitch;
-      let dist = coverOpen ? 4.72 : PRESETS.isoFront.dist;
-      let ty = coverOpen ? -0.06 : PRESETS.isoFront.ty;
+      let yaw = coverOpen ? -0.82 : PRESETS.isoFront.yaw;
+      let pitch = coverOpen ? 0.26 : PRESETS.isoFront.pitch;
+      let dist = coverOpen ? 5.28 : PRESETS.isoFront.dist;
+      let ty = coverOpen ? -0.05 : PRESETS.isoFront.ty;
       let targetYaw = yaw, targetPitch = pitch, targetDist = dist, targetTy = ty;
       let occupiedPx = 0;
       let leftOccupiedPx = coverOpen ? Math.round((window.innerWidth || 1440) * 0.37) : 0;
@@ -17038,16 +17055,42 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         updateSimCodeScene(simDt);
         coverBlend += ((coverOpen ? 1 : 0) - coverBlend) * Math.min(1, dt * 5.2);
         if (coverOpen) {
-          targetYaw = -0.54 + Math.sin(elapsed * 0.36) * 0.42;
-          targetPitch = 0.24 + Math.sin(elapsed * 0.62) * 0.055;
-          targetDist = 4.72;
-          targetTy = -0.06 + Math.sin(elapsed * 1.08) * 0.055;
-          coverPulseAcc += dt;
-          if (coverPulseAcc >= 1.65) {
+          // Very subtle, dignified executive aircraft sway — frames wingtips, twin afterburners, APU gears & harnesses cleanly!
+          targetYaw = -0.82 + Math.sin(elapsed * 0.20) * 0.14;
+          targetPitch = 0.26 + Math.sin(elapsed * 0.34) * 0.020;
+          targetDist = 5.28;
+          targetTy = -0.04 + Math.sin(elapsed * 0.54) * 0.014;
+
+          // Smooth 9.0s repeating aerospace thrust cycle: Calm Idle (0.08) -> Dramatic Spool-Up -> Full Afterburner (1.00) -> Spool-Down
+          const cyc = (elapsed % 9.0) / 9.0;
+          const sCurve = (u) => { const c = Math.max(0, Math.min(1, u)); return c * c * (3 - 2 * c); };
+          let targetThr = 0.08;
+          if (cyc < 0.18) {
+            targetThr = 0.08;
+          } else if (cyc < 0.54) {
+            targetThr = 0.08 + 0.92 * sCurve((cyc - 0.18) / 0.36);
+          } else if (cyc < 0.78) {
+            targetThr = 0.96 + 0.04 * Math.sin(elapsed * 5.8);
+          } else {
+            targetThr = 1.00 - 0.92 * sCurve((cyc - 0.78) / 0.22);
+          }
+          coverThrottle += (targetThr - coverThrottle) * Math.min(1, dt * 3.2);
+
+          // Coupled APU & GEN-1/2 turbine gear rotation speeds: slow countable turn at idle -> blazing high-RPM spin at afterburner!
+          coverGenSpin += dt * (1.2 + Math.pow(coverThrottle, 1.45) * 19.5);
+          coverApuSpin += dt * (1.8 + Math.pow(coverThrottle, 1.50) * 28.0);
+
+          // Coupled harness-internal data flow velocity (~11x faster at peak thrust vs calm idle!)
+          const coverFlowSpeed = 0.20 + Math.pow(coverThrottle, 1.45) * 2.35;
+          coverFlowClock += dt * coverFlowSpeed;
+
+          // Equipment telemetry pulse cadence also accelerates smoothly with engine/APU RPM
+          coverPulseAcc += dt * (0.35 + coverThrottle * 1.65);
+          if (coverPulseAcc >= 1.35) {
             coverPulseAcc = 0;
             coverPulseIdx = (coverPulseIdx % 6) + 1;
             emitGroup = coverPulseIdx;
-            emitPulse = 0.72;
+            emitPulse = 0.45 + coverThrottle * 0.50;
           }
         } else if (autoRotate && !isDragging && !globalPaused) {
           targetYaw += simDt * 0.28;
@@ -17154,7 +17197,7 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
           mv = mat4Multiply(mv, mat4RotateX(pitch));
           mv = mat4Multiply(mv, mat4RotateY(yaw));
           if (coverBlend > 0.001) {
-            const coverRoll = Math.sin(elapsed * 0.52) * 0.085 * coverBlend;
+            const coverRoll = Math.sin(elapsed * 0.34) * 0.024 * coverBlend;
             mv = mat4Multiply(mv, mat4RotateZ(coverRoll));
           }
           if (dualBlend > 0.001) {
@@ -17503,6 +17546,44 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
             }
           }
 
+          // 1G. Cover Page Live Showcase: Spinning APU & GEN-1/2 Turbine Gears + Throttle-Coupled Harness Data Orbs
+          if (coverOpen && !simReplaceOpen) {
+            gl.uniform1f(sLoc.uRimWeight, 0.24);
+            gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
+
+            // 1) Spinning Twin Engine Generators (GEN-1 / GEN-2) accelerating with thrust
+            for (const gx of [-0.215, 0.215]) {
+              const spinDir = gx < 0 ? 1 : -1;
+              let rMV = mat4Multiply(mv, mat4Translate(gx, -0.015, -1.04));
+              rMV = mat4Multiply(rMV, mat4RotateZ(coverGenSpin * spinDir));
+              gl.uniformMatrix4fv(sLoc.uModelView, false, rMV);
+              bindSolid(sysFlow3D.genRotorMesh); gl.drawArrays(gl.TRIANGLES, 0, sysFlow3D.genRotorMesh.count);
+            }
+
+            // 2) Spinning 3-Stage Coaxial APU Turbine Gears accelerating rapidly with engine RPM!
+            let apuMV = mat4Multiply(mv, mat4Translate(0.0, 0.008, -0.74));
+            apuMV = mat4Multiply(apuMV, mat4RotateZ(-coverApuSpin));
+            gl.uniformMatrix4fv(sLoc.uModelView, false, apuMV);
+            bindSolid(sysFlow3D.apuRotorMesh); gl.drawArrays(gl.TRIANGLES, 0, sysFlow3D.apuRotorMesh.count);
+
+            // 3) Luminous Data & Power Orbs racing strictly inside KAAN's internal harnesses at speed coupled to APU/engine RPM!
+            gl.uniform1f(sLoc.uRimWeight, 0.14);
+            const orbCount = coverThrottle > 0.52 ? 3 : 2;
+            const orbBaseSc = 0.72 + coverThrottle * 0.68;
+            for (const h of SYS_HARNESS_PATHS) {
+              const orb = sysFlow3D.pulseOrbs[h.color] || sysFlow3D.pulseOrbs.cyan;
+              for (let k = 0; k < orbCount; k++) {
+                const u = (coverFlowClock * h.speed + h.phase + k / orbCount) % 1.0;
+                const pt = samplePolyline(h.pts, u);
+                const sc = orbBaseSc * (0.92 + 0.20 * Math.sin(elapsed * (5.0 + coverThrottle * 10.0) + k * 2.1));
+                let pMV = mat4Multiply(mv, mat4Translate(pt[0], pt[1] + 0.016, pt[2]));
+                pMV = mat4Multiply(pMV, mat4Scale(sc));
+                gl.uniformMatrix4fv(sLoc.uModelView, false, pMV);
+                bindSolid(orb); gl.drawArrays(gl.TRIANGLES, 0, orb.count);
+              }
+            }
+          }
+
           // Pass 2: Translucent CAD Shell + Swappable AVRD Wings/Nozzles + Afterburner Plumes (+ Simulator Dome)
           gl.useProgram(solidProg);
           gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
@@ -17535,24 +17616,29 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
             }
           }
 
-          // AVRD Dynamic Thrust Plumes (Low Dry Thrust -> Roaring High Afterburner Exhaust!)
-          if (avrdOpen && !simReplaceOpen && avrdThrustLevel > 0.05) {
+          // Dynamic Afterburner Thrust Plumes (Cover Page Live Spool-Up Cycle OR AVRD Trade-Study)
+          if ((avrdOpen && !simReplaceOpen && avrdThrustLevel > 0.05) || (coverOpen && !simReplaceOpen)) {
             gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
-            const nozPositions = avrdEngineMode === 'single'
+            const isCoverPlume = !avrdOpen && coverOpen;
+            const thr = isCoverPlume ? coverThrottle : avrdThrustLevel;
+            const nozPositions = (!isCoverPlume && avrdEngineMode === 'single')
               ? [[0.0, -0.018, -1.60]]
               : [[-0.215, -0.018, -1.58], [0.215, -0.018, -1.58]];
-            const flicker = 0.94 + 0.10 * Math.sin(elapsed * 34.0);
-            const zScale = avrdThrustLevel * 1.18 * flicker;
-            const rScale = (avrdEngineMode === 'single' ? 1.32 : 1.0) * (0.72 + Math.min(0.56, avrdThrustLevel * 0.42));
+            const flicker = 0.94 + (0.03 + thr * 0.09) * Math.sin(elapsed * (24.0 + thr * 22.0));
+            const zScale = (isCoverPlume ? (0.14 + Math.pow(thr, 1.15) * 1.58) : (thr * 1.18)) * flicker;
+            const rScale = ((!isCoverPlume && avrdEngineMode === 'single') ? 1.32 : 1.0) * (0.64 + Math.min(0.60, thr * 0.52));
             gl.uniform1f(sLoc.uRimWeight, 0.0);
             gl.uniform1f(sLoc.uFocusGroup, 0); gl.uniform1f(sLoc.uEmitGroup, 0); gl.uniform1f(sLoc.uEmitPulse, 0);
             for (const np of nozPositions) {
               let pMV = mat4Multiply(mv, mat4Translate(np[0], np[1], np[2]));
               pMV = mat4Multiply(pMV, mat4ScaleXYZ(rScale, rScale, zScale));
               gl.uniformMatrix4fv(sLoc.uModelView, false, pMV);
-              gl.uniform1f(sLoc.uAlpha, Math.min(0.76, 0.34 + avrdThrustLevel * 0.34));
-              bindSolid(avrdMorph3D.plumeOuterMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdMorph3D.plumeOuterMesh.count);
-              gl.uniform1f(sLoc.uAlpha, Math.min(0.92, 0.48 + avrdThrustLevel * 0.38));
+              const outerAlpha = isCoverPlume ? Math.min(0.84, Math.max(0.0, (thr - 0.16) * 0.98)) : Math.min(0.76, 0.34 + thr * 0.34);
+              if (outerAlpha > 0.02) {
+                gl.uniform1f(sLoc.uAlpha, outerAlpha);
+                bindSolid(avrdMorph3D.plumeOuterMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdMorph3D.plumeOuterMesh.count);
+              }
+              gl.uniform1f(sLoc.uAlpha, Math.min(0.95, 0.30 + thr * 0.65));
               bindSolid(avrdMorph3D.plumeCoreMesh); gl.drawArrays(gl.TRIANGLES, 0, avrdMorph3D.plumeCoreMesh.count);
             }
             gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -17663,11 +17749,75 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
             }
           }
 
-          // 3C. System Requirements: Spinning Generator Rotor Wireframes + Luminous Harness-Internal Flow Trails (ZERO Sparks!)
+          // 3-COVER. Cover Page Live Showcase: Mach Shock Diamonds, Spinning APU/GEN Wireframe Gears & Speed-Stretched Harness Trails
+          if (coverOpen && !simReplaceOpen) {
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+            // 1) Mach shock-diamond rings emerging dynamically behind both nozzles as engine thrust ramps up
+            if (coverThrottle > 0.34) {
+              const ringAlpha = Math.min(0.92, (coverThrottle - 0.34) * 1.48);
+              const flicker = 0.94 + 0.08 * Math.sin(elapsed * 36.0);
+              const zScale = (0.14 + Math.pow(coverThrottle, 1.15) * 1.54) * flicker;
+              const rScale = 0.64 + Math.min(0.60, coverThrottle * 0.52);
+              for (const np of [[-0.215, -0.018, -1.58], [0.215, -0.018, -1.58]]) {
+                let pMV = mat4Multiply(mv, mat4Translate(np[0], np[1], np[2]));
+                pMV = mat4Multiply(pMV, mat4ScaleXYZ(rScale, rScale, zScale));
+                gl.uniformMatrix4fv(lLoc.uModelView, false, pMV);
+                drawLines(avrdMorph3D.plumeRingsMesh, 0.78, 0.96, 1.0, ringAlpha);
+              }
+            }
+
+            // 2) Crisp spinning wireframe rings & blade spokes on GEN-1/2 and 3-stage APU turbine gears
+            const rotorGlow = 0.44 + coverThrottle * 0.54;
+            for (const gx of [-0.215, 0.215]) {
+              const spinDir = gx < 0 ? 1 : -1;
+              let rMV = mat4Multiply(mv, mat4Translate(gx, -0.015, -1.04));
+              rMV = mat4Multiply(rMV, mat4RotateZ(coverGenSpin * spinDir));
+              gl.uniformMatrix4fv(lLoc.uModelView, false, rMV);
+              drawLines(sysFlow3D.genRotorWireMesh, 0.44, 0.90, 1.0, rotorGlow);
+            }
+            let apuWMV = mat4Multiply(mv, mat4Translate(0.0, 0.008, -0.74));
+            apuWMV = mat4Multiply(apuWMV, mat4RotateZ(-coverApuSpin));
+            gl.uniformMatrix4fv(lLoc.uModelView, false, apuWMV);
+            drawLines(sysFlow3D.apuRotorWireMesh, 1.0, 0.80, 0.38, Math.min(0.98, rotorGlow + 0.12));
+
+            // 3) Speed-stretched luminous comet trails racing strictly INSIDE KAAN's internal harnesses!
+            gl.uniformMatrix4fv(lLoc.uModelView, false, mv);
+            const orbCount = coverThrottle > 0.52 ? 3 : 2;
+            const trailSegs = 4; // 15 * 3 * 4 = 180 segments <= 220 buffer capacity!
+            const trailLen = 0.08 + coverThrottle * 0.26; // Stretches longer & brighter as engine/APU speed climbs!
+            const trailData = new Float32Array(SYS_HARNESS_PATHS.length * orbCount * trailSegs * 6);
+            let ti = 0;
+            for (const h of SYS_HARNESS_PATHS) {
+              for (let k = 0; k < orbCount; k++) {
+                const headU = (coverFlowClock * h.speed + h.phase + k / orbCount) % 1.0;
+                for (let s = 0; s < trailSegs; s++) {
+                  const u0 = Math.max(0, headU - (s / trailSegs) * trailLen);
+                  const u1 = Math.max(0, headU - ((s + 1) / trailSegs) * trailLen);
+                  const p0 = samplePolyline(h.pts, u0);
+                  const p1 = samplePolyline(h.pts, u1);
+                  trailData[ti++] = p0[0]; trailData[ti++] = p0[1] + 0.016; trailData[ti++] = p0[2];
+                  trailData[ti++] = p1[0]; trailData[ti++] = p1[1] + 0.016; trailData[ti++] = p1[2];
+                }
+              }
+            }
+            if (ti > 0) {
+              gl.bindBuffer(gl.ARRAY_BUFFER, sysFlow3D.flowTrailBuf);
+              gl.bufferSubData(gl.ARRAY_BUFFER, 0, trailData.subarray(0, ti));
+              gl.enableVertexAttribArray(lLoc.aPos);
+              gl.vertexAttribPointer(lLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+              const tAlpha = 0.40 + coverThrottle * 0.58;
+              gl.uniform4f(lLoc.uLineColor, 0.48 + coverThrottle * 0.34, 0.90 + coverThrottle * 0.08, 1.0, tAlpha);
+              gl.drawArrays(gl.LINES, 0, ti / 3);
+            }
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+          }
+
+          // 3C. System Requirements: Spinning Generator & APU Rotor Wireframes + Luminous Harness-Internal Flow Trails (ZERO Sparks!)
           if (sysOpen && !simReplaceOpen) {
             gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
 
-            // 1) Crisp spinning wireframe rings & blade lines on GEN-1 and GEN-2
+            // 1) Crisp spinning wireframe rings & blade lines on GEN-1, GEN-2 and APU
             const genMove = sysMovingUnits.find(m => m.group === 1);
             const genDy = genMove ? genMove.dy : 0;
             if ((sysHideMask & 1) === 0 || genMove) {
@@ -17678,6 +17828,14 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
                 gl.uniformMatrix4fv(lLoc.uModelView, false, rMV);
                 drawLines(sysFlow3D.genRotorWireMesh, 0.50, 0.92, 1.0, 0.88);
               }
+            }
+            const apuMoveW = sysMovingUnits.find(m => m.group === 2);
+            const apuDyW = apuMoveW ? apuMoveW.dy : 0;
+            if ((sysHideMask & 2) === 0 || apuMoveW) {
+              let awMV = mat4Multiply(mv, mat4Translate(0.0, 0.008 + apuDyW, -0.74));
+              awMV = mat4Multiply(awMV, mat4RotateZ(-sysGenSpinAngle * 1.45));
+              gl.uniformMatrix4fv(lLoc.uModelView, false, awMV);
+              drawLines(sysFlow3D.apuRotorWireMesh, 1.0, 0.80, 0.38, 0.86);
             }
 
             // 2) Luminous data/power flow trails hugging strictly INSIDE KAAN's installed harnesses!
