@@ -5439,91 +5439,12 @@
       transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.10s ease;
     }
 
-    /* Optical diffraction starburst glints that ignite on press! */
-    .laser-glint {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 34px;
-      height: 2px;
-      transform: translate(-50%, -50%) scaleX(0.15);
-      opacity: 0;
-      background: linear-gradient(90deg, rgba(255, 36, 64, 0), rgba(255, 90, 112, 0.85) 32%, #ffffff 50%, rgba(255, 90, 112, 0.85) 68%, rgba(255, 36, 64, 0));
-      filter: blur(0.4px);
-      transition: transform 0.11s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.11s ease;
-    }
-
-    .laser-glint.v {
-      width: 2px;
-      height: 34px;
-      transform: translate(-50%, -50%) scaleY(0.15);
-      background: linear-gradient(180deg, rgba(255, 36, 64, 0), rgba(255, 90, 112, 0.85) 32%, #ffffff 50%, rgba(255, 90, 112, 0.85) 68%, rgba(255, 36, 64, 0));
-    }
-
     /* Subtle target feedback when hovering interactive buttons/cards/3D equipment */
     .laser-pointer.hovering .laser-ring {
       width: 22px;
       height: 22px;
       border-color: rgba(255, 116, 134, 0.68);
       box-shadow: 0 0 12px rgba(255, 36, 62, 0.45);
-    }
-
-    /* Ignited / Pressed Laser Flare State ("Basınca yansın") */
-    .laser-pointer.firing .laser-halo {
-      transform: translate(-50%, -50%) scale(2.15);
-      background: radial-gradient(circle, rgba(255, 220, 224, 0.82) 0%, rgba(255, 42, 66, 0.62) 34%, rgba(255, 18, 44, 0.24) 62%, rgba(255, 12, 36, 0) 80%);
-    }
-
-    .laser-pointer.firing .laser-core {
-      transform: translate(-50%, -50%) scale(1.62);
-      box-shadow:
-        0 0 8px 3px rgba(255, 255, 255, 1),
-        0 0 22px 8px rgba(255, 32, 58, 0.98),
-        0 0 46px 16px rgba(255, 20, 48, 0.64);
-    }
-
-    .laser-pointer.firing .laser-ring {
-      width: 28px;
-      height: 28px;
-      border-color: rgba(255, 210, 216, 0.88);
-      box-shadow: 0 0 18px rgba(255, 32, 58, 0.85);
-    }
-
-    .laser-pointer.firing .laser-glint.h {
-      opacity: 0.96;
-      transform: translate(-50%, -50%) scaleX(1.32);
-    }
-
-    .laser-pointer.firing .laser-glint.v {
-      opacity: 0.96;
-      transform: translate(-50%, -50%) scaleY(1.32);
-    }
-
-    /* Expanding optical click-ignition shockwave ring */
-    .laser-click-ring {
-      position: fixed;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      pointer-events: none;
-      border: 1.8px solid rgba(255, 118, 134, 0.96);
-      box-shadow: 0 0 14px rgba(255, 28, 56, 0.9), inset 0 0 8px rgba(255, 220, 224, 0.72);
-      transform: translate(-50%, -50%) scale(0.5);
-      animation: laserClickBurst 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes laserClickBurst {
-      0% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(0.55);
-      }
-      55% {
-        opacity: 0.75;
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(3.4);
-      }
     }
   </style>
 </head>
@@ -18577,8 +18498,6 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         '<div class="laser-pointer" id="laserPointer">' +
           '<div class="laser-halo"></div>' +
           '<div class="laser-ring"></div>' +
-          '<div class="laser-glint h"></div>' +
-          '<div class="laser-glint v"></div>' +
           '<div class="laser-core"></div>' +
         '</div>';
       document.body.appendChild(laserLayer);
@@ -18588,7 +18507,6 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
       const laserPointerEl = document.getElementById('laserPointer');
       const laserTrailPts = [];
       let laserVisible = false;
-      let laserFiring = false;
       let laserX = -200, laserY = -200;
       let laserLastTarget = null;
 
@@ -18612,22 +18530,11 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         laserPointerEl.classList.toggle('hovering', domInteractive || hoverGroup > 0);
       }
 
-      function spawnLaserClickRing(x, y) {
-        const ring = document.createElement('div');
-        ring.className = 'laser-click-ring';
-        ring.style.left = `${x.toFixed(1)}px`;
-        ring.style.top = `${y.toFixed(1)}px`;
-        laserLayer.appendChild(ring);
-        const cleanup = () => { if (ring.parentNode) ring.remove(); };
-        ring.addEventListener('animationend', cleanup, { once: true });
-        setTimeout(cleanup, 520);
-      }
-
       window.addEventListener('pointermove', (e) => {
         if (e.pointerType === 'touch') {
           laserVisible = false;
           document.documentElement.classList.remove('laser-cursor-active');
-          if (laserPointerEl) laserPointerEl.classList.remove('visible', 'firing');
+          if (laserPointerEl) laserPointerEl.classList.remove('visible');
           return;
         }
         document.documentElement.classList.add('laser-cursor-active');
@@ -18645,7 +18552,7 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         const nowT = performance.now();
         const prev = laserTrailPts[laserTrailPts.length - 1];
         if (!prev || Math.hypot(laserX - prev.x, laserY - prev.y) >= 1.6) {
-          laserTrailPts.push({ x: laserX, y: laserY, t: nowT, fire: laserFiring });
+          laserTrailPts.push({ x: laserX, y: laserY, t: nowT });
           if (laserTrailPts.length > 36) laserTrailPts.shift();
         }
       }, { passive: true });
@@ -18655,31 +18562,20 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         document.documentElement.classList.add('laser-cursor-active');
         laserX = e.clientX;
         laserY = e.clientY;
-        laserFiring = true;
         if (laserPointerEl) {
           laserPointerEl.style.transform = `translate3d(${laserX.toFixed(1)}px, ${laserY.toFixed(1)}px, 0)`;
-          laserVisible = true;
-          laserPointerEl.classList.add('visible', 'firing');
+          if (!laserVisible) {
+            laserVisible = true;
+            laserPointerEl.classList.add('visible');
+          }
         }
-        spawnLaserClickRing(laserX, laserY);
-        laserTrailPts.push({ x: laserX, y: laserY, t: performance.now(), fire: true });
       }, { passive: true });
 
-      function releaseLaserFire() {
-        if (!laserFiring) return;
-        laserFiring = false;
-        if (laserPointerEl) laserPointerEl.classList.remove('firing');
-      }
-
-      window.addEventListener('pointerup', releaseLaserFire, { passive: true });
-      window.addEventListener('pointercancel', releaseLaserFire, { passive: true });
       window.addEventListener('blur', () => {
-        releaseLaserFire();
         laserVisible = false;
         if (laserPointerEl) laserPointerEl.classList.remove('visible');
       }, { passive: true });
       document.addEventListener('mouseleave', () => {
-        releaseLaserFire();
         laserVisible = false;
         if (laserPointerEl) laserPointerEl.classList.remove('visible');
       }, { passive: true });
@@ -18688,7 +18584,7 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
         if (!laserCtx || !laserTrailCanvas) return;
         if (laserVisible && laserLastTarget) updateLaserHoverState(laserLastTarget);
 
-        const maxAge = laserFiring ? 220 : 165;
+        const maxAge = 165;
         while (laserTrailPts.length > 0 && (nowMs - laserTrailPts[0].t) > maxAge) {
           laserTrailPts.shift();
         }
@@ -18707,25 +18603,20 @@ c-13 4 -66 6 -117 4 -104 -6 -116 -2 -124 41 -10 51 9 64 95 65 121 2 200 11
           const alpha = ageFrac * posFrac;
           if (alpha <= 0.02) continue;
 
-          const hot = p1.fire || laserFiring;
           // Outer crimson optical glow
           laserCtx.beginPath();
           laserCtx.moveTo(p0.x, p0.y);
           laserCtx.lineTo(p1.x, p1.y);
-          laserCtx.strokeStyle = hot
-            ? `rgba(255, 36, 64, ${(alpha * 0.62).toFixed(3)})`
-            : `rgba(255, 32, 58, ${(alpha * 0.36).toFixed(3)})`;
-          laserCtx.lineWidth = (hot ? 7.5 : 4.6) * alpha;
+          laserCtx.strokeStyle = `rgba(255, 32, 58, ${(alpha * 0.36).toFixed(3)})`;
+          laserCtx.lineWidth = 4.6 * alpha;
           laserCtx.stroke();
 
-          // Inner incandescent white-pink core filament
+          // Inner white-pink core filament
           laserCtx.beginPath();
           laserCtx.moveTo(p0.x, p0.y);
           laserCtx.lineTo(p1.x, p1.y);
-          laserCtx.strokeStyle = hot
-            ? `rgba(255, 240, 242, ${(alpha * 0.90).toFixed(3)})`
-            : `rgba(255, 214, 220, ${(alpha * 0.62).toFixed(3)})`;
-          laserCtx.lineWidth = (hot ? 2.4 : 1.5) * alpha;
+          laserCtx.strokeStyle = `rgba(255, 214, 220, ${(alpha * 0.62).toFixed(3)})`;
+          laserCtx.lineWidth = 1.5 * alpha;
           laserCtx.stroke();
         }
       }
